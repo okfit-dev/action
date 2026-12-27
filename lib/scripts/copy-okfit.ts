@@ -3,7 +3,7 @@
  *
  * The CLI is the installed `@okfit/cli`. Set `OKFIT_CLI_DIR` to use another built package.
  */
-import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -28,6 +28,10 @@ export const copyOkfit = (from: string, to: string): string => {
 	}
 	rmSync(to, { recursive: true, force: true });
 	cpSync(from, to, { recursive: true, filter: (file) => file === from || isRuntimeFile(file) });
+	// An installed program is executable on some systems only. Node runs these files, so one mode keeps `dist` the same everywhere.
+	for (const entry of readdirSync(to, { recursive: true, withFileTypes: true })) {
+		if (entry.isFile()) chmodSync(join(entry.parentPath, entry.name), 0o644);
+	}
 	return manifest.version;
 };
 
