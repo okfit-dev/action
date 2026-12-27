@@ -6,7 +6,7 @@ description: What this project is, how it is built, and why it is built that way
 
 # Project
 
-* [okfit GitHub Action](project.md) - A GitHub Action, not built yet, that runs okfit over a repository's OKF bundles in CI.
+* [okfit GitHub Action](project.md) - A GitHub Action that runs okfit over a repository's OKF bundles in CI.
 
 # Subdirectories
 
