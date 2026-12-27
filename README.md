@@ -15,7 +15,7 @@ jobs:
   okf:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: okfit-dev/action@v0
 ```
 
@@ -64,7 +64,7 @@ pnpm test       # builds the action into a temporary directory and runs it over 
 pnpm typecheck
 pnpm lint
 pnpm lint:md
-pnpm build      # writes dist/, and fails until the installed @okfit/cli needs no other packages
+pnpm build      # writes dist/, which is committed
 ```
 
-Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), which runs [savvy-web/silk-action](https://github.com/savvy-web/silk-action). Commits are conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Commit `dist/` with every change to `src/` or to the okfit version. Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), and by [`action.yml`](.github/workflows/action.yml), which compares `dist/` with a fresh build and uses the action on Linux, macOS and Windows. Commits are conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -47,12 +47,10 @@ okfit's process does not get the step's inputs, its output files, the job's own 
 
 ## Release
 
-A workflow runs `dist/` from the tagged commit, so `dist/` has to be in the repository. It is ignored for now, because the newest published okfit (0.26.0) still depends on other packages. The first release has to:
+A workflow runs `dist/` from the tagged commit, so `dist/` is in the repository, byte for byte as `pnpm build` writes it. `.github/workflows/action.yml` fails a pull request whose `dist/` differs from a fresh build. It also uses the action from the checkout on Linux, macOS and Windows runners: once on this repository, which has to pass, and once on a broken bundle, which has to fail.
 
-1. Move `@okfit/cli` to a release with no dependencies.
-2. Remove `**/dist` from `.gitignore`, run `pnpm build` and commit `dist/`.
-3. Add a check to pull requests that runs `pnpm build` and then `git diff --exit-code dist`, so that `dist/` always matches the source.
-4. Remove the stand-in for a CLI with dependencies from `vitest.setup.ts`.
-5. Tag the version, and move the `v0` tag to it.
+To ship a new okfit:
 
-Every okfit release after that needs steps 1, 2 and 5: a new CLI, a new build and a new tag.
+1. Move `@okfit/pnpm-plugin-okfit` in `pnpm-workspace.yaml` to the release that has it, and install.
+2. Run `pnpm build` and commit `dist/`.
+3. After the merge, tag the version and move the `v0` tag to it.

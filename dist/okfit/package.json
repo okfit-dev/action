@@ -1,0 +1,55 @@
+{
+	"name": "@okfit/cli",
+	"version": "0.27.0",
+	"private": false,
+	"description": "The okfit command line: validate, lint, index, and inspect Open Knowledge Format (OKF) bundles.",
+	"keywords": [
+		"okf",
+		"open-knowledge-format",
+		"cli",
+		"effect"
+	],
+	"homepage": "https://github.com/okfit-dev/okfit/tree/main/packages/cli#readme",
+	"bugs": {
+		"url": "https://github.com/okfit-dev/okfit/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/okfit-dev/okfit.git",
+		"directory": "packages/cli"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "C. Spencer Beggs",
+		"email": "spencer@beggs.codes",
+		"url": "https://spencerbeg.gs"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./index.d.ts",
+			"import": "./index.js",
+			"default": "./index.js"
+		},
+		"./main": {
+			"types": "./main.d.ts",
+			"import": "./main.js",
+			"default": "./main.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"bin": {
+		"okfit": "bin/okfit.js"
+	},
+	"peerDependencies": {
+		"@betterleaks/sdk": "^2.0.3"
+	},
+	"peerDependenciesMeta": {
+		"@betterleaks/sdk": {
+			"optional": true
+		}
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	}
+}
