@@ -12,6 +12,7 @@
 **/.coverage
 **/.vitest
 **/.cache
+**/.action-staging
 coverage/
 **/*.asc
 pnpm-publish-summary.json

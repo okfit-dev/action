@@ -1,4 +1,6 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig.json",
-	"extends": "@savvy-web/silk/tsconfig/node/root.json"
+	"compilerOptions": { "allowImportingTsExtensions": true, "lib": ["ES2024"] },
+	"extends": ["@effected/plugin/tsconfig/action.json", "@effected/plugin/tsconfig/effect.json"],
+	"include": ["*.ts", "src/**/*.ts", "lib/scripts/**/*.ts", "__test__/**/*.ts"]
 }
