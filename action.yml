@@ -1,0 +1,41 @@
+name: okfit
+description: Check a repository's Open Knowledge Format (OKF) bundles with okfit and report the findings on the pull request
+author: C. Spencer Beggs
+branding:
+  icon: book-open
+  color: blue
+
+inputs:
+  working-directory:
+    description: The project root, relative to the workspace. okfit looks for its config from here.
+    default: "."
+  config:
+    description: Path of an okfit config file, relative to working-directory. Without it, okfit finds the project's own.
+    default: ""
+  bundle:
+    description: Check one bundle by its name. Without it, okfit checks every bundle of the project.
+    default: ""
+  fail-on:
+    description: The lowest severity that fails the step - error, warning or never.
+    default: error
+  okfit:
+    description: Which okfit runs - auto (the project's own when it is installed, else the copy in this action), project or bundled.
+    default: auto
+
+outputs:
+  errors:
+    description: The number of errors found.
+  warnings:
+    description: The number of warnings found.
+  info:
+    description: The number of info findings.
+  report:
+    description: Path of okfit's JSON report.
+  okfit-version:
+    description: The version of the okfit that ran.
+  okfit-source:
+    description: Which okfit ran - project or bundled.
+
+runs:
+  using: node24
+  main: dist/main.js
