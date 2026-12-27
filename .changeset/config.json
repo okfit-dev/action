@@ -1,0 +1,12 @@
+{
+	"$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+	"access": "restricted",
+	"baseBranch": "main",
+	"changelog": ["@savvy-web/silk/changelog", { "repo": "okfit-dev/action" }],
+	"commit": false,
+	"privatePackages": {
+		"tag": true,
+		"version": true
+	},
+	"updateInternalDependencies": "patch"
+}

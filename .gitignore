@@ -5,13 +5,13 @@
 # Generated TypeScript declaration files for config files
 *.config.d.ts
 **/build
-**/dist
 **/.rslib
 **/.artifacts
 **/.turbo
 **/.coverage
 **/.vitest
 **/.cache
+**/.action-staging
 coverage/
 **/*.asc
 pnpm-publish-summary.json

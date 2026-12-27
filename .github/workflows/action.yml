@@ -1,0 +1,92 @@
+# Checks the action itself. silk.yml cannot do this: it runs the bot's plan on one Linux runner.
+name: action
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: action-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.29.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: dist matches the source
+        run: |
+          pnpm build
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            git status --short -- dist
+            echo "::error::dist is not what pnpm build writes. Run pnpm build and commit dist."
+            exit 1
+          fi
+      - name: Check this repository with its own okfit
+        id: project
+        uses: ./
+      - name: The project's okfit ran
+        env:
+          SOURCE: ${{ steps.project.outputs.okfit-source }}
+        run: test "$SOURCE" = project
+
+  use:
+    name: Use on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check this repository, with nothing installed
+        id: clean
+        uses: ./
+      - name: Write a project with a broken bundle
+        run: |
+          mkdir -p sample/.config sample/okf
+          printf '[bundle]\nprofile = "software-project"\n' > sample/.config/okfit.toml
+          printf -- '---\ntitle: No type\n---\n\n# No type\n' > sample/okf/broken.md
+      - name: Check the broken bundle
+        id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          working-directory: sample
+      - name: The first passed, the second failed
+        env:
+          SOURCE: ${{ steps.clean.outputs.okfit-source }}
+          CLEAN: ${{ steps.clean.outputs.errors }}
+          OUTCOME: ${{ steps.broken.outcome }}
+          ERRORS: ${{ steps.broken.outputs.errors }}
+          REPORT: ${{ steps.broken.outputs.report }}
+        run: |
+          test "$SOURCE" = bundled
+          test "$CLEAN" = 0
+          test "$OUTCOME" = failure
+          test "$ERRORS" -gt 0
+          test -s "$REPORT"

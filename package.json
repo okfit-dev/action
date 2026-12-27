@@ -15,16 +15,34 @@
 	},
 	"type": "module",
 	"scripts": {
+		"build": "effected action build && node lib/scripts/copy-okfit.ts",
+		"ci:build": "CI=\"true\" pnpm run build",
+		"ci:test": "CI=\"true\" vitest run",
+		"ci:version": "savvy changeset version",
 		"lint": "biome check --max-diagnostics=none",
 		"lint:fix": "biome check --write --max-diagnostics=none",
 		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
 		"lint:md:fix": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc --fix",
-		"prepare": "husky"
+		"prepare": "husky",
+		"test": "vitest run",
+		"typecheck": "effect-tsgo tsc --noEmit"
+	},
+	"dependencies": {
+		"@effect/platform-node": "catalog:effected",
+		"@effected/commands": "catalog:effected",
+		"@effected/github-actions": "catalog:effected",
+		"@effected/semver": "catalog:effected",
+		"effect": "catalog:effected"
 	},
 	"devDependencies": {
+		"@effect/vitest": "catalog:effected",
+		"@effected/memfs": "catalog:effected",
+		"@effected/plugin": "catalog:effected",
+		"@okfit/cli": "catalog:okfit",
 		"@okfit/plugin": "catalog:okfit",
 		"@savvy-web/silk": "catalog:silk",
-		"@types/node": "^26.6.0"
+		"@types/node": "^26.6.0",
+		"vitest": "^5.1.2"
 	},
 	"engines": {
 		"node": ">=24.11.0"

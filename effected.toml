@@ -1,0 +1,7 @@
+# Read by `effected action build`. `pnpm build` runs it, then copies the okfit CLI into dist/okfit.
+
+[action.entries]
+main = "src/main.ts"
+
+[action.persistLocal]
+enabled = false
