@@ -49,10 +49,12 @@ okfit's process does not get the step's inputs, its output files, the job's own 
 
 A workflow runs `dist/` from the tagged commit, so `dist/` is in the repository, byte for byte as `pnpm build` writes it. `.github/workflows/action.yml` fails a pull request whose `dist/` differs from a fresh build. It also uses the action from the checkout on Linux, macOS and Windows runners: once on this repository, which has to pass, and once on a broken bundle, which has to fail.
 
+Releases come from changesets. The Savvy Web bot opens a release pull request, which `ci:version` versions. After its merge the bot makes the bare version tag, such as `0.1.0`, and the GitHub release. `.github/workflows/branch-sync.yml` then moves `v0` to it. The package is private, so nothing goes to npm.
+
 To ship a new okfit:
 
 1. Move `@okfit/pnpm-plugin-okfit` in `pnpm-workspace.yaml` to the release that has it, and install.
-2. Run `pnpm build` and commit `dist/`.
-3. After the merge, publish a GitHub release whose tag is the bare version, such as `0.1.0`. `.github/workflows/branch-sync.yml` then moves `v0` to it.
+2. Run `pnpm build` and commit `dist/`. It holds no version of the action, so a version bump never changes it.
+3. Add a changeset.
 
-That workflow also evens the `dev` branch out with `main` after every push to `main`. It needs the organization's app: the variable `APP_CLIENT_ID` and the secret `APP_PRIVATE_KEY`.
+`branch-sync.yml` also evens the `dev` branch out with `main` after every push to `main`. It uses the variable `APP_CLIENT_ID` and the secret `APP_PRIVATE_KEY`.
