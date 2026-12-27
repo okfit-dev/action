@@ -53,4 +53,6 @@ To ship a new okfit:
 
 1. Move `@okfit/pnpm-plugin-okfit` in `pnpm-workspace.yaml` to the release that has it, and install.
 2. Run `pnpm build` and commit `dist/`.
-3. After the merge, tag the version and move the `v0` tag to it.
+3. After the merge, publish a GitHub release whose tag is the bare version, such as `0.1.0`. `.github/workflows/branch-sync.yml` then moves `v0` to it.
+
+That workflow also evens the `dev` branch out with `main` after every push to `main`. It needs the organization's app: the variable `APP_CLIENT_ID` and the secret `APP_PRIVATE_KEY`.
