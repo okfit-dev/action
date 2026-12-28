@@ -1,4 +1,4 @@
-import { Fmt } from "./Viewport-abe915e0.js";
+import { Fmt, UntrustedText } from "./Viewport-f02694fd.js";
 import { DateTimeUtcFromString, String, check, decodeTo, encodeSync, makeFilter, transform } from "./Schema-bf825bef.js";
 import { oneLine } from "./text-a6876936.js";
 
@@ -27,7 +27,7 @@ const Timestamp = String.pipe(check(makeFilter((value) => OFFSET_RE.test(value) 
 /**
 * One line per concept: `<id>  <status>  <trust>  <type>  <title>`. The trust
 * cell is `drifted` when the concept's human verification no longer binds,
-* otherwise its tier, with `,stale` appended once `stale_after` has passed, or
+* otherwise its tier, with `,code-changed` appended when a file it cites changed since, and `,stale` appended once `stale_after` has passed, or
 * `,malformed-stale_after` (one token) when `stale_after` cannot be read. A
 * `fresh` or `unknown` staleness appends nothing. `items` arrive already sorted
 * by id (`ConceptQuery.list`), so this never re-sorts.
@@ -36,7 +36,7 @@ const Timestamp = String.pipe(check(makeFilter((value) => OFFSET_RE.test(value) 
 */
 const humanQueryList = (items) => items.map((item) => {
 	const mark = item.stale ? ",stale" : item.staleness === "malformed" ? ",malformed-stale_after" : "";
-	const trust = `${item.integrity === "drifted" ? "drifted" : item.tier}${mark}`;
+	const trust = `${item.integrity === "drifted" ? "drifted" : item.tier}${item.cited === "changed" ? ",code-changed" : ""}${mark}`;
 	return `${item.id}  ${statusText(item)}  ${trust}  ${item.type}  ${item.title}`;
 });
 /** The status as text: `unknown(<raw>)` for a status outside the vocabulary, else the status. @internal */
@@ -47,6 +47,8 @@ const integrityLine = (summary, drift) => {
 	const edit = drift.edited_by === null || drift.edited_at === null ? "" : `; edited by ${drift.edited_by} at ${drift.edited_at}`;
 	return `integrity: drifted (${drift.reason}${edit})`;
 };
+/** `cited code: <state>`, with the cited values whose files changed; no line when there is nothing to say of any file. */
+const citedLines = ({ cited }, changed) => cited === "none" ? [] : [`cited code: ${cited}${changed.length === 0 ? "" : ` (${changed.map((value) => UntrustedText.line(value)).join(", ")})`}`];
 /**
 * `<N> concepts in <root>` (`1 concept` for one) — the one-line stderr summary.
 *
@@ -70,6 +72,7 @@ const humanQueryGet = (input) => {
 		...input.replacement === void 0 || input.replacement === null ? [] : [`replacement: ${input.replacement}`],
 		`tier: ${summary.tier}`,
 		integrityLine(summary, input.drift),
+		...citedLines(summary, input.changed ?? []),
 		`staleness: ${summary.staleness}`,
 		`tags: ${summary.tags.length === 0 ? "(none)" : summary.tags.join(", ")}`,
 		`path: ${summary.path}`,
@@ -284,12 +287,13 @@ const bodyOf = (source) => {
 };
 const MAX_VERIFIED = 3;
 /**
-* The list row's trailing markers: `drifted`, `stale` and `malformed stale_after`, two spaces apart.
+* The list row's trailing markers: `drifted`, `code changed`, `stale` and `malformed stale_after`, two spaces apart.
 *
 * @internal
 */
 const markers = (summary) => [
 	...summary.integrity === "drifted" ? ["drifted"] : [],
+	...summary.cited === "changed" ? ["code changed"] : [],
 	...summary.stale ? ["stale"] : [],
 	...summary.staleness === "malformed" ? ["malformed stale_after"] : []
 ].join("  ");
@@ -302,7 +306,7 @@ const detailHeader = (detail) => {
 		oneLine(summary.title),
 		oneLine(`${summary.bundle === void 0 ? "" : `${summary.bundle}: `}${summary.id}  (${summary.type})`),
 		...summary.description === null ? [] : [oneLine(summary.description)],
-		oneLine(`status: ${statusText(summary)}  tier: ${summary.tier}  integrity: ${summary.integrity}  staleness: ${summary.staleness}`),
+		oneLine(`status: ${statusText(summary)}  tier: ${summary.tier}  integrity: ${summary.integrity}${summary.cited === "none" ? "" : `  cited code: ${summary.cited}`}  staleness: ${summary.staleness}`),
 		oneLine(`tags: ${summary.tags.length === 0 ? "(none)" : summary.tags.join(", ")}`),
 		...shown.map((entry) => oneLine(`verified: ${entry.by} at ${entry.at}`)),
 		...more > 0 ? [`verified: +${more} more`] : []

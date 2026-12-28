@@ -1,4 +1,4 @@
-import { Fmt, UntrustedText } from "./Viewport-abe915e0.js";
+import { Fmt, UntrustedText } from "./Viewport-f02694fd.js";
 
 // src/render/text.ts
 /**

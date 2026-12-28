@@ -2,8 +2,9 @@ import { __exportAll } from "./rolldown-runtime-1b6cd553.js";
 import { Error as Error$1, NodeInspectSymbol, Prototype, Reference, Service, String as String$2, TaggedError, _await, all, as, cached, catchDone, catchIf, catchReason, catchTag, catch_, contains, die, done$1, doneUnsafe, dual, effect, empty$1 as empty$2, empty$2 as empty$1, ensuring, exists as exists$2, fail, failCause, filter$1 as filter, findFirst$1 as findFirst, findFirstIndex, findLast, flatMap as flatMap$1, flatMap$4 as flatMap$2, fnUntraced, forEach as forEach$1, forever, forkChild, format$1, fresh, fromNullishOr, fromUndefinedOr, gen, getOrElse$1 as getOrElse, getOrUndefined$2 as getOrUndefined, hasProperty, identity as identity$1, isEffect, isNone, isNotUndefined, isReadonlyArrayNonEmpty, isSome, logWarning, makeUnsafe$1 as makeUnsafe, map as map$1, map$3 as map$2, map$5 as map$3, mapError, mapInput, match as match$3, match$1 as match$2, match$3 as match$1, none as none$1, of, onError, orDie, orElseSucceed, pipe, pipeArguments, provideService, raceFirst, reduce, scoped, serviceOption, some, sort, succeed as succeed$1, succeed$1 as succeed$2, suspend, sync, taggedEnum, try_, zipWith } from "./Effect-4c02638a.js";
 import { ArraySchema, Class, Error as Error$2, Literals, OptionFromNullOr, String as String$3, Struct, make$1 as make$9, tag, toWellFormed, withConstructorDefault, withDecodingDefaultTypeKey } from "./Schema-bf825bef.js";
 import { ConfigProvider, String as String$4, error, fromInputUnsafe, fromPull, fromTransform as fromTransform$1, join as join$1, log, option, take, toTransform, unwrap as unwrap$2, unwrap$1 } from "./Console-af40d07d.js";
-import { Fmt, KeyHelp, KeyTable, Styled, TerminalText, Viewport, displayWidth, graphemes, inkModules, lineText, sanitize, sanitizeRevealed, useGlyphs, useKeys, useScreenCancel, useTerminalSize } from "./Viewport-abe915e0.js";
-import { moreLine, pinnedFit } from "./pinnedLines-89c936af.js";
+import { Fmt, KeyHelp, KeyTable, Styled, TerminalText, Viewport, displayWidth, graphemes, inkModules, lineText, sanitize, sanitizeRevealed, useGlyphs, useKeys, useScreenCancel, useTerminalSize } from "./Viewport-f02694fd.js";
+import { oneLine as oneLine$1 } from "./text-a6876936.js";
+import { moreLine, pinnedFit } from "./pinnedLines-48038676.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Number.js
 /**
@@ -2274,7 +2275,7 @@ const make$2 = (impl) => Terminal.of({
 	[TypeId$1]: TypeId$1
 });
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/agentCi.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/agentCi.js
 const matches = (value, pattern) => !!value && pattern.test(value);
 const AGENT_RULES = [
 	["claude", ["CLAUDECODE", "CLAUDE_CODE"]],
@@ -2345,7 +2346,7 @@ const agentKeys = [
 	"EDITOR"
 ];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/agentSession.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/agentSession.js
 /**
 * The agent hosts known to export a session id into the shells they start, each with the one variable that carries
 * it, keyed by the agent family `detectAgent` reports.
@@ -2403,7 +2404,7 @@ const detectAgentSession = (env, agent) => {
 */
 const agentSessionKeys = AGENT_SESSION_RULES.map(([, variable]) => variable);
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/ci.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/ci.js
 const PROVIDERS = [
 	{
 		name: "github-actions",
@@ -2758,7 +2759,7 @@ const ciCoordinateKeys = (provider) => [.../* @__PURE__ */ new Set([
 	...provider.arch ?? []
 ])];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/envRecord.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/envRecord.js
 /**
 * Drop an absent or empty value from a plain record, so it carries non-empty values only: the normalisation
 * {@link readEnv} applies to what it reads, for a record a caller already holds.
@@ -2785,7 +2786,7 @@ const readEnv = (keys) => forEach$1(keys, (key) => option(String$4(key)).pipe(or
 */
 const isProvider = (source) => typeof source.load === "function";
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/colorDepth.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/colorDepth.js
 const TERM_ENVS = /* @__PURE__ */ new Map([
 	["eterm", "basic"],
 	["cons25", "basic"],
@@ -2911,7 +2912,7 @@ const colorKeys = [
 	...CI_ENVS.map(([name]) => name)
 ];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/osc8/env.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/osc8/env.js
 const DEFAULT_FALSY = /* @__PURE__ */ new Set([
 	"0",
 	"false",
@@ -2930,7 +2931,7 @@ const envIsTruthy = (value, spec = "default") => {
 	return !DEFAULT_FALSY.has(value.toLowerCase());
 };
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/osc8/semver.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/osc8/semver.js
 const SEMVER_RE = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?/;
 /**
 * Compare two semver-like strings (`MAJOR[.MINOR[.PATCH]]`). Prerelease tags
@@ -2974,7 +2975,7 @@ const parseVteVersion = (raw) => {
 */
 const parseKonsoleVersion = parseVteVersion;
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/osc8/terminals.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/osc8/terminals.js
 const NO_CAPS = {
 	params: false,
 	fileUrls: false,
@@ -3289,7 +3290,7 @@ const lookupTerminal = (env) => {
 	return null;
 };
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/osc8/wrappers.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/osc8/wrappers.js
 /**
 * Detect a multiplexer wrapper from the env. Conservative — `passesThrough`
 * is always `false` because we cannot verify version or config without
@@ -3310,7 +3311,7 @@ const detectWrapper = (env) => {
 	return null;
 };
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/osc8/detect.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/osc8/detect.js
 const explanationFor = (reason, terminal, terminalVersion, wrapper) => {
 	switch (reason) {
 		case "force-env": return "FORCE_HYPERLINK env var is set";
@@ -3450,7 +3451,7 @@ const terminalKeys = [
 	"TERMINOLOGY"
 ];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/session.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/session.js
 /**
 * The session sources, in priority order, each with the one variable that carries its id. A multiplexer comes first:
 * its pane outlives the terminal window it is attached to.
@@ -3525,7 +3526,7 @@ const sessionKeys = [
 	"TERM_PROGRAM_VERSION"
 ];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/internal/keys.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/internal/keys.js
 /**
 * The variables a `RuntimeEnv` snapshot reads up front: the agent, CI detection, session and terminal key lists,
 * without duplicates. The matched CI provider's run coordinates are read after, by `ciCoordinateKeys`.
@@ -3550,7 +3551,7 @@ const terminalEnvKeys = [.../* @__PURE__ */ new Set([
 	"COLUMNS"
 ])];
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/RuntimeEnv.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/RuntimeEnv.js
 /**
 * An `Option` field that encodes `None` as `null` and decodes when its key is absent, so a persisted snapshot keeps
 * decoding after a field is added.
@@ -3752,7 +3753,7 @@ var CurrentRuntimeEnv = class CurrentRuntimeEnv extends Service()("@effected/env
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/Audience.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/Audience.js
 const KINDS = [
 	"human",
 	"agent",
@@ -3841,7 +3842,7 @@ var Audience = class Audience extends Service()("@effected/env/Audience") {
 	static detect = (env) => isSome(env.agent) ? "agent" : isSome(env.ci) ? "ci" : "human";
 };
 
-// ../../node_modules/.pnpm/@effected+env@0.16.0_effect@4.2.2/node_modules/@effected/env/TerminalEnv.js
+// ../../node_modules/.pnpm/@effected+env@0.16.1_effect@4.2.2/node_modules/@effected/env/TerminalEnv.js
 const make$1 = (env, isTTY, columns) => {
 	const links = detectOsc8(env, isTTY.stdout, isTTY.stderr);
 	const fromEnv = /^\d+$/.test(env.COLUMNS ?? "") ? Number(env.COLUMNS) : 0;
@@ -5681,7 +5682,7 @@ const entriesToDisplay = (cursor, total, maxVisible) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github-commands@0.11.1/node_modules/@effected/github-commands/CommandNeutralizer.js
+// ../../node_modules/.pnpm/@effected+github-commands@0.11.2/node_modules/@effected/github-commands/CommandNeutralizer.js
 /**
 * What the runner's string comparisons skip. The runner matches `::` and `##[` with .NET's culture-sensitive
 * `StartsWith` and `IndexOf` under ICU, which treat about 960 code points as if absent: controls, format characters,
@@ -5864,7 +5865,7 @@ var CommandNeutralizer = class CommandNeutralizer {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+github-commands@0.11.1/node_modules/@effected/github-commands/WorkflowCommand.js
+// ../../node_modules/.pnpm/@effected+github-commands@0.11.2/node_modules/@effected/github-commands/WorkflowCommand.js
 /**
 * Escape a command's message.
 *
@@ -6002,7 +6003,7 @@ var WorkflowCommand = class WorkflowCommand {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/autoFormat.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/autoFormat.js
 /**
 * Whether the environment says the program runs under GitHub Actions, whose runner reads workflow commands out of
 * the log.
@@ -6031,7 +6032,7 @@ const autoFormat = (audience) => gen(function* () {
 	return (yield* underGithubActions) ? "githubLog" : "plain";
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/counts.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/counts.js
 /**
 * The label a counter shows for a count: its one label, or `one` when the count is exactly 1 and `other` otherwise.
 * The count is the counter's own `n`, except in a share headline (`1/3 repos`), which reads by the denominator, the
@@ -6111,7 +6112,7 @@ const countsTableOf = (block) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/trimTrailing.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/trimTrailing.js
 /**
 * `text` without its trailing run of characters `isTrailing` accepts, in time linear in the run.
 *
@@ -6123,7 +6124,7 @@ const trimTrailing = (text, isTrailing) => {
 	return end === text.length ? text : text.slice(0, end);
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/absolute.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/absolute.js
 /**
 * A win32 path rooted on the CURRENT drive: one leading separator, not two
 * (`\\server\share` and `\\?\C:\x` are UNC and device paths, which name their
@@ -6141,7 +6142,7 @@ const isCurrentDriveRooted = (path, sep) => sep === "\\" && CURRENT_DRIVE_ROOT.t
 */
 const isPinnedAbsolute = (path, ops) => ops.isAbsolute(path) && !isCurrentDriveRooted(path, ops.sep);
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/upwardMachine.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/upwardMachine.js
 /** Whether `value` is an exact integer: a `number` past the safe range stands for many inodes. */
 const isExact = (value) => typeof value === "bigint" || Number.isSafeInteger(value);
 /** The `id` of an entry. An absent or rounded half names nothing, and nor does inode `0`, the usual "none". */
@@ -6437,7 +6438,7 @@ function* confineRealMachine(name, base, candidate, path, within = false, allowB
 	});
 }
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/upwardDrivers.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/upwardDrivers.js
 const codeOf = (error) => typeof error === "object" && error !== null ? error.code : void 0;
 const isNotFound = (error) => codeOf(error) === "ENOENT";
 /** A path that runs through a file. Core's `BadResource` covers other codes too, so the code decides in both forms. */
@@ -6559,7 +6560,7 @@ const runUpwardSync = (machine, fileSystem, accept) => {
 	return result.value;
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Walker.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Walker.js
 /**
 * Upward path traversal primitives: the directory chain from a start path to the
 * root, and first-match scans over it.
@@ -7035,7 +7036,7 @@ var Walker = class Walker {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/linkScheme.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/linkScheme.js
 /** The URL schemes a link may have, besides a relative URL. */
 const ALLOWED = /* @__PURE__ */ new Set([
 	"http",
@@ -7061,7 +7062,7 @@ const isAllowedLinkUrl = (url) => {
 	return scheme === null || ALLOWED.has(scheme[1]);
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/linkTarget.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/linkTarget.js
 /**
 * A Windows drive path (`C:\x`, `C:/x`): absolute whatever the `Path` flavour, so never resolved against a directory.
 *
@@ -7108,7 +7109,7 @@ const fileUrlPath = (absolute) => {
 */
 const encodeForOsc8 = (url) => toWellFormed(url).replace(/[^\x20-\x7e]/gu, (char) => encodeURIComponent(char));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/paths.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/paths.js
 const SLASH = 47;
 const BACKSLASH = 92;
 const isSeparator = (code) => code === SLASH || code === BACKSLASH;
@@ -7214,7 +7215,7 @@ const linkedFile = (target) => {
 	return isSome(relative(target.base, resolved, { climb: 0 })) ? resolved : void 0;
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliLinks.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliLinks.js
 /** ESC, built at run time: a bundler may print a control-character escape into a bundle as a raw byte. */
 const ESC$1 = String.fromCodePoint(27);
 const MODES = [
@@ -7393,7 +7394,7 @@ const ambientLinksLayer = (options = {}) => effect(CliLinks, gen(function* () {
 	});
 }));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Glyphs.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Glyphs.js
 /**
 * The two glyph sets: Unicode, and a plain-ASCII fallback for terminals that cannot draw it.
 *
@@ -7482,7 +7483,7 @@ var Glyphs = class Glyphs {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/ansi.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/ansi.js
 /** Foreground SGR parameter for each named colour: 30 to 37, then 90 to 97. */
 const NAMED = {
 	black: 30,
@@ -7710,7 +7711,7 @@ const paintStyle = (style, level, text) => {
 /** The raw opening SGR sequence of a style at a level, `""` at `none` or for a style that paints nothing. */
 const openSequence = (style, level) => level === "none" ? "" : wraps(style, level).toReversed().map((wrap) => wrap.open).join("");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Token.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Token.js
 /** The default style of every token. Deeply frozen: the record is shared. */
 const DEFAULTS = Object.freeze({
 	success: Object.freeze({ fg: "green" }),
@@ -7779,7 +7780,7 @@ var Token = class {
 	static style = (style) => style;
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliTheme.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliTheme.js
 /**
 * A stream theme at `color`, over a style resolution and a glyph set: the one way a {@link StreamTheme} is built.
 *
@@ -7913,7 +7914,7 @@ var CliTheme = class CliTheme extends Service()("@effected/cli-kit/CliTheme") {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/displayPath.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/displayPath.js
 /**
 * The display that shows every path as it is.
 *
@@ -7956,7 +7957,7 @@ const relativeTo = (root, path) => match$1(path, {
 */
 const displayPathLayer = (option) => option === void 0 ? empty$2 : effect(CurrentDisplayPath)(typeof option === "function" ? succeed$1(option) : map$1(serviceOption(Path), (path) => relativeTo(option.relativeTo, path)));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/layout.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/layout.js
 /**
 * The treatment for one node: each choice the node's own, else the context's, else the default. The default of
 * `invisible` is `"remove"` for prose and `"reveal"` for a diff; a diff that reveals also reveals space
@@ -8238,7 +8239,7 @@ const wrapSpans = (spans, width, options) => {
 	return lines.map(spansFromCells);
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/renderDoc.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/renderDoc.js
 const span = (text, token) => token === void 0 ? { text } : {
 	text,
 	token
@@ -8606,7 +8607,7 @@ const renderDocLines = (doc, ctx, flavour) => {
 */
 const renderDoc = (doc, ctx, flavour) => renderDocLines(doc, ctx, flavour).join("\n");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/renderAnsi.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/renderAnsi.js
 /**
 * Inline content as styled spans: code painted `accent` with no backticks, and links kept on their spans so that
 * painting wraps them through `ctx.link`.
@@ -8653,7 +8654,7 @@ const ansi = {
 */
 const renderAnsi = (doc, ctx) => renderDoc(doc, ctx, ansi);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/renderPlain.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/renderPlain.js
 /**
 * Inline content as spans of plain text: code in backticks, and a link as its label followed by its target in
 * parentheses unless the label already is the target. Tokens and links are dropped, as plain text has neither.
@@ -8701,7 +8702,7 @@ const renderPlainLines = (doc, ctx) => renderDocLines(doc, {
 */
 const renderPlain = (doc, ctx) => renderPlainLines(doc, ctx).join("\n");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/renderGithubLog.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/renderGithubLog.js
 /** Plain lines, neutralized; a block that draws nothing, such as an empty table, gives no line at all. */
 const plainLines = (blocks, ctx) => renderPlainLines(blocks, ctx).flatMap((line) => CommandNeutralizer.lines(line));
 /**
@@ -8755,7 +8756,7 @@ const blockLines = (block, ctx) => {
 */
 const renderGithubLog = (doc, ctx) => doc.flatMap((block) => blockLines(block, ctx)).join("\n");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/renderMarkdown.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/renderMarkdown.js
 /**
 * Marks a line break inside flowing text until the paragraph is split into lines. Sanitized text never holds NUL. It
 * is built at run time, so no bundler can print it raw.
@@ -9121,7 +9122,7 @@ const blockMd = (walk, block, depth, compact = false) => {
 */
 const renderMarkdown = (doc, ctx) => joinBlocks(doc.map((block) => blockMd({ ctx }, block, 0))).join("\n");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Render.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Render.js
 /**
 * The fiber-local count of open Actions log groups, by the kit-wide key, so a group `@effected/github-actions`'
 * `ActionLogger.group` opened is visible here without an edge between the two packages.
@@ -9397,7 +9398,7 @@ var Render = class {
 	static githubLog = (doc, ctx) => renderGithubLog(documentOf(doc), ctx);
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Doc.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Doc.js
 const isList = (input) => Array.isArray(input);
 const freeze = (value) => Object.freeze(value);
 const frozenArray = (items) => Object.freeze([...items]);
@@ -10120,7 +10121,7 @@ var Doc = class {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/MultiSelect.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/MultiSelect.js
 /** Every item with its section's index, numbered across sections in order. */
 const flatten = (sections) => sections.flatMap((section, index) => section.items.map((item) => ({
 	section: index,
@@ -10486,4 +10487,37 @@ var MultiSelect = class MultiSelect {
 	};
 };
 
-export { Audience, BadArgument, CliLinks, CliTheme, CommandNeutralizer, Confirm, CurrentDisplayPath, CurrentRuntimeEnv, Date, Doc, FileSystem, FileTypeId, Glyphs, Int, MultiSelect, Number$1 as Number, Password, Path, PlatformError, QuitError, Render, Select, Stdio, String$1 as String, Terminal, TerminalEnv, Theme, Toggle, Walker, WatchBackend, ambientLinksLayer, annotate, autoFormat, badArgument, blackBright, bold, childOf, confineRealMachine, cyanBright, defect, detectColors, displayPathLayer, done, drain, entryAt, fromChannel, green, identity, isCurrentDriveRooted, isPinnedAbsolute, isPlatformError, isQuitError, isSink, isWin32Reserved, magenta, make$2 as make, make$3 as make$1, make$4 as make$2, make$5 as make$3, paintStyle, readLink, realPath, red, relative, resolve, run, runUpward, segmentsOf, splitRoot, succeed, systemError, trimTrailing, underGithubActions, white };
+// src/render/patch.ts
+/**
+* The patch from its first hunk on: the `diff --git`, `index`, `---` and `+++`
+* lines name the one file the line above already names, and `---`/`+++` would be
+* painted as a removal and an addition. The diff text is file content from a
+* repository that may belong to someone else, and a diff exists to show what
+* changed, so it is drawn revealing: the kit's `Doc.diffText` writes each bidi, invisible, TAG, line-separator and
+* control character, each non-ASCII space look-alike (an NBSP) and, with `escapes: "reveal"`, the control character of
+* an escape sequence as a `<U+XXXX>` marker (painted as a warning), where removing it would draw a tampered line and
+* the original alike. The patch is split here at LF only and every CR stays where it was, so the kit reads the same
+* line ends this count does (a CR directly before an LF is the end of a CRLF line, any other CR is marked), and the
+* line count and the cap see the lines the screen draws. The patch's final break is stripped as `\n` alone: stripping
+* `\r?\n` would take the CR of a CRLF line end and leave the last line's own CR at the very end of the text, where the
+* kit drops one trailing CR unseen. The `+`, `-` and space prefix and the indentation stay.
+*/
+const hunksOf = (patch) => {
+	const lines = patch.replace(/\n$/, "").split("\n");
+	const first = lines.findIndex((line) => line.startsWith("@@"));
+	return first === -1 ? patch.length === 0 ? [] : lines : lines.slice(first);
+};
+/** The hunks as a revealing diff block of at most `cap` lines, the line that says what was cut not counted. */
+const hunksDoc = (hunks, cap) => Doc.diffText(hunks.join("\n"), {
+	escapes: "reveal",
+	...cap === void 0 ? {} : { cap }
+});
+/** What a patch is measured from: the verified version, or the last commit before the verification when that is in none. */
+const sinceText = (change) => change.approximate === true ? `changed since ${oneLine$1(change.baseline)} (the last commit before the verification; the verified version was not found in git):` : `changed since ${oneLine$1(change.baseline)}:`;
+/** Prints a patch, at most `cap` lines of it and a line that says what was cut, nothing hidden left unmarked. */
+const printPatch = (patch, cap) => {
+	const hunks = hunksOf(patch);
+	return hunks.length === 0 ? log("(no textual difference)") : Doc.print(hunksDoc(hunks, cap !== void 0 && hunks.length > cap ? cap : void 0));
+};
+
+export { Audience, BadArgument, CliLinks, CliTheme, CommandNeutralizer, Confirm, CurrentDisplayPath, CurrentRuntimeEnv, Date, Doc, FileSystem, FileTypeId, Glyphs, Int, MultiSelect, Number$1 as Number, Password, Path, PlatformError, QuitError, Render, Select, Stdio, String$1 as String, Terminal, TerminalEnv, Theme, Toggle, Walker, WatchBackend, ambientLinksLayer, annotate, autoFormat, badArgument, blackBright, bold, childOf, confineRealMachine, cyanBright, defect, detectColors, displayPathLayer, done, drain, entryAt, fromChannel, green, hunksDoc, hunksOf, identity, isCurrentDriveRooted, isPinnedAbsolute, isPlatformError, isQuitError, isSink, isWin32Reserved, magenta, make$2 as make, make$3 as make$1, make$4 as make$2, make$5 as make$3, paintStyle, printPatch, readLink, realPath, red, relative, resolve, run, runUpward, segmentsOf, sinceText, splitRoot, succeed, systemError, trimTrailing, underGithubActions, white };

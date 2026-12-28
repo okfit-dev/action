@@ -1,6 +1,6 @@
 import { ParentSpan, andThen, annotateLogs, getOrUndefined$1 as getOrUndefined, isSuccess, logWarning, void_$1 as void_, withFiber } from "./Effect-4c02638a.js";
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/internal/telemetry.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/internal/telemetry.js
 /**
 * Span attribute and log annotation keys this package emits.
 *
@@ -10,7 +10,7 @@ import { ParentSpan, andThen, annotateLogs, getOrUndefined$1 as getOrUndefined, 
 */
 const Attr = { span: "effected.telemetry.span" };
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/SpanSeal.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/SpanSeal.js
 /** The spans already sealed, so a span sealed again keeps one replacement of its `end`. */
 const sealed = /* @__PURE__ */ new WeakSet();
 /** The kinds of span already reported as refusing a new `end`, by prototype: one warning each, not one a span. */
@@ -83,7 +83,7 @@ const sealSpan = (self, ..._args) => withFiber((fiber) => {
 	return andThen(logWarning("A span could not be sealed: this tracer's spans refuse a replaced end, so success values reach it").pipe(annotateLogs(Attr.span, span.name)), self);
 });
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/internal/errorCode.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/internal/errorCode.js
 /**
 * The `key` property of `value` when it is an object; `undefined` otherwise. Total: anything can be thrown, so a
 * getter that throws, or a revoked proxy, reads as `undefined`.
@@ -106,7 +106,7 @@ const errorCodeField = (error) => {
 	return typeof code === "string" && ERROR_CODE.test(code) ? { code } : {};
 };
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/internal/importer.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/internal/importer.js
 /** The default dynamic import of a URL or a bare specifier. */
 const dynamicImport = (url) => import(
 	/* webpackIgnore: true */
