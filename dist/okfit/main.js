@@ -2,13 +2,13 @@ import * as Path from "node:path";
 import { delimiter, dirname as dirname$1, isAbsolute as isAbsolute$1, join as join$1, posix as posix$2, relative as relative$1, sep } from "node:path";
 import * as NodeCrypto from "node:crypto";
 import * as NodeChildProcess from "node:child_process";
-import { BaseProto, ClockRef, CurrentLogAnnotations, CurrentStackFrame, Done, Effect_exports, FiberImpl, LogLevelOrder, LogToStderr, MinimumLogLevel, MinimumTraceLevel, MixedScheduler, NoSuchElementError, NodeInspectSymbol, Number as Number$1, ParentSpan, PipeInspectableProto, PreventSchedulerYield, Prototype, Reference as Reference$1, Scheduler, Scope, Service, StackTrace, TaggedError, UnknownError, _await, acquireRelease, acquireUseRelease, add, addFinalizer as addFinalizer$1, addFinalizer$1 as addFinalizer, addFinalizerExit, all, all$2 as all$1, andThen, annotateCurrentSpan, annotateLogs, appendAll, as, asSome, asVoid, assignProperty, build as build$4, buildWithMemoMap, buildWithScope, byReferenceUnsafe, cached, callback, catchCause, catchCause$1, catchDefect, catchDone, catchFilter, catchIf, catchReason, catchTag, catchTags, catch_, close, combine as combine$2, combine$1, constTrue, constVoid, constant, contains, context as context$1, contextWith as contextWith$1, contextWith$1 as contextWith, counter, days, decode as decode$2, delay, die, die$1, done as done$1, done$1 as done$2, doneUnsafe, dual, effect as effect$1, effectContext, effectDiscard, effectify, empty, empty$1 as empty$2, empty$2 as empty$3, empty$3 as empty$1, encode, ensure, ensuring, equals, exists, exit, exitDie, exitHasInterrupts, exponential, fail as fail$2, fail$1 as fail$5, fail$2 as fail$4, fail$3, fail$4 as fail$1, failCause, failCause$1 as failCause$2, failCause$2 as failCause$1, failSync, fiberInterrupt, fiberJoin, filter as filter$1, filter$1 as filter, filterOrFail, findErrorOption, findFail, findFirst, flatMap, flatMap$3 as flatMap$2, flatMap$4 as flatMap$1, flatMapNullishOr, flatten, flatten$1, flow, fn, fnUntraced, forEach, forever, forever$1, fork, forkDetach, forkIn, forkScoped, format as format$1, format$1 as format, fresh, fromInput, fromInputUnsafe, fromNullishOr, fromOption, fromReasons, fromResult, fromUndefinedOr, gen, get as get$6, get$1 as get$7, getOption, getOrElse as getOrElse$1, getOrElse$1 as getOrElse, getOrNull, getOrThrow as getOrThrow$1, getOrThrow$1 as getOrThrow$2, getOrThrowWith, getOrThrowWith$1, getOrUndefined as getOrUndefined$2, getOrUndefined$1 as getOrUndefined, getOrUndefined$2 as getOrUndefined$1, getUnsafe as getUnsafe$1, hasDies, hasFails, hasInterrupts, hasInterruptsOnly, hasProperty, hash, histogram, hours, identity, ignore, ignoreCause, infinity, interrupt, interrupt$2 as interrupt$1, interruptible, isBoolean as isBoolean$1, isDieReason, isDone, isDoneCause, isDoneUnsafe, isEffect, isExit, isFailReason, isFailure as isFailure$1, isFailure$1 as isFailure$2, isFinite, isGreaterThanOrEqualTo as isGreaterThanOrEqualTo$2, isGreaterThanOrEqualTo$1, isInterruptReason, isLayer, isLessThan as isLessThan$1, isNone, isNotNull, isNotUndefined, isNull, isNullish, isNumber, isObject, isObjectKeyword, isObjectOrArray, isReadonlyArrayNonEmpty, isSome, isString, isSuccess as isSuccess$1, isSuccess$1 as isSuccess$2, isUndefined, isZero as isZero$1, lastNonEmpty, logDebug, logError, logWarning, logWithLevel, make as make$24, make$1 as make$26, make$2 as make$28, make$4 as make$25, make$5 as make$27, makeDieReason, makeEquivalence$1 as makeEquivalence, makeFailReason, makeMemoMapUnsafe, makeSpan, makeUnsafe as makeUnsafe$2, makeUnsafe$1 as makeUnsafe$3, map as map$1, map$3 as map$2, map$4, map$5 as map$3, mapError, mapError$2 as mapError$1, mapInput, match as match$1, match$2, match$3 as match, matchCauseEffect, matchEffect, merge as merge$3, merge$2, mergeAll, millis, minutes, modifyDelay, nanos, never, none, number, of as of$1, omit as omit$1, onError, onExit, onExitPrimitive$1 as onExitPrimitive, onExitUnsafe, onInterrupt, optimize, option, orDie, orElse, orElseSucceed, ownEnumerableKeys, pipe, pipeArguments, pretty, promise, provide as provide$1, provide$1 as provide, provide$2, provideContext, provideMerge, provideService, provideServiceEffect, raceFirst, reasonAnnotations, remove as remove$1, repeat, result, retry, runCallbackWith, runFork, runForkWith, runPromise, runSync as runSync$1, runSyncExitWith, runSyncWith, scope as scope$1, scoped, scopedWith, seconds, service, serviceOption, set as set$4, size, sleep, some, spaced, squash, string, succeed, succeed$1 as succeed$3, succeed$2 as succeed$5, succeed$3 as succeed$4, succeed$4 as succeed$2, succeed$5 as succeed$1, succeedNone, suspend, symbol, symbol$1, sync, sync$1, taggedEnum, tap, tapCause, tapError, timeout, timeoutOption, timeoutOrElse, toArray, toMillis, toNanos, toSeconds, toStringUnknown, tryPromise, try_ as try_$1, try_$1 as try_, uninterruptible, uninterruptibleMask, unwrap as unwrap$2, upTo, update, updateContext$1 as updateContext, updateService, useSpan, void_, void_$1 as void_$2, void_$2 as void_$1, weeks, whileLoop, while_, withAttributes, withFiber, withFiber$1, withParentSpan, withSpan, withTracerEnabled, zero, zipWith } from "./Effect-4c02638a.js";
-import { Audience, BadArgument, CliLinks, CliTheme, CommandNeutralizer, Confirm, CurrentDisplayPath, CurrentRuntimeEnv, Date as Date$1, Doc, FileSystem, FileTypeId, Glyphs, Int, MultiSelect, Number as Number$2, Password, Path as Path$3, PlatformError, QuitError, Render, Select as Select$1, Stdio, String as String$5, Terminal, TerminalEnv, Theme, Toggle, Walker as Walker$1, WatchBackend, ambientLinksLayer, annotate, autoFormat, badArgument, blackBright, bold, childOf, confineRealMachine, cyanBright, defect, detectColors, displayPathLayer, done as done$3, drain as drain$1, entryAt, fromChannel, green, identity as identity$1, isCurrentDriveRooted, isPinnedAbsolute, isPlatformError, isQuitError, isSink, isWin32Reserved, magenta, make as make$29, make$1 as make$32, make$2 as make$31, make$3 as make$30, paintStyle, readLink as readLink$1, realPath as realPath$1, red, relative as relative$2, resolve as resolve$7, run as run$5, runUpward, segmentsOf, splitRoot, succeed as succeed$6, systemError, trimTrailing, underGithubActions, white } from "./MultiSelect-49e1b8c3.js";
+import { BaseProto, ClockRef, CurrentLogAnnotations, CurrentStackFrame, Done, Effect_exports, FiberImpl, LogLevelOrder, LogToStderr, MinimumLogLevel, MinimumTraceLevel, MixedScheduler, NoSuchElementError, NodeInspectSymbol, Number as Number$1, ParentSpan, PipeInspectableProto, PreventSchedulerYield, Prototype, Reference as Reference$1, Scheduler, Scope, Service, StackTrace, TaggedError, UnknownError, _await, acquireRelease, acquireUseRelease, add, addFinalizer as addFinalizer$1, addFinalizer$1 as addFinalizer, addFinalizerExit, all, all$2 as all$1, andThen, annotateCurrentSpan, annotateLogs, appendAll, as, asSome, asVoid, assignProperty, build as build$4, buildWithMemoMap, buildWithScope, byReferenceUnsafe, cached, callback, catchCause, catchCause$1, catchDefect, catchDone, catchFilter, catchIf, catchReason, catchTag, catchTags, catch_, close, combine as combine$2, combine$1, constTrue, constVoid, constant, contains, context as context$1, contextWith as contextWith$1, contextWith$1 as contextWith, counter, days, decode as decode$2, delay, die, die$1, done as done$1, done$1 as done$2, doneUnsafe, dual, effect as effect$1, effectContext, effectDiscard, effectify, empty, empty$1 as empty$2, empty$2 as empty$3, empty$3 as empty$1, encode, ensure, ensuring, equals, exists, exit, exitDie, exitHasInterrupts, exponential, fail as fail$2, fail$1 as fail$5, fail$2 as fail$4, fail$3, fail$4 as fail$1, failCause, failCause$1 as failCause$2, failCause$2 as failCause$1, failSync, fiberInterrupt, fiberJoin, filter as filter$1, filter$1 as filter, filterOrFail, findErrorOption, findFail, findFirst, flatMap, flatMap$3 as flatMap$2, flatMap$4 as flatMap$1, flatMapNullishOr, flatten, flatten$1, flow, fn, fnUntraced, forEach, forever, forever$1, fork, forkDetach, forkIn, forkScoped, format as format$1, format$1 as format, fresh, fromInput, fromInputUnsafe, fromNullishOr, fromOption, fromReasons, fromResult, fromUndefinedOr, gen, get as get$6, get$1 as get$7, getOption, getOrElse as getOrElse$1, getOrElse$1 as getOrElse, getOrNull, getOrThrow as getOrThrow$1, getOrThrow$1 as getOrThrow$2, getOrThrowWith, getOrThrowWith$1, getOrUndefined as getOrUndefined$2, getOrUndefined$1 as getOrUndefined, getOrUndefined$2 as getOrUndefined$1, getUnsafe as getUnsafe$1, hasDies, hasFails, hasInterrupts, hasInterruptsOnly, hasProperty, hash, histogram, hours, identity, ignore, ignoreCause, infinity, interrupt, interrupt$2 as interrupt$1, interruptible, isBoolean as isBoolean$1, isDieReason, isDone, isDoneCause, isDoneUnsafe, isEffect, isExit, isFailReason, isFailure as isFailure$1, isFailure$1 as isFailure$2, isFinite, isGreaterThanOrEqualTo as isGreaterThanOrEqualTo$2, isGreaterThanOrEqualTo$1, isInterruptReason, isLayer, isLessThan as isLessThan$1, isNone, isNotNull, isNotUndefined, isNull, isNullish, isNumber, isObject, isObjectKeyword, isObjectOrArray, isReadonlyArrayNonEmpty, isSome, isString, isSuccess as isSuccess$1, isSuccess$1 as isSuccess$2, isUndefined, isZero as isZero$1, lastNonEmpty, logDebug, logError, logWarning, logWithLevel, make as make$24, make$1 as make$26, make$2 as make$28, make$4 as make$25, make$5 as make$27, makeDieReason, makeEquivalence$1 as makeEquivalence, makeFailReason, makeMemoMapUnsafe, makeSpan, makeUnsafe as makeUnsafe$2, makeUnsafe$1 as makeUnsafe$3, map as map$1, map$3 as map$2, map$4, map$5 as map$3, mapError, mapError$2 as mapError$1, mapInput, match as match$1, match$2, match$3 as match, matchCauseEffect, matchEffect, merge as merge$3, merge$2, mergeAll, millis, minutes, modifyDelay, nanos, never, none as none$1, number, of as of$1, omit as omit$1, onError, onExit, onExitPrimitive$1 as onExitPrimitive, onExitUnsafe, onInterrupt, optimize, option, orDie, orElse, orElseSucceed, ownEnumerableKeys, pipe, pipeArguments, pretty, promise, provide as provide$1, provide$1 as provide, provide$2, provideContext, provideMerge, provideService, provideServiceEffect, raceFirst, reasonAnnotations, remove as remove$1, repeat, result, retry, runCallbackWith, runFork, runForkWith, runPromise, runSync as runSync$1, runSyncExitWith, runSyncWith, scope as scope$1, scoped, scopedWith, seconds, service, serviceOption, set as set$4, size, sleep, some, spaced, squash, string, succeed, succeed$1 as succeed$3, succeed$2 as succeed$5, succeed$3 as succeed$4, succeed$4 as succeed$2, succeed$5 as succeed$1, succeedNone, suspend, symbol, symbol$1, sync, sync$1, taggedEnum, tap, tapCause, tapError, timeout, timeoutOption, timeoutOrElse, toArray, toMillis, toNanos, toSeconds, toStringUnknown, tryPromise, try_ as try_$1, try_$1 as try_, uninterruptible, uninterruptibleMask, unwrap as unwrap$2, upTo, update, updateContext$1 as updateContext, updateService, useSpan, void_, void_$1 as void_$2, void_$2 as void_$1, weeks, whileLoop, while_, withAttributes, withFiber, withFiber$1, withParentSpan, withSpan, withTracerEnabled, zero, zipWith } from "./Effect-4c02638a.js";
+import { Audience, BadArgument, CliLinks, CliTheme, CommandNeutralizer, Confirm, CurrentDisplayPath, CurrentRuntimeEnv, Date as Date$1, Doc, FileSystem, FileTypeId, Glyphs, Int, MultiSelect, Number as Number$2, Password, Path as Path$3, PlatformError, QuitError, Render, Select as Select$1, Stdio, String as String$5, Terminal, TerminalEnv, Theme, Toggle, Walker as Walker$1, WatchBackend, ambientLinksLayer, annotate, autoFormat, badArgument, blackBright, bold, childOf, confineRealMachine, cyanBright, defect, detectColors, displayPathLayer, done as done$3, drain as drain$1, entryAt, fromChannel, green, identity as identity$1, isCurrentDriveRooted, isPinnedAbsolute, isPlatformError, isQuitError, isSink, isWin32Reserved, magenta, make as make$29, make$1 as make$32, make$2 as make$31, make$3 as make$30, paintStyle, printPatch, readLink as readLink$1, realPath as realPath$1, red, relative as relative$2, resolve as resolve$7, run as run$5, runUpward, segmentsOf, sinceText, splitRoot, succeed as succeed$6, systemError, trimTrailing, underGithubActions, white } from "./patch-31dbc4bf.js";
 import { ConfigProvider, Console, Redacted, String as String$6, awaitAll, await_, bytes, callback as callback$1, decodeText, die as die$2, drainFork, empty as empty$4, end, endUnsafe, error as error$1, fail as fail$6, failCauseUnsafe, filter as filter$2, fromChannel as fromChannel$1, fromEffect, fromEnvRecord, fromInputUnsafe as fromInputUnsafe$1, fromIterable, fromPubSub, fromQueue, fromTransform, fromUnknown, get as get$8, getCurrent, interrupt as interrupt$2, interruptAll, isGreaterThan, isPubSub, isStream, join as join$2, joinAll, layer as layer$12, limitBytes, log, make as make$35, make$1 as make$33, make$3 as make$36, make$4 as make$34, makeUnsafe as makeUnsafe$5, makeUnsafe$1 as makeUnsafe$4, mapDone, mapEffect as mapEffect$1, mebibytes, merge as merge$4, mkString, mkUint8Array, offer, offerUnsafe, onEnd, option as option$1, orElse as orElse$1, paginate as paginate$1, poll, publish, publishUnsafe, remainingUnsafe, run as run$6, runCollect, runDrain, runForEachArray, runIn, set as set$5, sliding, splitLines as splitLines$1, subscribe, suspend as suspend$1, take, takeAll as takeAll$1, takeAll$1 as takeAll, takeUpTo, tapError as tapError$1, toNumber as toNumber$1, toPull, toPullScoped, transduce, unbounded as unbounded$1, unbounded$1 as unbounded, unwrap as unwrap$3, withPermit } from "./Console-af40d07d.js";
 import { ArraySchema, BigInt as BigInt$1, Boolean as Boolean$4, BooleanLiterals, Class, DateTimeUtc, DateTimeUtcFromString, Defect, Duration, DurationFromMillis, Equivalence, FalseLiterals, Finite, FiniteFromString, HashMap, Int as Int$1, InvalidValue as InvalidValue$1, Literal, Literals as Literals$2, Natural, Never, NonEmptyArray, NonEmptyString, NullOr, Number as Number$3, Option, OptionFromNullOr, Pointer, ReadonlyMap, Record, Redacted as Redacted$1, SchemaError, String as String$7, Struct, StructWithRest, TaggedClass, TaggedError as TaggedError$1, TaggedStruct, TemplateLiteral, TrueLiterals, Tuple, Uint8Array as Uint8Array$1, Union, Unknown, addDuration, annotateEncoded, brand, check, currentTimeMillis, currentTimeNanos, declare, decodeEffect, decodeSync, decodeTo, decodeUnknownEffect, decodeUnknownExit, decodeUnknownOption, decodeUnknownResult, defaultLeafHook, distance, encode as encode$1, encodeEffect, encodeSync, encodeUnknownEffect, encodeUnknownSync, entries as entries$1, formatIso, formatIsoDate, fromIterable as fromIterable$1, fromJsonString, has, instanceOf, is, isBetween, isGreaterThan as isGreaterThan$1, isGreaterThan$1 as isGreaterThan$2, isGreaterThanOrEqualTo as isGreaterThanOrEqualTo$3, isGreaterThanOrEqualTo$1 as isGreaterThanOrEqualTo$4, isInt, isIssue, isLessThan as isLessThan$2, isLessThanOrEqualTo, isMaxLength, isMinLength, isNonEmpty, isObjects, isPattern as isPattern$1, isPropertyNames, isRedacted, isSchemaError, make$1 as make$37, make$2 as make$38, makeFilter, makeFormatterStandardSchemaV1, makeUnsafe as makeUnsafe$6, map as map$5, max, monotonicTimeNanos, now as now$1, omit as omit$2, optional as optional$4, optionalKey, remove as remove$2, resolveDescription, set as set$6, startOf, suspend as suspend$2, tag, toCodecJson, toCodecStringTree, toEntries, toEpochMillis, toType as toType$1, toUtc, transform as transform$2, transform$1 as transform$3, transformEffect, transformEffect$1, value as value$1, withConstructorDefault, withDecodingDefaultKey } from "./Schema-bf825bef.js";
-import { DurationWords, EditDistance, ErrorText, Fmt, KeyHelp, KeyTable, Styled, TerminalText, UiKey, UntrustedText, Viewport, causeMessage, fromReact, inkModules, isEscapeOnly, lineText, loadInk, sanitize as sanitize$2, screenContext, useGlyphs, useKeys, useScreenCancel, useScreenGuard, useTerminalSize, useTheme, withInkColour } from "./Viewport-abe915e0.js";
-import { CurrentLoggers, DecodeError, EmptyBodyError, EncodeError, HttpClient, HttpClientError, InvalidUrlError, RequestInit, StatusCodeError, TelemetryRedaction, TracerPropagationEnabled, TransportError, TypeId as TypeId$13, empty as empty$6, empty$1 as empty$5, followRedirects, formatJson, fromInput as fromInput$1, fromWeb, isHttpClientError, isHttpClientRequest, isHttpMethod, isRedactedName as isRedactedName$1, isRedactedName$1 as isRedactedName, layer as layer$14, layer$1 as layer$13, make as make$41, make$1 as make$39, make$2 as make$40, makeWith as makeWith$2, parseLink, redactUrl as redactUrl$1, removeHeader, setHeaders, text as text$1, transform as transform$4, transformResponse, uint8Array, withScope } from "./FetchHttpClient-f8dbd450.js";
-import { dynamicImport, errorCodeField, sealSpan } from "./importer-75d910dd.js";
+import { DurationWords, EditDistance, ErrorText, Fmt, KeyHelp, KeyTable, Styled, TerminalText, UiKey, UntrustedText, Viewport, causeMessage, fromReact, inkModules, isEscapeOnly, lineText, loadInk, sanitize as sanitize$2, screenContext, useGlyphs, useKeys, useScreenCancel, useScreenGuard, useTerminalSize, useTheme, withInkColour } from "./Viewport-f02694fd.js";
+import { CurrentLoggers, DecodeError, EmptyBodyError, EncodeError, HttpClient, HttpClientError, InvalidUrlError, RequestInit, StatusCodeError, TelemetryRedaction, TracerPropagationEnabled, TransportError, TypeId as TypeId$13, empty as empty$6, empty$1 as empty$5, followRedirects, formatJson, fromInput as fromInput$1, fromWeb, isHttpClientError, isHttpClientRequest, isHttpMethod, isRedactedName as isRedactedName$1, isRedactedName$1 as isRedactedName, layer as layer$14, layer$1 as layer$13, make as make$41, make$1 as make$39, make$2 as make$40, makeWith as makeWith$2, parseLink, redactUrl as redactUrl$1, removeHeader, setHeaders, text as text$1, transform as transform$4, transformResponse, uint8Array, withScope } from "./FetchHttpClient-c2ed337a.js";
+import { dynamicImport, errorCodeField, sealSpan } from "./importer-5c2589b6.js";
 import { Timestamp as Timestamp$1, bodyOf, humanQueryGet, humanQueryList, humanQueryNeighbors, queryListSummary, rowKey } from "./query-browser-state-d64e7427.js";
 import { PassThrough, Writable, finished } from "node:stream";
 import * as NFS from "node:fs";
@@ -19,7 +19,7 @@ import * as readline from "node:readline";
 import { open as open$1 } from "node:fs/promises";
 import { identifiedRoot, oneLine as oneLine$1 } from "./text-a6876936.js";
 import { CLI_VERSION } from "./version-413a98cc.js";
-import { Confirm as Confirm$1 } from "./Confirm-466e90f8.js";
+import { Confirm as Confirm$1 } from "./Confirm-c784ac66.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/random.js
 /** @internal */
@@ -1767,11 +1767,11 @@ const addNode = (mutable, data) => {
 */
 const getNode = /*#__PURE__*/ dual(2, (graph, nodeIndex) => {
 	const impl = toImpl$1(graph);
-	return impl.nodes.has(nodeIndex) ? some(impl.nodes.get(nodeIndex)) : none();
+	return impl.nodes.has(nodeIndex) ? some(impl.nodes.get(nodeIndex)) : none$1();
 });
 /** @internal */
 const invalidateCycleFlagOnAddition = (mutable) => {
-	if (isSome(mutable.acyclic) && mutable.acyclic.value === true) mutable.acyclic = none();
+	if (isSome(mutable.acyclic) && mutable.acyclic.value === true) mutable.acyclic = none$1();
 };
 /**
 * Adds a new edge to a mutable graph and returns its index.
@@ -2882,7 +2882,7 @@ const setUnsafe = (self, value) => {
 */
 const set$1 = /*#__PURE__*/ dual(2, (self, value) => self.semaphore.withPermit(sync(() => setUnsafe(self, value))));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Cancelled.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Cancelled.js
 /**
 * A person backed out of an interactive prompt: they pressed escape, or the
 * prompt was interrupted.
@@ -2922,7 +2922,7 @@ var Cancelled = class extends TaggedError$1()("Cancelled", { reason: Literals$2(
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/ErrorType.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/ErrorType.js
 /** One property of `value`, or `undefined` when `value` is not an object or reading the property throws. */
 const property = (value, key) => {
 	if (!isObjectKeyword(value)) return void 0;
@@ -2948,7 +2948,7 @@ const errorTypeOf = (cause) => {
 	return typeof name === "string" && name !== "" && name !== "Object" ? name : "_OTHER";
 };
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/SpanVeil.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/SpanVeil.js
 /** Real values by the token or stand-in that took their place in a span's exit. */
 const held = /* @__PURE__ */ new WeakMap();
 /** The success value a span ends with: no fields, so it renders as `Withheld {}` and serializes as `{}`. */
@@ -3077,7 +3077,7 @@ const unveil = (self) => catchCause(map$1(self, (value) => reveal(value)), (caus
 */
 const unveiled = (f) => (...args) => unveil(f(...args));
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/SpawnMetrics.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/SpawnMetrics.js
 /** The tag keys of the spawn instruments. */
 const Tag$1 = { exitClass: "exit_class" };
 /**
@@ -4881,7 +4881,7 @@ const makeSingle = (params) => {
 	return Object.setPrototypeOf({
 		_tag: "Single",
 		...params,
-		description: params.description ?? none(),
+		description: params.description ?? none$1(),
 		aliases: params.aliases ?? [],
 		hidden: params.hidden ?? false,
 		annotations: params.annotations ?? empty$1(),
@@ -5362,8 +5362,8 @@ const mapEffect = /*#__PURE__*/ dual(2, (self, f) => transform$1(self, (parse) =
 */
 const optional$3 = (param) => {
 	const parse = (args) => param.parse(args).pipe(map$1(([leftover, value]) => [leftover, some(value)]), catchTags({
-		MissingOption: () => succeed([args.arguments, none()]),
-		MissingArgument: () => succeed([args.arguments, none()])
+		MissingOption: () => succeed([args.arguments, none$1()]),
+		MissingArgument: () => succeed([args.arguments, none$1()])
 	}));
 	return Object.assign(Object.create(Proto$1), {
 		_tag: "Optional",
@@ -5832,8 +5832,8 @@ const collectParamMetadata = (param) => matchParam(param, {
 	Single: () => ({
 		isOptional: false,
 		isVariadic: false,
-		variadicMin: none(),
-		variadicMax: none()
+		variadicMin: none$1(),
+		variadicMax: none$1()
 	}),
 	Map: (mapped) => collectParamMetadata(mapped.param),
 	Transform: (mapped) => collectParamMetadata(mapped.param),
@@ -6998,7 +6998,7 @@ const parseArgs = (lexResult, command, commandPath = []) => gen(function* () {
 	if (result._tag === "Leaf") return {
 		flags: result.flags,
 		arguments: [...result.arguments, ...afterEndOfOptions],
-		subcommand: none(),
+		subcommand: none$1(),
 		...result.errors.length > 0 && { errors: result.errors }
 	};
 	const subLex = {
@@ -10228,7 +10228,7 @@ const runWith$1 = (command, config) => {
 		});
 		const input = yield* commandImpl.parse(parsedArgs).pipe(mapError((error) => isCliError(error) ? toShowHelpError(error) : error));
 		let program = commandImpl.handle(input, [command.name]);
-		const logLevel = activeFlags.includes(LogLevel) ? (yield* LogLevel.flag.parse(emptyArgs).pipe(toShowHelp))[1] : none();
+		const logLevel = activeFlags.includes(LogLevel) ? (yield* LogLevel.flag.parse(emptyArgs).pipe(toShowHelp))[1] : none$1();
 		program = provideService(program, LogLevel, logLevel);
 		for (const flag of activeFlags) {
 			if (flag._tag !== "Setting" || flag === LogLevel) continue;
@@ -10306,7 +10306,7 @@ const runWith$1 = (command, config) => {
 */
 const resolve$6 = (command, path, options) => {
 	const lineage = resolveLineage(command, path);
-	if (lineage === void 0) return none();
+	if (lineage === void 0) return none$1();
 	const current = lineage[lineage.length - 1];
 	const impl = toImpl(current);
 	const builtIns = options?.builtIns ?? BuiltIns;
@@ -10434,7 +10434,7 @@ const toType = (primitive) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/canPrompt.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/canPrompt.js
 /**
 * Whether the terminal facts let a run prompt: a terminal on standard input and on standard output, and a `TERM` that
 * is not `dumb`. A dumb terminal is a terminal, but it cannot move the cursor or take synchronized output, which every
@@ -10443,9 +10443,9 @@ const toType = (primitive) => {
 *
 * @internal
 */
-const canPrompt = (terminal) => terminal.stdinIsTerminal && terminal.stdout.isTerminal ? map$1(option$1(String$6("TERM")).pipe(orElseSucceed(() => none())), (term) => !(isSome(term) && term.value === "dumb")) : succeed(false);
+const canPrompt = (terminal) => terminal.stdinIsTerminal && terminal.stdout.isTerminal ? map$1(option$1(String$6("TERM")).pipe(orElseSucceed(() => none$1())), (term) => !(isSome(term) && term.value === "dumb")) : succeed(false);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliInteractive.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliInteractive.js
 /**
 * Whether this run may prompt a person: a human audience, with a terminal on
 * both standard input and standard output, and a `TERM` that is not `dumb`.
@@ -10533,9 +10533,9 @@ const decided = (interactive) => map$1(TerminalCapabilities, (capabilities) => m
 	canPrompt: true
 })));
 
-// ../../node_modules/.pnpm/@effected+source@0.6.0/node_modules/@effected/source/LineIndex.js
-const LF$3 = 10;
-const CR$3 = 13;
+// ../../node_modules/.pnpm/@effected+source@0.6.1/node_modules/@effected/source/LineIndex.js
+const LF$4 = 10;
+const CR$4 = 13;
 const LS = 8232;
 const PS = 8233;
 const requireInteger = (name, value) => {
@@ -10632,9 +10632,9 @@ var LineIndex = class LineIndex {
 		const length = text.length;
 		for (let i = 0; i < length; i++) {
 			const code = text.charCodeAt(i);
-			if (code === LF$3) starts.push(i + 1);
-			else if (code === CR$3) {
-				if (i + 1 < length && text.charCodeAt(i + 1) === LF$3) {
+			if (code === LF$4) starts.push(i + 1);
+			else if (code === CR$4) {
+				if (i + 1 < length && text.charCodeAt(i + 1) === LF$4) {
 					starts.push(i + 2);
 					i++;
 				} else if (lineBreaks !== "lf") starts.push(i + 1);
@@ -10814,7 +10814,7 @@ var LineIndex = class LineIndex {
 	endOf(line) {
 		const next = this.starts[line + 1];
 		if (next === void 0) return this.text.length;
-		return this.text.charCodeAt(next - 1) === LF$3 && this.text.charCodeAt(next - 2) === CR$3 ? next - 2 : next - 1;
+		return this.text.charCodeAt(next - 1) === LF$4 && this.text.charCodeAt(next - 2) === CR$4 ? next - 2 : next - 1;
 	}
 	clampLine(line) {
 		requireInteger("line", line);
@@ -10822,7 +10822,7 @@ var LineIndex = class LineIndex {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/Distribution.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/Distribution.js
 /**
 * The carrier package a tool's bins were installed through.
 *
@@ -10857,7 +10857,7 @@ const DistributionField$1 = NullOr(Distribution);
 *
 * @public
 */
-const CurrentDistribution = Reference$1("@effected/kit/CurrentDistribution", { defaultValue: () => none() });
+const CurrentDistribution = Reference$1("@effected/kit/CurrentDistribution", { defaultValue: () => none$1() });
 /**
 * The `via <name> <version>` suffix (prefixed with a space) a `--version`
 * line or a startup log line appends, or `""` for a direct install.
@@ -10909,7 +10909,7 @@ const withDistributionVersion = (distribution) => {
 */
 const withDistribution = (distribution) => (self) => provideService(self, CurrentDistribution, fromNullishOr(distribution));
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/TraceLevel.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/TraceLevel.js
 const LEVELS$1 = /* @__PURE__ */ new Map([
 	["all", "All"],
 	["trace", "Trace"],
@@ -10952,15 +10952,15 @@ var TraceLevel = class TraceLevel {
 	* Read the variable named `envVar` through `Config`, so a test's `ConfigProvider` stands in for the environment.
 	* Never fails: a variable `Config` cannot read is unset.
 	*/
-	static read = (envVar) => option$1(String$6(envVar)).pipe(orElseSucceed(() => none()), map$1((raw) => {
+	static read = (envVar) => option$1(String$6(envVar)).pipe(orElseSucceed(() => none$1()), map$1((raw) => {
 		if (isNone(raw) || raw.value === "") return {
-			level: none(),
-			invalid: none()
+			level: none$1(),
+			invalid: none$1()
 		};
 		const level = TraceLevel.parse(raw.value);
 		if (isSome(level)) return {
 			level,
-			invalid: none()
+			invalid: none$1()
 		};
 		return {
 			level,
@@ -10982,7 +10982,7 @@ var TraceLevel = class TraceLevel {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/segments.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/segments.js
 /**
 * Resolve `.` and `..` lexically over path segments, never above the start.
 *
@@ -11006,7 +11006,7 @@ const resolveSegments = (segments) => {
 	return kept;
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Confine.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Confine.js
 /**
 * Why {@link confineRelativeResult} or `confineReal` refused a candidate path.
 *
@@ -11221,7 +11221,7 @@ const confineRelativeResult = (base, candidate, options) => {
 */
 const confineRelative = fn("effected.walker.Walker.confineRelative")((base, candidate, options) => fromResult(confineRelativeResult(base, candidate, options)), sealSpan);
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/regionMachine.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/regionMachine.js
 /** The most links one walk follows, Linux's `MAXSYMLINKS`. */
 const MAX_LINKS = 40;
 /** A win32 device path, `\\?\C:\x` or `\\.\x`: a second spelling of every path, which no region is written in. */
@@ -11475,7 +11475,7 @@ function* confineByRegionMachine(name, target, declared, path) {
 	});
 }
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/ConfineByRegion.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/ConfineByRegion.js
 /**
 * Why {@link confineByRegion} refused a path.
 *
@@ -11663,7 +11663,7 @@ const confineByRegion = fn("effected.walker.Walker.confineByRegion")(function* (
 	return yield* fromResult(toResult$1(target, outcome));
 }, sealSpan);
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/ConfineReal.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/ConfineReal.js
 /** The typed error a refusal describes — the one conversion both forms share. */
 const toResult = (candidate, outcome) => {
 	if (outcome._tag === "Ok") return succeed$1(outcome.value);
@@ -11804,10 +11804,10 @@ const within$3 = (options) => ({ requireExisting: options?.missing === "refuse" 
 const relativeWithin = fn("effected.walker.Walker.relativeWithin")(function* (base, absolute, options) {
 	const path = yield* Path$3;
 	const outcome = yield* runUpward(confineRealMachine("Walker.relativeWithin", base, absolute, path, within$3(options)));
-	return outcome._tag === "Ok" ? some(outcome.value) : none();
+	return outcome._tag === "Ok" ? some(outcome.value) : none$1();
 }, sealSpan);
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/patternBounds.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/patternBounds.js
 /** Characters whose glob meaning the probe below does not model: classes, braces, extglobs, escapes, a comment. */
 const UNMODELLED = /[[\]{}()!+@\\#]/;
 /** The source with one trailing `/` (the directory-only form, which adds no segment) removed. */
@@ -11895,7 +11895,7 @@ const skipsHiddenDirectories = (pattern) => {
 	return pattern.matches(spell(false)) && !pattern.matches(spell(true));
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/descendMachine.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/descendMachine.js
 /** Directory names never descended into unless the caller overrides `prune`. */
 const DEFAULT_PRUNE$1 = ["node_modules", ".git"];
 /** A glob pattern's one separator: its backslash is an escape, never a separator. */
@@ -12255,7 +12255,7 @@ const failureOf = (pattern, result) => ({
 	...result.limit === void 0 ? {} : { limit: result.limit }
 });
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/metrics.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/internal/metrics.js
 /** How many directory entries one top-level walk visited. */
 const walkEntries = histogram("effected.walker.walk.entries", {
 	description: "Directory entries one top-level walk visited",
@@ -12280,7 +12280,7 @@ const walkEntries = histogram("effected.walker.walk.entries", {
 */
 const observeWalk = (visited) => (self) => onExit(self, (exit) => isSuccess$1(exit) || isSome(findErrorOption(exit.cause)) ? update(walkEntries, visited()) : void_);
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Descend.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/Descend.js
 /**
 * Typed failure raised by `descend`: a directory mid-walk was unreadable
 * (under `onUnreadable: "fail"`), or the walk descended past `maxDepth`. Depth
@@ -12385,7 +12385,7 @@ function descend(pattern, options) {
 	return descendImpl(pattern, options);
 }
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/braceExpressions.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/braceExpressions.js
 const posixClassEntries$1 = Object.entries({
 	"[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}", true],
 	"[:alpha:]": ["\\p{L}\\p{Nl}", true],
@@ -12523,7 +12523,7 @@ const parseClass = (glob, position, deadEnds) => {
 	];
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/limits.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/limits.js
 /** Hard cap on pattern length. Upstream minimatch's MAX_PATTERN_LENGTH (64KB). */
 const MAX_PATTERN_LENGTH = 65536;
 /** Default brace-expansion output budget. Upstream brace-expansion's EXPANSION_MAX. */
@@ -12636,7 +12636,7 @@ const assertCap = (name, value) => {
 	return value;
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/matcherClass.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/matcherClass.js
 const posixClassEntries = Object.entries({
 	"[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}"],
 	"[:alpha:]": ["\\p{L}\\p{Nl}"],
@@ -12731,7 +12731,7 @@ const parseMatcherClass = (glob, position, deadEnds) => {
 	return [`^${ranges.length && negs.length ? `(${sranges}|${snegs})` : ranges.length ? sranges : snegs}`, endPos - pos];
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/numericRange.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/numericRange.js
 /**
 * The strings that the bash brace expansion `{lo..hi}` makes, as the
 * alternatives of an `@(...)` extglob. Each one is a sequence of digits and
@@ -12788,7 +12788,7 @@ const numericRange = (loStr, hiStr, lit, digits) => {
 	return out;
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/matcher.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/matcher.js
 const MATCH = {
 	t: "match",
 	id: 0
@@ -13359,7 +13359,7 @@ var Matcher = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/unescape.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/unescape.js
 /**
 * Un-escape a string that has been escaped with `escape`.
 *
@@ -13390,7 +13390,7 @@ const unescapeBody = (s, windowsPathsNoEscape, magicalBraces) => {
 	return windowsPathsNoEscape ? s.replace(/\[([^/\\{}])\]/gu, "$1") : s.replace(/\\.|\[([^/\\{}])\]/gu, (match, value) => value ?? match).replace(/\\([^/{}])/g, "$1");
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/ast.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/ast.js
 const types = /* @__PURE__ */ new Set([
 	"!",
 	"?",
@@ -14012,11 +14012,11 @@ var AST = class AST {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/types.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/types.js
 /** The globstar marker in a compiled pattern set. */
 const GLOBSTAR = Symbol("globstar **");
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/escape.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/escape.js
 /**
 * Escape all magic characters in a glob pattern.
 *
@@ -14041,13 +14041,13 @@ const escapePattern$1 = (s, { windowsPathsNoEscape = false, magicalBraces = fals
 	return e;
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/assertValidPattern.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/assertValidPattern.js
 const assertValidPattern = (pattern) => {
 	if (typeof pattern !== "string") throw new TypeError("invalid pattern");
 	if (pattern.length > 65536) throw new GuardExceeded$2("PatternTooLong", MAX_PATTERN_LENGTH, pattern.length);
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/balancedMatch.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/balancedMatch.js
 /** Offsets of the first balanced `a ... b` pair in `str`, or `undefined`. */
 const range = (a, b, str) => {
 	let beg;
@@ -14083,7 +14083,7 @@ const range = (a, b, str) => {
 	return result;
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/braceExpansion.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/braceExpansion.js
 const CALL_STEPS = 16;
 const UPSTREAM_MAX_DEPTH = 1e3;
 const MARK = "";
@@ -14491,7 +14491,7 @@ function expand_(str, max, isTopInput, depth, budget) {
 	return acc;
 }
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/internal/minimatch.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/internal/minimatch.js
 const isDrive = (p) => typeof p === "string" && /^[a-z]:$/i.test(p);
 const isLongUNC = (p) => typeof p === "string" && /^unc$/i.test(p);
 const uncHost = (p) => {
@@ -15113,7 +15113,7 @@ var Minimatch = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/GlobPattern.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/GlobPattern.js
 /**
 * Typed failure raised when a glob pattern trips a compile-time guard:
 * over-length, brace-expansion budget exhaustion, nesting past the depth
@@ -15880,7 +15880,7 @@ var GlobPattern = class GlobPattern extends Class("GlobPattern")(Struct({ source
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/GlobSet.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/GlobSet.js
 const exclusionTarget = (pattern) => pattern.startsWith("!") ? pattern.slice(1) : void 0;
 const classifyInclude = (pattern, budget, whole) => {
 	const alternatives = braceAlternatives(pattern, {});
@@ -16105,7 +16105,7 @@ var GlobSet = class GlobSet extends Class("GlobSet")(Struct({ patterns: ArraySch
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+glob@0.28.0_effect@4.2.2/node_modules/@effected/glob/Wildcard.js
+// ../../node_modules/.pnpm/@effected+glob@0.28.1_effect@4.2.2/node_modules/@effected/glob/Wildcard.js
 /**
 * Options for {@link Wildcard.compile}. Invalid options are a wiring error and
 * throw at `make`, as for `GlobPatternOptions`.
@@ -16255,7 +16255,7 @@ var Wildcard = class Wildcard {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+walker@0.41.0_@effected+glob@0.28.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/PosixPath.js
+// ../../node_modules/.pnpm/@effected+walker@0.41.1_@effected+glob@0.28.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/walker/PosixPath.js
 const SLASH = 47;
 const DOT$1 = 46;
 const BACKSLASH$1 = 92;
@@ -16665,7 +16665,7 @@ var PosixPath = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/format.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/format.js
 /** The message an unknown key renders as: the leaf hook below writes it and the "did you mean" hint reads it. */
 const UNKNOWN_KEY = "unknown key";
 /**
@@ -16815,7 +16815,7 @@ const issueTreeChildren = (entries) => {
 	return [...leaves(root), ...[...root.children].map(([name, child]) => named(name, child))];
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/inspect.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/inspect.js
 /** The value's `_tag` when it is a string; `undefined` otherwise, and when reading it throws. */
 const tagOf$2 = (value) => {
 	if (typeof value !== "object" || value === null) return void 0;
@@ -16854,7 +16854,7 @@ const readProperty$1 = (value, key) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/splitFrame.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/splitFrame.js
 /** What JavaScript's `.` does not match outside dotAll mode: the four line terminators. */
 const isTerminator$1 = (ch) => ch === "\n" || ch === "\r" || ch === "\u2028" || ch === "\u2029";
 /** One UTF-16 unit of JavaScript's `\s`; every character `\s` matches is in the BMP. */
@@ -16908,7 +16908,7 @@ const splitFrame = (raw) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/NotInteractive.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/NotInteractive.js
 /**
 * A command needed to prompt, but there is no terminal to prompt on.
 *
@@ -16946,7 +16946,7 @@ var NotInteractive = class extends TaggedError$1()("NotInteractive", {}) {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Status.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Status.js
 /**
 * An open vocabulary of statuses.
 *
@@ -17103,11 +17103,11 @@ var Status$1 = class Status {
 	* @param names - the statuses to compare
 	*/
 	worstOption(names) {
-		return isReadonlyArrayNonEmpty(names) ? some(this.worst(names)) : none();
+		return isReadonlyArrayNonEmpty(names) ? some(this.worst(names)) : none$1();
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliFailure.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliFailure.js
 /**
 * The protocol an error class implements to say how a failure is shown: a method under this key that returns the
 * document.
@@ -17394,7 +17394,7 @@ var CliFailure = class {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/failureTarget.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/failureTarget.js
 /**
 * A cell `CliRuntime.main` provides outside failure reporting and fills from inside it.
 *
@@ -17559,7 +17559,7 @@ const readSpans = (explicit, envVar) => gen(function* () {
 		spans: void 0,
 		invalid: void 0
 	};
-	const raw = yield* option$1(String$6(envVar)).pipe(orElseSucceed(() => none()));
+	const raw = yield* option$1(String$6(envVar)).pipe(orElseSucceed(() => none$1()));
 	if (isNone(raw) || raw.value === "") return {
 		spans: void 0,
 		invalid: void 0
@@ -17576,7 +17576,7 @@ const readSpans = (explicit, envVar) => gen(function* () {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/scanAudience.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/scanAudience.js
 /**
 * The one counting rule, shared by the resolver that runs on parsed flags and by {@link scanAudience}, so the two
 * cannot drift: every `--audience` value counts, and a boolean counts only when it is true (`--agent=false` and
@@ -17680,7 +17680,7 @@ const scanAudience = (argv) => {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/wizardGate.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/wizardGate.js
 /**
 * The exact `CliConfig` object `CliPrompt.gateWizard` produced when it removed `--wizard`, or `undefined` when it
 * removed nothing.
@@ -17694,7 +17694,7 @@ const scanAudience = (argv) => {
 */
 var WizardDropped = class extends Reference$1("@effected/cli-kit/WizardDropped", { defaultValue: () => void 0 }) {};
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliAudience.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliAudience.js
 const KINDS$1 = [
 	"human",
 	"agent",
@@ -17861,7 +17861,7 @@ var CliAudience = class CliAudience {
 	static run = (command, config) => Stdio.use(({ args }) => flatMap(args, (argv) => CliAudience.runWith(command, config)(argv)));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliColor.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliColor.js
 /**
 * Whether a CLI's output should carry ANSI colour, decided once and shared by
 * everything that renders — help text, error output, and any rendered result.
@@ -17922,7 +17922,7 @@ var CliColor = class CliColor {
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/fallbackAnswer.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/fallbackAnswer.js
 /**
 * What a fallback hands core when the run is not interactive: `otherwise`, answered, when given (`undefined` counts
 * as not given); otherwise core's own missing-parameter error, so the parse fails exactly as it would with no
@@ -17935,7 +17935,7 @@ const answerWithoutPerson = (target) => {
 	return fail$2("flag" in target ? new MissingOption({ option: target.flag }) : new MissingArgument({ argument: target.argument }));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliPrompt.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliPrompt.js
 /**
 * Prompts that know whether there is a person to ask.
 *
@@ -18037,7 +18037,7 @@ var CliPrompt = class {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/terminalCapabilities.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/terminalCapabilities.js
 /**
 * Installs core's `TerminalCapabilities` from the ambient `TerminalEnv`, through `TerminalEnv.capabilities`, so core's
 * own colour decision follows the kit's rule. `TERM` is read through `Config`, and a read that fails counts as unset.
@@ -18051,11 +18051,11 @@ var CliPrompt = class {
 */
 const capabilitiesLayer = effect$1(TerminalCapabilities, gen(function* () {
 	const terminal = yield* TerminalEnv;
-	const term = yield* option$1(String$6("TERM")).pipe(orElseSucceed(() => none()));
+	const term = yield* option$1(String$6("TERM")).pipe(orElseSucceed(() => none$1()));
 	return TerminalEnv.capabilities(terminal, getOrUndefined$1(term));
 }));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliEnv.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliEnv.js
 /**
 * The environment services a CLI reads, built once and in the right order.
 *
@@ -18133,7 +18133,7 @@ var CliEnv = class {
 		const stream = {
 			isTerminal: tty,
 			color: options.color ?? "none",
-			columns: options.columns === void 0 ? none() : some(options.columns)
+			columns: options.columns === void 0 ? none$1() : some(options.columns)
 		};
 		const facts = mergeAll(TerminalEnv.layerTest({
 			stdinIsTerminal: tty,
@@ -18146,7 +18146,7 @@ var CliEnv = class {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/isExitCode.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/isExitCode.js
 /**
 * Whether `code` is an exit status a POSIX process can carry: an integer in
 * `0..255`. `NaN`, fractions and out-of-range values all fail — a relational
@@ -18156,7 +18156,7 @@ var CliEnv = class {
 */
 const isExitCode = (code) => Number.isInteger(code) && code >= 0 && code <= 255;
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliExit.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliExit.js
 /**
 * The exit code a successful run wants, for commands whose findings are a
 * result rather than a failure (a linter that found problems, say).
@@ -18281,7 +18281,7 @@ var CliExit = class CliExit extends Service()("@effected/cli-kit/CliExit") {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/logSafety.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/logSafety.js
 /**
 * Marks a log line the kit has already rendered, so the logger does not strip the escapes the kit painted into it.
 *
@@ -18336,7 +18336,7 @@ const isHidden$1 = (codePoint) => UntrustedText.isControl(codePoint) || Untruste
 */
 const escapeInvisibleJson = (json) => json.replace(NOT_PLAIN, (char) => isHidden$1(char.codePointAt(0)) ? TerminalText.jsonEscape(char) : char);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliFormat.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliFormat.js
 const BUILT_IN = /* @__PURE__ */ new Set([
 	"auto",
 	"plain",
@@ -18458,7 +18458,7 @@ var CliFormat = class CliFormat {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliLogger.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliLogger.js
 const defaultRender = (message) => Array.isArray(message) ? message.map(String).join(" ") : String(message);
 /** What an entry's cause adds to its line, sanitised: `""` for an empty cause, or one that is only an interruption. */
 const reasonOf$5 = (cause) => cause.reasons.every(isInterruptReason) ? "" : sanitize$2(ErrorText.of(cause));
@@ -18547,7 +18547,7 @@ const makeCliLogger = (options = {}, underActions = underActionsIn) => {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/diagnostics.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/diagnostics.js
 /**
 * The diagnostics threshold reference behind `CliLog.Level`. Lives here so the stderr sink and the file sink share
 * one definition without `CliLog` importing itself.
@@ -18575,7 +18575,7 @@ const passes = (record, installed) => {
 */
 const formatNdjson = (record) => formatJson.log(record);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/fileSink.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/fileSink.js
 /** How long closing the scope waits for queued lines to reach the file before giving up on a hung filesystem. */
 const CLOSE_TIMEOUT = "2 seconds";
 /**
@@ -18630,7 +18630,7 @@ const makeFileSink = (path, installed, underActions) => gen(function* () {
 	});
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/levels.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/levels.js
 /**
 * The accepted spellings of a level, lower-cased, to the level they mean: `@effected/kit`'s `TraceLevel.spellings`, so
 * a log level and a trace level, in a CLI or a server, are spelled alike.
@@ -18645,7 +18645,7 @@ const LEVELS = TraceLevel.spellings;
 */
 const parseLevel = (text) => TraceLevel.parse(text);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliLog.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliLog.js
 /** The most spaces a numeric `indent` writes. */
 const MAX_INDENT = 64;
 /** An indent as written before the glyph: spaces for a number, a string with nothing in it that is not text. */
@@ -18675,7 +18675,7 @@ const readLevel = (explicit, envVar) => gen(function* () {
 		level: "None",
 		invalid: void 0
 	};
-	const raw = yield* option$1(String$6(envVar)).pipe(orElseSucceed(() => none()));
+	const raw = yield* option$1(String$6(envVar)).pipe(orElseSucceed(() => none$1()));
 	if (isNone(raw) || raw.value === "") return {
 		level: "None",
 		invalid: void 0
@@ -18847,7 +18847,7 @@ var CliLog = class CliLog {
 					...extras
 				];
 				if (file !== void 0) {
-					const target = "path" in file ? some(file.path) : yield* option$1(String$6(file.envVar)).pipe(orElseSucceed(() => none()));
+					const target = "path" in file ? some(file.path) : yield* option$1(String$6(file.envVar)).pipe(orElseSucceed(() => none$1()));
 					if (isSome(target) && target.value !== "") {
 						const location = yield* Path$3;
 						loggers.push(yield* makeFileSink(location.resolve(target.value), lowered, underActionsIn));
@@ -18987,7 +18987,7 @@ const envBuildLogLayer = (options, audienceEnvVar) => unwrap$2(gen(function* () 
 	})]);
 }));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliPath.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliPath.js
 /**
 * Paths as a report shows and links them: relative to a directory for the reader, absolute for the link.
 *
@@ -19108,7 +19108,7 @@ var CliPath = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/ExitRequested.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/ExitRequested.js
 /**
 * The failure `CliRuntime.main` raises when a successful program recorded a
 * non-zero exit code through `CliExit`. Private: nothing outside this package
@@ -19126,7 +19126,7 @@ var ExitRequested = class extends Error {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/HelpRouting.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/HelpRouting.js
 /**
 * The installed formatter with its colour-bearing methods (`formatHelpDoc`, `formatError`, `formatErrors`) rebuilt
 * from core's default under `colors`, then `overrides` applied so they still win. Every other method of `current`,
@@ -19186,7 +19186,7 @@ const usageErrorsToStderr = (overrides, helpFlags) => ({ present: (event) => eve
 */
 const routeHelpOnUsageError = (program, overrides, helpFlags) => provideService(program, Presenter, usageErrorsToStderr(overrides, helpFlags));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/traceLevel.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/traceLevel.js
 /**
 * The trace level, as `CliLog`'s level is read: the explicit `level` when given (the variable is then not read at all),
 * else the variable named `envVar` through `@effected/kit`'s `TraceLevel.read`, so a CLI and a server of the same
@@ -19210,7 +19210,7 @@ const readTraceLevel = (explicit, envVar) => {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/usageErrorRender.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/usageErrorRender.js
 /** The only errors the probe's own parse raises for tokens that are not the setting's (it has no arguments or subcommands). */
 const REMAINDER_ERRORS = /* @__PURE__ */ new Set([
 	"UnrecognizedOption",
@@ -19262,7 +19262,7 @@ const makeUsageErrorLookups = (command, commandPath, argv, context, builtIns) =>
 	});
 	const runSync = runSyncExitWith(context);
 	const probe = (flag) => {
-		let captured = none();
+		let captured = none$1();
 		const root = make$12(command.name).pipe(withGlobalFlags([Action({
 			flag,
 			run: (value) => sync(() => {
@@ -19276,25 +19276,25 @@ const makeUsageErrorLookups = (command, commandPath, argv, context, builtIns) =>
 		if (isSome(captured)) return captured;
 		if (isFailure$1(exit)) {
 			const error = squash(exit.cause);
-			if (!isShowHelp$1(error)) return none();
-			if (error.errors.some((e) => !REMAINDER_ERRORS.has(e._tag))) return none();
+			if (!isShowHelp$1(error)) return none$1();
+			if (error.errors.some((e) => !REMAINDER_ERRORS.has(e._tag))) return none$1();
 		}
 		const fallback = runSync(flag.parse({
 			flags: {},
 			arguments: []
 		}));
-		return isSuccess$1(fallback) ? some(fallback.value[1]) : none();
+		return isSuccess$1(fallback) ? some(fallback.value[1]) : none$1();
 	};
 	const answersTo = (names, flag) => names.has(flag.name) || flag.aliases.some((alias) => names.has(alias));
 	const resolveSetting = (setting) => {
 		const names = namesOf$1(setting.flag);
-		if (!flags.some((flag) => flag.scope._tag === "Global" && flag.scope.kind === "Setting" && names.has(flag.name))) return none();
-		if (flags.some((flag) => flag.scope._tag !== "Global" && answersTo(names, flag))) return none();
+		if (!flags.some((flag) => flag.scope._tag === "Global" && flag.scope.kind === "Setting" && names.has(flag.name))) return none$1();
+		if (flags.some((flag) => flag.scope._tag !== "Global" && answersTo(names, flag))) return none$1();
 		return probe(setting.flag);
 	};
 	const resolveFlag = (flag) => {
 		const names = namesOf$1(flag);
-		return flags.some((entry) => entry.scope._tag !== "Global" && names.has(entry.name)) ? probe(flag) : none();
+		return flags.some((entry) => entry.scope._tag !== "Global" && names.has(entry.name)) ? probe(flag) : none$1();
 	};
 	const cached = (resolve) => {
 		const cache = /* @__PURE__ */ new Map();
@@ -19358,7 +19358,7 @@ const withUsageErrorRender = (program, hook, toStderr) => gen(function* () {
 	})));
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/CliRuntime.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/CliRuntime.js
 const isShowHelp = (u) => isCliError(u) && u._tag === "ShowHelp";
 /** A bare `--help` or group invocation: core fails with a `ShowHelp` that carries no errors, and the run exits 0. */
 const isHelpOnly = (cause) => {
@@ -19598,7 +19598,7 @@ var CliRuntime = class CliRuntime {
 				const exported = map$3(redact, (redactor) => exportedReport(cause, redactor));
 				for (const [index, line] of lines.entries()) {
 					const logged = logError(line).pipe(provideService(TrustedLine, true));
-					yield* isNone(exported) ? logged : logged.pipe(TelemetryRedaction.exportAs(index === 0 ? exported : none()));
+					yield* isNone(exported) ? logged : logged.pipe(TelemetryRedaction.exportAs(index === 0 ? exported : none$1()));
 				}
 				return yield* fail$2(CliRuntime.reported(error, exitCode));
 			});
@@ -19647,7 +19647,7 @@ var CliRuntime = class CliRuntime {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ConfigIssueRenderer.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ConfigIssueRenderer.js
 /**
 * Turns a `@effected/config-file` `ConfigValidationError` into one line per rejected value.
 *
@@ -19787,7 +19787,7 @@ var AttestedComputation = class extends Class("AttestedComputation")({
 	attester: optionalKey(ComputationAttester)
 }) {};
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownEdit.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownEdit.js
 /**
 * A range within a markdown document, expressed as a zero-based character
 * `offset` and a `length` in UTF-16 code units. Pass to `MarkdownFormat.format`
@@ -19839,7 +19839,7 @@ var MarkdownEdit = class extends Class("MarkdownEdit")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownNode.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownNode.js
 /**
 * A single point in a source document: 1-based `line` and `column`, 0-based
 * `offset`.
@@ -20706,7 +20706,7 @@ const MarkdownNode = suspend$2(() => Union([
 	TableContent
 ]));
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/Frontmatter.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/Frontmatter.js
 /**
 * Indicates that a frontmatter codec was handed a capture of a different
 * format — a yaml codec applied to a `+++` toml capture, for example.
@@ -21065,7 +21065,7 @@ var MarkdownFrontmatter = class MarkdownFrontmatter {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/frontmatter.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/frontmatter.js
 const FENCES = /* @__PURE__ */ new Map([
 	["---", {
 		format: "yaml",
@@ -21180,7 +21180,7 @@ const scanRawFence = (source) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/preprocess.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/preprocess.js
 /**
 * Split `text` into lines, preserving each line's absolute start offset.
 *
@@ -21246,7 +21246,7 @@ const peekCode = (line, position) => position >= 0 && position < line.length ? l
 */
 const columnsToNextTabStop = (column) => 4 - column % 4;
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/FrontmatterSource.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/FrontmatterSource.js
 /**
 * The three line-terminator spellings a fence line may end with. Recorded by
 * {@link FrontmatterSource.split} as fidelity — what the source's fence
@@ -21498,7 +21498,7 @@ var FrontmatterSource = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/atxHeading.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/atxHeading.js
 const reATXHeadingMarker = /^#{1,6}(?:[ \t]+|$)/;
 const reOnlyTrailingHashes = /^[ \t]*#+[ \t]*$/;
 const reClosingHashes = /[ \t]+#+[ \t]*$/;
@@ -21548,7 +21548,7 @@ const atxHeadingStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blockTypes.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blockTypes.js
 /** Narrow materialized children to the flow content most constructs contain. */
 const flowChildren = (children) => children.filter((child) => child.type !== "root" && child.type !== "listItem" && child.type !== "tableRow" && child.type !== "tableCell");
 /** Narrow materialized children to the list items a list contains. */
@@ -21573,7 +21573,7 @@ const makeBlockNode = (type, startOffset, startLine, depth = 0) => ({
 	data: {}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/blockquote.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/blockquote.js
 const C_GREATERTHAN = 62;
 /** Blockquote: continues while each line carries its `>` marker. */
 const blockquoteConstruct = {
@@ -21607,11 +21607,11 @@ const blockquoteStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/entityMap.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/entityMap.js
 /** The HTML5 named character references, keyed without `&` or `;`. */
 const ENTITY_MAP = new Map(JSON.parse("[[\"AElig\",\"Æ\"],[\"AMP\",\"&\"],[\"Aacute\",\"Á\"],[\"Abreve\",\"Ă\"],[\"Acirc\",\"Â\"],[\"Acy\",\"А\"],[\"Afr\",\"𝔄\"],[\"Agrave\",\"À\"],[\"Alpha\",\"Α\"],[\"Amacr\",\"Ā\"],[\"And\",\"⩓\"],[\"Aogon\",\"Ą\"],[\"Aopf\",\"𝔸\"],[\"ApplyFunction\",\"⁡\"],[\"Aring\",\"Å\"],[\"Ascr\",\"𝒜\"],[\"Assign\",\"≔\"],[\"Atilde\",\"Ã\"],[\"Auml\",\"Ä\"],[\"Backslash\",\"∖\"],[\"Barv\",\"⫧\"],[\"Barwed\",\"⌆\"],[\"Bcy\",\"Б\"],[\"Because\",\"∵\"],[\"Bernoullis\",\"ℬ\"],[\"Beta\",\"Β\"],[\"Bfr\",\"𝔅\"],[\"Bopf\",\"𝔹\"],[\"Breve\",\"˘\"],[\"Bscr\",\"ℬ\"],[\"Bumpeq\",\"≎\"],[\"CHcy\",\"Ч\"],[\"COPY\",\"©\"],[\"Cacute\",\"Ć\"],[\"Cap\",\"⋒\"],[\"CapitalDifferentialD\",\"ⅅ\"],[\"Cayleys\",\"ℭ\"],[\"Ccaron\",\"Č\"],[\"Ccedil\",\"Ç\"],[\"Ccirc\",\"Ĉ\"],[\"Cconint\",\"∰\"],[\"Cdot\",\"Ċ\"],[\"Cedilla\",\"¸\"],[\"CenterDot\",\"·\"],[\"Cfr\",\"ℭ\"],[\"Chi\",\"Χ\"],[\"CircleDot\",\"⊙\"],[\"CircleMinus\",\"⊖\"],[\"CirclePlus\",\"⊕\"],[\"CircleTimes\",\"⊗\"],[\"ClockwiseContourIntegral\",\"∲\"],[\"CloseCurlyDoubleQuote\",\"”\"],[\"CloseCurlyQuote\",\"’\"],[\"Colon\",\"∷\"],[\"Colone\",\"⩴\"],[\"Congruent\",\"≡\"],[\"Conint\",\"∯\"],[\"ContourIntegral\",\"∮\"],[\"Copf\",\"ℂ\"],[\"Coproduct\",\"∐\"],[\"CounterClockwiseContourIntegral\",\"∳\"],[\"Cross\",\"⨯\"],[\"Cscr\",\"𝒞\"],[\"Cup\",\"⋓\"],[\"CupCap\",\"≍\"],[\"DD\",\"ⅅ\"],[\"DDotrahd\",\"⤑\"],[\"DJcy\",\"Ђ\"],[\"DScy\",\"Ѕ\"],[\"DZcy\",\"Џ\"],[\"Dagger\",\"‡\"],[\"Darr\",\"↡\"],[\"Dashv\",\"⫤\"],[\"Dcaron\",\"Ď\"],[\"Dcy\",\"Д\"],[\"Del\",\"∇\"],[\"Delta\",\"Δ\"],[\"Dfr\",\"𝔇\"],[\"DiacriticalAcute\",\"´\"],[\"DiacriticalDot\",\"˙\"],[\"DiacriticalDoubleAcute\",\"˝\"],[\"DiacriticalGrave\",\"`\"],[\"DiacriticalTilde\",\"˜\"],[\"Diamond\",\"⋄\"],[\"DifferentialD\",\"ⅆ\"],[\"Dopf\",\"𝔻\"],[\"Dot\",\"¨\"],[\"DotDot\",\"⃜\"],[\"DotEqual\",\"≐\"],[\"DoubleContourIntegral\",\"∯\"],[\"DoubleDot\",\"¨\"],[\"DoubleDownArrow\",\"⇓\"],[\"DoubleLeftArrow\",\"⇐\"],[\"DoubleLeftRightArrow\",\"⇔\"],[\"DoubleLeftTee\",\"⫤\"],[\"DoubleLongLeftArrow\",\"⟸\"],[\"DoubleLongLeftRightArrow\",\"⟺\"],[\"DoubleLongRightArrow\",\"⟹\"],[\"DoubleRightArrow\",\"⇒\"],[\"DoubleRightTee\",\"⊨\"],[\"DoubleUpArrow\",\"⇑\"],[\"DoubleUpDownArrow\",\"⇕\"],[\"DoubleVerticalBar\",\"∥\"],[\"DownArrow\",\"↓\"],[\"DownArrowBar\",\"⤓\"],[\"DownArrowUpArrow\",\"⇵\"],[\"DownBreve\",\"̑\"],[\"DownLeftRightVector\",\"⥐\"],[\"DownLeftTeeVector\",\"⥞\"],[\"DownLeftVector\",\"↽\"],[\"DownLeftVectorBar\",\"⥖\"],[\"DownRightTeeVector\",\"⥟\"],[\"DownRightVector\",\"⇁\"],[\"DownRightVectorBar\",\"⥗\"],[\"DownTee\",\"⊤\"],[\"DownTeeArrow\",\"↧\"],[\"Downarrow\",\"⇓\"],[\"Dscr\",\"𝒟\"],[\"Dstrok\",\"Đ\"],[\"ENG\",\"Ŋ\"],[\"ETH\",\"Ð\"],[\"Eacute\",\"É\"],[\"Ecaron\",\"Ě\"],[\"Ecirc\",\"Ê\"],[\"Ecy\",\"Э\"],[\"Edot\",\"Ė\"],[\"Efr\",\"𝔈\"],[\"Egrave\",\"È\"],[\"Element\",\"∈\"],[\"Emacr\",\"Ē\"],[\"EmptySmallSquare\",\"◻\"],[\"EmptyVerySmallSquare\",\"▫\"],[\"Eogon\",\"Ę\"],[\"Eopf\",\"𝔼\"],[\"Epsilon\",\"Ε\"],[\"Equal\",\"⩵\"],[\"EqualTilde\",\"≂\"],[\"Equilibrium\",\"⇌\"],[\"Escr\",\"ℰ\"],[\"Esim\",\"⩳\"],[\"Eta\",\"Η\"],[\"Euml\",\"Ë\"],[\"Exists\",\"∃\"],[\"ExponentialE\",\"ⅇ\"],[\"Fcy\",\"Ф\"],[\"Ffr\",\"𝔉\"],[\"FilledSmallSquare\",\"◼\"],[\"FilledVerySmallSquare\",\"▪\"],[\"Fopf\",\"𝔽\"],[\"ForAll\",\"∀\"],[\"Fouriertrf\",\"ℱ\"],[\"Fscr\",\"ℱ\"],[\"GJcy\",\"Ѓ\"],[\"GT\",\">\"],[\"Gamma\",\"Γ\"],[\"Gammad\",\"Ϝ\"],[\"Gbreve\",\"Ğ\"],[\"Gcedil\",\"Ģ\"],[\"Gcirc\",\"Ĝ\"],[\"Gcy\",\"Г\"],[\"Gdot\",\"Ġ\"],[\"Gfr\",\"𝔊\"],[\"Gg\",\"⋙\"],[\"Gopf\",\"𝔾\"],[\"GreaterEqual\",\"≥\"],[\"GreaterEqualLess\",\"⋛\"],[\"GreaterFullEqual\",\"≧\"],[\"GreaterGreater\",\"⪢\"],[\"GreaterLess\",\"≷\"],[\"GreaterSlantEqual\",\"⩾\"],[\"GreaterTilde\",\"≳\"],[\"Gscr\",\"𝒢\"],[\"Gt\",\"≫\"],[\"HARDcy\",\"Ъ\"],[\"Hacek\",\"ˇ\"],[\"Hat\",\"^\"],[\"Hcirc\",\"Ĥ\"],[\"Hfr\",\"ℌ\"],[\"HilbertSpace\",\"ℋ\"],[\"Hopf\",\"ℍ\"],[\"HorizontalLine\",\"─\"],[\"Hscr\",\"ℋ\"],[\"Hstrok\",\"Ħ\"],[\"HumpDownHump\",\"≎\"],[\"HumpEqual\",\"≏\"],[\"IEcy\",\"Е\"],[\"IJlig\",\"Ĳ\"],[\"IOcy\",\"Ё\"],[\"Iacute\",\"Í\"],[\"Icirc\",\"Î\"],[\"Icy\",\"И\"],[\"Idot\",\"İ\"],[\"Ifr\",\"ℑ\"],[\"Igrave\",\"Ì\"],[\"Im\",\"ℑ\"],[\"Imacr\",\"Ī\"],[\"ImaginaryI\",\"ⅈ\"],[\"Implies\",\"⇒\"],[\"Int\",\"∬\"],[\"Integral\",\"∫\"],[\"Intersection\",\"⋂\"],[\"InvisibleComma\",\"⁣\"],[\"InvisibleTimes\",\"⁢\"],[\"Iogon\",\"Į\"],[\"Iopf\",\"𝕀\"],[\"Iota\",\"Ι\"],[\"Iscr\",\"ℐ\"],[\"Itilde\",\"Ĩ\"],[\"Iukcy\",\"І\"],[\"Iuml\",\"Ï\"],[\"Jcirc\",\"Ĵ\"],[\"Jcy\",\"Й\"],[\"Jfr\",\"𝔍\"],[\"Jopf\",\"𝕁\"],[\"Jscr\",\"𝒥\"],[\"Jsercy\",\"Ј\"],[\"Jukcy\",\"Є\"],[\"KHcy\",\"Х\"],[\"KJcy\",\"Ќ\"],[\"Kappa\",\"Κ\"],[\"Kcedil\",\"Ķ\"],[\"Kcy\",\"К\"],[\"Kfr\",\"𝔎\"],[\"Kopf\",\"𝕂\"],[\"Kscr\",\"𝒦\"],[\"LJcy\",\"Љ\"],[\"LT\",\"<\"],[\"Lacute\",\"Ĺ\"],[\"Lambda\",\"Λ\"],[\"Lang\",\"⟪\"],[\"Laplacetrf\",\"ℒ\"],[\"Larr\",\"↞\"],[\"Lcaron\",\"Ľ\"],[\"Lcedil\",\"Ļ\"],[\"Lcy\",\"Л\"],[\"LeftAngleBracket\",\"⟨\"],[\"LeftArrow\",\"←\"],[\"LeftArrowBar\",\"⇤\"],[\"LeftArrowRightArrow\",\"⇆\"],[\"LeftCeiling\",\"⌈\"],[\"LeftDoubleBracket\",\"⟦\"],[\"LeftDownTeeVector\",\"⥡\"],[\"LeftDownVector\",\"⇃\"],[\"LeftDownVectorBar\",\"⥙\"],[\"LeftFloor\",\"⌊\"],[\"LeftRightArrow\",\"↔\"],[\"LeftRightVector\",\"⥎\"],[\"LeftTee\",\"⊣\"],[\"LeftTeeArrow\",\"↤\"],[\"LeftTeeVector\",\"⥚\"],[\"LeftTriangle\",\"⊲\"],[\"LeftTriangleBar\",\"⧏\"],[\"LeftTriangleEqual\",\"⊴\"],[\"LeftUpDownVector\",\"⥑\"],[\"LeftUpTeeVector\",\"⥠\"],[\"LeftUpVector\",\"↿\"],[\"LeftUpVectorBar\",\"⥘\"],[\"LeftVector\",\"↼\"],[\"LeftVectorBar\",\"⥒\"],[\"Leftarrow\",\"⇐\"],[\"Leftrightarrow\",\"⇔\"],[\"LessEqualGreater\",\"⋚\"],[\"LessFullEqual\",\"≦\"],[\"LessGreater\",\"≶\"],[\"LessLess\",\"⪡\"],[\"LessSlantEqual\",\"⩽\"],[\"LessTilde\",\"≲\"],[\"Lfr\",\"𝔏\"],[\"Ll\",\"⋘\"],[\"Lleftarrow\",\"⇚\"],[\"Lmidot\",\"Ŀ\"],[\"LongLeftArrow\",\"⟵\"],[\"LongLeftRightArrow\",\"⟷\"],[\"LongRightArrow\",\"⟶\"],[\"Longleftarrow\",\"⟸\"],[\"Longleftrightarrow\",\"⟺\"],[\"Longrightarrow\",\"⟹\"],[\"Lopf\",\"𝕃\"],[\"LowerLeftArrow\",\"↙\"],[\"LowerRightArrow\",\"↘\"],[\"Lscr\",\"ℒ\"],[\"Lsh\",\"↰\"],[\"Lstrok\",\"Ł\"],[\"Lt\",\"≪\"],[\"Map\",\"⤅\"],[\"Mcy\",\"М\"],[\"MediumSpace\",\" \"],[\"Mellintrf\",\"ℳ\"],[\"Mfr\",\"𝔐\"],[\"MinusPlus\",\"∓\"],[\"Mopf\",\"𝕄\"],[\"Mscr\",\"ℳ\"],[\"Mu\",\"Μ\"],[\"NJcy\",\"Њ\"],[\"Nacute\",\"Ń\"],[\"Ncaron\",\"Ň\"],[\"Ncedil\",\"Ņ\"],[\"Ncy\",\"Н\"],[\"NegativeMediumSpace\",\"​\"],[\"NegativeThickSpace\",\"​\"],[\"NegativeThinSpace\",\"​\"],[\"NegativeVeryThinSpace\",\"​\"],[\"NestedGreaterGreater\",\"≫\"],[\"NestedLessLess\",\"≪\"],[\"NewLine\",\"\\n\"],[\"Nfr\",\"𝔑\"],[\"NoBreak\",\"⁠\"],[\"NonBreakingSpace\",\"\xA0\"],[\"Nopf\",\"ℕ\"],[\"Not\",\"⫬\"],[\"NotCongruent\",\"≢\"],[\"NotCupCap\",\"≭\"],[\"NotDoubleVerticalBar\",\"∦\"],[\"NotElement\",\"∉\"],[\"NotEqual\",\"≠\"],[\"NotEqualTilde\",\"≂̸\"],[\"NotExists\",\"∄\"],[\"NotGreater\",\"≯\"],[\"NotGreaterEqual\",\"≱\"],[\"NotGreaterFullEqual\",\"≧̸\"],[\"NotGreaterGreater\",\"≫̸\"],[\"NotGreaterLess\",\"≹\"],[\"NotGreaterSlantEqual\",\"⩾̸\"],[\"NotGreaterTilde\",\"≵\"],[\"NotHumpDownHump\",\"≎̸\"],[\"NotHumpEqual\",\"≏̸\"],[\"NotLeftTriangle\",\"⋪\"],[\"NotLeftTriangleBar\",\"⧏̸\"],[\"NotLeftTriangleEqual\",\"⋬\"],[\"NotLess\",\"≮\"],[\"NotLessEqual\",\"≰\"],[\"NotLessGreater\",\"≸\"],[\"NotLessLess\",\"≪̸\"],[\"NotLessSlantEqual\",\"⩽̸\"],[\"NotLessTilde\",\"≴\"],[\"NotNestedGreaterGreater\",\"⪢̸\"],[\"NotNestedLessLess\",\"⪡̸\"],[\"NotPrecedes\",\"⊀\"],[\"NotPrecedesEqual\",\"⪯̸\"],[\"NotPrecedesSlantEqual\",\"⋠\"],[\"NotReverseElement\",\"∌\"],[\"NotRightTriangle\",\"⋫\"],[\"NotRightTriangleBar\",\"⧐̸\"],[\"NotRightTriangleEqual\",\"⋭\"],[\"NotSquareSubset\",\"⊏̸\"],[\"NotSquareSubsetEqual\",\"⋢\"],[\"NotSquareSuperset\",\"⊐̸\"],[\"NotSquareSupersetEqual\",\"⋣\"],[\"NotSubset\",\"⊂⃒\"],[\"NotSubsetEqual\",\"⊈\"],[\"NotSucceeds\",\"⊁\"],[\"NotSucceedsEqual\",\"⪰̸\"],[\"NotSucceedsSlantEqual\",\"⋡\"],[\"NotSucceedsTilde\",\"≿̸\"],[\"NotSuperset\",\"⊃⃒\"],[\"NotSupersetEqual\",\"⊉\"],[\"NotTilde\",\"≁\"],[\"NotTildeEqual\",\"≄\"],[\"NotTildeFullEqual\",\"≇\"],[\"NotTildeTilde\",\"≉\"],[\"NotVerticalBar\",\"∤\"],[\"Nscr\",\"𝒩\"],[\"Ntilde\",\"Ñ\"],[\"Nu\",\"Ν\"],[\"OElig\",\"Œ\"],[\"Oacute\",\"Ó\"],[\"Ocirc\",\"Ô\"],[\"Ocy\",\"О\"],[\"Odblac\",\"Ő\"],[\"Ofr\",\"𝔒\"],[\"Ograve\",\"Ò\"],[\"Omacr\",\"Ō\"],[\"Omega\",\"Ω\"],[\"Omicron\",\"Ο\"],[\"Oopf\",\"𝕆\"],[\"OpenCurlyDoubleQuote\",\"“\"],[\"OpenCurlyQuote\",\"‘\"],[\"Or\",\"⩔\"],[\"Oscr\",\"𝒪\"],[\"Oslash\",\"Ø\"],[\"Otilde\",\"Õ\"],[\"Otimes\",\"⨷\"],[\"Ouml\",\"Ö\"],[\"OverBar\",\"‾\"],[\"OverBrace\",\"⏞\"],[\"OverBracket\",\"⎴\"],[\"OverParenthesis\",\"⏜\"],[\"PartialD\",\"∂\"],[\"Pcy\",\"П\"],[\"Pfr\",\"𝔓\"],[\"Phi\",\"Φ\"],[\"Pi\",\"Π\"],[\"PlusMinus\",\"±\"],[\"Poincareplane\",\"ℌ\"],[\"Popf\",\"ℙ\"],[\"Pr\",\"⪻\"],[\"Precedes\",\"≺\"],[\"PrecedesEqual\",\"⪯\"],[\"PrecedesSlantEqual\",\"≼\"],[\"PrecedesTilde\",\"≾\"],[\"Prime\",\"″\"],[\"Product\",\"∏\"],[\"Proportion\",\"∷\"],[\"Proportional\",\"∝\"],[\"Pscr\",\"𝒫\"],[\"Psi\",\"Ψ\"],[\"QUOT\",\"\\\"\"],[\"Qfr\",\"𝔔\"],[\"Qopf\",\"ℚ\"],[\"Qscr\",\"𝒬\"],[\"RBarr\",\"⤐\"],[\"REG\",\"®\"],[\"Racute\",\"Ŕ\"],[\"Rang\",\"⟫\"],[\"Rarr\",\"↠\"],[\"Rarrtl\",\"⤖\"],[\"Rcaron\",\"Ř\"],[\"Rcedil\",\"Ŗ\"],[\"Rcy\",\"Р\"],[\"Re\",\"ℜ\"],[\"ReverseElement\",\"∋\"],[\"ReverseEquilibrium\",\"⇋\"],[\"ReverseUpEquilibrium\",\"⥯\"],[\"Rfr\",\"ℜ\"],[\"Rho\",\"Ρ\"],[\"RightAngleBracket\",\"⟩\"],[\"RightArrow\",\"→\"],[\"RightArrowBar\",\"⇥\"],[\"RightArrowLeftArrow\",\"⇄\"],[\"RightCeiling\",\"⌉\"],[\"RightDoubleBracket\",\"⟧\"],[\"RightDownTeeVector\",\"⥝\"],[\"RightDownVector\",\"⇂\"],[\"RightDownVectorBar\",\"⥕\"],[\"RightFloor\",\"⌋\"],[\"RightTee\",\"⊢\"],[\"RightTeeArrow\",\"↦\"],[\"RightTeeVector\",\"⥛\"],[\"RightTriangle\",\"⊳\"],[\"RightTriangleBar\",\"⧐\"],[\"RightTriangleEqual\",\"⊵\"],[\"RightUpDownVector\",\"⥏\"],[\"RightUpTeeVector\",\"⥜\"],[\"RightUpVector\",\"↾\"],[\"RightUpVectorBar\",\"⥔\"],[\"RightVector\",\"⇀\"],[\"RightVectorBar\",\"⥓\"],[\"Rightarrow\",\"⇒\"],[\"Ropf\",\"ℝ\"],[\"RoundImplies\",\"⥰\"],[\"Rrightarrow\",\"⇛\"],[\"Rscr\",\"ℛ\"],[\"Rsh\",\"↱\"],[\"RuleDelayed\",\"⧴\"],[\"SHCHcy\",\"Щ\"],[\"SHcy\",\"Ш\"],[\"SOFTcy\",\"Ь\"],[\"Sacute\",\"Ś\"],[\"Sc\",\"⪼\"],[\"Scaron\",\"Š\"],[\"Scedil\",\"Ş\"],[\"Scirc\",\"Ŝ\"],[\"Scy\",\"С\"],[\"Sfr\",\"𝔖\"],[\"ShortDownArrow\",\"↓\"],[\"ShortLeftArrow\",\"←\"],[\"ShortRightArrow\",\"→\"],[\"ShortUpArrow\",\"↑\"],[\"Sigma\",\"Σ\"],[\"SmallCircle\",\"∘\"],[\"Sopf\",\"𝕊\"],[\"Sqrt\",\"√\"],[\"Square\",\"□\"],[\"SquareIntersection\",\"⊓\"],[\"SquareSubset\",\"⊏\"],[\"SquareSubsetEqual\",\"⊑\"],[\"SquareSuperset\",\"⊐\"],[\"SquareSupersetEqual\",\"⊒\"],[\"SquareUnion\",\"⊔\"],[\"Sscr\",\"𝒮\"],[\"Star\",\"⋆\"],[\"Sub\",\"⋐\"],[\"Subset\",\"⋐\"],[\"SubsetEqual\",\"⊆\"],[\"Succeeds\",\"≻\"],[\"SucceedsEqual\",\"⪰\"],[\"SucceedsSlantEqual\",\"≽\"],[\"SucceedsTilde\",\"≿\"],[\"SuchThat\",\"∋\"],[\"Sum\",\"∑\"],[\"Sup\",\"⋑\"],[\"Superset\",\"⊃\"],[\"SupersetEqual\",\"⊇\"],[\"Supset\",\"⋑\"],[\"THORN\",\"Þ\"],[\"TRADE\",\"™\"],[\"TSHcy\",\"Ћ\"],[\"TScy\",\"Ц\"],[\"Tab\",\"\\t\"],[\"Tau\",\"Τ\"],[\"Tcaron\",\"Ť\"],[\"Tcedil\",\"Ţ\"],[\"Tcy\",\"Т\"],[\"Tfr\",\"𝔗\"],[\"Therefore\",\"∴\"],[\"Theta\",\"Θ\"],[\"ThickSpace\",\"  \"],[\"ThinSpace\",\" \"],[\"Tilde\",\"∼\"],[\"TildeEqual\",\"≃\"],[\"TildeFullEqual\",\"≅\"],[\"TildeTilde\",\"≈\"],[\"Topf\",\"𝕋\"],[\"TripleDot\",\"⃛\"],[\"Tscr\",\"𝒯\"],[\"Tstrok\",\"Ŧ\"],[\"Uacute\",\"Ú\"],[\"Uarr\",\"↟\"],[\"Uarrocir\",\"⥉\"],[\"Ubrcy\",\"Ў\"],[\"Ubreve\",\"Ŭ\"],[\"Ucirc\",\"Û\"],[\"Ucy\",\"У\"],[\"Udblac\",\"Ű\"],[\"Ufr\",\"𝔘\"],[\"Ugrave\",\"Ù\"],[\"Umacr\",\"Ū\"],[\"UnderBar\",\"_\"],[\"UnderBrace\",\"⏟\"],[\"UnderBracket\",\"⎵\"],[\"UnderParenthesis\",\"⏝\"],[\"Union\",\"⋃\"],[\"UnionPlus\",\"⊎\"],[\"Uogon\",\"Ų\"],[\"Uopf\",\"𝕌\"],[\"UpArrow\",\"↑\"],[\"UpArrowBar\",\"⤒\"],[\"UpArrowDownArrow\",\"⇅\"],[\"UpDownArrow\",\"↕\"],[\"UpEquilibrium\",\"⥮\"],[\"UpTee\",\"⊥\"],[\"UpTeeArrow\",\"↥\"],[\"Uparrow\",\"⇑\"],[\"Updownarrow\",\"⇕\"],[\"UpperLeftArrow\",\"↖\"],[\"UpperRightArrow\",\"↗\"],[\"Upsi\",\"ϒ\"],[\"Upsilon\",\"Υ\"],[\"Uring\",\"Ů\"],[\"Uscr\",\"𝒰\"],[\"Utilde\",\"Ũ\"],[\"Uuml\",\"Ü\"],[\"VDash\",\"⊫\"],[\"Vbar\",\"⫫\"],[\"Vcy\",\"В\"],[\"Vdash\",\"⊩\"],[\"Vdashl\",\"⫦\"],[\"Vee\",\"⋁\"],[\"Verbar\",\"‖\"],[\"Vert\",\"‖\"],[\"VerticalBar\",\"∣\"],[\"VerticalLine\",\"|\"],[\"VerticalSeparator\",\"❘\"],[\"VerticalTilde\",\"≀\"],[\"VeryThinSpace\",\" \"],[\"Vfr\",\"𝔙\"],[\"Vopf\",\"𝕍\"],[\"Vscr\",\"𝒱\"],[\"Vvdash\",\"⊪\"],[\"Wcirc\",\"Ŵ\"],[\"Wedge\",\"⋀\"],[\"Wfr\",\"𝔚\"],[\"Wopf\",\"𝕎\"],[\"Wscr\",\"𝒲\"],[\"Xfr\",\"𝔛\"],[\"Xi\",\"Ξ\"],[\"Xopf\",\"𝕏\"],[\"Xscr\",\"𝒳\"],[\"YAcy\",\"Я\"],[\"YIcy\",\"Ї\"],[\"YUcy\",\"Ю\"],[\"Yacute\",\"Ý\"],[\"Ycirc\",\"Ŷ\"],[\"Ycy\",\"Ы\"],[\"Yfr\",\"𝔜\"],[\"Yopf\",\"𝕐\"],[\"Yscr\",\"𝒴\"],[\"Yuml\",\"Ÿ\"],[\"ZHcy\",\"Ж\"],[\"Zacute\",\"Ź\"],[\"Zcaron\",\"Ž\"],[\"Zcy\",\"З\"],[\"Zdot\",\"Ż\"],[\"ZeroWidthSpace\",\"​\"],[\"Zeta\",\"Ζ\"],[\"Zfr\",\"ℨ\"],[\"Zopf\",\"ℤ\"],[\"Zscr\",\"𝒵\"],[\"aacute\",\"á\"],[\"abreve\",\"ă\"],[\"ac\",\"∾\"],[\"acE\",\"∾̳\"],[\"acd\",\"∿\"],[\"acirc\",\"â\"],[\"acute\",\"´\"],[\"acy\",\"а\"],[\"aelig\",\"æ\"],[\"af\",\"⁡\"],[\"afr\",\"𝔞\"],[\"agrave\",\"à\"],[\"alefsym\",\"ℵ\"],[\"aleph\",\"ℵ\"],[\"alpha\",\"α\"],[\"amacr\",\"ā\"],[\"amalg\",\"⨿\"],[\"amp\",\"&\"],[\"and\",\"∧\"],[\"andand\",\"⩕\"],[\"andd\",\"⩜\"],[\"andslope\",\"⩘\"],[\"andv\",\"⩚\"],[\"ang\",\"∠\"],[\"ange\",\"⦤\"],[\"angle\",\"∠\"],[\"angmsd\",\"∡\"],[\"angmsdaa\",\"⦨\"],[\"angmsdab\",\"⦩\"],[\"angmsdac\",\"⦪\"],[\"angmsdad\",\"⦫\"],[\"angmsdae\",\"⦬\"],[\"angmsdaf\",\"⦭\"],[\"angmsdag\",\"⦮\"],[\"angmsdah\",\"⦯\"],[\"angrt\",\"∟\"],[\"angrtvb\",\"⊾\"],[\"angrtvbd\",\"⦝\"],[\"angsph\",\"∢\"],[\"angst\",\"Å\"],[\"angzarr\",\"⍼\"],[\"aogon\",\"ą\"],[\"aopf\",\"𝕒\"],[\"ap\",\"≈\"],[\"apE\",\"⩰\"],[\"apacir\",\"⩯\"],[\"ape\",\"≊\"],[\"apid\",\"≋\"],[\"apos\",\"'\"],[\"approx\",\"≈\"],[\"approxeq\",\"≊\"],[\"aring\",\"å\"],[\"ascr\",\"𝒶\"],[\"ast\",\"*\"],[\"asymp\",\"≈\"],[\"asympeq\",\"≍\"],[\"atilde\",\"ã\"],[\"auml\",\"ä\"],[\"awconint\",\"∳\"],[\"awint\",\"⨑\"],[\"bNot\",\"⫭\"],[\"backcong\",\"≌\"],[\"backepsilon\",\"϶\"],[\"backprime\",\"‵\"],[\"backsim\",\"∽\"],[\"backsimeq\",\"⋍\"],[\"barvee\",\"⊽\"],[\"barwed\",\"⌅\"],[\"barwedge\",\"⌅\"],[\"bbrk\",\"⎵\"],[\"bbrktbrk\",\"⎶\"],[\"bcong\",\"≌\"],[\"bcy\",\"б\"],[\"bdquo\",\"„\"],[\"becaus\",\"∵\"],[\"because\",\"∵\"],[\"bemptyv\",\"⦰\"],[\"bepsi\",\"϶\"],[\"bernou\",\"ℬ\"],[\"beta\",\"β\"],[\"beth\",\"ℶ\"],[\"between\",\"≬\"],[\"bfr\",\"𝔟\"],[\"bigcap\",\"⋂\"],[\"bigcirc\",\"◯\"],[\"bigcup\",\"⋃\"],[\"bigodot\",\"⨀\"],[\"bigoplus\",\"⨁\"],[\"bigotimes\",\"⨂\"],[\"bigsqcup\",\"⨆\"],[\"bigstar\",\"★\"],[\"bigtriangledown\",\"▽\"],[\"bigtriangleup\",\"△\"],[\"biguplus\",\"⨄\"],[\"bigvee\",\"⋁\"],[\"bigwedge\",\"⋀\"],[\"bkarow\",\"⤍\"],[\"blacklozenge\",\"⧫\"],[\"blacksquare\",\"▪\"],[\"blacktriangle\",\"▴\"],[\"blacktriangledown\",\"▾\"],[\"blacktriangleleft\",\"◂\"],[\"blacktriangleright\",\"▸\"],[\"blank\",\"␣\"],[\"blk12\",\"▒\"],[\"blk14\",\"░\"],[\"blk34\",\"▓\"],[\"block\",\"█\"],[\"bne\",\"=⃥\"],[\"bnequiv\",\"≡⃥\"],[\"bnot\",\"⌐\"],[\"bopf\",\"𝕓\"],[\"bot\",\"⊥\"],[\"bottom\",\"⊥\"],[\"bowtie\",\"⋈\"],[\"boxDL\",\"╗\"],[\"boxDR\",\"╔\"],[\"boxDl\",\"╖\"],[\"boxDr\",\"╓\"],[\"boxH\",\"═\"],[\"boxHD\",\"╦\"],[\"boxHU\",\"╩\"],[\"boxHd\",\"╤\"],[\"boxHu\",\"╧\"],[\"boxUL\",\"╝\"],[\"boxUR\",\"╚\"],[\"boxUl\",\"╜\"],[\"boxUr\",\"╙\"],[\"boxV\",\"║\"],[\"boxVH\",\"╬\"],[\"boxVL\",\"╣\"],[\"boxVR\",\"╠\"],[\"boxVh\",\"╫\"],[\"boxVl\",\"╢\"],[\"boxVr\",\"╟\"],[\"boxbox\",\"⧉\"],[\"boxdL\",\"╕\"],[\"boxdR\",\"╒\"],[\"boxdl\",\"┐\"],[\"boxdr\",\"┌\"],[\"boxh\",\"─\"],[\"boxhD\",\"╥\"],[\"boxhU\",\"╨\"],[\"boxhd\",\"┬\"],[\"boxhu\",\"┴\"],[\"boxminus\",\"⊟\"],[\"boxplus\",\"⊞\"],[\"boxtimes\",\"⊠\"],[\"boxuL\",\"╛\"],[\"boxuR\",\"╘\"],[\"boxul\",\"┘\"],[\"boxur\",\"└\"],[\"boxv\",\"│\"],[\"boxvH\",\"╪\"],[\"boxvL\",\"╡\"],[\"boxvR\",\"╞\"],[\"boxvh\",\"┼\"],[\"boxvl\",\"┤\"],[\"boxvr\",\"├\"],[\"bprime\",\"‵\"],[\"breve\",\"˘\"],[\"brvbar\",\"¦\"],[\"bscr\",\"𝒷\"],[\"bsemi\",\"⁏\"],[\"bsim\",\"∽\"],[\"bsime\",\"⋍\"],[\"bsol\",\"\\\\\"],[\"bsolb\",\"⧅\"],[\"bsolhsub\",\"⟈\"],[\"bull\",\"•\"],[\"bullet\",\"•\"],[\"bump\",\"≎\"],[\"bumpE\",\"⪮\"],[\"bumpe\",\"≏\"],[\"bumpeq\",\"≏\"],[\"cacute\",\"ć\"],[\"cap\",\"∩\"],[\"capand\",\"⩄\"],[\"capbrcup\",\"⩉\"],[\"capcap\",\"⩋\"],[\"capcup\",\"⩇\"],[\"capdot\",\"⩀\"],[\"caps\",\"∩︀\"],[\"caret\",\"⁁\"],[\"caron\",\"ˇ\"],[\"ccaps\",\"⩍\"],[\"ccaron\",\"č\"],[\"ccedil\",\"ç\"],[\"ccirc\",\"ĉ\"],[\"ccups\",\"⩌\"],[\"ccupssm\",\"⩐\"],[\"cdot\",\"ċ\"],[\"cedil\",\"¸\"],[\"cemptyv\",\"⦲\"],[\"cent\",\"¢\"],[\"centerdot\",\"·\"],[\"cfr\",\"𝔠\"],[\"chcy\",\"ч\"],[\"check\",\"✓\"],[\"checkmark\",\"✓\"],[\"chi\",\"χ\"],[\"cir\",\"○\"],[\"cirE\",\"⧃\"],[\"circ\",\"ˆ\"],[\"circeq\",\"≗\"],[\"circlearrowleft\",\"↺\"],[\"circlearrowright\",\"↻\"],[\"circledR\",\"®\"],[\"circledS\",\"Ⓢ\"],[\"circledast\",\"⊛\"],[\"circledcirc\",\"⊚\"],[\"circleddash\",\"⊝\"],[\"cire\",\"≗\"],[\"cirfnint\",\"⨐\"],[\"cirmid\",\"⫯\"],[\"cirscir\",\"⧂\"],[\"clubs\",\"♣\"],[\"clubsuit\",\"♣\"],[\"colon\",\":\"],[\"colone\",\"≔\"],[\"coloneq\",\"≔\"],[\"comma\",\",\"],[\"commat\",\"@\"],[\"comp\",\"∁\"],[\"compfn\",\"∘\"],[\"complement\",\"∁\"],[\"complexes\",\"ℂ\"],[\"cong\",\"≅\"],[\"congdot\",\"⩭\"],[\"conint\",\"∮\"],[\"copf\",\"𝕔\"],[\"coprod\",\"∐\"],[\"copy\",\"©\"],[\"copysr\",\"℗\"],[\"crarr\",\"↵\"],[\"cross\",\"✗\"],[\"cscr\",\"𝒸\"],[\"csub\",\"⫏\"],[\"csube\",\"⫑\"],[\"csup\",\"⫐\"],[\"csupe\",\"⫒\"],[\"ctdot\",\"⋯\"],[\"cudarrl\",\"⤸\"],[\"cudarrr\",\"⤵\"],[\"cuepr\",\"⋞\"],[\"cuesc\",\"⋟\"],[\"cularr\",\"↶\"],[\"cularrp\",\"⤽\"],[\"cup\",\"∪\"],[\"cupbrcap\",\"⩈\"],[\"cupcap\",\"⩆\"],[\"cupcup\",\"⩊\"],[\"cupdot\",\"⊍\"],[\"cupor\",\"⩅\"],[\"cups\",\"∪︀\"],[\"curarr\",\"↷\"],[\"curarrm\",\"⤼\"],[\"curlyeqprec\",\"⋞\"],[\"curlyeqsucc\",\"⋟\"],[\"curlyvee\",\"⋎\"],[\"curlywedge\",\"⋏\"],[\"curren\",\"¤\"],[\"curvearrowleft\",\"↶\"],[\"curvearrowright\",\"↷\"],[\"cuvee\",\"⋎\"],[\"cuwed\",\"⋏\"],[\"cwconint\",\"∲\"],[\"cwint\",\"∱\"],[\"cylcty\",\"⌭\"],[\"dArr\",\"⇓\"],[\"dHar\",\"⥥\"],[\"dagger\",\"†\"],[\"daleth\",\"ℸ\"],[\"darr\",\"↓\"],[\"dash\",\"‐\"],[\"dashv\",\"⊣\"],[\"dbkarow\",\"⤏\"],[\"dblac\",\"˝\"],[\"dcaron\",\"ď\"],[\"dcy\",\"д\"],[\"dd\",\"ⅆ\"],[\"ddagger\",\"‡\"],[\"ddarr\",\"⇊\"],[\"ddotseq\",\"⩷\"],[\"deg\",\"°\"],[\"delta\",\"δ\"],[\"demptyv\",\"⦱\"],[\"dfisht\",\"⥿\"],[\"dfr\",\"𝔡\"],[\"dharl\",\"⇃\"],[\"dharr\",\"⇂\"],[\"diam\",\"⋄\"],[\"diamond\",\"⋄\"],[\"diamondsuit\",\"♦\"],[\"diams\",\"♦\"],[\"die\",\"¨\"],[\"digamma\",\"ϝ\"],[\"disin\",\"⋲\"],[\"div\",\"÷\"],[\"divide\",\"÷\"],[\"divideontimes\",\"⋇\"],[\"divonx\",\"⋇\"],[\"djcy\",\"ђ\"],[\"dlcorn\",\"⌞\"],[\"dlcrop\",\"⌍\"],[\"dollar\",\"$\"],[\"dopf\",\"𝕕\"],[\"dot\",\"˙\"],[\"doteq\",\"≐\"],[\"doteqdot\",\"≑\"],[\"dotminus\",\"∸\"],[\"dotplus\",\"∔\"],[\"dotsquare\",\"⊡\"],[\"doublebarwedge\",\"⌆\"],[\"downarrow\",\"↓\"],[\"downdownarrows\",\"⇊\"],[\"downharpoonleft\",\"⇃\"],[\"downharpoonright\",\"⇂\"],[\"drbkarow\",\"⤐\"],[\"drcorn\",\"⌟\"],[\"drcrop\",\"⌌\"],[\"dscr\",\"𝒹\"],[\"dscy\",\"ѕ\"],[\"dsol\",\"⧶\"],[\"dstrok\",\"đ\"],[\"dtdot\",\"⋱\"],[\"dtri\",\"▿\"],[\"dtrif\",\"▾\"],[\"duarr\",\"⇵\"],[\"duhar\",\"⥯\"],[\"dwangle\",\"⦦\"],[\"dzcy\",\"џ\"],[\"dzigrarr\",\"⟿\"],[\"eDDot\",\"⩷\"],[\"eDot\",\"≑\"],[\"eacute\",\"é\"],[\"easter\",\"⩮\"],[\"ecaron\",\"ě\"],[\"ecir\",\"≖\"],[\"ecirc\",\"ê\"],[\"ecolon\",\"≕\"],[\"ecy\",\"э\"],[\"edot\",\"ė\"],[\"ee\",\"ⅇ\"],[\"efDot\",\"≒\"],[\"efr\",\"𝔢\"],[\"eg\",\"⪚\"],[\"egrave\",\"è\"],[\"egs\",\"⪖\"],[\"egsdot\",\"⪘\"],[\"el\",\"⪙\"],[\"elinters\",\"⏧\"],[\"ell\",\"ℓ\"],[\"els\",\"⪕\"],[\"elsdot\",\"⪗\"],[\"emacr\",\"ē\"],[\"empty\",\"∅\"],[\"emptyset\",\"∅\"],[\"emptyv\",\"∅\"],[\"emsp\",\" \"],[\"emsp13\",\" \"],[\"emsp14\",\" \"],[\"eng\",\"ŋ\"],[\"ensp\",\" \"],[\"eogon\",\"ę\"],[\"eopf\",\"𝕖\"],[\"epar\",\"⋕\"],[\"eparsl\",\"⧣\"],[\"eplus\",\"⩱\"],[\"epsi\",\"ε\"],[\"epsilon\",\"ε\"],[\"epsiv\",\"ϵ\"],[\"eqcirc\",\"≖\"],[\"eqcolon\",\"≕\"],[\"eqsim\",\"≂\"],[\"eqslantgtr\",\"⪖\"],[\"eqslantless\",\"⪕\"],[\"equals\",\"=\"],[\"equest\",\"≟\"],[\"equiv\",\"≡\"],[\"equivDD\",\"⩸\"],[\"eqvparsl\",\"⧥\"],[\"erDot\",\"≓\"],[\"erarr\",\"⥱\"],[\"escr\",\"ℯ\"],[\"esdot\",\"≐\"],[\"esim\",\"≂\"],[\"eta\",\"η\"],[\"eth\",\"ð\"],[\"euml\",\"ë\"],[\"euro\",\"€\"],[\"excl\",\"!\"],[\"exist\",\"∃\"],[\"expectation\",\"ℰ\"],[\"exponentiale\",\"ⅇ\"],[\"fallingdotseq\",\"≒\"],[\"fcy\",\"ф\"],[\"female\",\"♀\"],[\"ffilig\",\"ﬃ\"],[\"fflig\",\"ﬀ\"],[\"ffllig\",\"ﬄ\"],[\"ffr\",\"𝔣\"],[\"filig\",\"ﬁ\"],[\"fjlig\",\"fj\"],[\"flat\",\"♭\"],[\"fllig\",\"ﬂ\"],[\"fltns\",\"▱\"],[\"fnof\",\"ƒ\"],[\"fopf\",\"𝕗\"],[\"forall\",\"∀\"],[\"fork\",\"⋔\"],[\"forkv\",\"⫙\"],[\"fpartint\",\"⨍\"],[\"frac12\",\"½\"],[\"frac13\",\"⅓\"],[\"frac14\",\"¼\"],[\"frac15\",\"⅕\"],[\"frac16\",\"⅙\"],[\"frac18\",\"⅛\"],[\"frac23\",\"⅔\"],[\"frac25\",\"⅖\"],[\"frac34\",\"¾\"],[\"frac35\",\"⅗\"],[\"frac38\",\"⅜\"],[\"frac45\",\"⅘\"],[\"frac56\",\"⅚\"],[\"frac58\",\"⅝\"],[\"frac78\",\"⅞\"],[\"frasl\",\"⁄\"],[\"frown\",\"⌢\"],[\"fscr\",\"𝒻\"],[\"gE\",\"≧\"],[\"gEl\",\"⪌\"],[\"gacute\",\"ǵ\"],[\"gamma\",\"γ\"],[\"gammad\",\"ϝ\"],[\"gap\",\"⪆\"],[\"gbreve\",\"ğ\"],[\"gcirc\",\"ĝ\"],[\"gcy\",\"г\"],[\"gdot\",\"ġ\"],[\"ge\",\"≥\"],[\"gel\",\"⋛\"],[\"geq\",\"≥\"],[\"geqq\",\"≧\"],[\"geqslant\",\"⩾\"],[\"ges\",\"⩾\"],[\"gescc\",\"⪩\"],[\"gesdot\",\"⪀\"],[\"gesdoto\",\"⪂\"],[\"gesdotol\",\"⪄\"],[\"gesl\",\"⋛︀\"],[\"gesles\",\"⪔\"],[\"gfr\",\"𝔤\"],[\"gg\",\"≫\"],[\"ggg\",\"⋙\"],[\"gimel\",\"ℷ\"],[\"gjcy\",\"ѓ\"],[\"gl\",\"≷\"],[\"glE\",\"⪒\"],[\"gla\",\"⪥\"],[\"glj\",\"⪤\"],[\"gnE\",\"≩\"],[\"gnap\",\"⪊\"],[\"gnapprox\",\"⪊\"],[\"gne\",\"⪈\"],[\"gneq\",\"⪈\"],[\"gneqq\",\"≩\"],[\"gnsim\",\"⋧\"],[\"gopf\",\"𝕘\"],[\"grave\",\"`\"],[\"gscr\",\"ℊ\"],[\"gsim\",\"≳\"],[\"gsime\",\"⪎\"],[\"gsiml\",\"⪐\"],[\"gt\",\">\"],[\"gtcc\",\"⪧\"],[\"gtcir\",\"⩺\"],[\"gtdot\",\"⋗\"],[\"gtlPar\",\"⦕\"],[\"gtquest\",\"⩼\"],[\"gtrapprox\",\"⪆\"],[\"gtrarr\",\"⥸\"],[\"gtrdot\",\"⋗\"],[\"gtreqless\",\"⋛\"],[\"gtreqqless\",\"⪌\"],[\"gtrless\",\"≷\"],[\"gtrsim\",\"≳\"],[\"gvertneqq\",\"≩︀\"],[\"gvnE\",\"≩︀\"],[\"hArr\",\"⇔\"],[\"hairsp\",\" \"],[\"half\",\"½\"],[\"hamilt\",\"ℋ\"],[\"hardcy\",\"ъ\"],[\"harr\",\"↔\"],[\"harrcir\",\"⥈\"],[\"harrw\",\"↭\"],[\"hbar\",\"ℏ\"],[\"hcirc\",\"ĥ\"],[\"hearts\",\"♥\"],[\"heartsuit\",\"♥\"],[\"hellip\",\"…\"],[\"hercon\",\"⊹\"],[\"hfr\",\"𝔥\"],[\"hksearow\",\"⤥\"],[\"hkswarow\",\"⤦\"],[\"hoarr\",\"⇿\"],[\"homtht\",\"∻\"],[\"hookleftarrow\",\"↩\"],[\"hookrightarrow\",\"↪\"],[\"hopf\",\"𝕙\"],[\"horbar\",\"―\"],[\"hscr\",\"𝒽\"],[\"hslash\",\"ℏ\"],[\"hstrok\",\"ħ\"],[\"hybull\",\"⁃\"],[\"hyphen\",\"‐\"],[\"iacute\",\"í\"],[\"ic\",\"⁣\"],[\"icirc\",\"î\"],[\"icy\",\"и\"],[\"iecy\",\"е\"],[\"iexcl\",\"¡\"],[\"iff\",\"⇔\"],[\"ifr\",\"𝔦\"],[\"igrave\",\"ì\"],[\"ii\",\"ⅈ\"],[\"iiiint\",\"⨌\"],[\"iiint\",\"∭\"],[\"iinfin\",\"⧜\"],[\"iiota\",\"℩\"],[\"ijlig\",\"ĳ\"],[\"imacr\",\"ī\"],[\"image\",\"ℑ\"],[\"imagline\",\"ℐ\"],[\"imagpart\",\"ℑ\"],[\"imath\",\"ı\"],[\"imof\",\"⊷\"],[\"imped\",\"Ƶ\"],[\"in\",\"∈\"],[\"incare\",\"℅\"],[\"infin\",\"∞\"],[\"infintie\",\"⧝\"],[\"inodot\",\"ı\"],[\"int\",\"∫\"],[\"intcal\",\"⊺\"],[\"integers\",\"ℤ\"],[\"intercal\",\"⊺\"],[\"intlarhk\",\"⨗\"],[\"intprod\",\"⨼\"],[\"iocy\",\"ё\"],[\"iogon\",\"į\"],[\"iopf\",\"𝕚\"],[\"iota\",\"ι\"],[\"iprod\",\"⨼\"],[\"iquest\",\"¿\"],[\"iscr\",\"𝒾\"],[\"isin\",\"∈\"],[\"isinE\",\"⋹\"],[\"isindot\",\"⋵\"],[\"isins\",\"⋴\"],[\"isinsv\",\"⋳\"],[\"isinv\",\"∈\"],[\"it\",\"⁢\"],[\"itilde\",\"ĩ\"],[\"iukcy\",\"і\"],[\"iuml\",\"ï\"],[\"jcirc\",\"ĵ\"],[\"jcy\",\"й\"],[\"jfr\",\"𝔧\"],[\"jmath\",\"ȷ\"],[\"jopf\",\"𝕛\"],[\"jscr\",\"𝒿\"],[\"jsercy\",\"ј\"],[\"jukcy\",\"є\"],[\"kappa\",\"κ\"],[\"kappav\",\"ϰ\"],[\"kcedil\",\"ķ\"],[\"kcy\",\"к\"],[\"kfr\",\"𝔨\"],[\"kgreen\",\"ĸ\"],[\"khcy\",\"х\"],[\"kjcy\",\"ќ\"],[\"kopf\",\"𝕜\"],[\"kscr\",\"𝓀\"],[\"lAarr\",\"⇚\"],[\"lArr\",\"⇐\"],[\"lAtail\",\"⤛\"],[\"lBarr\",\"⤎\"],[\"lE\",\"≦\"],[\"lEg\",\"⪋\"],[\"lHar\",\"⥢\"],[\"lacute\",\"ĺ\"],[\"laemptyv\",\"⦴\"],[\"lagran\",\"ℒ\"],[\"lambda\",\"λ\"],[\"lang\",\"⟨\"],[\"langd\",\"⦑\"],[\"langle\",\"⟨\"],[\"lap\",\"⪅\"],[\"laquo\",\"«\"],[\"larr\",\"←\"],[\"larrb\",\"⇤\"],[\"larrbfs\",\"⤟\"],[\"larrfs\",\"⤝\"],[\"larrhk\",\"↩\"],[\"larrlp\",\"↫\"],[\"larrpl\",\"⤹\"],[\"larrsim\",\"⥳\"],[\"larrtl\",\"↢\"],[\"lat\",\"⪫\"],[\"latail\",\"⤙\"],[\"late\",\"⪭\"],[\"lates\",\"⪭︀\"],[\"lbarr\",\"⤌\"],[\"lbbrk\",\"❲\"],[\"lbrace\",\"{\"],[\"lbrack\",\"[\"],[\"lbrke\",\"⦋\"],[\"lbrksld\",\"⦏\"],[\"lbrkslu\",\"⦍\"],[\"lcaron\",\"ľ\"],[\"lcedil\",\"ļ\"],[\"lceil\",\"⌈\"],[\"lcub\",\"{\"],[\"lcy\",\"л\"],[\"ldca\",\"⤶\"],[\"ldquo\",\"“\"],[\"ldquor\",\"„\"],[\"ldrdhar\",\"⥧\"],[\"ldrushar\",\"⥋\"],[\"ldsh\",\"↲\"],[\"le\",\"≤\"],[\"leftarrow\",\"←\"],[\"leftarrowtail\",\"↢\"],[\"leftharpoondown\",\"↽\"],[\"leftharpoonup\",\"↼\"],[\"leftleftarrows\",\"⇇\"],[\"leftrightarrow\",\"↔\"],[\"leftrightarrows\",\"⇆\"],[\"leftrightharpoons\",\"⇋\"],[\"leftrightsquigarrow\",\"↭\"],[\"leftthreetimes\",\"⋋\"],[\"leg\",\"⋚\"],[\"leq\",\"≤\"],[\"leqq\",\"≦\"],[\"leqslant\",\"⩽\"],[\"les\",\"⩽\"],[\"lescc\",\"⪨\"],[\"lesdot\",\"⩿\"],[\"lesdoto\",\"⪁\"],[\"lesdotor\",\"⪃\"],[\"lesg\",\"⋚︀\"],[\"lesges\",\"⪓\"],[\"lessapprox\",\"⪅\"],[\"lessdot\",\"⋖\"],[\"lesseqgtr\",\"⋚\"],[\"lesseqqgtr\",\"⪋\"],[\"lessgtr\",\"≶\"],[\"lesssim\",\"≲\"],[\"lfisht\",\"⥼\"],[\"lfloor\",\"⌊\"],[\"lfr\",\"𝔩\"],[\"lg\",\"≶\"],[\"lgE\",\"⪑\"],[\"lhard\",\"↽\"],[\"lharu\",\"↼\"],[\"lharul\",\"⥪\"],[\"lhblk\",\"▄\"],[\"ljcy\",\"љ\"],[\"ll\",\"≪\"],[\"llarr\",\"⇇\"],[\"llcorner\",\"⌞\"],[\"llhard\",\"⥫\"],[\"lltri\",\"◺\"],[\"lmidot\",\"ŀ\"],[\"lmoust\",\"⎰\"],[\"lmoustache\",\"⎰\"],[\"lnE\",\"≨\"],[\"lnap\",\"⪉\"],[\"lnapprox\",\"⪉\"],[\"lne\",\"⪇\"],[\"lneq\",\"⪇\"],[\"lneqq\",\"≨\"],[\"lnsim\",\"⋦\"],[\"loang\",\"⟬\"],[\"loarr\",\"⇽\"],[\"lobrk\",\"⟦\"],[\"longleftarrow\",\"⟵\"],[\"longleftrightarrow\",\"⟷\"],[\"longmapsto\",\"⟼\"],[\"longrightarrow\",\"⟶\"],[\"looparrowleft\",\"↫\"],[\"looparrowright\",\"↬\"],[\"lopar\",\"⦅\"],[\"lopf\",\"𝕝\"],[\"loplus\",\"⨭\"],[\"lotimes\",\"⨴\"],[\"lowast\",\"∗\"],[\"lowbar\",\"_\"],[\"loz\",\"◊\"],[\"lozenge\",\"◊\"],[\"lozf\",\"⧫\"],[\"lpar\",\"(\"],[\"lparlt\",\"⦓\"],[\"lrarr\",\"⇆\"],[\"lrcorner\",\"⌟\"],[\"lrhar\",\"⇋\"],[\"lrhard\",\"⥭\"],[\"lrm\",\"‎\"],[\"lrtri\",\"⊿\"],[\"lsaquo\",\"‹\"],[\"lscr\",\"𝓁\"],[\"lsh\",\"↰\"],[\"lsim\",\"≲\"],[\"lsime\",\"⪍\"],[\"lsimg\",\"⪏\"],[\"lsqb\",\"[\"],[\"lsquo\",\"‘\"],[\"lsquor\",\"‚\"],[\"lstrok\",\"ł\"],[\"lt\",\"<\"],[\"ltcc\",\"⪦\"],[\"ltcir\",\"⩹\"],[\"ltdot\",\"⋖\"],[\"lthree\",\"⋋\"],[\"ltimes\",\"⋉\"],[\"ltlarr\",\"⥶\"],[\"ltquest\",\"⩻\"],[\"ltrPar\",\"⦖\"],[\"ltri\",\"◃\"],[\"ltrie\",\"⊴\"],[\"ltrif\",\"◂\"],[\"lurdshar\",\"⥊\"],[\"luruhar\",\"⥦\"],[\"lvertneqq\",\"≨︀\"],[\"lvnE\",\"≨︀\"],[\"mDDot\",\"∺\"],[\"macr\",\"¯\"],[\"male\",\"♂\"],[\"malt\",\"✠\"],[\"maltese\",\"✠\"],[\"map\",\"↦\"],[\"mapsto\",\"↦\"],[\"mapstodown\",\"↧\"],[\"mapstoleft\",\"↤\"],[\"mapstoup\",\"↥\"],[\"marker\",\"▮\"],[\"mcomma\",\"⨩\"],[\"mcy\",\"м\"],[\"mdash\",\"—\"],[\"measuredangle\",\"∡\"],[\"mfr\",\"𝔪\"],[\"mho\",\"℧\"],[\"micro\",\"µ\"],[\"mid\",\"∣\"],[\"midast\",\"*\"],[\"midcir\",\"⫰\"],[\"middot\",\"·\"],[\"minus\",\"−\"],[\"minusb\",\"⊟\"],[\"minusd\",\"∸\"],[\"minusdu\",\"⨪\"],[\"mlcp\",\"⫛\"],[\"mldr\",\"…\"],[\"mnplus\",\"∓\"],[\"models\",\"⊧\"],[\"mopf\",\"𝕞\"],[\"mp\",\"∓\"],[\"mscr\",\"𝓂\"],[\"mstpos\",\"∾\"],[\"mu\",\"μ\"],[\"multimap\",\"⊸\"],[\"mumap\",\"⊸\"],[\"nGg\",\"⋙̸\"],[\"nGt\",\"≫⃒\"],[\"nGtv\",\"≫̸\"],[\"nLeftarrow\",\"⇍\"],[\"nLeftrightarrow\",\"⇎\"],[\"nLl\",\"⋘̸\"],[\"nLt\",\"≪⃒\"],[\"nLtv\",\"≪̸\"],[\"nRightarrow\",\"⇏\"],[\"nVDash\",\"⊯\"],[\"nVdash\",\"⊮\"],[\"nabla\",\"∇\"],[\"nacute\",\"ń\"],[\"nang\",\"∠⃒\"],[\"nap\",\"≉\"],[\"napE\",\"⩰̸\"],[\"napid\",\"≋̸\"],[\"napos\",\"ŉ\"],[\"napprox\",\"≉\"],[\"natur\",\"♮\"],[\"natural\",\"♮\"],[\"naturals\",\"ℕ\"],[\"nbsp\",\"\xA0\"],[\"nbump\",\"≎̸\"],[\"nbumpe\",\"≏̸\"],[\"ncap\",\"⩃\"],[\"ncaron\",\"ň\"],[\"ncedil\",\"ņ\"],[\"ncong\",\"≇\"],[\"ncongdot\",\"⩭̸\"],[\"ncup\",\"⩂\"],[\"ncy\",\"н\"],[\"ndash\",\"–\"],[\"ne\",\"≠\"],[\"neArr\",\"⇗\"],[\"nearhk\",\"⤤\"],[\"nearr\",\"↗\"],[\"nearrow\",\"↗\"],[\"nedot\",\"≐̸\"],[\"nequiv\",\"≢\"],[\"nesear\",\"⤨\"],[\"nesim\",\"≂̸\"],[\"nexist\",\"∄\"],[\"nexists\",\"∄\"],[\"nfr\",\"𝔫\"],[\"ngE\",\"≧̸\"],[\"nge\",\"≱\"],[\"ngeq\",\"≱\"],[\"ngeqq\",\"≧̸\"],[\"ngeqslant\",\"⩾̸\"],[\"nges\",\"⩾̸\"],[\"ngsim\",\"≵\"],[\"ngt\",\"≯\"],[\"ngtr\",\"≯\"],[\"nhArr\",\"⇎\"],[\"nharr\",\"↮\"],[\"nhpar\",\"⫲\"],[\"ni\",\"∋\"],[\"nis\",\"⋼\"],[\"nisd\",\"⋺\"],[\"niv\",\"∋\"],[\"njcy\",\"њ\"],[\"nlArr\",\"⇍\"],[\"nlE\",\"≦̸\"],[\"nlarr\",\"↚\"],[\"nldr\",\"‥\"],[\"nle\",\"≰\"],[\"nleftarrow\",\"↚\"],[\"nleftrightarrow\",\"↮\"],[\"nleq\",\"≰\"],[\"nleqq\",\"≦̸\"],[\"nleqslant\",\"⩽̸\"],[\"nles\",\"⩽̸\"],[\"nless\",\"≮\"],[\"nlsim\",\"≴\"],[\"nlt\",\"≮\"],[\"nltri\",\"⋪\"],[\"nltrie\",\"⋬\"],[\"nmid\",\"∤\"],[\"nopf\",\"𝕟\"],[\"not\",\"¬\"],[\"notin\",\"∉\"],[\"notinE\",\"⋹̸\"],[\"notindot\",\"⋵̸\"],[\"notinva\",\"∉\"],[\"notinvb\",\"⋷\"],[\"notinvc\",\"⋶\"],[\"notni\",\"∌\"],[\"notniva\",\"∌\"],[\"notnivb\",\"⋾\"],[\"notnivc\",\"⋽\"],[\"npar\",\"∦\"],[\"nparallel\",\"∦\"],[\"nparsl\",\"⫽⃥\"],[\"npart\",\"∂̸\"],[\"npolint\",\"⨔\"],[\"npr\",\"⊀\"],[\"nprcue\",\"⋠\"],[\"npre\",\"⪯̸\"],[\"nprec\",\"⊀\"],[\"npreceq\",\"⪯̸\"],[\"nrArr\",\"⇏\"],[\"nrarr\",\"↛\"],[\"nrarrc\",\"⤳̸\"],[\"nrarrw\",\"↝̸\"],[\"nrightarrow\",\"↛\"],[\"nrtri\",\"⋫\"],[\"nrtrie\",\"⋭\"],[\"nsc\",\"⊁\"],[\"nsccue\",\"⋡\"],[\"nsce\",\"⪰̸\"],[\"nscr\",\"𝓃\"],[\"nshortmid\",\"∤\"],[\"nshortparallel\",\"∦\"],[\"nsim\",\"≁\"],[\"nsime\",\"≄\"],[\"nsimeq\",\"≄\"],[\"nsmid\",\"∤\"],[\"nspar\",\"∦\"],[\"nsqsube\",\"⋢\"],[\"nsqsupe\",\"⋣\"],[\"nsub\",\"⊄\"],[\"nsubE\",\"⫅̸\"],[\"nsube\",\"⊈\"],[\"nsubset\",\"⊂⃒\"],[\"nsubseteq\",\"⊈\"],[\"nsubseteqq\",\"⫅̸\"],[\"nsucc\",\"⊁\"],[\"nsucceq\",\"⪰̸\"],[\"nsup\",\"⊅\"],[\"nsupE\",\"⫆̸\"],[\"nsupe\",\"⊉\"],[\"nsupset\",\"⊃⃒\"],[\"nsupseteq\",\"⊉\"],[\"nsupseteqq\",\"⫆̸\"],[\"ntgl\",\"≹\"],[\"ntilde\",\"ñ\"],[\"ntlg\",\"≸\"],[\"ntriangleleft\",\"⋪\"],[\"ntrianglelefteq\",\"⋬\"],[\"ntriangleright\",\"⋫\"],[\"ntrianglerighteq\",\"⋭\"],[\"nu\",\"ν\"],[\"num\",\"#\"],[\"numero\",\"№\"],[\"numsp\",\" \"],[\"nvDash\",\"⊭\"],[\"nvHarr\",\"⤄\"],[\"nvap\",\"≍⃒\"],[\"nvdash\",\"⊬\"],[\"nvge\",\"≥⃒\"],[\"nvgt\",\">⃒\"],[\"nvinfin\",\"⧞\"],[\"nvlArr\",\"⤂\"],[\"nvle\",\"≤⃒\"],[\"nvlt\",\"<⃒\"],[\"nvltrie\",\"⊴⃒\"],[\"nvrArr\",\"⤃\"],[\"nvrtrie\",\"⊵⃒\"],[\"nvsim\",\"∼⃒\"],[\"nwArr\",\"⇖\"],[\"nwarhk\",\"⤣\"],[\"nwarr\",\"↖\"],[\"nwarrow\",\"↖\"],[\"nwnear\",\"⤧\"],[\"oS\",\"Ⓢ\"],[\"oacute\",\"ó\"],[\"oast\",\"⊛\"],[\"ocir\",\"⊚\"],[\"ocirc\",\"ô\"],[\"ocy\",\"о\"],[\"odash\",\"⊝\"],[\"odblac\",\"ő\"],[\"odiv\",\"⨸\"],[\"odot\",\"⊙\"],[\"odsold\",\"⦼\"],[\"oelig\",\"œ\"],[\"ofcir\",\"⦿\"],[\"ofr\",\"𝔬\"],[\"ogon\",\"˛\"],[\"ograve\",\"ò\"],[\"ogt\",\"⧁\"],[\"ohbar\",\"⦵\"],[\"ohm\",\"Ω\"],[\"oint\",\"∮\"],[\"olarr\",\"↺\"],[\"olcir\",\"⦾\"],[\"olcross\",\"⦻\"],[\"oline\",\"‾\"],[\"olt\",\"⧀\"],[\"omacr\",\"ō\"],[\"omega\",\"ω\"],[\"omicron\",\"ο\"],[\"omid\",\"⦶\"],[\"ominus\",\"⊖\"],[\"oopf\",\"𝕠\"],[\"opar\",\"⦷\"],[\"operp\",\"⦹\"],[\"oplus\",\"⊕\"],[\"or\",\"∨\"],[\"orarr\",\"↻\"],[\"ord\",\"⩝\"],[\"order\",\"ℴ\"],[\"orderof\",\"ℴ\"],[\"ordf\",\"ª\"],[\"ordm\",\"º\"],[\"origof\",\"⊶\"],[\"oror\",\"⩖\"],[\"orslope\",\"⩗\"],[\"orv\",\"⩛\"],[\"oscr\",\"ℴ\"],[\"oslash\",\"ø\"],[\"osol\",\"⊘\"],[\"otilde\",\"õ\"],[\"otimes\",\"⊗\"],[\"otimesas\",\"⨶\"],[\"ouml\",\"ö\"],[\"ovbar\",\"⌽\"],[\"par\",\"∥\"],[\"para\",\"¶\"],[\"parallel\",\"∥\"],[\"parsim\",\"⫳\"],[\"parsl\",\"⫽\"],[\"part\",\"∂\"],[\"pcy\",\"п\"],[\"percnt\",\"%\"],[\"period\",\".\"],[\"permil\",\"‰\"],[\"perp\",\"⊥\"],[\"pertenk\",\"‱\"],[\"pfr\",\"𝔭\"],[\"phi\",\"φ\"],[\"phiv\",\"ϕ\"],[\"phmmat\",\"ℳ\"],[\"phone\",\"☎\"],[\"pi\",\"π\"],[\"pitchfork\",\"⋔\"],[\"piv\",\"ϖ\"],[\"planck\",\"ℏ\"],[\"planckh\",\"ℎ\"],[\"plankv\",\"ℏ\"],[\"plus\",\"+\"],[\"plusacir\",\"⨣\"],[\"plusb\",\"⊞\"],[\"pluscir\",\"⨢\"],[\"plusdo\",\"∔\"],[\"plusdu\",\"⨥\"],[\"pluse\",\"⩲\"],[\"plusmn\",\"±\"],[\"plussim\",\"⨦\"],[\"plustwo\",\"⨧\"],[\"pm\",\"±\"],[\"pointint\",\"⨕\"],[\"popf\",\"𝕡\"],[\"pound\",\"£\"],[\"pr\",\"≺\"],[\"prE\",\"⪳\"],[\"prap\",\"⪷\"],[\"prcue\",\"≼\"],[\"pre\",\"⪯\"],[\"prec\",\"≺\"],[\"precapprox\",\"⪷\"],[\"preccurlyeq\",\"≼\"],[\"preceq\",\"⪯\"],[\"precnapprox\",\"⪹\"],[\"precneqq\",\"⪵\"],[\"precnsim\",\"⋨\"],[\"precsim\",\"≾\"],[\"prime\",\"′\"],[\"primes\",\"ℙ\"],[\"prnE\",\"⪵\"],[\"prnap\",\"⪹\"],[\"prnsim\",\"⋨\"],[\"prod\",\"∏\"],[\"profalar\",\"⌮\"],[\"profline\",\"⌒\"],[\"profsurf\",\"⌓\"],[\"prop\",\"∝\"],[\"propto\",\"∝\"],[\"prsim\",\"≾\"],[\"prurel\",\"⊰\"],[\"pscr\",\"𝓅\"],[\"psi\",\"ψ\"],[\"puncsp\",\" \"],[\"qfr\",\"𝔮\"],[\"qint\",\"⨌\"],[\"qopf\",\"𝕢\"],[\"qprime\",\"⁗\"],[\"qscr\",\"𝓆\"],[\"quaternions\",\"ℍ\"],[\"quatint\",\"⨖\"],[\"quest\",\"?\"],[\"questeq\",\"≟\"],[\"quot\",\"\\\"\"],[\"rAarr\",\"⇛\"],[\"rArr\",\"⇒\"],[\"rAtail\",\"⤜\"],[\"rBarr\",\"⤏\"],[\"rHar\",\"⥤\"],[\"race\",\"∽̱\"],[\"racute\",\"ŕ\"],[\"radic\",\"√\"],[\"raemptyv\",\"⦳\"],[\"rang\",\"⟩\"],[\"rangd\",\"⦒\"],[\"range\",\"⦥\"],[\"rangle\",\"⟩\"],[\"raquo\",\"»\"],[\"rarr\",\"→\"],[\"rarrap\",\"⥵\"],[\"rarrb\",\"⇥\"],[\"rarrbfs\",\"⤠\"],[\"rarrc\",\"⤳\"],[\"rarrfs\",\"⤞\"],[\"rarrhk\",\"↪\"],[\"rarrlp\",\"↬\"],[\"rarrpl\",\"⥅\"],[\"rarrsim\",\"⥴\"],[\"rarrtl\",\"↣\"],[\"rarrw\",\"↝\"],[\"ratail\",\"⤚\"],[\"ratio\",\"∶\"],[\"rationals\",\"ℚ\"],[\"rbarr\",\"⤍\"],[\"rbbrk\",\"❳\"],[\"rbrace\",\"}\"],[\"rbrack\",\"]\"],[\"rbrke\",\"⦌\"],[\"rbrksld\",\"⦎\"],[\"rbrkslu\",\"⦐\"],[\"rcaron\",\"ř\"],[\"rcedil\",\"ŗ\"],[\"rceil\",\"⌉\"],[\"rcub\",\"}\"],[\"rcy\",\"р\"],[\"rdca\",\"⤷\"],[\"rdldhar\",\"⥩\"],[\"rdquo\",\"”\"],[\"rdquor\",\"”\"],[\"rdsh\",\"↳\"],[\"real\",\"ℜ\"],[\"realine\",\"ℛ\"],[\"realpart\",\"ℜ\"],[\"reals\",\"ℝ\"],[\"rect\",\"▭\"],[\"reg\",\"®\"],[\"rfisht\",\"⥽\"],[\"rfloor\",\"⌋\"],[\"rfr\",\"𝔯\"],[\"rhard\",\"⇁\"],[\"rharu\",\"⇀\"],[\"rharul\",\"⥬\"],[\"rho\",\"ρ\"],[\"rhov\",\"ϱ\"],[\"rightarrow\",\"→\"],[\"rightarrowtail\",\"↣\"],[\"rightharpoondown\",\"⇁\"],[\"rightharpoonup\",\"⇀\"],[\"rightleftarrows\",\"⇄\"],[\"rightleftharpoons\",\"⇌\"],[\"rightrightarrows\",\"⇉\"],[\"rightsquigarrow\",\"↝\"],[\"rightthreetimes\",\"⋌\"],[\"ring\",\"˚\"],[\"risingdotseq\",\"≓\"],[\"rlarr\",\"⇄\"],[\"rlhar\",\"⇌\"],[\"rlm\",\"‏\"],[\"rmoust\",\"⎱\"],[\"rmoustache\",\"⎱\"],[\"rnmid\",\"⫮\"],[\"roang\",\"⟭\"],[\"roarr\",\"⇾\"],[\"robrk\",\"⟧\"],[\"ropar\",\"⦆\"],[\"ropf\",\"𝕣\"],[\"roplus\",\"⨮\"],[\"rotimes\",\"⨵\"],[\"rpar\",\")\"],[\"rpargt\",\"⦔\"],[\"rppolint\",\"⨒\"],[\"rrarr\",\"⇉\"],[\"rsaquo\",\"›\"],[\"rscr\",\"𝓇\"],[\"rsh\",\"↱\"],[\"rsqb\",\"]\"],[\"rsquo\",\"’\"],[\"rsquor\",\"’\"],[\"rthree\",\"⋌\"],[\"rtimes\",\"⋊\"],[\"rtri\",\"▹\"],[\"rtrie\",\"⊵\"],[\"rtrif\",\"▸\"],[\"rtriltri\",\"⧎\"],[\"ruluhar\",\"⥨\"],[\"rx\",\"℞\"],[\"sacute\",\"ś\"],[\"sbquo\",\"‚\"],[\"sc\",\"≻\"],[\"scE\",\"⪴\"],[\"scap\",\"⪸\"],[\"scaron\",\"š\"],[\"sccue\",\"≽\"],[\"sce\",\"⪰\"],[\"scedil\",\"ş\"],[\"scirc\",\"ŝ\"],[\"scnE\",\"⪶\"],[\"scnap\",\"⪺\"],[\"scnsim\",\"⋩\"],[\"scpolint\",\"⨓\"],[\"scsim\",\"≿\"],[\"scy\",\"с\"],[\"sdot\",\"⋅\"],[\"sdotb\",\"⊡\"],[\"sdote\",\"⩦\"],[\"seArr\",\"⇘\"],[\"searhk\",\"⤥\"],[\"searr\",\"↘\"],[\"searrow\",\"↘\"],[\"sect\",\"§\"],[\"semi\",\";\"],[\"seswar\",\"⤩\"],[\"setminus\",\"∖\"],[\"setmn\",\"∖\"],[\"sext\",\"✶\"],[\"sfr\",\"𝔰\"],[\"sfrown\",\"⌢\"],[\"sharp\",\"♯\"],[\"shchcy\",\"щ\"],[\"shcy\",\"ш\"],[\"shortmid\",\"∣\"],[\"shortparallel\",\"∥\"],[\"shy\",\"­\"],[\"sigma\",\"σ\"],[\"sigmaf\",\"ς\"],[\"sigmav\",\"ς\"],[\"sim\",\"∼\"],[\"simdot\",\"⩪\"],[\"sime\",\"≃\"],[\"simeq\",\"≃\"],[\"simg\",\"⪞\"],[\"simgE\",\"⪠\"],[\"siml\",\"⪝\"],[\"simlE\",\"⪟\"],[\"simne\",\"≆\"],[\"simplus\",\"⨤\"],[\"simrarr\",\"⥲\"],[\"slarr\",\"←\"],[\"smallsetminus\",\"∖\"],[\"smashp\",\"⨳\"],[\"smeparsl\",\"⧤\"],[\"smid\",\"∣\"],[\"smile\",\"⌣\"],[\"smt\",\"⪪\"],[\"smte\",\"⪬\"],[\"smtes\",\"⪬︀\"],[\"softcy\",\"ь\"],[\"sol\",\"/\"],[\"solb\",\"⧄\"],[\"solbar\",\"⌿\"],[\"sopf\",\"𝕤\"],[\"spades\",\"♠\"],[\"spadesuit\",\"♠\"],[\"spar\",\"∥\"],[\"sqcap\",\"⊓\"],[\"sqcaps\",\"⊓︀\"],[\"sqcup\",\"⊔\"],[\"sqcups\",\"⊔︀\"],[\"sqsub\",\"⊏\"],[\"sqsube\",\"⊑\"],[\"sqsubset\",\"⊏\"],[\"sqsubseteq\",\"⊑\"],[\"sqsup\",\"⊐\"],[\"sqsupe\",\"⊒\"],[\"sqsupset\",\"⊐\"],[\"sqsupseteq\",\"⊒\"],[\"squ\",\"□\"],[\"square\",\"□\"],[\"squarf\",\"▪\"],[\"squf\",\"▪\"],[\"srarr\",\"→\"],[\"sscr\",\"𝓈\"],[\"ssetmn\",\"∖\"],[\"ssmile\",\"⌣\"],[\"sstarf\",\"⋆\"],[\"star\",\"☆\"],[\"starf\",\"★\"],[\"straightepsilon\",\"ϵ\"],[\"straightphi\",\"ϕ\"],[\"strns\",\"¯\"],[\"sub\",\"⊂\"],[\"subE\",\"⫅\"],[\"subdot\",\"⪽\"],[\"sube\",\"⊆\"],[\"subedot\",\"⫃\"],[\"submult\",\"⫁\"],[\"subnE\",\"⫋\"],[\"subne\",\"⊊\"],[\"subplus\",\"⪿\"],[\"subrarr\",\"⥹\"],[\"subset\",\"⊂\"],[\"subseteq\",\"⊆\"],[\"subseteqq\",\"⫅\"],[\"subsetneq\",\"⊊\"],[\"subsetneqq\",\"⫋\"],[\"subsim\",\"⫇\"],[\"subsub\",\"⫕\"],[\"subsup\",\"⫓\"],[\"succ\",\"≻\"],[\"succapprox\",\"⪸\"],[\"succcurlyeq\",\"≽\"],[\"succeq\",\"⪰\"],[\"succnapprox\",\"⪺\"],[\"succneqq\",\"⪶\"],[\"succnsim\",\"⋩\"],[\"succsim\",\"≿\"],[\"sum\",\"∑\"],[\"sung\",\"♪\"],[\"sup\",\"⊃\"],[\"sup1\",\"¹\"],[\"sup2\",\"²\"],[\"sup3\",\"³\"],[\"supE\",\"⫆\"],[\"supdot\",\"⪾\"],[\"supdsub\",\"⫘\"],[\"supe\",\"⊇\"],[\"supedot\",\"⫄\"],[\"suphsol\",\"⟉\"],[\"suphsub\",\"⫗\"],[\"suplarr\",\"⥻\"],[\"supmult\",\"⫂\"],[\"supnE\",\"⫌\"],[\"supne\",\"⊋\"],[\"supplus\",\"⫀\"],[\"supset\",\"⊃\"],[\"supseteq\",\"⊇\"],[\"supseteqq\",\"⫆\"],[\"supsetneq\",\"⊋\"],[\"supsetneqq\",\"⫌\"],[\"supsim\",\"⫈\"],[\"supsub\",\"⫔\"],[\"supsup\",\"⫖\"],[\"swArr\",\"⇙\"],[\"swarhk\",\"⤦\"],[\"swarr\",\"↙\"],[\"swarrow\",\"↙\"],[\"swnwar\",\"⤪\"],[\"szlig\",\"ß\"],[\"target\",\"⌖\"],[\"tau\",\"τ\"],[\"tbrk\",\"⎴\"],[\"tcaron\",\"ť\"],[\"tcedil\",\"ţ\"],[\"tcy\",\"т\"],[\"tdot\",\"⃛\"],[\"telrec\",\"⌕\"],[\"tfr\",\"𝔱\"],[\"there4\",\"∴\"],[\"therefore\",\"∴\"],[\"theta\",\"θ\"],[\"thetasym\",\"ϑ\"],[\"thetav\",\"ϑ\"],[\"thickapprox\",\"≈\"],[\"thicksim\",\"∼\"],[\"thinsp\",\" \"],[\"thkap\",\"≈\"],[\"thksim\",\"∼\"],[\"thorn\",\"þ\"],[\"tilde\",\"˜\"],[\"times\",\"×\"],[\"timesb\",\"⊠\"],[\"timesbar\",\"⨱\"],[\"timesd\",\"⨰\"],[\"tint\",\"∭\"],[\"toea\",\"⤨\"],[\"top\",\"⊤\"],[\"topbot\",\"⌶\"],[\"topcir\",\"⫱\"],[\"topf\",\"𝕥\"],[\"topfork\",\"⫚\"],[\"tosa\",\"⤩\"],[\"tprime\",\"‴\"],[\"trade\",\"™\"],[\"triangle\",\"▵\"],[\"triangledown\",\"▿\"],[\"triangleleft\",\"◃\"],[\"trianglelefteq\",\"⊴\"],[\"triangleq\",\"≜\"],[\"triangleright\",\"▹\"],[\"trianglerighteq\",\"⊵\"],[\"tridot\",\"◬\"],[\"trie\",\"≜\"],[\"triminus\",\"⨺\"],[\"triplus\",\"⨹\"],[\"trisb\",\"⧍\"],[\"tritime\",\"⨻\"],[\"trpezium\",\"⏢\"],[\"tscr\",\"𝓉\"],[\"tscy\",\"ц\"],[\"tshcy\",\"ћ\"],[\"tstrok\",\"ŧ\"],[\"twixt\",\"≬\"],[\"twoheadleftarrow\",\"↞\"],[\"twoheadrightarrow\",\"↠\"],[\"uArr\",\"⇑\"],[\"uHar\",\"⥣\"],[\"uacute\",\"ú\"],[\"uarr\",\"↑\"],[\"ubrcy\",\"ў\"],[\"ubreve\",\"ŭ\"],[\"ucirc\",\"û\"],[\"ucy\",\"у\"],[\"udarr\",\"⇅\"],[\"udblac\",\"ű\"],[\"udhar\",\"⥮\"],[\"ufisht\",\"⥾\"],[\"ufr\",\"𝔲\"],[\"ugrave\",\"ù\"],[\"uharl\",\"↿\"],[\"uharr\",\"↾\"],[\"uhblk\",\"▀\"],[\"ulcorn\",\"⌜\"],[\"ulcorner\",\"⌜\"],[\"ulcrop\",\"⌏\"],[\"ultri\",\"◸\"],[\"umacr\",\"ū\"],[\"uml\",\"¨\"],[\"uogon\",\"ų\"],[\"uopf\",\"𝕦\"],[\"uparrow\",\"↑\"],[\"updownarrow\",\"↕\"],[\"upharpoonleft\",\"↿\"],[\"upharpoonright\",\"↾\"],[\"uplus\",\"⊎\"],[\"upsi\",\"υ\"],[\"upsih\",\"ϒ\"],[\"upsilon\",\"υ\"],[\"upuparrows\",\"⇈\"],[\"urcorn\",\"⌝\"],[\"urcorner\",\"⌝\"],[\"urcrop\",\"⌎\"],[\"uring\",\"ů\"],[\"urtri\",\"◹\"],[\"uscr\",\"𝓊\"],[\"utdot\",\"⋰\"],[\"utilde\",\"ũ\"],[\"utri\",\"▵\"],[\"utrif\",\"▴\"],[\"uuarr\",\"⇈\"],[\"uuml\",\"ü\"],[\"uwangle\",\"⦧\"],[\"vArr\",\"⇕\"],[\"vBar\",\"⫨\"],[\"vBarv\",\"⫩\"],[\"vDash\",\"⊨\"],[\"vangrt\",\"⦜\"],[\"varepsilon\",\"ϵ\"],[\"varkappa\",\"ϰ\"],[\"varnothing\",\"∅\"],[\"varphi\",\"ϕ\"],[\"varpi\",\"ϖ\"],[\"varpropto\",\"∝\"],[\"varr\",\"↕\"],[\"varrho\",\"ϱ\"],[\"varsigma\",\"ς\"],[\"varsubsetneq\",\"⊊︀\"],[\"varsubsetneqq\",\"⫋︀\"],[\"varsupsetneq\",\"⊋︀\"],[\"varsupsetneqq\",\"⫌︀\"],[\"vartheta\",\"ϑ\"],[\"vartriangleleft\",\"⊲\"],[\"vartriangleright\",\"⊳\"],[\"vcy\",\"в\"],[\"vdash\",\"⊢\"],[\"vee\",\"∨\"],[\"veebar\",\"⊻\"],[\"veeeq\",\"≚\"],[\"vellip\",\"⋮\"],[\"verbar\",\"|\"],[\"vert\",\"|\"],[\"vfr\",\"𝔳\"],[\"vltri\",\"⊲\"],[\"vnsub\",\"⊂⃒\"],[\"vnsup\",\"⊃⃒\"],[\"vopf\",\"𝕧\"],[\"vprop\",\"∝\"],[\"vrtri\",\"⊳\"],[\"vscr\",\"𝓋\"],[\"vsubnE\",\"⫋︀\"],[\"vsubne\",\"⊊︀\"],[\"vsupnE\",\"⫌︀\"],[\"vsupne\",\"⊋︀\"],[\"vzigzag\",\"⦚\"],[\"wcirc\",\"ŵ\"],[\"wedbar\",\"⩟\"],[\"wedge\",\"∧\"],[\"wedgeq\",\"≙\"],[\"weierp\",\"℘\"],[\"wfr\",\"𝔴\"],[\"wopf\",\"𝕨\"],[\"wp\",\"℘\"],[\"wr\",\"≀\"],[\"wreath\",\"≀\"],[\"wscr\",\"𝓌\"],[\"xcap\",\"⋂\"],[\"xcirc\",\"◯\"],[\"xcup\",\"⋃\"],[\"xdtri\",\"▽\"],[\"xfr\",\"𝔵\"],[\"xhArr\",\"⟺\"],[\"xharr\",\"⟷\"],[\"xi\",\"ξ\"],[\"xlArr\",\"⟸\"],[\"xlarr\",\"⟵\"],[\"xmap\",\"⟼\"],[\"xnis\",\"⋻\"],[\"xodot\",\"⨀\"],[\"xopf\",\"𝕩\"],[\"xoplus\",\"⨁\"],[\"xotime\",\"⨂\"],[\"xrArr\",\"⟹\"],[\"xrarr\",\"⟶\"],[\"xscr\",\"𝓍\"],[\"xsqcup\",\"⨆\"],[\"xuplus\",\"⨄\"],[\"xutri\",\"△\"],[\"xvee\",\"⋁\"],[\"xwedge\",\"⋀\"],[\"yacute\",\"ý\"],[\"yacy\",\"я\"],[\"ycirc\",\"ŷ\"],[\"ycy\",\"ы\"],[\"yen\",\"¥\"],[\"yfr\",\"𝔶\"],[\"yicy\",\"ї\"],[\"yopf\",\"𝕪\"],[\"yscr\",\"𝓎\"],[\"yucy\",\"ю\"],[\"yuml\",\"ÿ\"],[\"zacute\",\"ź\"],[\"zcaron\",\"ž\"],[\"zcy\",\"з\"],[\"zdot\",\"ż\"],[\"zeetrf\",\"ℨ\"],[\"zeta\",\"ζ\"],[\"zfr\",\"𝔷\"],[\"zhcy\",\"ж\"],[\"zigrarr\",\"⇝\"],[\"zopf\",\"𝕫\"],[\"zscr\",\"𝓏\"],[\"zwj\",\"‍\"],[\"zwnj\",\"‌\"]]"));
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/entities.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/entities.js
 /** The largest code point Unicode defines. */
 const MAX_CODE_POINT = 1114111;
 /**
@@ -21633,13 +21633,13 @@ const decodeEntity = (entity) => {
 	return String.fromCodePoint(code);
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/grammar.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/grammar.js
 /** The punctuation set a backslash may escape, per the spec. */
 const ESCAPABLE$1 = "[!\"#$%&'()*+,./:;<=>?@[\\\\\\]^_`{|}~-]";
 /** One entity, in any of the three spec forms. */
 const ENTITY$1 = "&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});";
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/unescape.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/unescape.js
 const reBackslashOrAmp = /[\\&]/;
 const reEntityOrEscapedChar = new RegExp(`\\\\${ESCAPABLE$1}|${ENTITY$1}`, "gi");
 const unescapeChar = (source) => {
@@ -21649,7 +21649,7 @@ const unescapeChar = (source) => {
 /** Replace every backslash escape and character reference with its literal. */
 const unescapeString = (source) => reBackslashOrAmp.test(source) ? source.replace(reEntityOrEscapedChar, unescapeChar) : source;
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/code.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/code.js
 const reBlankLine = /^[ \t]*$/;
 const reClosingCodeFence = /^(?:`{3,}|~{3,})(?=[ \t]*$)/;
 /**
@@ -21733,7 +21733,7 @@ const codeConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/document.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/document.js
 /** The document root: contains everything except a bare list item. */
 const documentConstruct = {
 	type: "document",
@@ -21746,7 +21746,7 @@ const documentConstruct = {
 	})
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/fencedCode.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/fencedCode.js
 const reCodeFence = /^`{3,}(?!.*`)|^~{3,}/;
 const fenceCharOf = (char) => char === "`" || char === "~" ? char : void 0;
 /** The fenced-code block start: three or more backticks or tildes. */
@@ -21770,7 +21770,7 @@ const fencedCodeStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/patterns.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/patterns.js
 const stickyCache = /* @__PURE__ */ new WeakMap();
 const globalCache = /* @__PURE__ */ new WeakMap();
 const clone = (pattern, flag, dropCaret) => {
@@ -21794,7 +21794,7 @@ const globalOf = (pattern) => {
 	return made;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/references.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/references.js
 const ESCAPABLE = "[!\"#$%&'()*+,./:;<=>?@[\\\\\\]^_`{|}~-]";
 const ESCAPED_CHAR = `\\\\${ESCAPABLE}`;
 const reLinkTitle = new RegExp(`^(?:"(${ESCAPED_CHAR}|\\\\[^\\\\]|[^\\\\"\\x00])*"|'(${ESCAPED_CHAR}|\\\\[^\\\\]|[^\\\\'\\x00])*'|\\((${ESCAPED_CHAR}|\\\\[^\\\\]|[^\\\\()\\x00])*\\))`);
@@ -21971,7 +21971,7 @@ const parseReference = (text, start = 0) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/footnoteDefinition.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/footnoteDefinition.js
 /**
 * `_scan_footnote_definition` from `src/scanners.re`:
 *
@@ -22062,7 +22062,7 @@ const footnoteDefinitionStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/htmlTags.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/htmlTags.js
 const TAGNAME = "[A-Za-z][A-Za-z0-9-]*";
 /** An opening tag, with any attributes and an optional self-closing slash. */
 const OPENTAG = `<${TAGNAME}(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^"'=<>\`\\x00-\\x20]+|'[^']*'|"[^"]*"))?)*\\s*/?>`;
@@ -22073,7 +22073,7 @@ const HTMLTAG = `(?:${OPENTAG}|${CLOSETAG}|<!-->|<!--->|<!--[\\s\\S]*?-->|[<][?]
 /** {@link HTMLTAG}, anchored for matching at a cursor. */
 const reHtmlTag = new RegExp(`^${HTMLTAG}`);
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/htmlBlock.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/htmlBlock.js
 const C_LESSTHAN$2 = 60;
 const reHtmlBlockOpen = [
 	/./,
@@ -22148,7 +22148,7 @@ const htmlBlockStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/indentedCode.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/indentedCode.js
 /** The indented-code block start: four columns of indentation. */
 const indentedCodeStart = {
 	name: "indentedCode",
@@ -22162,7 +22162,7 @@ const indentedCodeStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/segments.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/segments.js
 /**
 * The absolute source offset of `textIndex` within a segmented content run.
 *
@@ -22205,7 +22205,7 @@ const sliceWithSegments = (segments, from, to) => {
 	return sliced;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/linkReferenceDefinition.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/linkReferenceDefinition.js
 const C_OPEN_BRACKET$1 = 91;
 /**
 * Split every leading link reference definition out of `block`, inserting one
@@ -22297,7 +22297,7 @@ const definitionConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/list.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/list.js
 const reBulletListMarker = /^[*+-]/;
 const reOrderedListMarker = /^(\d{1,9})([.)])/;
 const reNonSpace$1 = /[^ \t\f\v\r\n]/;
@@ -22450,7 +22450,7 @@ const listItemStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/paragraph.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/paragraph.js
 /** Paragraph: absorbs lines until a blank one, and contains nothing. */
 const paragraphConstruct = {
 	type: "paragraph",
@@ -22472,7 +22472,7 @@ const paragraphConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/setextHeading.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/setextHeading.js
 const reSetextHeadingLine = /^(?:=+|-+)[ \t]*$/;
 /** The setext heading block start: a run of `=` or `-` under a paragraph. */
 const setextHeadingStart = {
@@ -22495,7 +22495,7 @@ const setextHeadingStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/table.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/table.js
 /**
 * Upstream's `MAX_AUTOCOMPLETED_CELLS`: the ceiling on cells the parser
 * invents to pad short rows, which is what stops a wide header followed by a
@@ -22867,7 +22867,7 @@ const tableCellConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/taskListItem.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/taskListItem.js
 /**
 * `_scan_tasklist`, as the generated scanner accepts it.
 *
@@ -22901,7 +22901,7 @@ const taskListItemStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blocks/thematicBreak.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blocks/thematicBreak.js
 const reThematicBreak = /^(?:\*[ \t]*){3,}$|^(?:_[ \t]*){3,}$|^(?:-[ \t]*){3,}$/;
 const markerCharOf$1 = (char) => char === "-" || char === "_" || char === "*" ? char : void 0;
 /** Thematic break: one line, no children. */
@@ -22932,7 +22932,7 @@ const thematicBreakStart = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blockRegistry.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blockRegistry.js
 const constructTable = (constructs) => new Map(constructs.map((construct) => [construct.type, construct]));
 const commonmarkDialect$1 = {
 	constructs: constructTable([
@@ -23004,7 +23004,7 @@ const blockDialect = (dialect) => {
 	return found;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/carriers.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/carriers.js
 /**
 * The engine's error-code vocabulary: currently exactly one, the
 * hardening-guard trip. Widens as new parse-error kinds are added.
@@ -23044,7 +23044,7 @@ var GuardExceeded$1 = class extends Error {
 /** Narrows `unknown` to {@link GuardExceeded}; never a bare `instanceof` at a call site. */
 const isGuardExceeded$1 = (u) => u instanceof GuardExceeded$1;
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/point.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/point.js
 /**
 * The unist `Point` of `offset` within `index`'s text: one-based `line` and
 * `column`, plus the offset itself.
@@ -23073,7 +23073,7 @@ const pointAt = (index, offset) => {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/imageDescriptions.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/imageDescriptions.js
 const descriptions = /* @__PURE__ */ new WeakMap();
 const materialized = /* @__PURE__ */ new WeakMap();
 /** Record how to materialize `image`'s description. Called by the inline pass. */
@@ -23101,7 +23101,7 @@ const imageDescriptionOf = (image) => {
 	return content;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlineNode.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlineNode.js
 /** Open a node with no links. */
 const makeInlineNode = (type, start, end, value = "") => ({
 	type,
@@ -23153,7 +23153,7 @@ const childrenOf$6 = (node) => {
 	return children;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/autolink.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/autolink.js
 const C_LESSTHAN$1 = 60;
 const reEmailAutolink = /^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>/;
 const reAutolink = /^<[A-Za-z][A-Za-z0-9.+-]{1,31}:[^<>\0- ]*>/i;
@@ -23185,7 +23185,7 @@ const autolinkConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/autolinkLiteral.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/autolinkLiteral.js
 const C_LOWER_W = 119;
 const C_COLON = 58;
 /** `cmark_isspace`: ASCII only, deliberately — upstream's URL scan uses it. */
@@ -23554,7 +23554,7 @@ const linkifyEmails = (root) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/codeSpan.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/codeSpan.js
 const C_BACKTICK$1 = 96;
 const reTicksHere = /^`+/;
 const reNewline = /\n/gm;
@@ -23582,7 +23582,7 @@ const codeSpanConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/emphasis.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/emphasis.js
 const C_ASTERISK$1 = 42;
 const C_UNDERSCORE$1 = 95;
 const rePunctuation = /^[!"#$%&'()*+,\-./:;<=>?@[\]\\^_`{|}~\p{P}\p{S}]/u;
@@ -23659,7 +23659,7 @@ const emphasisConstruct = {
 	parse: (scanner) => handleDelim(scanner, scanner.peek())
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/entity.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/entity.js
 const C_AMPERSAND = 38;
 const reEntityHere = new RegExp(`^${ENTITY$1}`, "i");
 /** A named, decimal or hexadecimal character reference. */
@@ -23675,7 +23675,7 @@ const entityConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/escape.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/escape.js
 const C_BACKSLASH = 92;
 const C_NEWLINE$1 = 10;
 const reEscapable = new RegExp(`^${ESCAPABLE$1}`);
@@ -23704,7 +23704,7 @@ const escapeConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/link.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/link.js
 const C_BANG = 33;
 const C_CARET$1 = 94;
 const C_OPEN_BRACKET = 91;
@@ -23913,7 +23913,7 @@ const makeLinkCloseConstruct = (onNoMatch) => ({
 /** `]` — closes a link or image, or stays literal. The CommonMark spelling. */
 const linkCloseConstruct = makeLinkCloseConstruct();
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/footnoteReference.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/footnoteReference.js
 const C_CARET = 94;
 /**
 * Whether the bracket that just closed looks like `[^...]` with something
@@ -23970,7 +23970,7 @@ const gfmLinkCloseConstruct = makeLinkCloseConstruct(footnoteReferenceFallback);
 */
 const gfmImageOpenConstruct = makeImageOpenConstruct(false);
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/lineBreak.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/lineBreak.js
 const C_NEWLINE = 10;
 const reInitialSpace = /^ */;
 /** A soft or hard line break. */
@@ -23991,7 +23991,7 @@ const lineBreakConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/rawHtml.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/rawHtml.js
 const C_LESSTHAN = 60;
 /** The raw-HTML forms that scan forward for a fixed closing sequence. */
 const UNTERMINATED_FORMS = [
@@ -24013,7 +24013,7 @@ const rawHtmlConstruct = {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/strikethrough.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/strikethrough.js
 /**
 * Consume a `~` run as literal text and, when it is a viable one- or
 * two-tilde run, push it onto the shared delimiter stack.
@@ -24087,7 +24087,7 @@ const strikethroughConstruct = {
 	parse: (scanner) => handleTilde(scanner)
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlines/text.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlines/text.js
 const reMain = /^[^\n`[\]\\!<&*_'"]+/;
 const reMainGfm = /^[^\n`[\]\\!<&*_'"~w:]+/;
 /** Consume a run of ordinary characters, stopping before any construct's. */
@@ -24107,7 +24107,7 @@ const textConstruct = runConstruct("text", reMain);
 /** Ordinary text under `gfm`, which has three more characters to yield to. */
 const gfmTextConstruct = runConstruct("text", reMainGfm);
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlineRegistry.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlineRegistry.js
 const triggerTable = (constructs) => {
 	const table = /* @__PURE__ */ new Map();
 	for (const construct of constructs) for (const trigger of construct.triggers) {
@@ -24160,7 +24160,7 @@ const inlineDialect = (dialect) => {
 	return found;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/textSources.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/textSources.js
 const recorded = /* @__PURE__ */ new WeakMap();
 /** Record the mapping of a node whose value is not its source verbatim. Called by the inline pass. */
 const registerTextSource = (node, runs, offsetAt) => {
@@ -24210,7 +24210,7 @@ const characterSource = (node, index) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/inlineParser.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/inlineParser.js
 const C_UNDERSCORE = 95;
 const C_ASTERISK = 42;
 const reTrailingSpaces = / +$/;
@@ -24407,6 +24407,11 @@ var InlineMaterializer = class {
 			default: return;
 		}
 	}
+	/**
+	* One construct at the cursor. Upstream's `parseInline`: try the
+	* constructs this character triggers, then ordinary text, and failing both
+	* take the character literally.
+	*/
 };
 var InlineParser = class {
 	subject;
@@ -24688,7 +24693,7 @@ var InlineParser = class {
 */
 const parseInlines = (source, refmap, position, dialect = "commonmark", footnoteLabels = /* @__PURE__ */ new Set(), unresolvedFootnotes = []) => new InlineParser(source, inlineDialect(dialect), position, refmap, footnoteLabels, unresolvedFootnotes).parse();
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/rawInline.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/rawInline.js
 const reWhitespace = /\s/;
 const reCmarkSpace = /[ \t\n\r]/;
 /**
@@ -24743,7 +24748,7 @@ const prepareInline = (block, position, refmap, dialect = "commonmark", footnote
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/blockParser.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/blockParser.js
 /** Upstream's cheap pre-filter: a line that cannot start any block. */
 const reMaybeSpecial = /^[#`~*+_=<>0-9-]/;
 var BlockParser = class {
@@ -25152,7 +25157,7 @@ var BlockParser = class {
 */
 const parseBlocks = (text, dialect = "commonmark", frontmatter = false, skipBom = false) => new BlockParser(text, blockDialect(dialect), dialect, frontmatter, skipBom).parse();
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/phrasing.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/phrasing.js
 const EMPTY_REFMAP = /* @__PURE__ */ new Map();
 const EMPTY_FOOTNOTE_LABELS = /* @__PURE__ */ new Set();
 /**
@@ -25191,7 +25196,7 @@ const parsePhrasingText = (text, dialect) => {
 	}, EMPTY_REFMAP, positionOf, dialect, EMPTY_FOOTNOTE_LABELS);
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownDiagnostic.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownDiagnostic.js
 /**
 * Error codes `Markdown.parse`/`MarkdownDocument.parse` can fail with.
 * Currently exactly one, `"NestingDepthExceeded"`, the hardening-guard trip;
@@ -25261,7 +25266,7 @@ var MarkdownDiagnostic = class MarkdownDiagnostic extends Class("MarkdownDiagnos
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/stringify.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/stringify.js
 const FLOW_CONTEXT = {
 	singleLine: false,
 	inTable: false,
@@ -26138,7 +26143,7 @@ const stringifyBlocks = (children) => {
 	return body === "" ? "" : `${body}\n`;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/treeDepth.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/treeDepth.js
 /**
 * Throws {@link GuardExceeded} when `node` nests deeper than `MAX_NESTING_DEPTH`;
 * returns otherwise. Never recurses, so it is safe on a tree of any depth.
@@ -26154,7 +26159,7 @@ const assertWithinNestingDepth = (node) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/fidelity.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/fidelity.js
 /** Node type to the fidelity keys that node may carry. */
 const FIDELITY_FIELDS = {
 	heading: ["headingStyle"],
@@ -26177,7 +26182,7 @@ const clearFidelity = (node) => {
 	return new node.constructor(rest, { disableChecks: true });
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/sectionBounds.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/sectionBounds.js
 /**
 * Every root-level heading of `children`, in document order, paired with the
 * child index its section ends at.
@@ -26219,7 +26224,7 @@ const rootHeadingBounds = (children) => {
 	return bounds;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownTransform.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownTransform.js
 /**
 * Pure, total tree-to-tree transforms over the markdown node classes. Not
 * instantiable.
@@ -26405,7 +26410,7 @@ function mapNode(node, handlers) {
 	return handler === void 0 ? current : handler(current);
 }
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownStringify.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownStringify.js
 /**
 * Stringify failure: the {@link MarkdownDiagnostic} describing why the tree
 * was refused.
@@ -26505,7 +26510,7 @@ const stringifyResult = (node, options) => {
 */
 const stringify = fn("effected.markdown.Markdown.stringify")((node, options) => fromResult(stringifyResult(node, options)), sealSpan);
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/Markdown.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/Markdown.js
 /**
 * The markdown dialects the parser can be pointed at. `"gfm"` — CommonMark
 * 0.31.2 plus the GitHub extensions (tables, strikethrough, autolink
@@ -26934,7 +26939,7 @@ var Markdown = class Markdown {
 	static MarkdownFromString = Markdown.fromString();
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/navigation.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/navigation.js
 const walkTree = (node, depth, visit) => {
 	if (depth > 256) throw new Error(`NestingDepthExceeded: limit 256 exceeded while walking the document tree`);
 	visit(node);
@@ -26964,7 +26969,7 @@ const phrasingText$1 = (nodes) => {
 	return out;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/slug.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/slug.js
 /**
 * Characters GitHub drops from a heading anchor (github-slugger's generated table).
 *
@@ -27001,7 +27006,7 @@ const dedupeSlugs = (values) => {
 	return out;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownDocument.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownDocument.js
 /**
 * A heading-delimited span from {@link MarkdownDocument.sections}: the
 * heading, its depth, the source `range` the section occupies and the
@@ -27180,7 +27185,7 @@ var MarkdownDocument = class MarkdownDocument extends Class("MarkdownDocument")(
 	*/
 	get frontmatter() {
 		const head = this.root.children[0];
-		return head !== void 0 && head.type === "frontmatter" ? some(head) : none();
+		return head !== void 0 && head.type === "frontmatter" ? some(head) : none$1();
 	}
 	/**
 	* Whether the source opens with a well-formed frontmatter block —
@@ -27649,7 +27654,7 @@ var MarkdownDocument = class MarkdownDocument extends Class("MarkdownDocument")(
 	static parse = fn("effected.markdown.MarkdownDocument.parse")((text, options) => fromResult(MarkdownDocument.parseResult(text, options)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownOutline.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownOutline.js
 /**
 * Why {@link MarkdownOutline.insertSection} has no edit.
 *
@@ -28000,7 +28005,7 @@ var MarkdownOutline = class MarkdownOutline {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/words.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/words.js
 const LETTERS = /[\p{L}\p{M}\p{N}_]+/uy;
 /** One mark between two runs of letters: an apostrophe, a hyphen, a path or version mark, or an invisible joiner. */
 const JOINER = /(?:['’./#@:+&\u2010\u2011\u00AD\p{Join_Control}-]|(?<=\d),(?=\d))(?=[\p{L}\p{M}\p{N}_])/uy;
@@ -28070,7 +28075,7 @@ const wordBounds = (text, codeSpans) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/internal/sentences.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/internal/sentences.js
 const ABBREVIATIONS = new Set("e.g i.e eg ie cf vs viz al approx dr mr mrs ms prof st mt gen rep sen gov capt lt col sgt rev hon jan feb apr jun jul aug sep sept oct nov dec mon tue wed thu fri sat dept est".split(" "));
 const BEFORE_NUMBER = new Set("no nos fig figs sec secs ch vol p pp eq art ed".split(" "));
 const MAY_END = /* @__PURE__ */ new Set(["a.m", "p.m"]);
@@ -28149,7 +28154,7 @@ const sentenceBounds = (text, { opens, spans, mayOpen }) => {
 	return sentences.filter((bounds) => hasWord(text.slice(bounds.start, bounds.end)));
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownProse.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownProse.js
 let makeParagraph;
 /**
 * One block of running text: a paragraph, a heading or a table cell.
@@ -28564,7 +28569,7 @@ var MarkdownProse = class MarkdownProse {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/MarkdownVisitor.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/MarkdownVisitor.js
 /**
 * Constructors and matchers for the `MarkdownVisitorEvent` union (e.g.
 * `MarkdownVisitorEvent.Enter({ node, path, depth })`,
@@ -28677,7 +28682,7 @@ var MarkdownVisitor = class MarkdownVisitor {
 		for (;;) {
 			const step = events.next(reply);
 			reply = void 0;
-			if (step.done === true) return none();
+			if (step.done === true) return none$1();
 			const event = step.value;
 			if (event._tag === "Error") return some(event.diagnostic);
 			const matches = selected === void 0 || selected.has(event.node.type);
@@ -28690,7 +28695,7 @@ var MarkdownVisitor = class MarkdownVisitor {
 					});
 					if (action === "exit") {
 						events.return(false);
-						return none();
+						return none$1();
 					}
 					if (action === "skip") reply = "skip";
 				}
@@ -28705,7 +28710,7 @@ var MarkdownVisitor = class MarkdownVisitor {
 						ancestors: snapshot()
 					}) === "exit") {
 						events.return(false);
-						return none();
+						return none$1();
 					}
 				}
 			}
@@ -28771,7 +28776,7 @@ function* walkNode(node, path, depth) {
 	return false;
 }
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/Mdast.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/Mdast.js
 /**
 * Indicates that foreign mdast input failed to decode into the package's
 * node classes.
@@ -29306,7 +29311,7 @@ function nodeText(node, includeImageAlt, includeHtml) {
 	return "";
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/YamlEdit.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/YamlEdit.js
 /**
 * A range within a YAML document, expressed as a zero-based character
 * `offset` and a `length` in UTF-16 code units. Pass to `YamlFormat.format`
@@ -29358,7 +29363,7 @@ var YamlEdit = class extends Class("YamlEdit")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/YamlNode.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/YamlNode.js
 /**
 * YAML scalar presentation styles.
 *
@@ -29696,20 +29701,20 @@ var YamlSeq = class extends TaggedClass()("YamlSeq", {
 function findByPath(root, path) {
 	let current = root;
 	for (const segment of path) {
-		if (current === null) return none();
+		if (current === null) return none$1();
 		if (typeof segment === "string") {
-			if (!(current instanceof YamlMap)) return none();
+			if (!(current instanceof YamlMap)) return none$1();
 			const pair = current.items.find((p) => p.key instanceof YamlScalar && typeof p.key.value === "string" && p.key.value === segment);
-			if (!pair || pair.value === null) return none();
+			if (!pair || pair.value === null) return none$1();
 			current = pair.value;
 		} else {
-			if (!(current instanceof YamlSeq)) return none();
+			if (!(current instanceof YamlSeq)) return none$1();
 			const item = current.items[segment];
-			if (item === void 0) return none();
+			if (item === void 0) return none$1();
 			current = item;
 		}
 	}
-	return current === null ? none() : some(current);
+	return current === null ? none$1() : some(current);
 }
 /**
 * Half-open interval test `[offset, offset + length)` so a cursor positioned
@@ -29719,7 +29724,7 @@ function containsOffset(node, offset) {
 	return offset >= node.offset && offset < node.offset + node.length;
 }
 function findDeepestAtOffset(node, offset) {
-	if (!containsOffset(node, offset)) return none();
+	if (!containsOffset(node, offset)) return none$1();
 	if (node instanceof YamlMap) for (const pair of node.items) {
 		const keyResult = findDeepestAtOffset(pair.key, offset);
 		if (isSome(keyResult)) return keyResult;
@@ -29736,7 +29741,7 @@ function findDeepestAtOffset(node, offset) {
 }
 function pathToNode(root, target) {
 	const path = [];
-	return descendToNode(root, target, path) ? some(path) : none();
+	return descendToNode(root, target, path) ? some(path) : none$1();
 }
 /**
 * Depth-first identity search accumulating mapping-key/sequence-index
@@ -29861,7 +29866,7 @@ function nodeToValue(node, anchors, budget, counting = false) {
 	return null;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/line-breaks.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/line-breaks.js
 const BARE_CR = /\r(?!\n)/g;
 /**
 * `text` with every bare `\r` (one not followed by `\n`) replaced by `\n`.
@@ -29887,7 +29892,7 @@ function isDocumentStartDash(text, pos) {
 	return after === void 0 || after === " " || after === "	" || after === "\n" || after === "\r";
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/lexer.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/lexer.js
 /**
 * Create a new YAML scanner for the given source text.
 *
@@ -30849,7 +30854,7 @@ function lexAll(text) {
 	return tokens;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/cst-parser.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/cst-parser.js
 /**
 * Hardening: cap CST nesting so hostile inputs cannot overflow the stack
 * while the tree is being BUILT. Set slightly above the composer's
@@ -31653,7 +31658,7 @@ function parseCSTAll(source) {
 	return parseDocuments(lexAll(text), text);
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/anchors.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/anchors.js
 /**
 * Check if a pending anchor is being applied to an alias node (invalid in YAML 1.2 §3.2.2).
 * Aliases represent references to existing anchored nodes and cannot have their own anchors.
@@ -31721,7 +31726,7 @@ function scanName(text, start) {
 	return text.slice(start, end);
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/comments.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/comments.js
 /** True when there is no line break between `start` and `end` in `text`. */
 function sameLineSpan(text, start, end) {
 	if (start < 0) return false;
@@ -31919,7 +31924,7 @@ function mergedCommentFields(existing, incoming) {
 	};
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/state.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/state.js
 let lineStartsText;
 let lineStartsCache = [];
 function getLineStarts(text) {
@@ -32101,7 +32106,7 @@ function exitNesting(state) {
 	state.depth--;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/tags.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/tags.js
 /**
 * Resolve a tag shorthand using the document's %TAG directives.
 * For example, with `%TAG !! tag:example.com,2000:app/`, the tag `!!int`
@@ -32187,7 +32192,7 @@ function validateTagHandlesInDocument(docCst, state) {
 	}
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/scalars.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/scalars.js
 const NULL_RE$1 = /^(?:null|Null|NULL|~)$/;
 const TRUE_RE$1 = /^(?:true|True|TRUE)$/;
 const FALSE_RE$1 = /^(?:false|False|FALSE)$/;
@@ -33116,7 +33121,7 @@ function shouldPreserveRaw(rawValue, value) {
 	return false;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/block.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/block.js
 /**
 * Compose a block map from its CST children, with an optional external first key.
 *
@@ -34533,7 +34538,7 @@ function composeFlatBlockMap(children, startIdx, parentCst, state, externalFirst
 	return map;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/flow.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/flow.js
 /**
 * Validate that flow collection entries are separated by commas.
 *
@@ -34990,7 +34995,7 @@ function composeFlowSeqInner(cst, state, meta, parentBlockColumn) {
 	return seq;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/composer/document.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/composer/document.js
 /** The CST nodes that can be a document's root. */
 const ROOT_NODE_TYPES = /* @__PURE__ */ new Set([
 	"flow-scalar",
@@ -35783,7 +35788,7 @@ function stripOwnComment(node) {
 	});
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/diagnostics.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/diagnostics.js
 /** Error codes emitted by the lexer stage. */
 const YAML_LEX_ERROR_CODES = [
 	"UnexpectedCharacter",
@@ -35885,7 +35890,7 @@ function isFatalCode(code) {
 	return FATAL_CODES.has(code);
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/fold.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/fold.js
 /**
 * Column-based line folding for a single logical scalar line (YAML 1.2 flow
 * folding, §7.3 / §8.2.1). Breaks the content at "safe" single-space
@@ -36133,7 +36138,7 @@ function renderBlockFolded(s, indent, explicitChomp, explicitIndent) {
 	return `>${indentIndicator}${chomp}\n${outputLines.join("\n")}`;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/internal/stringifier.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/internal/stringifier.js
 /**
 * Thrown by the stringifier on its two deliberate failure paths: a circular
 * reference (`CircularReference`) and a value with no YAML representation
@@ -37338,7 +37343,7 @@ function stringifyDocument(doc, options) {
 	return docComment ? `${docComment}\n${plain}` : plain;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/YamlDiagnostic.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/YamlDiagnostic.js
 /**
 * Error codes emitted by the lexer stage.
 *
@@ -37469,7 +37474,7 @@ const lazyLineIndex = (text) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/Yaml.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/Yaml.js
 /**
 * Options controlling parse behavior. All fields are omissible; absent fields
 * resolve to `strict` `true`, `maxAliasCount` `100` (the alias-based
@@ -38243,7 +38248,7 @@ function deepEqualValues(a, b) {
 	return false;
 }
 
-// ../../node_modules/.pnpm/@effected+yaml@0.36.0_effect@4.2.2/node_modules/@effected/yaml/YamlDocument.js
+// ../../node_modules/.pnpm/@effected+yaml@0.36.1_effect@4.2.2/node_modules/@effected/yaml/YamlDocument.js
 /**
 * A YAML directive appearing before a document (e.g. `%YAML 1.2` or
 * `%TAG ! tag:example.com,2000:`). `"YAML"` and `"TAG"` are the YAML 1.2
@@ -38562,7 +38567,7 @@ function toRawDocument(doc) {
 	};
 }
 
-// ../../node_modules/.pnpm/@effected+markdown@0.46.0_@effected+jsonc@0.28.0_effect@4.2.2__@effected+toml@0.26.0_ef_92af736eb458cd717bc5322028448a48/node_modules/@effected/markdown/YamlFrontmatter.js
+// ../../node_modules/.pnpm/@effected+markdown@0.46.1_@effected+jsonc@0.28.1_effect@4.2.2__@effected+toml@0.26.1_ef_5f680adfb7e64fa7367bb72b024a308f/node_modules/@effected/markdown/YamlFrontmatter.js
 const decodeResult = (node) => node.format !== "yaml" ? fail$1(new FrontmatterFormatMismatchError({
 	expected: "yaml",
 	actual: node.format
@@ -38675,8 +38680,8 @@ var IntegrityVerified = class extends Class("IntegrityVerified")({
 	at: Timestamp$1,
 	content: Digest,
 	/**
-	* What each cited file held when the human verified the concept. Read, and not yet written or
-	* checked by any okfit command; absent on every verification that recorded none.
+	* What each cited file held when the human verified the concept. `okfit verify` writes it and
+	* `resource-changed` compares it; absent on every verification that recorded none.
 	*/
 	resources: optionalKey(ResourceDigests)
 }) {};
@@ -38836,14 +38841,14 @@ var Concept = class extends Class("Concept")({
 const RESERVED_BASENAMES = /* @__PURE__ */ new Set(["index.md", "log.md"]);
 const isReservedFile = (path) => RESERVED_BASENAMES.has(PosixPath.basename(path));
 const fromPath = (path) => {
-	if (isReservedFile(path) || !path.endsWith(".md")) return none();
+	if (isReservedFile(path) || !path.endsWith(".md")) return none$1();
 	return some(path.slice(0, -3));
 };
 const toPath = (id) => `${id}.md`;
 const normalize$1 = (input) => {
 	const withoutSlash = input.startsWith("/") ? input.slice(1) : input;
 	const collapsed = (withoutSlash.endsWith(".md") ? withoutSlash.slice(0, -3) : withoutSlash).replace(/\/{2,}/g, "/").replace(/\/$/, "");
-	return collapsed.length === 0 ? none() : some(collapsed);
+	return collapsed.length === 0 ? none$1() : some(collapsed);
 };
 /**
 * Branded concept id codec: the posix path with `.md` stripped, plus path
@@ -38857,7 +38862,7 @@ const ConceptId = Object.assign(String$7.pipe(brand("ConceptId")), {
 	isReservedFile
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/syncEntry.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/syncEntry.js
 /**
 * Syncs what is at `entry`, a file or a directory, through a handle opened for reading. Core `FileSystem` has no sync by
 * path, and a POSIX host syncs a directory this way too, which is what makes a rename or a link in it durable. Windows
@@ -38865,13 +38870,13 @@ const ConceptId = Object.assign(String$7.pipe(brand("ConceptId")), {
 */
 const syncEntry = (fs, entry) => scoped(flatMap(fs.open(entry, { flag: "r" }), (handle) => handle.sync));
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/absent.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/absent.js
 /** A `NotFound` failure as `Option.none()`, every other failure kept. */
-const absentAsNone = (effect) => effect.pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none()) : fail$2(error)));
+const absentAsNone = (effect) => effect.pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(error)));
 /** `lstat` of `entry`, or `undefined` when nothing is there. */
 const lstatOrAbsent = (fs, entry) => map$1(absentAsNone(fs.lstat(entry)), getOrUndefined$1);
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/refusal.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/refusal.js
 /** A confinement refusal: a `PermissionDenied` `PlatformError` from `AtomicFile` itself. */
 const refuse$3 = (target, refusal, method = "write") => systemError({
 	_tag: "PermissionDenied",
@@ -38904,12 +38909,12 @@ const carriedBy = (error) => refused$3(error) ? error.reason.cause : void 0;
 /** The rule a refusal carries. */
 const reasonOf$4 = (error) => {
 	const carried = carriedBy(error);
-	return hasProperty(carried, "refusal") && typeof carried.refusal === "string" && Object.hasOwn(CONFINEMENT_REASONS, carried.refusal) ? some(carried.refusal) : none();
+	return hasProperty(carried, "refusal") && typeof carried.refusal === "string" && Object.hasOwn(CONFINEMENT_REASONS, carried.refusal) ? some(carried.refusal) : none$1();
 };
 /** Where the link behind a refusal leads, carried beside the rule. */
 const linkLeadsOf = (error) => {
 	const carried = carriedBy(error);
-	return hasProperty(carried, "linkLeads") && (carried.linkLeads === "inside" || carried.linkLeads === "outside") ? some(carried.linkLeads) : none();
+	return hasProperty(carried, "linkLeads") && (carried.linkLeads === "inside" || carried.linkLeads === "outside") ? some(carried.linkLeads) : none$1();
 };
 /** The dangling link a refusal names, as a read error's optional field: `{}` when it names none, or is no refusal. */
 const danglingLinkOf = (error) => {
@@ -38917,7 +38922,7 @@ const danglingLinkOf = (error) => {
 	return hasProperty(carried, "danglingLink") && typeof carried.danglingLink === "string" ? { danglingLink: carried.danglingLink } : {};
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/confinement.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/confinement.js
 /** The refusals whose link is judged by where the whole target leads, which the check that raised them never resolved. */
 const LINKED = /* @__PURE__ */ new Set([
 	"linked-target",
@@ -39245,7 +39250,7 @@ const makeParentsConfined = fnUntraced(function* (fs, path, target, confineTo) {
 	if (real !== located.directory) return yield* fail(resolvedElsewhere(real, located.directory));
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/validate.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/validate.js
 /** The options every entry point rejects as a defect. */
 const validate = (method, confineTo, given) => {
 	if (given !== void 0 && given !== "follow" && given !== "replace") return die(/* @__PURE__ */ new Error(`${method}: links must be "follow" or "replace", received ${JSON.stringify(given)}`));
@@ -39262,7 +39267,7 @@ const validateRead = (method, confineTo, links) => {
 	return validate(method, confineTo, void 0);
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/checkConfined.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/checkConfined.js
 /** The body and the span of {@link AtomicFile.checkConfined}. */
 const checkConfined = fn("effected.files.AtomicFile.checkConfined")(function* (target, options) {
 	const confineTo = options?.confineTo;
@@ -39274,14 +39279,14 @@ const checkConfined = fn("effected.files.AtomicFile.checkConfined")(function* (t
 	return yield* answerConfined(fs, path, target, confineTo, given === "replace", options.missingParents === true);
 }, sealSpan);
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/withCause.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/withCause.js
 /** A step error's message: its summary, then the cause's text when it has any. */
 const withCause = (head, cause) => {
 	const detail = causeMessage(cause);
 	return detail === void 0 ? head : `${head}: ${detail}`;
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFileCreate.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFileCreate.js
 /**
 * {@link AtomicFile.create} failed for a reason other than the target existing: `operation` names the step, `path`
 * the target as passed, and `cause` is the `PlatformError` the step failed with, unchanged.
@@ -39365,19 +39370,19 @@ path: String$7 }) {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/openFile.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/openFile.js
 /** The non-negative integer `fd` an open file carries beside the members `FileSystem.File` declares. */
-const descriptorOf = (file) => hasProperty(file, "fd") && Number.isSafeInteger(file.fd) && Number(file.fd) >= 0 ? some(Number(file.fd)) : none();
+const descriptorOf = (file) => hasProperty(file, "fd") && Number.isSafeInteger(file.fd) && Number(file.fd) >= 0 ? some(Number(file.fd)) : none$1();
 /**
 * Linux's own record of where the open file is. Any failure of the `readLink` is no answer, not an error: it is how
 * every other platform, and a Linux process without `/proc`, replies.
 */
 const truePathOf = (fs, file) => match(descriptorOf(file), {
-	onNone: () => succeed(none()),
+	onNone: () => succeed(none$1()),
 	onSome: (fd) => option(fs.readLink(`/proc/self/fd/${fd}`))
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/openedFile.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/openedFile.js
 /** A read's refusal that `twiceIfReplaced` may answer with another attempt, which never leaves the read that made it. */
 var Replaced = class {
 	error;
@@ -39386,7 +39391,7 @@ var Replaced = class {
 	}
 };
 /** Fails with a refusal, if there is one, marked `Replaced` when a read may try again. */
-const settle$1 = (refusal, fail) => {
+const settle$2 = (refusal, fail) => {
 	if (refusal === void 0) return void_;
 	return refusal.replaced ? mapError(fail(refusal), (error) => new Replaced(error)) : fail(refusal);
 };
@@ -39470,7 +39475,7 @@ const checkOpened = (fs, path, handle, realRoot, named) => flatMap(truePathOf(fs
 	linkLeads: "outside"
 }, named.method)));
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/create.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/create.js
 /**
 * The body of {@link AtomicFile.create}, which a lock's creates share: write a synced temp beside the target and
 * publish it with a hard link, which fails when the name is taken. The temp is removed on every exit once our `open`
@@ -39540,7 +39545,7 @@ const createWith = (method, target, content, options) => gen(function* () {
 	})));
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFileLock.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFileLock.js
 /**
 * {@link AtomicFile.withLock} could not take its lock: another holder has it and it is not stale.
 *
@@ -39655,7 +39660,7 @@ var AtomicFileLockConflictError = class extends TaggedError$1()("AtomicFileLockC
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/cappedRead.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/cappedRead.js
 /** The least a bounded read asks for at a time, so a file that grows past its reported size is still read in few calls. */
 const READ_CHUNK = 65536;
 /**
@@ -39762,7 +39767,7 @@ const readCapped = (fs, file, maxBytes, follow, at, { checked = () => void_, set
 	}));
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/confinedLock.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/confinedLock.js
 /**
 * A lock path planned once and checked again by every call that uses it: `withLock`'s lock, and `update`'s.
 *
@@ -39797,7 +39802,7 @@ const confineLock = fnUntraced(function* (fs, path, lock, confineTo, { failed, m
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/sameBytes.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/sameBytes.js
 /** Whether two byte strings are equal. */
 const sameBytes$1 = (a, b) => {
 	if (a.length !== b.length) return false;
@@ -39805,7 +39810,7 @@ const sameBytes$1 = (a, b) => {
 	return true;
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/lock.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/lock.js
 /** The most of a lock file that is read: this package's own is far shorter, and a longer one is not a lock it wrote. */
 const LOCK_BYTES = 4096;
 /**
@@ -40026,7 +40031,7 @@ const withLockWith = (lock, effect, options) => gen(function* () {
 	return yield* acquireUseRelease(make$26(), (scope) => andThen(provide$2(refreshed, scope), effect), (scope, exit) => close(scope, exit));
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFileRead.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFileRead.js
 /**
 * {@link AtomicFile.readText} failed: `operation` names the step, `path` the target as passed, and `cause` is the
 * `PlatformError` the step failed with, unchanged.
@@ -40196,7 +40201,7 @@ var AtomicFileNotRegularError = class extends TaggedError$1()("AtomicFileNotRegu
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/readBounded.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/readBounded.js
 /**
 * The one body of {@link AtomicFile.readBytes} and {@link AtomicFile.readPrefix}: the options checked, the confinement
 * of `readText` (`planConfined` around the read, or `planResolved` and the re-resolve, and one more attempt for a file
@@ -40239,12 +40244,12 @@ const readBounded = (method, target, options, prefix = false) => gen(function* (
 			};
 			return yield* readCapped(fs, plan.real, maxBytes, true, at, {
 				checked: opened(path, plan.realRoot, confineTo),
-				settled: (info) => flatMap(at("confine", movedSince$1(fs, path, confineTo, resolved, info)), (moved) => settle$1(moved, (refusal) => refuseRead(path, plan.realRoot, refusal))),
+				settled: (info) => flatMap(at("confine", movedSince$1(fs, path, confineTo, resolved, info)), (moved) => settle$2(moved, (refusal) => refuseRead(path, plan.realRoot, refusal))),
 				prefix
 			});
 		}
 		const plan = yield* at("confine", planConfined(fs, path, target, confineTo, false));
-		const enforce = (info) => flatMap(at("confine", plan.check), (verdict) => settle$1(verdict.refusal ?? (info && replaced(info, verdict.info)), (refusal) => refuseRead(path, plan.realRoot, refusal)));
+		const enforce = (info) => flatMap(at("confine", plan.check), (verdict) => settle$2(verdict.refusal ?? (info && replaced(info, verdict.info)), (refusal) => refuseRead(path, plan.realRoot, refusal)));
 		yield* enforce();
 		return yield* readCapped(fs, plan.final, maxBytes, false, at, {
 			checked: opened(path, plan.realRoot, confineTo),
@@ -40260,7 +40265,7 @@ const readBounded = (method, target, options, prefix = false) => gen(function* (
 	return read;
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/readText.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/readText.js
 /** The body and the span of {@link AtomicFile.readText}, which `update` reads its target with too. */
 const readText$2 = fn("effected.files.AtomicFile.readText")(function* (target, options) {
 	const confineTo = options?.confineTo;
@@ -40301,10 +40306,10 @@ const readText$2 = fn("effected.files.AtomicFile.readText")(function* (target, o
 				...plan,
 				real: plan.real
 			};
-			return yield* readOpened(plan.real, plan.realRoot, path, confineTo, (opened) => flatMap(at("confine", movedSince$1(fs, path, confineTo, resolved, opened)), (moved) => settle$1(moved, (refusal) => refuseRead(path, plan.realRoot, refusal))));
+			return yield* readOpened(plan.real, plan.realRoot, path, confineTo, (opened) => flatMap(at("confine", movedSince$1(fs, path, confineTo, resolved, opened)), (moved) => settle$2(moved, (refusal) => refuseRead(path, plan.realRoot, refusal))));
 		}
 		const plan = yield* at("confine", planConfined(fs, path, target, confineTo, false));
-		const enforce = (opened) => flatMap(at("confine", plan.check), (verdict) => settle$1(verdict.refusal ?? (opened && replaced(opened, verdict.info)), (refusal) => refuseRead(path, plan.realRoot, refusal)));
+		const enforce = (opened) => flatMap(at("confine", plan.check), (verdict) => settle$2(verdict.refusal ?? (opened && replaced(opened, verdict.info)), (refusal) => refuseRead(path, plan.realRoot, refusal)));
 		yield* enforce();
 		return yield* readOpened(plan.final, plan.realRoot, path, confineTo, enforce);
 	});
@@ -40329,7 +40334,7 @@ const readText$2 = fn("effected.files.AtomicFile.readText")(function* (target, o
 	};
 }, sealSpan);
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFileUpdate.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFileUpdate.js
 /**
 * {@link AtomicFile.(update:1)} could not take its lock: another writer held it for the whole wait.
 *
@@ -40478,7 +40483,7 @@ var AtomicFileStepError = class extends TaggedError$1()("AtomicFileStepError", {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFileWrite.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFileWrite.js
 /**
 * {@link AtomicFile.write} failed: `operation` names the step, `path` the target as passed, and `cause` is the
 * `PlatformError` the step failed with, unchanged.
@@ -40556,7 +40561,7 @@ var AtomicFileWriteError = class extends TaggedError$1()("AtomicFileWriteError",
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/write.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/write.js
 /**
 * The body of {@link AtomicFile.write}, with a hook `update` uses: `beforeRename` runs with the path the rename will
 * replace immediately before the last confinement check and the `rename` (or before the write-through `writeFile`),
@@ -40653,7 +40658,7 @@ const writeWith = (target, content, options, beforeRename) => gen(function* () {
 	})));
 });
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/update.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/internal/atomicFile/update.js
 /**
 * The body of {@link AtomicFile.(update:1)}: take the lock, read, transform, write with the changed-underneath check as
 * the write's `beforeRename`, and release the lock when the scope closes. The caller opened the span.
@@ -40711,7 +40716,7 @@ const updateWith = (target, mayCreate, transform, options) => gen(function* () {
 		path: target,
 		lock
 	})))));
-	const read = yield* inStep("read", readText$2(target, confine).pipe(map$1(({ text }) => some(text)), catch_((error) => error.cause.reason._tag === "NotFound" ? succeed(none()) : fail$2(error))));
+	const read = yield* inStep("read", readText$2(target, confine).pipe(map$1(({ text }) => some(text)), catch_((error) => error.cause.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(error))));
 	if (isNone(read) && !mayCreate) return yield* AtomicFileGoneError.make({ path: target });
 	const next = yield* transform(read);
 	const expected = map$3(read, (text) => new TextEncoder().encode(text));
@@ -40721,7 +40726,7 @@ const updateWith = (target, mayCreate, transform, options) => gen(function* () {
 	}))));
 }).pipe(scoped);
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/AtomicFile.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/AtomicFile.js
 /**
 * Atomic single-file writes over core `FileSystem` and `Path`.
 *
@@ -41526,7 +41531,7 @@ var AtomicFile = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+files@0.18.0_effect@4.2.2/node_modules/@effected/files/OpenFile.js
+// ../../node_modules/.pnpm/@effected+files@0.18.1_effect@4.2.2/node_modules/@effected/files/OpenFile.js
 /**
 * What an open `FileSystem.File` can say about itself beyond core's interface: its descriptor, and where the operating
 * system says it is.
@@ -41751,7 +41756,7 @@ const readConfinedString = fn("ConfinedRead.readConfinedString")(function* (root
 	return new TextDecoder("utf-8").decode(bytes);
 });
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/internal/desugar.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/internal/desugar.js
 const sv = (major, minor, patch, prerelease = []) => ({
 	major,
 	minor,
@@ -41863,7 +41868,7 @@ const desugarHyphen = (lower, upper, options) => {
 	return [...from, ...to];
 };
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/internal/grammar.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/internal/grammar.js
 /** Private control-flow exception; never escapes the entry points. */
 var ParseFailure = class {
 	position;
@@ -42287,7 +42292,7 @@ const formatComparator = (c) => {
 /** Print comparator sets as `a b || c d`. */
 const formatRange = (sets) => sets.map((set) => set.map(formatComparator).join(" ")).join(" || ");
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/internal/order.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/internal/order.js
 /**
 * Compare two prerelease identifiers per SemVer 2.0.0 §11: numeric
 * identifiers always have lower precedence than alphanumeric ones; numerics
@@ -42340,7 +42345,7 @@ const compareBuild = (a, b) => {
 	return 0;
 };
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/SemVer.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/SemVer.js
 /**
 * Indicates that a string could not be parsed as a valid SemVer 2.0.0 version.
 *
@@ -42614,13 +42619,13 @@ var SemVer = class SemVer extends Class("SemVer")({
 	static max(versions) {
 		let best;
 		for (const v of versions) if (best === void 0 || v.gt(best)) best = v;
-		return best === void 0 ? none() : some(best);
+		return best === void 0 ? none$1() : some(best);
 	}
 	/** Lowest version, or `Option.none()` if the array is empty. */
 	static min(versions) {
 		let best;
 		for (const v of versions) if (best === void 0 || v.lt(best)) best = v;
-		return best === void 0 ? none() : some(best);
+		return best === void 0 ? none$1() : some(best);
 	}
 	/**
 	* Group versions by major (`"1"`), major.minor (`"1.2"`) or
@@ -42906,7 +42911,7 @@ var SemVerBump = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/Comparator.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/Comparator.js
 /**
 * Indicates that a string could not be parsed as a single comparator.
 *
@@ -43040,7 +43045,7 @@ var Comparator = class Comparator extends Class("Comparator")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/internal/normalize.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/internal/normalize.js
 const operatorWeight = (op) => {
 	switch (op) {
 		case ">=": return 0;
@@ -43071,7 +43076,7 @@ const normalizeComparatorSet = (set) => sortComparators(removeDuplicates(set));
 /** Normalize every comparator set in a range: sort and deduplicate each independently. */
 const normalizeSets = (sets) => sets.map(normalizeComparatorSet);
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/internal/written.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/internal/written.js
 const isZero = (c) => c.version.major === 0 && c.version.minor === 0 && c.version.patch === 0;
 const isPrereleaseZero = (c) => c.version.prerelease.length === 1 && c.version.prerelease[0] === 0;
 /**
@@ -43113,7 +43118,7 @@ const writtenSets = (sets, includePrerelease) => {
 	return any !== void 0 && kept.length > 1 ? [any] : kept;
 };
 
-// ../../node_modules/.pnpm/@effected+semver@0.27.0_effect@4.2.2/node_modules/@effected/semver/Range.js
+// ../../node_modules/.pnpm/@effected+semver@0.27.1_effect@4.2.2/node_modules/@effected/semver/Range.js
 /**
 * Indicates that a string could not be parsed as a range expression.
 *
@@ -43391,7 +43396,7 @@ var Range = class Range extends Class("Range")({
 	static maxSatisfying = dual(2, (versions, range) => {
 		let best;
 		for (const v of versions) if (range.test(v) && (best === void 0 || v.gt(best))) best = v;
-		return best === void 0 ? none() : some(best);
+		return best === void 0 ? none$1() : some(best);
 	});
 	/**
 	* Lowest satisfying version, or `Option.none()`. Dual API.
@@ -43403,7 +43408,7 @@ var Range = class Range extends Class("Range")({
 	static minSatisfying = dual(2, (versions, range) => {
 		let best;
 		for (const v of versions) if (range.test(v) && (best === void 0 || v.lt(best))) best = v;
-		return best === void 0 ? none() : some(best);
+		return best === void 0 ? none$1() : some(best);
 	});
 	/**
 	* Combine two ranges with OR semantics: the union of their comparator
@@ -43678,7 +43683,7 @@ const isComparatorSetSubset = (sub, sup) => {
 	return true;
 };
 
-// ../../node_modules/.pnpm/@effected+schemastore@0.39.0_effect@4.2.2/node_modules/@effected/schemastore/SchemaVersioning.js
+// ../../node_modules/.pnpm/@effected+schemastore@0.39.1_effect@4.2.2/node_modules/@effected/schemastore/SchemaVersioning.js
 const LABEL = /^(0|[1-9]\d*)(?:\.(0|[1-9]\d*)){0,2}(-[0-9A-Za-z.-]+)?$/;
 const split = (input) => {
 	if (!LABEL.test(input)) return;
@@ -43796,7 +43801,7 @@ var SchemaVersioning = class SchemaVersioning {
 	* `Option.none()` for an empty collection.
 	*/
 	static latest(versions) {
-		return versions.length === 0 ? none() : some(versions.reduce((max, v) => SchemaVersioning.Order(v, max) > 0 ? v : max));
+		return versions.length === 0 ? none$1() : some(versions.reduce((max, v) => SchemaVersioning.Order(v, max) > 0 ? v : max));
 	}
 	/**
 	* Whether a label names a pinned, published document — i.e. it is NOT a
@@ -43940,13 +43945,13 @@ var SchemaVersioning = class SchemaVersioning {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+schemastore@0.39.0_effect@4.2.2/node_modules/@effected/schemastore/internal/version.js
+// ../../node_modules/.pnpm/@effected+schemastore@0.39.1_effect@4.2.2/node_modules/@effected/schemastore/internal/version.js
 /**
 * This copy's package version.
 *
 * @internal
 */
-const VERSION$2 = "0.39.0";
+const VERSION$2 = "0.39.1";
 /**
 * The key a version stamp lives under. `Symbol.for`, so a copy of this package
 * reads a stamp another copy wrote.
@@ -43962,7 +43967,7 @@ const VERSION_STAMP = Symbol.for("@effected/schemastore/version");
 */
 const stampVersion = (target) => Object.defineProperty(target, VERSION_STAMP, { value: VERSION$2 });
 
-// ../../node_modules/.pnpm/@effected+schemastore@0.39.0_effect@4.2.2/node_modules/@effected/schemastore/HostedSchema.js
+// ../../node_modules/.pnpm/@effected+schemastore@0.39.1_effect@4.2.2/node_modules/@effected/schemastore/HostedSchema.js
 /** The host SchemaStore-hosted documents declare in `$id`. @public */
 const SCHEMASTORE_ID_BASE = "https://json.schemastore.org";
 /** The host SchemaStore's `catalog.json` points `url` at. @public */
@@ -44205,7 +44210,7 @@ Object.defineProperty(HostedSchema.prototype, HostedSchemaBrand, { value: true }
 stampVersion(HostedSchema.prototype);
 const construct = (fields) => getOrThrowWith(decodeUnknownResult(HostedSchema)(fields), (error) => new Error(error.message));
 
-// ../../node_modules/.pnpm/@effected+schemastore@0.39.0_effect@4.2.2/node_modules/@effected/schemastore/internal/additionalKeys.js
+// ../../node_modules/.pnpm/@effected+schemastore@0.39.1_effect@4.2.2/node_modules/@effected/schemastore/internal/additionalKeys.js
 /**
 * The JSON Schema `pattern` that matches every key but `names`. `StructWithAdditional` emits it, because core's
 * generator can say "only the undeclared keys" in no other way, and `StoreDocument` recognizes it to write
@@ -44213,7 +44218,7 @@ const construct = (fields) => getOrThrowWith(decodeUnknownResult(HostedSchema)(f
 */
 const undeclaredKeysPattern = (names) => `^(?!(?:${names.map(escape).sort().join("|")})$)`;
 
-// ../../node_modules/.pnpm/@effected+schemastore@0.39.0_effect@4.2.2/node_modules/@effected/schemastore/StructWithAdditional.js
+// ../../node_modules/.pnpm/@effected+schemastore@0.39.1_effect@4.2.2/node_modules/@effected/schemastore/StructWithAdditional.js
 /**
 * A struct whose undeclared keys have a schema of their own: "these keys, plus any other key that holds a table".
 *
@@ -44303,7 +44308,7 @@ const generatedAtIsFuture = (generatedAt, now) => isGreaterThan$2(generatedAt, a
 */
 const verificationBlockingRestamp = (verifiedAts, generatedAt, now) => {
 	const from = startOf(now, "second");
-	return verifiedAts.filter((at) => !isLessThan$2(at, from) && isLessThan$2(at, generatedAt)).reduce((earliest, at) => isSome(earliest) && !isLessThan$2(at, earliest.value) ? earliest : some(at), none());
+	return verifiedAts.filter((at) => !isLessThan$2(at, from) && isLessThan$2(at, generatedAt)).reduce((earliest, at) => isSome(earliest) && !isLessThan$2(at, earliest.value) ? earliest : some(at), none$1());
 };
 
 // ../core/src/internal/controlCharacter.ts
@@ -44389,7 +44394,7 @@ const shown$2 = (text, limit = SHOWN_LIMIT) => JSON.stringify(UntrustedText.line
 * `text` named in the middle of a sentence: {@link shown} without the quotes (cut to `limit` code units), so a plain name
 * reads as it is written and a hostile one reads as one plain line with its hidden characters as markers.
 */
-const named$1 = (text, limit = SHOWN_LIMIT) => UntrustedText.line(text, {
+const named$2 = (text, limit = SHOWN_LIMIT) => UntrustedText.line(text, {
 	invisible: "reveal",
 	limit
 });
@@ -44581,6 +44586,11 @@ const LintTable = Struct({
 		description: "A resource or sources[].resource path resolves neither in the bundle nor on disk relative to the concept (issue #106). Default \"warn\".",
 		default: "warn"
 	})),
+	resource_changed: optionalKey(LintLevel.annotate({
+		title: "resource-changed",
+		description: `A file that a resource or sources[].resource names is no longer what it was when a human last verified the concept: its digest differs from the one under ${INTEGRITY_KEY}.verified.resources. Reported only while that verification still covers the concept's own content, and never for a file okfit could not read. A signal to read the file again, not drift. Default "info".`,
+		default: "info"
+	})),
 	resource_ignored: optionalKey(LintLevel.annotate({
 		title: "resource-ignored",
 		description: "A resource or sources[].resource path names a file that exists locally but is gitignored, so every other checkout sees it missing (issue #279). Skipped outside a git repository and under --skip-provenance. Default \"error\".",
@@ -44654,6 +44664,11 @@ const LintTable = Struct({
 	private_concept_named: optionalKey(LintLevel.annotate({
 		title: "private-concept-named",
 		description: "A CLAUDE.md, AGENTS.md or README.md of the project, outside every bundle and checkout, names a concept of a bundle the config marks `private = true`. The finding never says which concept. Default \"warn\".",
+		default: "warn"
+	})),
+	checkout_unsettled: optionalKey(LintLevel.annotate({
+		title: "checkout-unsettled",
+		description: "A checkout okfit submits from has work left over: a move of the checkout that did not finish, a pull request that needs a person, or a record of them that cannot be read. It is read from this machine alone. Default \"warn\".",
 		default: "warn"
 	})),
 	bundle_config_invalid: optionalKey(LintLevel.annotate({
@@ -44841,6 +44856,7 @@ const PROFILE_MAY_DEFAULT = Object.freeze({
 	require_verified_unmet: false,
 	verified_before_change: false,
 	verified_drift: false,
+	resource_changed: false,
 	verified_actor_unknown: false,
 	actor_prefix_unknown: false,
 	actor_email: false,
@@ -44879,6 +44895,7 @@ const PROFILE_MAY_DEFAULT = Object.freeze({
 	config_misplaced_key: false,
 	config_local_tracked: false,
 	private_concept_named: false,
+	checkout_unsettled: false,
 	bundle_config_invalid: false,
 	profile_unloadable: false,
 	profile_contract_unsupported: false,
@@ -45016,13 +45033,13 @@ var Reference = class Reference {
 	/** `Some` only when the text before the first `:` is a declared name and the rest does not start with `//`. */
 	static parse = (value, names) => {
 		const colon = value.indexOf(":");
-		if (colon < 0) return none();
+		if (colon < 0) return none$1();
 		const name = value.slice(0, colon);
 		const path = value.slice(colon + 1);
 		return names.has(name) && !path.startsWith("//") ? some({
 			name,
 			path
-		}) : none();
+		}) : none$1();
 	};
 };
 
@@ -45403,6 +45420,7 @@ const LintCode = Literals$2([
 	"verified-drift",
 	"actor-email",
 	"verified-actor-unknown",
+	"resource-changed",
 	"resource-ignored",
 	"resource-untracked",
 	"resource-outside-project",
@@ -45425,6 +45443,7 @@ const LintCode = Literals$2([
 	"config-misplaced-key",
 	"config-local-tracked",
 	"private-concept-named",
+	"checkout-unsettled",
 	"bundle-config-invalid",
 	"profile-unloadable",
 	"profile-contract-unsupported",
@@ -46017,7 +46036,7 @@ const toDiagnostic$1 = (context, issue) => Diagnostic.make({
 const decodeConcept = (raw, context) => {
 	const result = decodeConcept$1(raw);
 	if (result._tag === "NotMapping") return {
-		concept: none(),
+		concept: none$1(),
 		diagnostics: [Diagnostic.make({
 			file: context.file,
 			code: "frontmatter-unparseable",
@@ -46027,7 +46046,7 @@ const decodeConcept = (raw, context) => {
 		})]
 	};
 	if (result._tag === "TypeMissing") return {
-		concept: none(),
+		concept: none$1(),
 		diagnostics: [Diagnostic.make({
 			file: context.file,
 			code: "type-missing",
@@ -46136,7 +46155,7 @@ var OkfVersion = class OkfVersion {
 	/** Parses exactly `<major>.<minor>` (no `v`, no patch, no whitespace); anything else is `None`. */
 	static parse = (raw) => {
 		const match = VERSION$1.exec(raw);
-		return match === null ? none() : some({
+		return match === null ? none$1() : some({
 			major: Number(match[1]),
 			minor: Number(match[2])
 		});
@@ -46578,7 +46597,7 @@ const directoryKey = (relativePath) => {
 */
 const readFrontmatter = (file, document, node) => {
 	const fail = (message, range) => ({
-		raw: none(),
+		raw: none$1(),
 		diagnostics: [diagnostic(file, "frontmatter-unparseable", "error", message, range)]
 	});
 	const result = YamlFrontmatter.decodeResult(node);
@@ -46625,7 +46644,7 @@ const parseMarkdown = (file, text) => {
 	}
 	const node = getOrUndefined$1(document.frontmatter);
 	const decoded = node === void 0 ? {
-		raw: none(),
+		raw: none$1(),
 		diagnostics: []
 	} : readFrontmatter(file, document, node);
 	if (reserved) {
@@ -47596,7 +47615,7 @@ var LinkGraph = class LinkGraph {
 	/** The node with `id`, if present. */
 	node(id) {
 		const at = this.index.get(id);
-		return at === void 0 ? none() : getNode(this.graph, at);
+		return at === void 0 ? none$1() : getNode(this.graph, at);
 	}
 	/** Unique targets of outgoing edges; `[]` for an unknown id. */
 	successors(id) {
@@ -47698,18 +47717,18 @@ var Graph = class Graph {
 		let current = bundle.concepts.get(id);
 		while (current !== void 0) {
 			const status = Derive.status(current.frontmatter);
-			if (status !== "deprecated") return visited.size === 0 || status === "unknown" ? none() : some(current.id);
-			if (visited.has(current.id)) return none();
+			if (status !== "deprecated") return visited.size === 0 || status === "unknown" ? none$1() : some(current.id);
+			if (visited.has(current.id)) return none$1();
 			visited.add(current.id);
 			const raw = current.frontmatter.superseded_by;
-			if (raw === void 0) return none();
+			if (raw === void 0) return none$1();
 			const resolved = Graph.resolve(bundle, current.path, raw, "superseded_by");
-			if (resolved._tag !== "node" || resolved.kind !== "concept") return none();
+			if (resolved._tag !== "node" || resolved.kind !== "concept") return none$1();
 			const next = bundle.concepts.get(resolved.id);
-			if (next === void 0 || visited.has(next.id)) return none();
+			if (next === void 0 || visited.has(next.id)) return none$1();
 			current = next;
 		}
-		return none();
+		return none$1();
 	};
 	/**
 	* Pure. The lookup values every document of `bundle` resolves its links against, with each concept's heading
@@ -47974,7 +47993,7 @@ const computationMissingFindings = (concept, legacy) => {
 	}];
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/alias-map.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/alias-map.js
 /**
 * Map every upper-cased rule name and tag to the upper-cased first names of
 * the rules it selects.
@@ -47994,7 +48013,7 @@ const aliasMap = (rules) => {
 	return aliases;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintConfig.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintConfig.js
 /**
 * Resolves markdownlint configuration objects against a rule list.
 *
@@ -48070,7 +48089,7 @@ var LintConfig = class LintConfig {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/InlineDirectives.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/InlineDirectives.js
 /**
 * Resolves markdownlint inline comments into per-line rule state.
 *
@@ -48161,7 +48180,7 @@ const parseJsonObject = (text) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintDiagnostic.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintDiagnostic.js
 const PositiveInt = Int$1.check(isGreaterThanOrEqualTo$3(1));
 /**
 * A markdownlint `fixInfo`: a one-line edit, 1-based, in markdownlint's own
@@ -48242,7 +48261,7 @@ var LintDiagnostic = class extends Class("LintDiagnostic")({
 	edit: Option(MarkdownEdit)
 }) {};
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintRule.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/LintRule.js
 const isUrl$3 = (value) => URL.canParse(value);
 /**
 * A lint rule: markdownlint-style metadata plus one `check` over a parsed
@@ -48315,7 +48334,7 @@ var LintRule = class extends Class("LintRule")(Struct({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/line-endings.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/line-endings.js
 /**
 * markdownlint's line break, `\r\n?|\n`: a `\r\n`, a bare `\r` or a `\n`,
 * the split `PositionMapping`'s line index makes too. Global, for `matchAll`
@@ -48342,7 +48361,7 @@ const preferredLineEnding = (source) => {
 	return crlf >= cr ? "\r\n" : "\r";
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/PositionMapping.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/PositionMapping.js
 /**
 * Translates kit source offsets into markdownlint's coordinates: 1-based line
 * numbers, 1-based columns, `range` tuples and one-line `fixInfo` edits.
@@ -48485,12 +48504,12 @@ var PositionMapping = class PositionMapping {
 	*/
 	range(span, lineNumber) {
 		const line = lineNumber === void 0 ? this.index.lineAt(span.offset) : lineNumber - 1;
-		if (line < 0 || line >= this.index.lineCount) return none();
+		if (line < 0 || line >= this.index.lineCount) return none$1();
 		const start = this.index.lineStart(line);
 		const end = this.index.lineEnd(line);
 		const from = Math.max(span.offset, start);
 		const to = Math.min(span.offset + span.length, end);
-		return to - from < 1 ? none() : some([from - start + 1, to - from]);
+		return to - from < 1 ? none$1() : some([from - start + 1, to - from]);
 	}
 	/**
 	* The markdownlint `fixInfo` for a kit edit, reported by a diagnostic on
@@ -48538,14 +48557,14 @@ var PositionMapping = class PositionMapping {
 		const end = this.index.lineEnd(line);
 		const editLine = line + 1;
 		const onLine = editLine === lineNumber ? {} : { lineNumber: editLine };
-		if (edit.offset > end) return none();
+		if (edit.offset > end) return none$1();
 		const hasNext = line + 1 < this.index.lineCount;
 		if (edit.offset === start && edit.content === "" && hasNext && edit.offset + edit.length === this.index.lineStart(line + 1)) return some(LintFixInfo.make({
 			...onLine,
 			deleteCount: -1
 		}));
-		if (edit.offset + edit.length > end) return none();
-		if (edit.length === 0 && edit.content === "") return none();
+		if (edit.offset + edit.length > end) return none$1();
+		if (edit.length === 0 && edit.content === "") return none$1();
 		return some(LintFixInfo.make({
 			...onLine,
 			editColumn: edit.offset - start + 1,
@@ -48568,7 +48587,7 @@ var PositionMapping = class PositionMapping {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/apply-fixes.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/apply-fixes.js
 const ruleNameOrder = new Intl.Collator();
 const inMarkdownlintOrder = (findings) => findings.map((finding, index) => ({
 	finding,
@@ -48681,7 +48700,7 @@ const applyFixesCounted = (source, findings) => {
 /** Apply `findings`' kit edits to `source` under markdownlint's fix policy. @internal */
 const applyFixes$1 = (source, findings) => applyFixesCounted(source, findings).text;
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/memo.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/memo.js
 /**
 * `compute`, run once per reading: later calls with any context over the
 * same reading return the first result.
@@ -48713,7 +48732,7 @@ const registerUnmaskedSource = (mapping, text) => {
 */
 const unmaskedSource = (context) => unmaskedSources.get(context.mapping) ?? context.source;
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/reading.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/reading.js
 const commentOpen = "<!--";
 const commentClose = "-->";
 const maskBody = (content) => {
@@ -48851,7 +48870,7 @@ const maskContent = (text, frontMatterLines) => {
 	return text.slice(0, end) + masked.join("");
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/host.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/host.js
 /** Resolve the parse settings; both hosts default to gfm with frontmatter capture on. @internal */
 const parseSettings = (options) => ({
 	dialect: options?.dialect ?? "gfm",
@@ -48877,7 +48896,7 @@ const readingOf = (source, unmaskedSource, document, mapping, frontMatterLines, 
 		unmaskedSource,
 		document,
 		mapping,
-		frontmatter: frontMatterLines === 0 ? none() : some(frontmatterFacts(node, frontMatterLines, mapping))
+		frontmatter: frontMatterLines === 0 ? none$1() : some(frontmatterFacts(node, frontMatterLines, mapping))
 	};
 };
 const captureFits = (source, frontMatterLines) => {
@@ -48902,12 +48921,12 @@ const readSource = (source, frontMatterLines, settings, unmaskedSource = source)
 		return map$4(parseDocument(blanked, {
 			...settings,
 			frontmatter: false
-		}), (document) => readingOf(source, unmaskedSource, document, PositionMapping.of(source), count, none()));
+		}), (document) => readingOf(source, unmaskedSource, document, PositionMapping.of(source), count, none$1()));
 	}
 	return map$4(parseDocument(source, {
 		...settings,
 		frontmatter: false
-	}), (document) => readingOf(source, unmaskedSource, document, PositionMapping.fromDocument(document), 0, none()));
+	}), (document) => readingOf(source, unmaskedSource, document, PositionMapping.fromDocument(document), 0, none$1()));
 };
 /**
 * `document` as the aligned reading, when it already is one: no leading
@@ -48918,11 +48937,11 @@ const readSource = (source, frontMatterLines, settings, unmaskedSource = source)
 */
 const alignedReading = (document) => {
 	const source = document.source;
-	if (source.charCodeAt(0) === 65279) return none();
+	if (source.charCodeAt(0) === 65279) return none$1();
 	const count = frontMatterLineCount(source);
-	if (maskContent(source, count) !== source) return none();
+	if (maskContent(source, count) !== source) return none$1();
 	const captured = isSome(document.frontmatter);
-	if (count === 0 ? captured : !captured || !captureFits(source, count)) return none();
+	if (count === 0 ? captured : !captured || !captureFits(source, count)) return none$1();
 	return some(readingOf(source, source, document, PositionMapping.fromDocument(document), count, document.frontmatter));
 };
 const isNode = (at) => "type" in at && "position" in at;
@@ -48945,18 +48964,18 @@ const makeContext = (reading, rule, run) => {
 		diagnostic: (report) => {
 			const span = spanOf(report.at);
 			const lineNumber = mapping.lineNumber(span.offset);
-			const range = report.range === void 0 || report.range === false ? none() : mapping.range(report.range === true ? span : report.range, lineNumber);
+			const range = report.range === void 0 || report.range === false ? none$1() : mapping.range(report.range === true ? span : report.range, lineNumber);
 			const edit = report.fix === void 0 ? void 0 : PositionMapping.edit(report.fix);
 			return LintDiagnostic.make({
 				ruleNames: rule.names,
 				lineNumber,
 				column: mapping.column(span.offset),
 				severity: run.severity,
-				detail: report.detail === void 0 || report.detail === "" ? none() : some(report.detail),
-				context: report.context === void 0 || report.context === "" ? none() : some(report.context),
+				detail: report.detail === void 0 || report.detail === "" ? none$1() : some(report.detail),
+				context: report.context === void 0 || report.context === "" ? none$1() : some(report.context),
 				range,
-				fixInfo: edit === void 0 ? none() : report.deletesLine === true ? some(LintFixInfo.make({ deleteCount: -1 })) : mapping.fixInfo(edit, lineNumber),
-				edit: edit === void 0 ? none() : some(edit)
+				fixInfo: edit === void 0 ? none$1() : report.deletesLine === true ? some(LintFixInfo.make({ deleteCount: -1 })) : mapping.fixInfo(edit, lineNumber),
+				edit: edit === void 0 ? none$1() : some(edit)
 			});
 		}
 	};
@@ -48987,10 +49006,10 @@ const refusalDiagnostic = (error, rule) => LintDiagnostic.make({
 	column: error.diagnostic.character + 1,
 	severity: "error",
 	detail: some(error.message),
-	context: none(),
-	range: none(),
-	fixInfo: none(),
-	edit: none()
+	context: none$1(),
+	range: none$1(),
+	fixInfo: none$1(),
+	edit: none$1()
 });
 /**
 * The programmatic host's loop, as markdownlint's `lintContent` runs it:
@@ -49012,7 +49031,7 @@ const lintReading = (reading, directiveLines, rules, run) => {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/content.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/content.js
 const BETWEEN_WORDS = /[\s\p{P}$+<=>^`|~]+/gu;
 const wordsOf = (text) => text.toLowerCase().replace(BETWEEN_WORDS, " ").trim();
 const JOINED = /* @__PURE__ */ new Set([
@@ -49041,7 +49060,7 @@ const targetOf = ({ url, title }, abbreviate) => ({
 const contentOf$3 = (source, settings, abbreviate) => {
 	const text = source.charCodeAt(0) === 65279 ? source.slice(1) : source;
 	const read = readSource(text, frontMatterLineCount(source), settings);
-	if (isFailure$2(read)) return none();
+	if (isFailure$2(read)) return none$1();
 	const { document, frontmatter } = read.success;
 	const definitions = /* @__PURE__ */ new Map();
 	for (const definition of document.findAll("definition")) if (!definitions.has(definition.identifier)) definitions.set(definition.identifier, targetOf(definition, abbreviate));
@@ -49153,7 +49172,7 @@ const settleFixes = (source, findings, settings) => {
 	return verdicts;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/MarkdownLint.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/MarkdownLint.js
 /** `finding` with its kit edit moved `shift` code units right, to address the BOM-prefixed source. */
 const shiftEdit = (finding, shift) => isNone(finding.edit) ? finding : LintDiagnostic.make({
 	...finding,
@@ -49396,7 +49415,7 @@ var MarkdownLint = class MarkdownLint {
 	static lintEffect = fn("effected.markdown_lint.MarkdownLint.lint")((source, rules, options) => sync(() => MarkdownLint.lint(source, rules, options)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/containers.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/containers.js
 const CONTAINER_TYPES = /* @__PURE__ */ new Set([
 	"blockquote",
 	"listItem",
@@ -49658,7 +49677,7 @@ const listTokenEndLine = (context, list, ancestors) => {
 	return lastQuoted;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/lines.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/lines.js
 /** Add lines `start` to `end`, inclusive, to `set`. @internal */
 const addRange = (set, start, end) => {
 	for (let line = start; line <= end; line++) set.add(line);
@@ -49712,7 +49731,7 @@ const errorContext = (text, start, end) => {
 	return `${normalized.slice(0, 30)}...`;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/code-blocks.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/code-blocks.js
 const isClosingFence = (line, node) => {
 	const match = /^(?:[ \t]*>)*[ \t]*(([`~])\2*)[ \t]*$/.exec(line);
 	return match !== null && match[2] === node.fenceChar && match[1].length >= (node.fenceLength ?? 3);
@@ -49839,7 +49858,7 @@ const codeFlowValues = (context, node) => {
 	return values;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/math-flow.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/math-flow.js
 const childContainers = (node) => {
 	const found = [];
 	for (const child of "children" in node ? node.children : []) if (isContainer$1(child)) found.push(child);
@@ -49954,7 +49973,7 @@ const mathFlowLines = perReading((context) => {
 */
 const inMathBlock = (blocks, line) => blocks.some((block) => block.start < line && line <= block.end);
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/settings.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/settings.js
 const toNumber = (value) => {
 	try {
 		return Number(value);
@@ -50042,7 +50061,7 @@ const coercedText = (value) => toText(value) ?? "";
 */
 const REPEAT_CAP = 1e3;
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/headings.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/headings.js
 /**
 * markdownlint's `frontMatterHasTitle`: whether a front matter line matches
 * `front_matter_title` (case-insensitive; default `^\s*"?title"?\s*[:=]`).
@@ -50085,7 +50104,7 @@ const atxParts = (context, heading) => {
 			offset: start,
 			length: open
 		},
-		closing: match === null ? none() : some({
+		closing: match === null ? none$1() : some({
 			offset: start + open + match.index + match[1].length,
 			length: match[2].length
 		})
@@ -50125,7 +50144,7 @@ const atxLineRuleSkippedLines = perReading((context) => {
 	return skipped;
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD001.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD001.js
 /**
 * MD001 `heading-increment`: heading levels increment by one level at a time.
 *
@@ -50157,7 +50176,7 @@ const MD001 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD003.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD003.js
 /**
 * MD003 `heading-style`: headings share one style.
 *
@@ -50194,7 +50213,7 @@ const MD003 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD004.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD004.js
 const markerToStyle = (marker) => marker === "-" ? "dash" : marker === "+" ? "plus" : "asterisk";
 const styleToMarker = (style) => style === "dash" ? "-" : style === "plus" ? "+" : "*";
 const differentItemStyle = (style) => style === "dash" ? "plus" : style === "plus" ? "asterisk" : "dash";
@@ -50266,7 +50285,7 @@ const MD004 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD005.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD005.js
 /**
 * MD005 `list-indent`: the items of one list start at the same column.
 *
@@ -50338,7 +50357,7 @@ const MD005 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD007.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD007.js
 const nestingOf = (ancestors) => {
 	let nesting = 0;
 	for (let index = ancestors.length - 1; index >= 0; index--) {
@@ -50414,7 +50433,7 @@ const MD007 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD009.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD009.js
 const codeLines$1 = (context) => {
 	const lines = /* @__PURE__ */ new Set();
 	for (const node of codeNodes(context)) if (node.fenceChar === void 0) addRange(lines, node.position.start.line, indentedEndLine(context, node));
@@ -50493,7 +50512,7 @@ const MD009 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD010.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD010.js
 const lessOrEqual = (lineA, columnA, lineB, columnB) => lineA < lineB || lineA === lineB && columnA <= columnB;
 const overlaps$2 = (a, b) => {
 	const [first, second] = lessOrEqual(a.startLine, a.startColumn, b.startLine, b.startColumn) ? [a, b] : [b, a];
@@ -50571,7 +50590,7 @@ const MD010 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/math-text.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/math-text.js
 /** Where a link's or image's label ends: the `]` closing the `[` at `open`, brackets nested and escapes skipped. @internal */
 const labelEnd$1 = (source, open, end) => {
 	let depth = 0;
@@ -50688,7 +50707,7 @@ const mathTextSpans = (document, source) => {
 /** Whether `offset` lies inside one of `spans`. @internal */
 const inSpans = (spans, offset) => spans.some((span) => span.start <= offset && offset < span.end);
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD011.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD011.js
 const reversedLink = /(^|[^\\])\(([^()]+)\)\[([^\]^][^\]]*)\]/g;
 /**
 * MD011 `no-reversed-links`: link syntax is `[text](destination)`, not
@@ -50757,7 +50776,7 @@ const MD011 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD012.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD012.js
 const previousEnd = (context, lineNumber) => context.mapping.lineStart(lineNumber - 1) + context.lines[lineNumber - 2].length;
 /**
 * MD012 `no-multiple-blanks`: no more than `maximum` consecutive blank lines.
@@ -50814,7 +50833,7 @@ const MD012 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD013.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD013.js
 const notWrappable = /^(?:[#>\s]*\s)?\S*$/;
 const isRe2Space = (code) => code === 9 || code === 10 || code === 12 || code === 13 || code === 32;
 const replaceLastRun = (line) => {
@@ -50901,7 +50920,7 @@ const MD013 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD014.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD014.js
 const dollarCommand = /^(\s*)(\$\s+)/;
 /**
 * MD014 `commands-show-output`: a code block whose every line is a `$`
@@ -50950,7 +50969,7 @@ const MD014 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD018.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD018.js
 /**
 * MD018 `no-missing-space-atx`: a space follows the hashes of an ATX heading.
 *
@@ -50995,7 +51014,7 @@ const MD018 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD019.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD019.js
 /**
 * MD019 `no-multiple-space-atx`: one space follows the hashes of an ATX
 * heading that has no closing sequence.
@@ -51042,7 +51061,7 @@ const MD019 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD020.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD020.js
 const closedAtx = /^(#+)([ \t]*)([^# \t\\]|[^# \t][^#]*?[^# \t\\])([ \t]*)((?:\\#)?)(#+)(\s*)$/;
 /**
 * MD020 `no-missing-space-closed-atx`: a space separates the text of a
@@ -51100,7 +51119,7 @@ const MD020 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD021.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD021.js
 /**
 * MD021 `no-multiple-space-closed-atx`: one space separates a closed ATX
 * heading's text from the hashes on each side.
@@ -51160,7 +51179,7 @@ const MD021 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD022.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD022.js
 const linesFunction = (config, name) => {
 	const value = rawSetting(config, name);
 	if (Array.isArray(value)) {
@@ -51272,7 +51291,7 @@ const MD022 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD023.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD023.js
 /**
 * MD023 `heading-start-left`: headings start at the beginning of their line.
 *
@@ -51323,7 +51342,7 @@ const MD023 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD024.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD024.js
 /**
 * MD024 `no-duplicate-heading`: no two headings have the same content.
 *
@@ -51370,7 +51389,7 @@ const MD024 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/html-reread.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/html-reread.js
 const reparseOptions = MarkdownParseOptions.make({
 	dialect: "gfm",
 	frontmatter: false
@@ -51523,7 +51542,7 @@ const rereadHtmlBlock = (blockLines, firstLine, options) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/html-text.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/html-text.js
 const inlineHtml = (node, inTable, found) => {
 	const tabled = inTable || node.type === "table";
 	if ("children" in node) for (const child of node.children) {
@@ -51634,7 +51653,7 @@ const htmlTagInfo = (text) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD025.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD025.js
 /**
 * MD025 `single-title`: a document has one top-level heading.
 *
@@ -51688,7 +51707,7 @@ const MD025 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD026.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD026.js
 const allPunctuationNoQuestion = ".,;:!。，；：！";
 const endOfLineHtmlEntity = /&(?:#\d+|#[xX][\da-fA-F]+|[a-zA-Z]{2,31}|blk\d{2}|emsp1[34]|frac\d{2}|sup\d|there4);$/;
 const endOfLineGemojiCode = /:(?:[abmovx]|[-+]1|100|1234|(?:1st|2nd|3rd)_place_medal|8ball|clock\d{1,4}|e-mail|non-potable_water|o2|t-rex|u5272|u5408|u55b6|u6307|u6708|u6709|u6e80|u7121|u7533|u7981|u7a7a|[a-z]{2,15}2?|[a-z]{1,14}(?:_[a-z\d]{1,16})+):$/;
@@ -51741,7 +51760,7 @@ const MD026 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/directives.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/directives.js
 const isPunctuation = (char) => /[\p{P}\p{S}]/u.test(char);
 const isWhitespace$1 = (char) => char !== "	" && /\s/u.test(char);
 const isSpace = (char) => char === " " || char === "	";
@@ -51912,7 +51931,7 @@ const directiveIndentedCode = perReading((context) => {
 */
 const paragraphBreaks = perReading((context) => /* @__PURE__ */ new Set([...directiveLines(context).keys(), ...mathFlowLines(context)]));
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD027.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD027.js
 const prefixLimits = (context) => {
 	const limits = /* @__PURE__ */ new Map();
 	for (const node of flowNodes(context, /* @__PURE__ */ new Set([
@@ -52032,7 +52051,7 @@ const MD027 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD028.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD028.js
 const quotePairs = (node, found) => {
 	if (!CONTAINERS.has(node.type) || !("children" in node)) return found;
 	const children = node.children;
@@ -52072,7 +52091,7 @@ const MD028 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD029.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD029.js
 const listStyleExamples = {
 	one: "1/1/1",
 	ordered: "1/2/3",
@@ -52155,7 +52174,7 @@ const MD029 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD030.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD030.js
 /**
 * MD030 `list-marker-space`: a set number of spaces follows each list
 * marker.
@@ -52217,7 +52236,7 @@ const MD030 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD031.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD031.js
 const codeFencePrefix = /^(.*?)[`~]/;
 /**
 * MD031 `blanks-around-fences`: fenced code blocks are surrounded by blank
@@ -52270,7 +52289,7 @@ const MD031 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD032.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD032.js
 const lastParagraph = (node) => {
 	if (node.type === "paragraph") return node;
 	const last = ("children" in node ? node.children : []).at(-1);
@@ -52398,7 +52417,7 @@ const MD032 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD033.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD033.js
 /**
 * MD033 `no-inline-html`: no raw HTML.
 *
@@ -52433,7 +52452,7 @@ const MD033 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/inline.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/inline.js
 const childrenOf$5 = (node) => node.children ?? [];
 const inSortedSpans = (spans, offset) => {
 	let low = 0;
@@ -53178,7 +53197,7 @@ const textTokens = (context, scan) => {
 	return segments.sort((a, b) => a.start - b.start);
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD034.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD034.js
 const options$1 = MarkdownParseOptions.make({
 	dialect: "gfm",
 	frontmatter: false
@@ -53520,7 +53539,7 @@ const MD034 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD035.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD035.js
 /**
 * MD035 `hr-style`: every horizontal rule is written the same way.
 *
@@ -53553,7 +53572,7 @@ const MD035 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD036.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD036.js
 const allPunctuation = ".,;:!?。，；：！？";
 const lineBreak = /[\r\n]/;
 const trailingWhitespace = /[ \t]$/;
@@ -53682,7 +53701,7 @@ const MD036 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD037.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD037.js
 const markers = [
 	"_",
 	"__",
@@ -53762,7 +53781,7 @@ const MD037 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD038.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD038.js
 /**
 * MD038 `no-space-in-code`: no extra space inside a code span's backticks.
 *
@@ -53849,7 +53868,7 @@ const MD038 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD039.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD039.js
 const startSpaces = /^[\t\f ]+/;
 const endSpaces = /[\t\f ]+$/;
 const labelReports = (context, open, close) => {
@@ -53932,7 +53951,7 @@ const MD039 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD040.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD040.js
 const openingFence = /^([`~]+)[ \t]*([^ \t]*)[ \t]*(.*)$/;
 /**
 * MD040 `fenced-code-language`: fenced code blocks name a language.
@@ -53980,7 +53999,7 @@ const MD040 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD041.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD041.js
 const headingTagName = /^h[1-6]$/;
 /**
 * MD041 `first-line-heading`: a document starts with a top-level heading.
@@ -54035,7 +54054,7 @@ const MD041 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/references.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/references.js
 /** markdownlint's `normalizeLinkLabelText`. @internal */
 const normalizeLabel = (text) => text.toLowerCase().trim().replace(/\s+/g, " ");
 const options = MarkdownParseOptions.make({
@@ -54664,7 +54683,7 @@ const referenceData = perReading((context) => {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD042.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD042.js
 const definitionsOf = (context) => new Map([...referenceData(context).definitions].map(([label, definition]) => [label, definition.destination]));
 const isEmpty = (source, start, end, definitions) => {
 	const close = labelEnd$1(source, start, end);
@@ -54730,7 +54749,7 @@ const MD042 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD043.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD043.js
 const headingsItemsRe = /^(?:[*+?]|\^+|[#%]{1,6}\s+\S.*)$/u;
 const prefixedHeadingPartsRe = /^([#%]{1,6})\s+(\S.*)$/u;
 const loopHeadingRe = /^\^+$/u;
@@ -54872,7 +54891,7 @@ const MD043 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD044.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD044.js
 const autolinkOptions = MarkdownParseOptions.make({
 	dialect: "gfm",
 	frontmatter: false
@@ -54974,7 +54993,7 @@ const literalAutolinks = (text) => {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD045.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD045.js
 const altAttribute = /\salt\s*=\s*['"]?([^'"\s>]*)/iu;
 const ariaHiddenAttribute = /\saria-hidden\s*=\s*['"]?([^'"\s>]*)/iu;
 /**
@@ -55018,7 +55037,7 @@ const MD045 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD046.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD046.js
 /**
 * MD046 `code-block-style`: code blocks are all fenced or all indented.
 *
@@ -55053,7 +55072,7 @@ const MD046 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD047.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD047.js
 /**
 * MD047 `single-trailing-newline`: the file ends with a line break.
 *
@@ -55091,7 +55110,7 @@ const MD047 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD048.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD048.js
 /**
 * MD048 `code-fence-style`: code fences all use backticks or all tildes.
 *
@@ -55126,7 +55145,7 @@ const MD048 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/emphasis-style.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/emphasis-style.js
 const intraword = /^\w$/;
 /**
 * markdownlint's MD049/MD050 `impl` over the kit's `type` nodes. `style` is
@@ -55173,7 +55192,7 @@ const emphasisStyleReports = (context, type, asterisk, underline) => {
 	return reports;
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD049.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD049.js
 /**
 * MD049 `emphasis-style`: emphasis uses one marker, `*` or `_`.
 *
@@ -55196,7 +55215,7 @@ const MD049 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD050.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD050.js
 /**
 * MD050 `strong-style`: strong emphasis uses one marker, `**` or `__`.
 *
@@ -55219,7 +55238,7 @@ const MD050 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD051.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD051.js
 const idRe = /\sid\s*=\s*['"]?([^'"\s>]*)/iu;
 const nameRe = /\sname\s*=\s*['"]?([^'"\s>]*)/iu;
 const anchorRe = /\{(#[a-z\d]+(?:[-_]+[a-z\d]+)*)\}/gu;
@@ -55485,7 +55504,7 @@ const MD051 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD052.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD052.js
 /**
 * MD052 `reference-links-images`: a reference link or image uses a label that
 * is defined.
@@ -55530,7 +55549,7 @@ const MD052 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD053.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD053.js
 const linkReferenceDefinition = /^ {0,3}\[([^\]]*[^\\])\]:/;
 const singleLineDefinition = (line) => line.replace(linkReferenceDefinition, "").trim().length > 0;
 const deleteLine = (context, lineNumber) => {
@@ -55606,7 +55625,7 @@ const MD053 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD054.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD054.js
 const removeBackslashEscapes = (text) => text.replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, "$1");
 const autolinkAble = (destination) => {
 	try {
@@ -55683,7 +55702,7 @@ const MD054 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/tables.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/tables.js
 /** A row's tokens, read from `text` (the row, after its containers and indentation) starting at 0-based `at`. @internal */
 const rowTokens = (text, at) => {
 	const tokens = [];
@@ -55808,7 +55827,7 @@ const tables$1 = perReading((context) => {
 	return found;
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD055.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD055.js
 const solid = (cell) => cell?.tokens.filter((token) => token.type !== "whitespace") ?? [];
 /**
 * MD055 `table-pipe-style`: table rows use leading and trailing pipes
@@ -55875,7 +55894,7 @@ const MD055 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD056.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD056.js
 /**
 * MD056 `table-column-count`: every table row has as many cells as the
 * header.
@@ -55916,7 +55935,7 @@ const MD056 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD058.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD058.js
 /**
 * MD058 `blanks-around-tables`: a table has a blank line before and after it.
 *
@@ -55966,7 +55985,7 @@ const MD058 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD059.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD059.js
 const defaultProhibitedTexts = [
 	"click here",
 	"here",
@@ -56028,7 +56047,7 @@ const MD059 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/string-width.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/internal/string-width.js
 const WIDE = [
 	4352,
 	4447,
@@ -56391,7 +56410,7 @@ const prefixWidths = (text, offsets) => {
 	return offsets.map((offset) => offset <= firstNonAscii ? offset : atBoundary.get(offset) ?? stringWidth(text.slice(0, offset)));
 };
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD060.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules/MD060.js
 const unorderedListPrefix = /^[>\s]*[-+*]$/;
 /**
 * MD060 `table-column-style`: table pipes are used consistently.
@@ -56557,7 +56576,7 @@ const MD060 = LintRule.make({
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.0_@effected+toml@0.26.0_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules-all.js
+// ../../node_modules/.pnpm/@effected+markdown-lint@0.6.1_@effected+toml@0.26.1_effect@4.2.2__effect@4.2.2/node_modules/@effected/markdown-lint/rules-all.js
 /**
 * Every ported markdownlint rule, in markdownlint's own order.
 *
@@ -57055,7 +57074,7 @@ const slugOf$3 = (text) => MarkdownDocument.slug(text);
 */
 const matchKey = (text) => slugOf$3(text).replace(/-{2,}/gu, "-");
 const resolve$3 = (type, declaration) => {
-	if (declaration === void 0 || declaration === false) return none();
+	if (declaration === void 0 || declaration === false) return none$1();
 	const notes = [];
 	const declared = declaration.sections ?? {};
 	const listed = [];
@@ -57360,9 +57379,9 @@ const present$1 = (shape, outline) => [...claimSections(shape, outline).first.va
 }));
 const insertion = (shape, outline, sectionId) => {
 	const declared = shape.sections.find((section) => section.id === sectionId);
-	if (declared === void 0) return none();
+	if (declared === void 0) return none$1();
 	const { first } = claimSections(shape, outline);
-	if (first.has(sectionId)) return none();
+	if (first.has(sectionId)) return none$1();
 	/** The outline's own (deduplicated) slug of the first heading of a declared section the body has. */
 	const present = (id) => first.get(id)?.section.slug;
 	const index = shape.order.indexOf(sectionId);
@@ -58576,7 +58595,7 @@ const BREAKS = /[\t\n\v\f\r\u0085\u2028\u2029]/u;
 * that does its work (a Persian word, an emoji sequence) as it is, and the path rule refuses those too, so they are marked
 * first.
 */
-const revealed = (text, limit) => named$1([...text].map((char) => {
+const revealed = (text, limit) => named$2([...text].map((char) => {
 	const point = char.codePointAt(0);
 	return BREAKS.test(char) || UntrustedText.isJoiner(point) || UntrustedText.isPresentationSelector(point) ? UntrustedText.marker(point) : char;
 }).join(""), limit);
@@ -58662,7 +58681,7 @@ const missingIndexFindings = (layout) => {
 		return [{
 			file,
 			range: void 0,
-			message: `Directory "${dir === "" ? "." : named$1(dir)}" has no index.md`
+			message: `Directory "${dir === "" ? "." : named$2(dir)}" has no index.md`
 		}];
 	});
 };
@@ -58707,7 +58726,7 @@ const overrideUnmatchedFindings = (overrides, layout) => {
 	};
 	const judged = (glob) => !glob.startsWith("!") && (overrides.outside !== true || glob.startsWith(overrides.prefix));
 	return overrides.entries.flatMap(({ id, files, kinds }) => {
-		const table = `[overrides.${named$1(id)}]`;
+		const table = `[overrides.${named$2(id)}]`;
 		if (files === void 0) return kinds === void 0 ? [{
 			range: void 0,
 			message: `${table} has neither files nor kinds, so it applies to no file`
@@ -59435,9 +59454,9 @@ const compose = (text, diagnostics) => {
 		lineNumber: line + 1,
 		column: 1,
 		severity: "error",
-		detail: none(),
-		context: none(),
-		range: none(),
+		detail: none$1(),
+		context: none$1(),
+		range: none$1(),
 		fixInfo: mapping.fixInfo({
 			...edit,
 			offset: edit.offset - mark
@@ -59464,7 +59483,7 @@ const MarkdownFixes = {
 */
 const MARKDOWN_RULES = MARKDOWN_RULE_LIST;
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/ConfigCodec.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/ConfigCodec.js
 const isRecord$5 = (value) => typeof value === "object" && value !== null;
 const isIndex = (value) => typeof value === "number" && Number.isInteger(value) && value >= 0;
 /**
@@ -59478,9 +59497,9 @@ const isIndex = (value) => typeof value === "number" && Number.isInteger(value) 
 * Read by shape, never by class, so this root module reaches no format engine.
 */
 const firstDiagnostic = (cause) => {
-	if (!isRecord$5(cause)) return none();
+	if (!isRecord$5(cause)) return none$1();
 	const first = (Array.isArray(cause.diagnostics) ? cause.diagnostics : Array.isArray(cause.errors) ? cause.errors : [])[0];
-	if (!isRecord$5(first) || typeof first.code !== "string" || !isIndex(first.offset) || !isIndex(first.length) || !isIndex(first.line) || !isIndex(first.character)) return none();
+	if (!isRecord$5(first) || typeof first.code !== "string" || !isIndex(first.offset) || !isIndex(first.length) || !isIndex(first.line) || !isIndex(first.character)) return none$1();
 	return some({
 		code: first.code,
 		message: typeof first.message === "string" ? first.message : first.code,
@@ -59572,7 +59591,7 @@ var ConfigCodecError = class extends TaggedError$1()("ConfigCodecError", {
 	* ```
 	*/
 	get diagnostic() {
-		return this.operation === "parse" ? firstDiagnostic(this.cause) : none();
+		return this.operation === "parse" ? firstDiagnostic(this.cause) : none$1();
 	}
 	get message() {
 		const summary = `${this.codec} ${this.operation} failed`;
@@ -59583,7 +59602,7 @@ var ConfigCodecError = class extends TaggedError$1()("ConfigCodecError", {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/ConfigEvent.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/ConfigEvent.js
 /**
 * A reference to one configuration source that contributed to a load.
 *
@@ -59623,36 +59642,54 @@ const ConfigSourceRef = Struct({
 * @public
 */
 const ConfigEventPayload = Union([
+	/** A resolver matched a path. Emitted before the file is read. */
 	TaggedStruct("Discovered", {
 		path: String$7,
 		resolver: String$7
 	}),
+	/** The resolver chain matched nothing. */
 	TaggedStruct("NotFound", {}),
+	/** The codec turned file content into a document. */
 	TaggedStruct("Parsed", {
 		path: String$7,
 		codec: String$7
 	}),
+	/** The codec could not parse the file's content. */
 	TaggedStruct("ParseFailed", {
 		path: String$7,
 		codec: String$7,
 		error: Defect()
 	}),
+	/** The document satisfied the schema and any caller-supplied `validate`. */
 	TaggedStruct("Validated", { path: String$7 }),
+	/** The document did not satisfy the schema, or `validate` rejected it. */
 	TaggedStruct("ValidationFailed", {
 		path: String$7,
 		error: Defect()
 	}),
+	/**
+	* The merge strategy combined the discovered sources into one value.
+	*
+	* @remarks
+	* Carries EVERY contributing source — under `layeredMerge` all of them
+	* contributed, not just the first.
+	*/
 	TaggedStruct("Resolved", {
 		sources: ArraySchema(ConfigSourceRef),
 		strategy: String$7
 	}),
+	/** The load completed. Carries every contributing source, as `Resolved` does. */
 	TaggedStruct("Loaded", { sources: ArraySchema(ConfigSourceRef) }),
+	/** The codec could not serialize the value. */
 	TaggedStruct("StringifyFailed", {
 		codec: String$7,
 		error: Defect()
 	}),
+	/** `write` persisted a value to an explicit path. */
 	TaggedStruct("Written", { path: String$7 }),
+	/** `save` persisted a value to the configured `defaultPath`. */
 	TaggedStruct("Saved", { path: String$7 }),
+	/** `update` loaded, transformed and persisted a value. Emitted alone. */
 	TaggedStruct("Updated", { path: String$7 })
 ]);
 /**
@@ -59704,7 +59741,7 @@ var ConfigEvents = class ConfigEvents extends Service()("@effected/config-file/C
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/ConfigResolver.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/ConfigResolver.js
 /**
 * Build a resolver from a probe-reporting lookup, deriving `resolveMatch` and
 * `resolve` from it.
@@ -59721,7 +59758,7 @@ const fromProbe = (name, resolveProbe) => ({
 });
 /** Absorb any failure into an empty probe — the resolver contract. */
 const absorb = (effect) => catch_(effect, () => succeed({
-	match: none(),
+	match: none$1(),
 	probed: []
 }));
 const cwdOf = (given) => given ?? globalThis.process?.cwd?.() ?? "/";
@@ -59751,7 +59788,7 @@ const rootAnchored = (name, isRoot, options) => fromProbe(name, gen(function* ()
 	const dirs = yield* Walker$1.ascend(cwdOf(options.cwd));
 	const root = yield* Walker$1.findRoot(dirs, isRoot);
 	if (isNone(root)) return {
-		match: none(),
+		match: none$1(),
 		probed: []
 	};
 	const subpaths = options.subpaths ?? ["."];
@@ -59811,7 +59848,7 @@ var ConfigResolver = class {
 	/** Resolves to `target` when it exists on disk, or `Option.none()` when it does not — no walking, no filename convention. */
 	static explicitPath = (target) => fromProbe("explicit", absorb(gen(function* () {
 		return {
-			match: (yield* (yield* FileSystem).exists(target)) ? some({ path: target }) : none(),
+			match: (yield* (yield* FileSystem).exists(target)) ? some({ path: target }) : none$1(),
 			probed: [target]
 		};
 	})));
@@ -59824,7 +59861,7 @@ var ConfigResolver = class {
 				path: candidate,
 				dir: options.dir,
 				filename: options.filename
-			}) : none(),
+			}) : none$1(),
 			probed: [candidate]
 		};
 	})));
@@ -59879,7 +59916,7 @@ var ConfigResolver = class {
 	static localOverlay = (resolver, options) => fromProbe(`local(${resolver.name})`, absorb(gen(function* () {
 		const base = resolver.resolveMatch !== void 0 ? yield* resolver.resolveMatch : map$3(yield* resolver.resolve, (found) => ({ path: found }));
 		if (isNone(base)) return {
-			match: none(),
+			match: none$1(),
 			probed: []
 		};
 		const fs = yield* FileSystem;
@@ -59897,7 +59934,7 @@ var ConfigResolver = class {
 			candidate = path.join(foundDir, ext === "" ? `${name}.${infix}` : `${name.slice(0, -ext.length)}.${infix}${ext}`);
 		}
 		if (path.normalize(candidate) === path.normalize(found)) return {
-			match: none(),
+			match: none$1(),
 			probed: []
 		};
 		const exists = yield* fs.exists(candidate);
@@ -59908,7 +59945,7 @@ var ConfigResolver = class {
 				path: candidate,
 				dir,
 				filename
-			}) : none(),
+			}) : none$1(),
 			probed: [candidate]
 		};
 	})));
@@ -59985,7 +60022,7 @@ var ConfigResolver = class {
 	*/
 	static systemEtc = (options) => fromProbe("system", absorb(gen(function* () {
 		if (globalThis.process?.platform === "win32") return {
-			match: none(),
+			match: none$1(),
 			probed: []
 		};
 		const fs = yield* FileSystem;
@@ -59998,13 +60035,13 @@ var ConfigResolver = class {
 				path: candidate,
 				dir,
 				filename: options.filename
-			}) : none(),
+			}) : none$1(),
 			probed: [candidate]
 		};
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/internal/deepMerge.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/internal/deepMerge.js
 /**
 * A true plain object: `{}` or `Object.create(null)`. Class instances, `Date`,
 * `Map`, `Set`, `RegExp` and arrays are values, not merge targets.
@@ -60107,7 +60144,7 @@ const define$3 = (target, key, value) => {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/internal/overlay.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/internal/overlay.js
 /**
 * The pure engine behind `MergeStrategy.overlay`: merging raw documents,
 * tracing a path back to the document that supplied it, and splitting an
@@ -60429,7 +60466,7 @@ const splitLevel = (levels, next, lowest, depth) => {
 	return levels.map((level, i) => out[i] ?? level);
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/internal/telemetry.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/internal/telemetry.js
 /**
 * Span attribute and log annotation keys this package emits.
 *
@@ -60439,7 +60476,7 @@ const splitLevel = (levels, next, lowest, depth) => {
 */
 const Attr$3 = { pathCount: "effected.config_file.path_count" };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/ConfigFile.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/ConfigFile.js
 /**
 * Indicates that the resolver chain produced no configuration source.
 *
@@ -60795,14 +60832,14 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 					value: read
 				})),
 				candidates,
-				layers: none()
+				layers: none$1()
 			};
 		}
 		const { found, candidates } = yield* probeChain(readDocument);
 		if (found.length === 0) return {
 			sources: [],
 			candidates,
-			layers: none()
+			layers: none$1()
 		};
 		const layers = {
 			paths: found.map((source) => source.path),
@@ -60870,8 +60907,8 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 			yield* emit({ _tag: "NotFound" });
 			return {
 				value: defaultValue,
-				source: none(),
-				layers: none()
+				source: none$1(),
+				layers: none$1()
 			};
 		}
 		return {
@@ -60902,10 +60939,10 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 			const found = yield* provide$1(resolver.resolve, resolverEnv);
 			if (isSome(found)) return found;
 		}
-		return none();
+		return none$1();
 	});
 	const validate = fn("effected.config_file.ConfigFile.validate")(function* (value) {
-		const decoded = yield* decode(value, none());
+		const decoded = yield* decode(value, none$1());
 		return yield* runValidate(decoded);
 	}, sealSpan);
 	/**
@@ -60983,7 +61020,7 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 		yield* writeText(target, serialized);
 	});
 	const encode = fn("effected.config_file.ConfigFile.encode")(function* (value, encodeOptions) {
-		return yield* encodeTo(value, none(), encodeOptions, () => void_);
+		return yield* encodeTo(value, none$1(), encodeOptions, () => void_);
 	}, sealSpan);
 	/**
 	* Resolve `defaultPath`, `mkdir -p` its parent and write. Shared by `save`
@@ -61021,7 +61058,7 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 	* The raw documents of every file the chain finds, for a `save` that splits by
 	* file. `none` when nothing was found, so `save` falls back to `defaultPath`.
 	*/
-	const readLayers = map$1(probeChain(readDocument), ({ found }) => found.length === 0 ? none() : some({
+	const readLayers = map$1(probeChain(readDocument), ({ found }) => found.length === 0 ? none$1() : some({
 		paths: found.map((source) => source.path),
 		documents: found.map((source) => source.read)
 	}));
@@ -61037,7 +61074,7 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 				return written[0] ?? layers.value.paths[0];
 			}
 		}
-		const target = yield* saveTo(value, toSource ? yield* locate : none());
+		const target = yield* saveTo(value, toSource ? yield* locate : none$1());
 		yield* emit({
 			_tag: "Saved",
 			path: target
@@ -61072,7 +61109,7 @@ const makeImpl = (options, fs, path, resolverEnv) => {
 				});
 				return updated;
 			}
-			const target = yield* saveTo(updated, toSource ? current.source : none());
+			const target = yield* saveTo(updated, toSource ? current.source : none$1());
 			yield* emit({
 				_tag: "Updated",
 				path: target
@@ -61348,7 +61385,7 @@ var ConfigFile = class {
 	}).pipe(sealSpan, withSpan("effected.config_file.ConfigFile.readAll", { attributes: { [Attr$3.pathCount]: paths.length } }));
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/ConfigMerge.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/ConfigMerge.js
 /**
 * Pure, synchronous merging of config values: the merge
 * `MergeStrategy.layeredMerge` runs, without `ConfigSource` wrappers or an
@@ -61472,7 +61509,7 @@ var ConfigMerge = class {
 	*/
 	static originOf(documents, path) {
 		const origin = originOf$2(documents, path);
-		return origin.missing ? none() : some(origin.index);
+		return origin.missing ? none$1() : some(origin.index);
 	}
 	/**
 	* The part of `decoded`, the merged and decoded value, that the document at
@@ -61531,7 +61568,7 @@ var ConfigMerge = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/MergeStrategy.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/MergeStrategy.js
 /**
 * Built-in merge strategies: `firstMatch` (the highest-priority source wins
 * whole), `layeredMerge` (every decoded source deep-merged, higher priority
@@ -61661,7 +61698,7 @@ const markdownSettingsAt = (scoped, at) => {
 	return merged;
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/diagnostics.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/diagnostics.js
 const TOML_LEX_ERROR_CODES = [
 	"InvalidUtf8",
 	"UnterminatedString",
@@ -61712,7 +61749,7 @@ var RawTomlError = class extends Error {
 };
 const isRawTomlError = (u) => u instanceof RawTomlError;
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/limits.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/limits.js
 /**
 * Raw guard-trip signal. The engine throws it; ONLY the public modules catch
 * it and materialize the typed error. It must never escape a public entry
@@ -61734,7 +61771,7 @@ var GuardExceeded = class extends Error {
 };
 const isGuardExceeded = (u) => u instanceof GuardExceeded;
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlDateTime.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlDateTime.js
 /** Zero-pad `value` to `width` digits (never truncates a wider value). */
 function pad(value, width) {
 	return String(value).padStart(width, "0");
@@ -61877,7 +61914,7 @@ var TomlOffsetDateTime = class extends Class("TomlOffsetDateTime")(Struct({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlNode.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlNode.js
 /**
 * The three simple-key spellings: `bare`, `basic` (`"..."`) and `literal`
 * (`'...'`).
@@ -62085,11 +62122,11 @@ const TomlExpression = Union([
 	TomlTrivia
 ]);
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/scanner.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/scanner.js
 const NUL$3 = 0;
 const TAB$1 = 9;
-const LF$2 = 10;
-const CR$2 = 13;
+const LF$3 = 10;
+const CR$3 = 13;
 const SPACE$2 = 32;
 const QUOTE$1 = 34;
 const HASH$2 = 35;
@@ -62177,9 +62214,9 @@ const scanWhitespace = (source, pos) => {
 */
 const scanNewline = (source, pos) => {
 	const code = source.charCodeAt(pos);
-	if (code === LF$2) return pos + 1;
-	if (code === CR$2) {
-		if (source.charCodeAt(pos + 1) === LF$2) return pos + 2;
+	if (code === LF$3) return pos + 1;
+	if (code === CR$3) {
+		if (source.charCodeAt(pos + 1) === LF$3) return pos + 2;
 		return raise$3("BareCarriageReturn", "carriage return not followed by a line feed", pos, 1);
 	}
 	return pos;
@@ -62192,7 +62229,7 @@ const scanComment = (source, pos) => {
 	let i = pos + 1;
 	while (i < source.length) {
 		const code = source.charCodeAt(i);
-		if (code === LF$2 || code === CR$2) break;
+		if (code === LF$3 || code === CR$3) break;
 		if (isControlChar(code)) return raise$3("ControlCharacterInComment", `control character ${codeLabel(code)} in comment`, i, 1);
 		i += 1;
 	}
@@ -62278,8 +62315,8 @@ const scanBasicString = (source, pos) => {
 			chunkStart = i;
 			continue;
 		}
-		if (code === LF$2 || code === CR$2 && source.charCodeAt(i + 1) === LF$2) return raise$3("UnterminatedString", "basic string not closed before end of line", pos, i - pos);
-		if (code === CR$2) return raise$3("BareCarriageReturn", "carriage return not followed by a line feed", i, 1);
+		if (code === LF$3 || code === CR$3 && source.charCodeAt(i + 1) === LF$3) return raise$3("UnterminatedString", "basic string not closed before end of line", pos, i - pos);
+		if (code === CR$3) return raise$3("BareCarriageReturn", "carriage return not followed by a line feed", i, 1);
 		if (isControlChar(code)) return raise$3("ControlCharacterInString", `control character ${codeLabel(code)} in basic string`, i, 1);
 		i += 1;
 	}
@@ -62294,8 +62331,8 @@ const scanLiteralString = (source, pos) => {
 			value: source.slice(pos + 1, i),
 			end: i + 1
 		};
-		if (code === LF$2 || code === CR$2 && source.charCodeAt(i + 1) === LF$2) return raise$3("UnterminatedString", "literal string not closed before end of line", pos, i - pos);
-		if (code === CR$2) return raise$3("BareCarriageReturn", "carriage return not followed by a line feed", i, 1);
+		if (code === LF$3 || code === CR$3 && source.charCodeAt(i + 1) === LF$3) return raise$3("UnterminatedString", "literal string not closed before end of line", pos, i - pos);
+		if (code === CR$3) return raise$3("BareCarriageReturn", "carriage return not followed by a line feed", i, 1);
 		if (isControlChar(code)) return raise$3("ControlCharacterInString", `control character ${codeLabel(code)} in literal string`, i, 1);
 		i += 1;
 	}
@@ -62303,8 +62340,8 @@ const scanLiteralString = (source, pos) => {
 };
 /** Skip a newline immediately after a multiline opening delimiter. */
 const skipLeadingNewline = (source, pos) => {
-	if (source.charCodeAt(pos) === LF$2) return pos + 1;
-	if (source.charCodeAt(pos) === CR$2 && source.charCodeAt(pos + 1) === LF$2) return pos + 2;
+	if (source.charCodeAt(pos) === LF$3) return pos + 1;
+	if (source.charCodeAt(pos) === CR$3 && source.charCodeAt(pos + 1) === LF$3) return pos + 2;
 	return pos;
 };
 /** Skip whitespace and newlines after a line-ending backslash's newline. */
@@ -62312,12 +62349,12 @@ const skipLineEndingTrim = (source, pos) => {
 	let i = pos;
 	while (i < source.length) {
 		const code = source.charCodeAt(i);
-		if (code === SPACE$2 || code === TAB$1 || code === LF$2) {
+		if (code === SPACE$2 || code === TAB$1 || code === LF$3) {
 			i += 1;
 			continue;
 		}
-		if (code === CR$2) {
-			if (source.charCodeAt(i + 1) === LF$2) {
+		if (code === CR$3) {
+			if (source.charCodeAt(i + 1) === LF$3) {
 				i += 2;
 				continue;
 			}
@@ -62374,19 +62411,19 @@ const scanMultilineBasicString = (source, pos) => {
 			}
 			if (probe >= source.length) break;
 			const probeCode = source.charCodeAt(probe);
-			if (probeCode === LF$2 || probeCode === CR$2 && source.charCodeAt(probe + 1) === LF$2) {
+			if (probeCode === LF$3 || probeCode === CR$3 && source.charCodeAt(probe + 1) === LF$3) {
 				i = skipLineEndingTrim(source, probe);
 				chunkStart = i;
 				continue;
 			}
 			return raise$3("InvalidEscape", `invalid escape sequence \\${source[i + 1] ?? ""}`, i, probe - i + 1);
 		}
-		if (code === LF$2) {
+		if (code === LF$3) {
 			i += 1;
 			continue;
 		}
-		if (code === CR$2) {
-			if (source.charCodeAt(i + 1) === LF$2) {
+		if (code === CR$3) {
+			if (source.charCodeAt(i + 1) === LF$3) {
 				i += 2;
 				continue;
 			}
@@ -62417,12 +62454,12 @@ const scanMultilineLiteralString = (source, pos) => {
 				end: i + contentQuotes + 3
 			};
 		}
-		if (code === LF$2) {
+		if (code === LF$3) {
 			i += 1;
 			continue;
 		}
-		if (code === CR$2) {
-			if (source.charCodeAt(i + 1) === LF$2) {
+		if (code === CR$3) {
+			if (source.charCodeAt(i + 1) === LF$3) {
 				i += 2;
 				continue;
 			}
@@ -62439,7 +62476,7 @@ const scanTokenSpan = (source, pos) => {
 	while (i < source.length) {
 		const code = source.charCodeAt(i);
 		if (code === NUL$3) return raise$3("InvalidCharacter", "NUL character in document", i, 1);
-		if (code === SPACE$2 || code === TAB$1 || code === LF$2 || code === CR$2 || code === COMMA$1 || code === RIGHT_BRACKET$1 || code === RIGHT_BRACE$1 || code === HASH$2) break;
+		if (code === SPACE$2 || code === TAB$1 || code === LF$3 || code === CR$3 || code === COMMA$1 || code === RIGHT_BRACKET$1 || code === RIGHT_BRACE$1 || code === HASH$2) break;
 		i += 1;
 	}
 	return i;
@@ -62614,9 +62651,9 @@ const classifyValueToken = (token, offset) => {
 	return raise$3("InvalidValue", `${token} is not a valid TOML value`, offset, length);
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/parser.js
-const LF$1 = 10;
-const CR$1 = 13;
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/parser.js
+const LF$2 = 10;
+const CR$2 = 13;
 const QUOTE = 34;
 const HASH$1 = 35;
 const APOSTROPHE = 39;
@@ -62873,7 +62910,7 @@ const scalarNode = (source, pos) => {
 /** A value at `pos`; `depth` is the number of containers already enclosing it. */
 const parseValue$1 = (source, pos, depth) => {
 	const code = source.charCodeAt(pos);
-	if (pos >= source.length || code === LF$1 || code === CR$1 || code === HASH$1 || code === COMMA || code === EQUALS || code === RIGHT_BRACKET || code === RIGHT_BRACE) return raise$2("ExpectedValue", "expected a value", pos, 1);
+	if (pos >= source.length || code === LF$2 || code === CR$2 || code === HASH$1 || code === COMMA || code === EQUALS || code === RIGHT_BRACKET || code === RIGHT_BRACE) return raise$2("ExpectedValue", "expected a value", pos, 1);
 	if (code === QUOTE) {
 		if (source.charCodeAt(pos + 1) === QUOTE && source.charCodeAt(pos + 2) === QUOTE) {
 			const scanned = scanMultilineBasicString(source, pos);
@@ -62995,7 +63032,7 @@ const parseExpressions = (source) => {
 		const lineStart = pos;
 		let i = scanWhitespace(source, lineStart === 0 ? skipBom(source) : lineStart);
 		const code = source.charCodeAt(i);
-		if (i >= source.length || code === LF$1 || code === CR$1 || code === HASH$1) {
+		if (i >= source.length || code === LF$2 || code === CR$2 || code === HASH$1) {
 			if (code === HASH$1) i = scanComment(source, i).end;
 			pos = i < source.length ? scanNewline(source, i) : i;
 			if (triviaStart === -1) triviaStart = lineStart;
@@ -63010,7 +63047,7 @@ const parseExpressions = (source) => {
 	return expressions;
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/semantic.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/semantic.js
 const makeNode = (kind, sectionId = 0) => ({
 	kind,
 	table: /* @__PURE__ */ new Map(),
@@ -63258,7 +63295,7 @@ const buildValue = (expressions) => {
 	return result;
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/internal/stringifyValue.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/internal/stringifyValue.js
 const INT64_MIN = -(2n ** 63n);
 const INT64_MAX = 2n ** 63n - 1n;
 const INT64_FLOAT_BOUND = 2 ** 63;
@@ -63489,7 +63526,7 @@ const stringifyTableSection = (path, entries, newline) => {
 	return `${lines.join(newline)}${newline}`;
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlDiagnostic.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlDiagnostic.js
 /**
 * Error codes emitted by the lexer stage.
 *
@@ -63606,7 +63643,7 @@ var TomlDiagnostic = class TomlDiagnostic extends Class("TomlDiagnostic")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/Toml.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/Toml.js
 /**
 * Options controlling stringify behavior. The only knob is `newline` —
 * omitted, it resolves to `"\n"`.
@@ -63954,7 +63991,7 @@ var Toml = class Toml {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlDocument.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlDocument.js
 /**
 * A parsed TOML document that never loses a byte: the `source` text, the
 * linear {@link (TomlExpression:type)} CST whose spans tile the source
@@ -64122,7 +64159,7 @@ var TomlDocument = class TomlDocument extends Class("TomlDocument")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlEdit.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlEdit.js
 /**
 * A range within a TOML document, expressed as a zero-based character
 * `offset` and a `length` in UTF-16 code units. Pass to `TomlFormat.format`
@@ -64174,7 +64211,7 @@ var TomlEdit = class extends Class("TomlEdit")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+toml@0.26.0_effect@4.2.2/node_modules/@effected/toml/TomlFormat.js
+// ../../node_modules/.pnpm/@effected+toml@0.26.1_effect@4.2.2/node_modules/@effected/toml/TomlFormat.js
 /**
 * Options controlling formatting and modification behavior. The only knob is
 * `newline`: for `format` it normalizes every newline outside multi-line
@@ -64247,8 +64284,8 @@ var TomlModificationError = class extends TaggedError$1()("TomlModificationError
 	}
 };
 const TAB = 9;
-const LF = 10;
-const CR = 13;
+const LF$1 = 10;
+const CR$1 = 13;
 const SPACE$1 = 32;
 const BANG = 33;
 const HASH = 35;
@@ -64268,8 +64305,8 @@ const scanWsBack = (source, pos, start) => {
 const dominantNewline = (source) => {
 	let lf = 0;
 	let crlf = 0;
-	for (let i = 0; i < source.length; i++) if (source.charCodeAt(i) === LF) {
-		if (i > 0 && source.charCodeAt(i - 1) === CR) crlf++;
+	for (let i = 0; i < source.length; i++) if (source.charCodeAt(i) === LF$1) {
+		if (i > 0 && source.charCodeAt(i - 1) === CR$1) crlf++;
 		else lf++;
 	}
 	return crlf > lf ? "\r\n" : "\n";
@@ -64322,9 +64359,9 @@ const formatCommentBody = (source, emit, expr, bodyStart, lineEnd) => {
 /** Rule 3: the run between an expression's content end and its newline — trailing ws and the comment gap. */
 const formatTail = (source, emit, expr, contentEnd) => {
 	let nlStart = expr.offset + expr.length;
-	if (nlStart > contentEnd && source.charCodeAt(nlStart - 1) === LF) {
+	if (nlStart > contentEnd && source.charCodeAt(nlStart - 1) === LF$1) {
 		nlStart -= 1;
-		if (nlStart > contentEnd && source.charCodeAt(nlStart - 1) === CR) nlStart -= 1;
+		if (nlStart > contentEnd && source.charCodeAt(nlStart - 1) === CR$1) nlStart -= 1;
 	}
 	const hashIdx = scanWs(source, contentEnd, nlStart);
 	if (hashIdx >= nlStart || source.charCodeAt(hashIdx) !== HASH) {
@@ -64341,7 +64378,7 @@ const formatTrivia = (source, emit, expr) => {
 	while (i < end) {
 		const lineStart = i;
 		let j = i;
-		while (j < end && source.charCodeAt(j) !== LF && source.charCodeAt(j) !== CR) j++;
+		while (j < end && source.charCodeAt(j) !== LF$1 && source.charCodeAt(j) !== CR$1) j++;
 		let start = lineStart;
 		if (start === 0 && source.charCodeAt(0) === BOM$1) start = 1;
 		const wsEnd = scanWs(source, start, j);
@@ -64351,7 +64388,7 @@ const formatTrivia = (source, emit, expr) => {
 			if (wsEnd > start) emit.push(expr, start, wsEnd - start, "");
 			formatCommentBody(source, emit, expr, wsEnd + 1, j);
 		}
-		if (j < end && source.charCodeAt(j) === CR && j + 1 < end && source.charCodeAt(j + 1) === LF) j += 2;
+		if (j < end && source.charCodeAt(j) === CR$1 && j + 1 < end && source.charCodeAt(j + 1) === LF$1) j += 2;
 		else if (j < end) j += 1;
 		i = j;
 	}
@@ -64368,10 +64405,10 @@ const normalizeNewlines = (source, emit, expr, protectedSpans, target) => {
 			continue;
 		}
 		const code = source.charCodeAt(i);
-		if (code === CR && i + 1 < end && source.charCodeAt(i + 1) === LF) {
+		if (code === CR$1 && i + 1 < end && source.charCodeAt(i + 1) === LF$1) {
 			if (target === "\n") emit.push(expr, i, 2, "\n");
 			i += 2;
-		} else if (code === LF) {
+		} else if (code === LF$1) {
 			if (target === "\r\n") emit.push(expr, i, 1, "\r\n");
 			i += 1;
 		} else i += 1;
@@ -64412,7 +64449,7 @@ const computeFormatEdits = (source, options) => {
 		}
 		if (target !== void 0) normalizeNewlines(source, emit, expr, protectedSpans, target);
 	}
-	if (expressions.length > 0 && source.charCodeAt(source.length - 1) !== LF) {
+	if (expressions.length > 0 && source.charCodeAt(source.length - 1) !== LF$1) {
 		const last = expressions[expressions.length - 1];
 		emit.push(last, source.length, 0, target ?? dominantNewline(source));
 	}
@@ -64551,7 +64588,7 @@ const stepInline = (cur, key) => {
 	};
 };
 /** One navigation step (never the terminal segment). */
-const step$2 = (cur, segment) => {
+const step$3 = (cur, segment) => {
 	if (cur.t === "table") {
 		const key = String(segment);
 		const child = cur.table.entries.get(key);
@@ -64654,7 +64691,7 @@ const insertEdit = (table, key, value, ctx) => {
 		const firstHeader = ctx.sections.length > 1 ? ctx.sections[1].header : void 0;
 		offset = ctx.sections[0].insertAfter ?? firstHeader?.offset ?? 0;
 	} else offset = ctx.sections[table.sectionIndex].insertAfter ?? 0;
-	const needLeading = offset > 0 && ctx.source.charCodeAt(offset - 1) !== LF;
+	const needLeading = offset > 0 && ctx.source.charCodeAt(offset - 1) !== LF$1;
 	return {
 		offset,
 		length: 0,
@@ -64750,7 +64787,7 @@ const attachedCommentsEnd = (source, anchor, comments) => {
 		const first = scanWs(source, pos, source.length);
 		if (first >= source.length) return pos;
 		const code = source.charCodeAt(first);
-		if (code === LF || code === CR) return pos;
+		if (code === LF$1 || code === CR$1) return pos;
 		if (code !== HASH) return comments === "anchor" ? pos : anchor;
 		const lf = source.indexOf("\n", first);
 		pos = lf === -1 ? source.length : lf + 1;
@@ -64760,9 +64797,9 @@ const attachedCommentsEnd = (source, anchor, comments) => {
 /** Whether the line that ends just before `pos` (at a newline) is blank. */
 const blankLineBefore = (source, pos) => {
 	let end = pos - 1;
-	if (end > 0 && source.charCodeAt(end - 1) === CR) end -= 1;
+	if (end > 0 && source.charCodeAt(end - 1) === CR$1) end -= 1;
 	const start = scanWsBack(source, end, 0);
-	return start === 0 || source.charCodeAt(start - 1) === LF;
+	return start === 0 || source.charCodeAt(start - 1) === LF$1;
 };
 /**
 * Resolve a table path through the semantic index the way a header does:
@@ -64832,9 +64869,9 @@ const insertTableEdit = (source, path, entries, after, comments, nl, root, secti
 		if (anchorSection < floor) return failResolve("ArrayOfTablesConflict", "after: places the table before the array-of-tables element its path joins");
 	} else for (let k = path.length - 1; k >= 1 && anchorSection === void 0; k--) anchorSection = groupEnd(headerPaths, path.slice(0, k), chain[k], floor);
 	const pos = anchorSection === void 0 ? source.length : attachedCommentsEnd(source, sections[anchorSection].insertAfter ?? 0, comments);
-	const lead = pos === 0 ? "" : source.charCodeAt(pos - 1) !== LF ? nl + nl : blankLineBefore(source, pos) ? "" : nl;
+	const lead = pos === 0 ? "" : source.charCodeAt(pos - 1) !== LF$1 ? nl + nl : blankLineBefore(source, pos) ? "" : nl;
 	const next = scanWs(source, pos, source.length);
-	const trail = next >= source.length || source.charCodeAt(next) === LF || source.charCodeAt(next) === CR ? "" : nl;
+	const trail = next >= source.length || source.charCodeAt(next) === LF$1 || source.charCodeAt(next) === CR$1 ? "" : nl;
 	return {
 		offset: pos,
 		length: 0,
@@ -64983,7 +65020,7 @@ var TomlFormat = class TomlFormat {
 				t: "table",
 				table: root
 			};
-			for (let i = 0; i < path.length - 1; i++) cursor = step$2(cursor, path[i]);
+			for (let i = 0; i < path.length - 1; i++) cursor = step$3(cursor, path[i]);
 			raw = terminal(cursor, path[path.length - 1], value, ctx);
 		} catch (defect) {
 			return fail$1(toModificationError(text, defect));
@@ -65205,7 +65242,7 @@ var TomlFormat = class TomlFormat {
 	static insertTableToString = fn("effected.toml.TomlFormat.insertTableToString")((text, path, entries, options) => fromResult(TomlFormat.insertTableToStringResult(text, path, entries, options)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@effected+jsonc@0.28.0_231cbc2f481e13af202b2c537149718d/node_modules/@effected/config-file/TomlCodec.js
+// ../../node_modules/.pnpm/@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@effected+jsonc@0.28.1_85d07a2f50ddaefa4f98d9e68f71a61d/node_modules/@effected/config-file/TomlCodec.js
 /**
 * A `ConfigCodec` backed by `@effected/toml`.
 *
@@ -65238,7 +65275,7 @@ const TomlCodec = {
 	})))
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/conflict-marker.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/conflict-marker.js
 const MARKER_KINDS = {
 	"<": "ours",
 	"|": "base",
@@ -65317,7 +65354,7 @@ const scanConflictMarkers = (text) => {
 	return found;
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/ConflictMarker.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/ConflictMarker.js
 /**
 * One conflict-marker line of a text.
 *
@@ -65365,7 +65402,7 @@ var ConflictMarker = class ConflictMarker extends Class("ConflictMarker")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/redact.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/redact.js
 /**
 * The mask every redacted credential position is replaced with. It is
 * `<redacted>`, git's own placeholder style in its messages, and deliberately
@@ -65453,7 +65490,7 @@ const maskCredentialsInText = (text) => text.includes("@") ? mapTextTokens(text,
 */
 const mapTextTokens = (text, f) => text.replace(/[^\s'"`]+/g, (token) => f(token));
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/scheme.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/scheme.js
 /**
 * git's URL-scheme grammar (`is_urlschemechar`, `is_url`), shared by the remote parser and the relative
 * submodule URL resolver so the two can never disagree on what a URL is.
@@ -65469,7 +65506,7 @@ const schemeRunLength = (raw) => {
 	return index;
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitRemote.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitRemote.js
 /** DEL, built at run time: a bundler may print a control-character escape into a bundle as a raw byte. */
 const DEL$2 = String.fromCodePoint(127);
 /**
@@ -65837,12 +65874,12 @@ const assertOptions = (options) => {
 * count a shorthand path must have.
 */
 const identityOf = (host, rawPath, options, trailingSlash, segments) => {
-	if (!isIdentityHost(host)) return none();
+	if (!isIdentityHost(host)) return none$1();
 	const canonical = canonicalHost(host);
 	const path = canonicalPath(rawPath, options?.foldCase === "always" || CASE_INSENSITIVE_HOSTS.has(canonical), options?.strict === true, trailingSlash);
-	if (path === void 0) return none();
+	if (path === void 0) return none$1();
 	const count = path.split("/").length;
-	if (segments !== void 0 && count !== segments || count < (options?.minSegments ?? 0)) return none();
+	if (segments !== void 0 && count !== segments || count < (options?.minSegments ?? 0)) return none$1();
 	return some(GitRemoteIdentity.make(`${canonical}/${path}`));
 };
 /**
@@ -65854,8 +65891,8 @@ const looksLikeHost = (segment) => segment.includes(".") || segment.includes(":"
 const schemelessIdentity = (text, options) => {
 	const slash = text.indexOf("/");
 	const first = slash === -1 ? text : text.slice(0, slash);
-	if (looksLikeHost(first)) return slash !== -1 && isIdentityHost(first) ? identityOf(first, text.slice(slash), options, true) : none();
-	if (first === "" || options?.defaultHost === void 0) return none();
+	if (looksLikeHost(first)) return slash !== -1 && isIdentityHost(first) ? identityOf(first, text.slice(slash), options, true) : none$1();
+	if (first === "" || options?.defaultHost === void 0) return none$1();
 	return identityOf(options.defaultHost, text, options, false, 2);
 };
 /** `local` joined under `dir` textually, keeping every `..`: no lexical collapse, so a link resolves as git sees it. */
@@ -65867,7 +65904,7 @@ const joinUnder = (dir, local) => `${dir.endsWith("/") ? dir : `${dir}/`}${local
 */
 const resolveLocal = (local, base, home) => {
 	if (local.startsWith("~")) {
-		if (home === void 0 || local !== "~" && !local.startsWith("~/")) return none();
+		if (home === void 0 || local !== "~" && !local.startsWith("~/")) return none$1();
 		return some(local === "~" ? home : joinUnder(home, local.slice(2)));
 	}
 	return some(local.startsWith("/") ? local : joinUnder(base, local));
@@ -66022,7 +66059,7 @@ var GitRemote = class GitRemote {
 	* path.
 	*/
 	static parse(raw) {
-		if (raw.trim() === "") return none();
+		if (raw.trim() === "") return none$1();
 		const run = schemeRunLength(raw);
 		if (run > 0 && raw.startsWith("::", run)) return some(GitRemoteTransport.make({
 			transport: raw.slice(0, run),
@@ -66141,8 +66178,8 @@ var GitRemote = class GitRemote {
 	static localPath(remote) {
 		switch (remote._tag) {
 			case "GitRemotePath": return some(remote.path);
-			case "GitRemoteUrl": return remote.scheme === "file" && remote.path !== "" ? some(percentDecode$2(remote.path)) : none();
-			default: return none();
+			case "GitRemoteUrl": return remote.scheme === "file" && remote.path !== "" ? some(percentDecode$2(remote.path)) : none$1();
+			default: return none$1();
 		}
 	}
 	/**
@@ -66339,9 +66376,9 @@ var GitRemote = class GitRemote {
 		assertOptions(options);
 		const address = remote._tag === "GitRemoteTransport" ? remote.address : remote;
 		switch (address._tag) {
-			case "GitRemoteUrl": return IDENTITY_SCHEMES.has(address.scheme.toLowerCase()) ? identityOf(address.host, address.path, options, true) : none();
+			case "GitRemoteUrl": return IDENTITY_SCHEMES.has(address.scheme.toLowerCase()) ? identityOf(address.host, address.path, options, true) : none$1();
 			case "GitRemoteScp": return identityOf(address.host, address.path, options, true);
-			case "GitRemotePath": return none();
+			case "GitRemotePath": return none$1();
 		}
 	}
 	/**
@@ -66407,10 +66444,10 @@ var GitRemote = class GitRemote {
 		assertOptions(options);
 		if (text.startsWith("[")) {
 			const close = text.indexOf("]");
-			if (close !== -1 && text[close + 1] === "/") return isIdentityHost(text.slice(0, close + 1)) ? identityOf(text.slice(0, close + 1), text.slice(close + 1), options, true) : none();
+			if (close !== -1 && text[close + 1] === "/") return isIdentityHost(text.slice(0, close + 1)) ? identityOf(text.slice(0, close + 1), text.slice(close + 1), options, true) : none$1();
 		}
 		const form = GitRemote.parse(text);
-		if (isNone(form)) return none();
+		if (isNone(form)) return none$1();
 		return form.value._tag === "GitRemotePath" ? schemelessIdentity(text, options) : GitRemote.identity(form.value, options);
 	}
 	/**
@@ -66516,7 +66553,7 @@ var GitRemote = class GitRemote {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/redactRemote.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/redactRemote.js
 /**
 * Masks the credential positions of any remote text, total over a string.
 *
@@ -66575,7 +66612,7 @@ const remoteSecrets = (text) => {
 	return [...secrets].filter((secret) => secret.length >= 3 && secret !== "<redacted>");
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitCommand.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitCommand.js
 /** NUL, built at run time: a bundler may print a `\0` escape as a raw byte, which makes git read a bundle as binary. */
 const NUL$2 = String.fromCodePoint(0);
 const secretValue = (value) => ({
@@ -68801,7 +68838,7 @@ const CONFLICT_MARKER_PATTERN = "^(<<<<<<<|=======|>>>>>>>|\\|\\|\\|\\|\\|\\|\\|
 */
 const workTreePathspec = (exclude, include) => [...include === void 0 ? [":/"] : include.map((root) => `:(top,literal)${root}`), ...exclude.map((pattern) => `:(exclude,top,glob)${pattern}`)];
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitFile.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitFile.js
 const PREFIX$1 = "gitdir: ";
 /**
 * A text that git would refuse as a gitfile.
@@ -68871,7 +68908,7 @@ gitdir: String$7 }) {
 	static parse = fn("effected.git.GitFile.parse")((text) => fromResult(GitFile.parseResult(text)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/config.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/config.js
 const isWs = (ch) => ch === " " || ch === "	";
 const isNameChar = (ch) => /[A-Za-z0-9.-]/.test(ch);
 const isKeyChar = (ch) => /[A-Za-z0-9-]/.test(ch);
@@ -69199,7 +69236,7 @@ const sectionInsertOffset = (section) => {
 	return last === void 0 ? section.bodyStart : last.offset + last.length;
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitConfig.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitConfig.js
 /**
 * One structural problem found while parsing git-config text.
 *
@@ -69514,7 +69551,7 @@ var GitConfig = class GitConfig extends Class("GitConfig")({
 	get(section, subsection, key) {
 		const values = this.getAll(section, subsection, key);
 		const last = values[values.length - 1];
-		return last === void 0 ? none() : some(last);
+		return last === void 0 ? none$1() : some(last);
 	}
 	/** Every value of `key` in matching sections, in document order (multi-valued keys). */
 	getAll(section, subsection, key) {
@@ -69704,7 +69741,7 @@ const insertEntry = (text, matches, section, subsection, key, value) => {
 */
 const rebuild = (text) => fromRaw(text, reparse(text));
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/Gitmodules.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/Gitmodules.js
 /**
 * One `[submodule "<name>"]` entry of a `.gitmodules` document, decoded into
 * typed fields.
@@ -70019,9 +70056,9 @@ entries: ArraySchema(GitmodulesEntry) }) {
 	* ```
 	*/
 	static resolveUrl(base, url) {
-		if (url.startsWith(".\\") || url.startsWith("..\\")) return none();
+		if (url.startsWith(".\\") || url.startsWith("..\\")) return none$1();
 		if (!url.startsWith("./") && !url.startsWith("../")) return some(url);
-		if (base === "") return none();
+		if (base === "") return none$1();
 		let remote = base.endsWith("/") ? base.slice(0, -1) : base;
 		if (isLocalNotSsh(remote) && !remote.startsWith("/") && !remote.startsWith("./") && !remote.startsWith("../")) remote = `./${remote}`;
 		const pathStart = urlPathStart(remote);
@@ -70031,13 +70068,13 @@ entries: ArraySchema(GitmodulesEntry) }) {
 			rest = rest.slice(3);
 			const slash = remote.lastIndexOf("/");
 			if (slash !== -1) {
-				if (pathStart !== -1 && slash < pathStart) return none();
-				if (isPhantomSegment(remote.slice(slash + 1))) return none();
+				if (pathStart !== -1 && slash < pathStart) return none$1();
+				if (isPhantomSegment(remote.slice(slash + 1))) return none$1();
 				remote = remote.slice(0, slash);
 				continue;
 			}
 			const colon = remote.lastIndexOf(":");
-			if (colon === -1 || isPhantomSegment(remote.slice(colon + 1))) return none();
+			if (colon === -1 || isPhantomSegment(remote.slice(colon + 1))) return none$1();
 			remote = remote.slice(0, colon);
 			colonSeparated = true;
 		} else if (rest.startsWith("./")) rest = rest.slice(2);
@@ -70110,7 +70147,7 @@ entries: ArraySchema(GitmodulesEntry) }) {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitPatch.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitPatch.js
 const DIFF_HEADER = "diff --git ";
 const LINE_FEED = 10;
 /** Whether `bytes` holds `text` (ASCII) at `at`. */
@@ -70387,7 +70424,7 @@ var GitPatch = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitRunOptions.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitRunOptions.js
 /** The mode an `untrusted` value selects: off, the allow-list (`refuse`), or pins alone (`pin`). */
 const untrustedMode = (value) => {
 	if (value === true) return "refuse";
@@ -70447,7 +70484,7 @@ const configEnv = (config, inherited = 0) => {
 	return out;
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitVersion.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitVersion.js
 /**
 * A git release as `major.minor.patch`, parsed from `git version` output.
 *
@@ -70470,7 +70507,7 @@ var GitVersion = class GitVersion extends Class("GitVersion")({
 	static parse = (output) => {
 		const prefix = "git version ";
 		const line = output.trim().split("\n")[0]?.trim() ?? "";
-		if (!line.startsWith(prefix)) return none();
+		if (!line.startsWith(prefix)) return none$1();
 		const parts = (line.slice(12).trim().split(" ")[0] ?? "").split(".");
 		const numbers = [];
 		for (const part of parts.slice(0, 3)) {
@@ -70478,7 +70515,7 @@ var GitVersion = class GitVersion extends Class("GitVersion")({
 			numbers.push(Number(part));
 		}
 		const [major, minor, patch] = numbers;
-		if (major === void 0 || minor === void 0) return none();
+		if (major === void 0 || minor === void 0) return none$1();
 		return some(new GitVersion({
 			major,
 			minor,
@@ -70494,7 +70531,7 @@ var GitVersion = class GitVersion extends Class("GitVersion")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/allowList.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/allowList.js
 /** The scopes a repository's own files (and what they include) report. */
 const REPOSITORY_SCOPES$1 = /* @__PURE__ */ new Set(["local", "worktree"]);
 /**
@@ -70618,7 +70655,7 @@ const pinRefusedRepositoryKeys = (config, included = []) => {
 	return [...refused].sort();
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/repositoryEnv.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/repositoryEnv.js
 /**
 * The environment variables that point git at one particular repository,
 * as `git rev-parse --local-env-vars` lists them.
@@ -70654,7 +70691,7 @@ const REPOSITORY_ENV_VARS = [
 	"GIT_COMMON_DIR"
 ];
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/metrics.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/metrics.js
 /**
 * Metric instruments this package emits.
 *
@@ -70698,7 +70735,7 @@ const spawns = {
 	duration: spawnDuration
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/run.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/run.js
 /**
 * How long a `git` this package spawns gets to exit after the `SIGTERM` a stopped run sends, before the spawner
 * escalates to `SIGKILL`: the default of `GitRunOptions.forceKillAfter`.
@@ -70750,7 +70787,7 @@ const runCollected = (command, bytes = false) => scoped(gen(function* () {
 	};
 }));
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/spawnTrace.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/spawnTrace.js
 /**
 * The variable `GitFixture.recordSpawns` reads a `Git` member's own spawn directory from: while
 * {@link CurrentSpawnTrace} is on, every spawn sets it to the `cwd` it runs in, and the recorder names it in
@@ -70775,7 +70812,7 @@ const CurrentSpawnTrace = Reference$1("@effected/git/SpawnTrace", { defaultValue
 */
 const CurrentBeforeSpawn = Reference$1("@effected/git/BeforeSpawn", { defaultValue: () => void 0 });
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/tail.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/tail.js
 /** Characters of captured output a `messageWithOutput` renders, from the tail. */
 const MAX_OUTPUT_TAIL_CHARS$1 = 2e3;
 /**
@@ -70788,7 +70825,7 @@ const tail$2 = (text) => {
 	return `...[${trimmed.length - MAX_OUTPUT_TAIL_CHARS$1} chars truncated from head]...\n${trimmed.slice(-2e3)}`;
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/internal/telemetry.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/internal/telemetry.js
 /**
 * Span attribute and log annotation keys this package emits.
 *
@@ -70877,7 +70914,7 @@ const Attr$2 = {
 */
 const isRelativePath = (path) => !/^(?:[/\\~]|[A-Za-z]:)/u.test(path);
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/Git.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/Git.js
 /** DEL, built at run time: a bundler may print a control-character escape into a bundle as a raw byte. */
 const DEL$1 = String.fromCodePoint(127);
 /** NUL, built at run time: a bundler may print a `\0` escape as a raw byte, which makes git read a bundle as binary. */
@@ -71023,7 +71060,7 @@ const sshProgram = (command) => {
 const withBatchMode = (command) => {
 	const trimmed = command.trim();
 	const program = sshProgram(trimmed);
-	if (program === void 0 || !OPENSSH_PROGRAM.test(program) || DECIDES_BATCH_MODE.test(trimmed)) return none();
+	if (program === void 0 || !OPENSSH_PROGRAM.test(program) || DECIDES_BATCH_MODE.test(trimmed)) return none$1();
 	return some(`${trimmed} ${BATCH_MODE}`);
 };
 /**
@@ -74369,9 +74406,9 @@ const TRACK = /^(?:ahead (\d+)(?:, behind (\d+))?|behind (\d+))?$/;
 const parseUpstream = (output, branchRef) => {
 	const prefix = `${branchRef}${NUL$1}`;
 	const line = output.split("\n").find((record) => record.startsWith(prefix));
-	if (line === void 0) return none();
+	if (line === void 0) return none$1();
 	const [, ref = "", name = "", track = "", ...rest] = line.split(NUL$1);
-	if (ref === "") return none();
+	if (ref === "") return none$1();
 	if (track === "gone") return some({
 		state: {
 			ref,
@@ -75274,7 +75311,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const classified = yield* runFor(GitCommand.show(ref, path), cwd, "show");
 		switch (classified._tag) {
 			case "success": return some(classified.output);
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
 				ref,
@@ -75378,7 +75415,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const classified = yield* runFor(GitCommand.mergeBase(a, b), cwd, "quiet");
 		switch (classified._tag) {
 			case "success": return some(classified.output.trim());
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
 				ref: `${a}...${b}`,
@@ -75720,7 +75757,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		switch (classified._tag) {
 			case "success": {
 				const output = classified.output.trim();
-				if (output === "") return none();
+				if (output === "") return none$1();
 				const separator = output.indexOf("\0");
 				if (separator <= 0) return yield* fail$2(unparseableOutput(invocation, cwd, "unparseable adding-commit output", "unparseable adding-commit output"));
 				return some({
@@ -75729,7 +75766,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				});
 			}
 			case "absent":
-			case "unknownRef": return none();
+			case "unknownRef": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "failure": return yield* fail$2(classified.error);
 			default: return yield* die(`Git.commitsThatAdd: unexpected classification "${classified._tag}"`);
@@ -75770,7 +75807,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 			const boundary = [];
 			pending.forEach((path, index) => {
 				const hit = found[index];
-				if (isNone(hit)) resolved.set(path, none());
+				if (isNone(hit)) resolved.set(path, none$1());
 				else if (hit.value.rooted) resolved.set(path, some(hit.value.sha));
 				else boundary.push({
 					path,
@@ -75792,7 +75829,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 			pending = boundary.map(({ path }) => path);
 		}
 		yield* annotateCurrentSpan({ [Attr$2.deepenRounds]: rounds });
-		return paths.map((path) => resolved.get(path) ?? none());
+		return paths.map((path) => resolved.get(path) ?? none$1());
 	}, veiled$2));
 	const fetch = unveiled(fn("effected.git.Git.fetch")(function* (cwd, options) {
 		const remote = options.remote ?? "origin";
@@ -75961,17 +75998,17 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		yield* annotateCurrentSpan({ [Attr$2.offline]: options?.offline ?? false });
 		const given = options?.branch;
 		if (given !== void 0) yield* rejectOptionLikeRefs(cwd, [given]);
-		let following = given === void 0 ? none() : some(given);
+		let following = given === void 0 ? none$1() : some(given);
 		if (isNone(following)) following = yield* defaultBranch(cwd);
 		if (isNone(following)) following = yield* currentBranch(cwd);
 		if (isNone(following) && options?.offline !== true) {
 			const head = yield* remoteHead(cwd, "origin");
-			following = flatMap$1(head, (ref) => ref.startsWith("refs/heads/") ? some(ref.slice(11)) : none());
+			following = flatMap$1(head, (ref) => ref.startsWith("refs/heads/") ? some(ref.slice(11)) : none$1());
 		}
-		if (isNone(following)) return none();
+		if (isNone(following)) return none$1();
 		const branch = following.value;
 		const tracking = `refs/remotes/origin/${branch}`;
-		const counts = yield* aheadBehind(cwd, "HEAD", tracking).pipe(map$1(some), catchTag("UnknownRefError", (error) => flatMap(refExists(cwd, tracking), (exists) => exists ? fail$2(error) : succeed(none()))));
+		const counts = yield* aheadBehind(cwd, "HEAD", tracking).pipe(map$1(some), catchTag("UnknownRefError", (error) => flatMap(refExists(cwd, tracking), (exists) => exists ? fail$2(error) : succeed(none$1()))));
 		return some(match(counts, {
 			onNone: () => FollowStateUnfetched.make({ following: branch }),
 			onSome: ({ ahead, behind }) => FollowStateFetched.make({
@@ -76011,7 +76048,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		for (const [index, [name, operation, marker]] of OPERATION_MARKERS.entries()) {
 			const file = path.resolve(cwd, answers[index] ?? "");
 			if (marker === "sequencer") {
-				const todo = yield* fs.readFileString(file).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" || error.reason._tag === "BadResource" ? succeed(none()) : fail$2(unparseableOutput(invocation, cwd, `could not read ${file}: ${error.message}`, "could not read a file of the repository"))));
+				const todo = yield* fs.readFileString(file).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" || error.reason._tag === "BadResource" ? succeed(none$1()) : fail$2(unparseableOutput(invocation, cwd, `could not read ${file}: ${error.message}`, "could not read a file of the repository"))));
 				const found = isSome(todo) ? sequencerOperation(todo.value) : void 0;
 				if (found !== void 0) return found;
 				continue;
@@ -76062,13 +76099,13 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const located = GitCommand.repoRoot();
 		const top = yield* runParsed("Git.submoduleState", located, cwd, "repository root", "generic", (output) => output.endsWith("\n") ? output.slice(0, -1) : output);
 		const file = (yield* Path$3).join(top, ".gitmodules");
-		const text = yield* AtomicFile.readText(file).pipe(map$1(({ text }) => some(text)), catch_((error) => error.cause.reason._tag === "NotFound" ? succeed(none()) : fail$2(unparseableOutput(located, cwd, `could not read ${file}: ${error.cause.message}`, "could not read a file of the repository"))));
-		if (isNone(text)) return none();
+		const text = yield* AtomicFile.readText(file).pipe(map$1(({ text }) => some(text)), catch_((error) => error.cause.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(unparseableOutput(located, cwd, `could not read ${file}: ${error.cause.message}`, "could not read a file of the repository"))));
+		if (isNone(text)) return none$1();
 		const parsed = Gitmodules.parseResult(text.value);
 		if (isFailure$2(parsed)) return yield* fail$2(unparseableOutput(located, cwd, `unparseable ${file}: ${parsed.failure.message}`, "could not parse a file of the repository"));
 		const wanted = withoutTrailingSlashes(path);
 		const entry = parsed.success.entries.find((candidate) => candidate.path === wanted);
-		if (entry === void 0) return none();
+		if (entry === void 0) return none$1();
 		const gitlinks = (yield* runParsed("Git.submoduleState", GitCommand.lsFiles([entry.path]), top, "index", "generic", parseLsFiles)).filter((candidate) => candidate.path === entry.path && candidate.mode === "160000");
 		const recorded = gitlinks.find((candidate) => candidate.stage === 0)?.oid;
 		const conflicted = gitlinks.some((candidate) => candidate.stage !== 0);
@@ -76206,8 +76243,8 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				const match = /^ref:\s+(\S+)\s+HEAD\s*$/.exec(line);
 				if (match?.[1] !== void 0) return some(match[1]);
 			}
-			return none();
-		}, () => none(), true, false, true);
+			return none$1();
+		}, () => none$1(), true, false, true);
 	}, veiled$2));
 	const configSet = unveiled(fn("effected.git.Git.configSet")(function* (cwd, key, value, options) {
 		yield* annotateCurrentSpan({ [Attr$2.configKey]: maskUserinfoAnywhere(key) });
@@ -76274,7 +76311,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				const prefix = `${remote}/`;
 				return some(short.startsWith(prefix) ? short.slice(prefix.length) : short);
 			}
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
 				ref: `refs/remotes/${remote}/HEAD`,
@@ -76289,7 +76326,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		switch (classified._tag) {
 			case "success": {
 				const name = classified.output.trim();
-				return name === "HEAD" ? none() : some(name);
+				return name === "HEAD" ? none$1() : some(name);
 			}
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
@@ -76370,7 +76407,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				default: return yield* die(`Git.stamp: unexpected classification "${named._tag}"`);
 			}
 		}
-		const info = yield* (yield* FileSystem).stat(indexPath).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none()) : fail$2(unparseableOutput(invocation, cwd, `could not stat ${indexPath}: ${error.message}`, "could not stat a file of the repository"))));
+		const info = yield* (yield* FileSystem).stat(indexPath).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(unparseableOutput(invocation, cwd, `could not stat ${indexPath}: ${error.message}`, "could not stat a file of the repository"))));
 		return GitStamp.make({
 			...born && { head: oid },
 			...ref !== void 0 && { ref },
@@ -76391,7 +76428,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				return some(identity);
 			}
 			case "notARepository":
-			case "absent": return none();
+			case "absent": return none$1();
 			case "failure": return yield* fail$2(classified.error);
 			default: return yield* die(`Git.treeIdentity: unexpected classification "${classified._tag}"`);
 		}
@@ -76417,7 +76454,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 			case "success":
 				branchRef = head.output.replace(/\r?\n$/, "");
 				break;
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "failure": return yield* fail$2(head.error);
 			default: return yield* die(`Git.upstream: unexpected classification "${head._tag}"`);
@@ -76431,7 +76468,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const branchRef = `refs/heads/${branch}`;
 		const invocation = GitCommand.upstreamOf(branchRef);
 		const record = yield* readUpstream("Git.upstreamOf", invocation, cwd, branchRef);
-		if (isNone(record)) return none();
+		if (isNone(record)) return none$1();
 		const { state, rest } = record.value;
 		const [remote, remoteRef] = rest;
 		if (remote === void 0 || remoteRef === void 0) return yield* fail$2(unparseableOutput(invocation, cwd, "an upstream record with no remote", "an upstream record with no remote"));
@@ -76450,7 +76487,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const classified = yield* runFor(GitCommand.configGet(key, options?.scope), cwd, "quiet");
 		switch (classified._tag) {
 			case "success": return some(classified.output.trim());
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
 				ref: key,
@@ -76472,7 +76509,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const classified = yield* runFor(GitCommand.remoteUrl(remote), cwd, "noSuchRemote");
 		switch (classified._tag) {
 			case "success": return some(classified.output.trim());
-			case "absent": return none();
+			case "absent": return none$1();
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
 			case "unknownRef": return yield* fail$2(new UnknownRefError({
 				ref: remote,
@@ -76695,7 +76732,13 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 			default: return yield* die(`${method}: unexpected classification "${classified._tag}"`);
 		}
 	});
-	const runParsed = (method, invocation, cwd, refLabel, kind, parse, absent, network = false, access = false, transports = false) => gen(function* () {
+	const runParsed = (method, invocation, cwd, refLabel, kind, parse, absent, 
+	/** Whether this member reaches a remote and so needs the ssh pin resolved. */
+	network = false, 
+	/** Whether a network member's failure is read for an access refusal. */
+	access = false, 
+	/** Whether the member takes a remote address from its caller, so `ext::` and `fd::` are pinned off. */
+	transports = false) => gen(function* () {
 		const classified = yield* network ? runForNetwork(invocation, cwd, kind, access, transports) : runFor(invocation, cwd, kind, void 0, transports);
 		switch (classified._tag) {
 			case "success": return parse(classified.output);
@@ -77194,7 +77237,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 				const line = classified.output.endsWith("\n") ? classified.output.slice(0, -1) : classified.output;
 				const info = parseObjectHeader(line);
 				if (info !== void 0) return some(info);
-				if (line === `${object} missing`) return none();
+				if (line === `${object} missing`) return none$1();
 				return yield* fail$2(unparseableOutput(invocation, cwd, line === `${object} ambiguous` ? `the object name is ambiguous: ${JSON.stringify(object)}` : `unparseable cat-file answer: ${JSON.stringify(line.slice(0, 200))}`, line === `${object} ambiguous` ? "the object name is ambiguous" : "unparseable cat-file answer"));
 			}
 			case "notARepository": return yield* fail$2(new NotARepositoryError({ cwd }));
@@ -77223,7 +77266,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 		const answer = read.bytes ?? /* @__PURE__ */ new Uint8Array(0);
 		const feed = answer.indexOf(10);
 		const header = new TextDecoder().decode(feed === -1 ? answer : answer.subarray(0, feed));
-		if (header === `${oid} missing`) return none();
+		if (header === `${oid} missing`) return none$1();
 		const info = parseObjectHeader(header);
 		if (info === void 0 || info.oid !== oid || answer.length < feed + 1 + info.size) return yield* fail$2(unparseableOutput(invocation, cwd, `unparseable cat-file answer: ${JSON.stringify(header.slice(0, 200))}`, "unparseable cat-file answer"));
 		const bytes = answer.slice(feed + 1, feed + 1 + info.size);
@@ -77281,7 +77324,7 @@ const make$11 = (spawner, fileSystem, paths, ssh) => {
 			_tag: "link",
 			target
 		})) : succeed({ _tag: "other" })), catch_((error) => error.reason._tag === "NotFound" ? succeed({ _tag: "absent" }) : fail$2(unparseableOutput(invocation, cwd, `could not read ${file}: ${error.message}`, "could not read a file of the repository"))));
-		if (found._tag === "absent") return none();
+		if (found._tag === "absent") return none$1();
 		return some(yield* runHash("Git.hashFile", found._tag === "link" ? GitCommand.hashObject(found.target, "blob", write) : invocation, cwd));
 	}, veiled$2));
 	const checkoutExpecting = unveiled(fn("effected.git.Git.checkoutExpecting")(function* (cwd, ref, expected, options) {
@@ -78088,7 +78131,7 @@ var Git = class Git extends Service()("@effected/git/Git") {
 		const spawner = yield* ChildProcessSpawner;
 		const fileSystem = yield* FileSystem;
 		const paths = yield* Path$3;
-		const read = (name) => String$6(name).pipe(option$1, catch_(() => succeed(none())), map$1(filter((value) => value.trim() !== "")));
+		const read = (name) => String$6(name).pipe(option$1, catch_(() => succeed(none$1())), map$1(filter((value) => value.trim() !== "")));
 		const [command, program, variant, count, proxy, gitDir, workTree] = yield* all([
 			read("GIT_SSH_COMMAND"),
 			read("GIT_SSH"),
@@ -78392,7 +78435,7 @@ var Git = class Git extends Service()("@effected/git/Git") {
 		commonDir: outsideRepository,
 		gitDir: outsideRepository,
 		stamp: outsideRepository,
-		treeIdentity: () => succeed(none()),
+		treeIdentity: () => succeed(none$1()),
 		upstream: outsideRepository,
 		upstreamOf: outsideRepository,
 		configGet: (cwd, _key, options) => isRepositoryScope(options?.scope) ? outsideRepository(cwd) : unmodelledOutside("configGet", "the user's and the system's configuration")(),
@@ -78464,7 +78507,7 @@ var Git = class Git extends Service()("@effected/git/Git") {
 	static layerNotARepository = (overrides = {}) => succeed$3(Git, Git.makeNotARepository(overrides));
 };
 
-// ../../node_modules/.pnpm/@effected+git@0.51.0_effect@4.2.2/node_modules/@effected/git/GitRef.js
+// ../../node_modules/.pnpm/@effected+git@0.51.1_effect@4.2.2/node_modules/@effected/git/GitRef.js
 const FORBIDDEN = /* @__PURE__ */ new Set([
 	":",
 	"?",
@@ -78522,7 +78565,7 @@ const refNameProblem = (name, options) => {
 	const { problem, count } = componentsProblem(name);
 	if (problem !== void 0) return some(problem);
 	if (options?.allowOneLevel !== true && count < 2) return some("one-level");
-	return none();
+	return none$1();
 };
 const DESCRIPTIONS = {
 	empty: "is empty",
@@ -78879,7 +78922,7 @@ var RepoIdentity = class RepoIdentity {
 	constructor() {}
 	/** The canonical identity of a repository reference, or `None` when it does not normalise. */
 	static normalize = (value) => {
-		if (value === "" || WHITESPACE.test(value) || value.includes("?") || value.includes("#")) return none();
+		if (value === "" || WHITESPACE.test(value) || value.includes("?") || value.includes("#")) return none$1();
 		return map$3(GitRemote.parseIdentity(collapseTrailingSlashes(value), {
 			defaultHost: "github.com",
 			foldCase: "always",
@@ -78913,7 +78956,7 @@ const parseStaleAfter = (input) => {
 		}
 	}
 	if (LONG_DURATION_RE.test(input)) return fromInput(input);
-	return none();
+	return none$1();
 };
 const formatStaleAfter = (duration) => {
 	const millis = toMillis(duration);
@@ -79703,6 +79746,7 @@ const LINT_KEY = {
 	"status-missing": "status_missing",
 	"source-resource-missing": "source_resource_missing",
 	"resource-ignored": "resource_ignored",
+	"resource-changed": "resource_changed",
 	"resource-untracked": "resource_untracked",
 	"resource-outside-project": "resource_outside_project",
 	"superseded-by-orphan": "superseded_by_orphan",
@@ -79726,6 +79770,7 @@ const LINT_KEY = {
 	"config-misplaced-key": "config_misplaced_key",
 	"config-local-tracked": "config_local_tracked",
 	"private-concept-named": "private_concept_named",
+	"checkout-unsettled": "checkout_unsettled",
 	"bundle-config-invalid": "bundle_config_invalid",
 	"profile-unloadable": "profile_unloadable",
 	"profile-contract-unsupported": "profile_contract_unsupported",
@@ -79776,6 +79821,7 @@ const DEFAULT_LINT = {
 	verified_drift: "warn",
 	status_missing: "off",
 	source_resource_missing: "warn",
+	resource_changed: "info",
 	resource_ignored: "error",
 	resource_untracked: "warn",
 	resource_outside_project: "info",
@@ -79800,6 +79846,7 @@ const DEFAULT_LINT = {
 	config_misplaced_key: "warn",
 	config_local_tracked: "warn",
 	private_concept_named: "warn",
+	checkout_unsettled: "warn",
 	bundle_config_invalid: "error",
 	profile_unloadable: "error",
 	profile_contract_unsupported: "error",
@@ -80307,7 +80354,7 @@ var ScaffoldOptionMissing = class extends TaggedError$1()("ScaffoldOptionMissing
 	option: String$7
 }) {
 	get message() {
-		return `Cannot make a ${named$1(this.type)}: the option ${shown$2(this.option)} is required`;
+		return `Cannot make a ${named$2(this.type)}: the option ${shown$2(this.option)} is required`;
 	}
 };
 /**
@@ -80322,10 +80369,10 @@ var ScaffoldOptionUnknown = class extends TaggedError$1()("ScaffoldOptionUnknown
 	known: ArraySchema(String$7)
 }) {
 	get message() {
-		const known = this.known.length === 0 ? "none" : this.known.map((option) => named$1(option)).join(", ");
-		if (this.where === "options") return `Cannot make a ${named$1(this.type)}: it takes no option ${shown$2(this.option)} (it takes: ${known})`;
-		if (this.option === "slug") return `Cannot make a ${named$1(this.type)}: its template uses {slug}, which is the slug of a \`title\` option, and it takes none (it takes: ${known})`;
-		return `Cannot make a ${named$1(this.type)}: its template uses {${named$1(this.option)}}, which is no option it takes (it takes: ${known})`;
+		const known = this.known.length === 0 ? "none" : this.known.map((option) => named$2(option)).join(", ");
+		if (this.where === "options") return `Cannot make a ${named$2(this.type)}: it takes no option ${shown$2(this.option)} (it takes: ${known})`;
+		if (this.option === "slug") return `Cannot make a ${named$2(this.type)}: its template uses {slug}, which is the slug of a \`title\` option, and it takes none (it takes: ${known})`;
+		return `Cannot make a ${named$2(this.type)}: its template uses {${named$2(this.option)}}, which is no option it takes (it takes: ${known})`;
 	}
 };
 /**
@@ -80349,7 +80396,7 @@ var ScaffoldOptionInvalid = class extends TaggedError$1()("ScaffoldOptionInvalid
 	allowed: ArraySchema(String$7)
 }) {
 	get message() {
-		const head = `Cannot make a ${named$1(this.type)}: the option ${shown$2(this.option)}`;
+		const head = `Cannot make a ${named$2(this.type)}: the option ${shown$2(this.option)}`;
 		switch (this.problem) {
 			case "not-in-values": return `${head} is ${shown$2(this.value)}, which is not one of ${this.allowed.map((value) => shown$2(value)).join(", ")}`;
 			case "control-character": return `${head} holds a control character (a newline included); a value is one line of text`;
@@ -80388,7 +80435,7 @@ var ScaffoldFileInvalid = class extends TaggedError$1()("ScaffoldFileInvalid", {
 			"control-character": "holds a control character",
 			"invisible-character": "holds a bidi, zero-width or other invisible character"
 		}[this.problem];
-		return `Cannot make a ${named$1(this.type)}: the file ${shown$2(this.file)} ${why}`;
+		return `Cannot make a ${named$2(this.type)}: the file ${shown$2(this.file)} ${why}`;
 	}
 };
 /**
@@ -80400,7 +80447,7 @@ var ScaffoldEncodeFailed = class extends TaggedError$1()("ScaffoldEncodeFailed",
 	error: Defect()
 }) {
 	get message() {
-		return `Cannot make a ${named$1(this.type)}: its frontmatter could not be written`;
+		return `Cannot make a ${named$2(this.type)}: its frontmatter could not be written`;
 	}
 };
 /** Frontmatter keys okfit writes itself, so a scaffold never takes them as options. */
@@ -80864,7 +80911,7 @@ const expectedOwner = (here) => gen(function* () {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/JsoncNode.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/JsoncNode.js
 /**
 * Discriminator values for JSONC AST node types: the JSON value types
 * (`string`/`number`/`boolean`/`null`), the structural types
@@ -80920,16 +80967,16 @@ var JsoncNode = class JsoncNode extends Class("JsoncNode")({
 	find(path) {
 		let current = this;
 		for (const segment of path) {
-			if (current?.children === void 0) return none();
+			if (current?.children === void 0) return none$1();
 			if (typeof segment === "string") {
-				if (current.type !== "object") return none();
+				if (current.type !== "object") return none$1();
 				current = current.children.find((child) => child.type === "property" && child.children !== void 0 && child.children[0]?.value === segment)?.children?.[1];
 			} else {
-				if (current.type !== "array") return none();
+				if (current.type !== "array") return none$1();
 				current = current.children[segment];
 			}
 		}
-		return current !== void 0 ? some(current) : none();
+		return current !== void 0 ? some(current) : none$1();
 	}
 	/**
 	* Find the innermost node whose span covers `offset`, or `Option.none()`
@@ -80990,13 +81037,13 @@ var JsoncNode = class JsoncNode extends Class("JsoncNode")({
 */
 const makeNodeUnsafe = (props) => Object.assign(Object.create(JsoncNode.prototype), props);
 function findAtOffsetImpl(node, offset, depth) {
-	if (offset < node.offset || offset >= node.offset + node.length) return none();
+	if (offset < node.offset || offset >= node.offset + node.length) return none$1();
 	if (node.children === void 0 || depth >= 256) return some(node);
 	for (const child of node.children) if (offset >= child.offset && offset < child.offset + child.length) return findAtOffsetImpl(child, offset, depth + 1);
 	return some(node);
 }
 function buildPath(node, targetOffset, currentPath, depth = 0) {
-	if (targetOffset < node.offset || targetOffset >= node.offset + node.length) return none();
+	if (targetOffset < node.offset || targetOffset >= node.offset + node.length) return none$1();
 	if (node.children === void 0 || depth >= 256) return some(currentPath);
 	if (node.type === "object") {
 		for (const prop of node.children) if (prop.type === "property" && prop.children !== void 0 && targetOffset >= prop.offset && targetOffset < prop.offset + prop.length) {
@@ -81038,7 +81085,7 @@ function evaluateNode(node, depth) {
 	}
 }
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/internal/scanner.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/internal/scanner.js
 const isWhitespace = (ch) => ch === 32 || ch === 9 || ch === 11 || ch === 12 || ch === 160 || ch === 65279;
 const isLineBreak$1 = (ch) => ch === 10 || ch === 13 || ch === 8232 || ch === 8233;
 const isDigit = (ch) => ch >= 48 && ch <= 57;
@@ -81339,7 +81386,7 @@ const createScanner = (text, ignoreTrivia = false) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/internal/skip.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/internal/skip.js
 /**
 * Iteratively consume the value beginning at the cursor's current token and
 * return its tight end offset (excludes trailing whitespace/comments).
@@ -81369,7 +81416,7 @@ const skipBalancedValue = (cursor) => {
 	return end;
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/internal/parser.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/internal/parser.js
 /**
 * The public parse-error code vocabulary. The facade builds its `@public`
 * `JsoncParseErrorCode` schema from this array; the parser produces these codes
@@ -81782,7 +81829,7 @@ const parseTree = (text, flags) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/Jsonc.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/Jsonc.js
 /**
 * The single public parse-error code vocabulary, appearing as the `code` field
 * of {@link JsoncParseErrorDetail}.
@@ -82092,7 +82139,7 @@ var Jsonc = class Jsonc {
 			errors: toDetails(text, errors),
 			input: text
 		}));
-		return succeed$1(root !== void 0 ? some(root) : none());
+		return succeed$1(root !== void 0 ? some(root) : none$1());
 	}
 	/**
 	* Parse JSONC into an immutable {@link JsoncNode} AST. `Option.none()` for
@@ -82365,7 +82412,7 @@ var Jsonc = class Jsonc {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/JsoncEdit.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/JsoncEdit.js
 /**
 * A range within a JSONC document, expressed as a zero-based character
 * `offset` and a `length` in UTF-16 code units. Pass to `JsoncFormatter.format`
@@ -82435,7 +82482,7 @@ var JsoncEdit = class extends Class("JsoncEdit")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/JsoncFingerprint.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/JsoncFingerprint.js
 /**
 * The public canonicalize-error code vocabulary, appearing as the `code` field
 * of {@link JsoncCanonicalizeError}:
@@ -82728,7 +82775,7 @@ const digestHexResult = (text, digest) => flatMap$2(try_({
 	path: "",
 	detail: `the supplied digest returned ${String(bytes.length)} bytes; SHA-256 produces ${SHA256_DIGEST_BYTES}`
 })));
-const digestHex = (text) => Digest$1.use((digest) => digest.digestHex(sha256, encoder$2.encode(text)));
+const digestHex$1 = (text) => Digest$1.use((digest) => digest.digestHex(sha256, encoder$2.encode(text)));
 /**
 * Static entry points for canonical JSON serialization (RFC 8785, the JSON
 * Canonicalization Scheme) and SHA-256 content fingerprints. Not instantiable.
@@ -82907,7 +82954,7 @@ var JsoncFingerprint = class JsoncFingerprint {
 	*   64-character lowercase-hex SHA-256, or fails with a
 	*   {@link JsoncCanonicalizeError}.
 	*/
-	static hash = fn("effected.jsonc.JsoncFingerprint.hash")((value, options) => flatMap(fromResult(JsoncFingerprint.canonicalizeResult(value, options)), digestHex), sealSpan);
+	static hash = fn("effected.jsonc.JsoncFingerprint.hash")((value, options) => flatMap(fromResult(JsoncFingerprint.canonicalizeResult(value, options)), digestHex$1), sealSpan);
 	/**
 	* The content fingerprint of raw text, computed synchronously through a
 	* caller-supplied digest and returned as a `Result` instead of an
@@ -82970,10 +83017,10 @@ var JsoncFingerprint = class JsoncFingerprint {
 	* @returns An `Effect` requiring `Digest.Digest` that succeeds with the
 	*   64-character lowercase-hex SHA-256; it has no typed failure.
 	*/
-	static hashText = fn("effected.jsonc.JsoncFingerprint.hashText")((text, options) => digestHex(options?.normalizeEol === true ? JsoncFingerprint.normalizeEol(text) : text), sealSpan);
+	static hashText = fn("effected.jsonc.JsoncFingerprint.hashText")((text, options) => digestHex$1(options?.normalizeEol === true ? JsoncFingerprint.normalizeEol(text) : text), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/internal/navigate.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/internal/navigate.js
 const isLineBreak = (char) => char === "\n" || char === "\r";
 const isBlank = (char) => char === " " || char === "	";
 /** Offset of the first character of the line holding `offset`. */
@@ -83151,7 +83198,7 @@ function navigate(text, path, insertAfter) {
 	return { _tag: "NoOp" };
 }
 
-// ../../node_modules/.pnpm/@effected+jsonc@0.28.0_effect@4.2.2/node_modules/@effected/jsonc/JsoncModifier.js
+// ../../node_modules/.pnpm/@effected+jsonc@0.28.1_effect@4.2.2/node_modules/@effected/jsonc/JsoncModifier.js
 /**
 * Raised when `JsoncModifier.modify` cannot navigate the requested path: the
 * value at `depth` is not the container kind (`expected`) the next path segment
@@ -83883,8 +83930,10 @@ const HUMAN_PREFIX = "human:";
 const FALLBACK_STALE_AFTER = days(90);
 const decodeActor = decodeSync(Actor);
 const encoder$1 = new TextEncoder();
-const digestFull = (text) => Digest$1.use((d) => d.digestHex(sha256, encoder$1.encode(text)));
-const digest = (text) => map$1(digestFull(text), (hex) => hex.slice(0, 16));
+const digestHex = (bytes) => Digest$1.use((d) => d.digestHex(sha256, bytes));
+const digestFull = (text) => digestHex(encoder$1.encode(text));
+const digestBytes = (bytes) => map$1(digestHex(bytes), (hex) => hex.slice(0, 16));
+const digest = (text) => digestBytes(encoder$1.encode(text));
 const bodyDigest = (source) => digest(body$1(source));
 const contentDigest$1 = (raw, source) => flatMap(fromResult(Canonical.contentInput(raw, source)), digest);
 /** The text before the first `@` (the whole value when there is none), or undefined when empty or containing whitespace. */
@@ -83923,7 +83972,7 @@ const humanActorId = (identity, humans) => {
 	}
 	if (local !== void 0) return some(decodeActor(`${HUMAN_PREFIX}${local}`));
 	if (slug !== void 0) return some(decodeActor(`${HUMAN_PREFIX}${slug}`));
-	return none();
+	return none$1();
 };
 const staleAfter = (from, config) => addDuration(from, config.lifecycle?.default_stale_after ?? OkfitConfig.DEFAULTS.lifecycle?.default_stale_after ?? FALLBACK_STALE_AFTER);
 const committed = (entry, entries) => ({
@@ -83960,7 +84009,7 @@ const generatedAtWith = (ports, where) => gen(function* () {
 		blob
 	})), catchTag("UnknownRefError", () => succeed({
 		unborn: true,
-		blob: none()
+		blob: none$1()
 	})));
 	if (head.unborn) return uncommitted("unborn");
 	if (isNone(head.blob)) return uncommitted("untracked");
@@ -84007,6 +84056,8 @@ var Derivation = class Derivation {
 	* core's platform-agnostic `Digest` service.
 	*/
 	static digest = digest;
+	/** {@link Derivation.digest} of bytes, as given: for a file that need not be text. */
+	static digestBytes = digestBytes;
 	/**
 	* 16-hex digest of `Derivation.body(source)` (issue #19). Same normalization as `body`, so a
 	* frontmatter-only edit or a `core.autocrlf` worktree never changes the digest.
@@ -84560,6 +84611,12 @@ const exempt = (concept) => {
 	const status = Derive.status(concept.frontmatter);
 	return status === "draft" || status === "deprecated" || status === "unknown";
 };
+/** The binding that still covers the concept, for a check that says something more of a verification that stands. */
+const standing = (concept, humans) => gen(function* () {
+	const input = inputWith(concept, humans);
+	if (exempt(concept)) return void 0;
+	return (yield* integrityOf(input, concept)).integrity === "current" ? input.binding : void 0;
+});
 /** The `verified-drift` finding for a concept whose integrity decision is `drift`; none for a held binding, and none for `verified-before-change`. */
 const driftFinding = (concept, drift, severity) => {
 	if (drift === void 0 || drift.reason === "verified-before-change") return void 0;
@@ -84625,6 +84682,16 @@ var Trust = class {
 			return found === void 0 ? [] : [found];
 		})
 	});
+	/**
+	* Whether the concept is a draft, deprecated or of an unknown status. `okfit verify` refuses such a concept (or does not
+	* choose it by itself), so no finding asks for a verification of it.
+	*/
+	static exempt = exempt;
+	/**
+	* The human verification of `concept` that still covers its content under the `[actors].humans` allow-list, or `undefined`:
+	* none, drifted, or an {@link Trust.exempt} concept.
+	*/
+	static standing = standing;
 	/** The {@link EvaluateInput} of a loaded concept. */
 	static inputOf = inputOf;
 	/** The {@link EvaluateInput} of a loaded concept under an `[actors].humans` allow-list, the one thing of the config the decision reads. */
@@ -85325,7 +85392,7 @@ var InitOverwriteError = class extends TaggedError$1()("InitOverwriteError", {
 * goes through a link, so an alias is never verified or revoked, #534), or `"symlink-escape"` (the same, for a link that
 * leaves the bundle or cannot be resolved: the loader drops it, so it is not a concept, and the message does not send the
 * user to the file it points to), or `"changed-since-shown"` (the person was shown the concept, and its text differs
-* now (its `status` or `stale_after` alone is enough) or it is gone, so a verification would not cover what they agreed to, #605). `root` is the absolute bundle root, kept OFF `message`
+* now (its `status` or `stale_after` alone is enough), a file it cites does, or it is gone, so a verification would not cover what they agreed to, #605). `root` is the absolute bundle root, kept OFF `message`
 * so K-51's relativisation rule has nothing to apply to and the human
 * line and the JSON envelope's `message` are identical.
 *
@@ -85350,7 +85417,7 @@ var VerifyConceptNotFoundError = class extends TaggedError$1()("VerifyConceptNot
 		if (this.reason === "changed-during-read") return changedWhileRead$1(`${this.id}.md`);
 		if (this.reason === "symlinked") return symlinkedMessage(this.id);
 		if (this.reason === "symlink-escape") return symlinkEscapeMessage(this.id);
-		if (this.reason === "changed-since-shown") return `"${this.id}" changed or was removed since it was shown, so nothing was written; run okfit verify again`;
+		if (this.reason === "changed-since-shown") return `"${this.id}" changed or was removed since it was shown, or code it cites did, so nothing was written; run okfit verify again`;
 		const detail = this.diagnosticCode === void 0 ? this.reason : `${this.reason}: ${this.diagnosticCode}`;
 		return `no concept "${this.id}" in this bundle (${detail})`;
 	}
@@ -86111,7 +86178,7 @@ const isAbsence$1 = (error) => error.reason._tag === "NotFound" || error.reason.
 *
 * @internal
 */
-const confinedReal = (base, candidate) => flatMap(realOrAbsent(base), (realBase) => isNone(realBase) ? succeed(none()) : confineReal(base, candidate).pipe(map$1(some), catchTag("PathEscapeError", () => succeed(none()))));
+const confinedReal = (base, candidate) => flatMap(realOrAbsent(base), (realBase) => isNone(realBase) ? succeed(none$1()) : confineReal(base, candidate).pipe(map$1(some), catchTag("PathEscapeError", () => succeed(none$1()))));
 /**
 * `FileSystem.realPath`, or `None` when the path is absent; any other failure propagates.
 *
@@ -86123,7 +86190,7 @@ const realOrAbsent = (target) => flatMap(FileSystem, (fs) => realOrAbsentOn(fs, 
 *
 * @internal
 */
-const realOrAbsentOn = (disk, target) => disk.realPath(target).pipe(map$1(some), catchIf(isAbsence$1, () => succeed(none())));
+const realOrAbsentOn = (disk, target) => disk.realPath(target).pipe(map$1(some), catchIf(isAbsence$1, () => succeed(none$1())));
 
 // ../engine/src/config/boundary.ts
 /**
@@ -86236,8 +86303,8 @@ const isNotFound = (error) => error.reason._tag === "NotFound";
 * @internal
 */
 const readRegular = (fs, read, file) => gen(function* () {
-	const info = yield* fs.stat(file).pipe(asSome, catchIf(isNotFound, () => succeed(none())));
-	if (isNone(info)) return none();
+	const info = yield* fs.stat(file).pipe(asSome, catchIf(isNotFound, () => succeed(none$1())));
+	if (isNone(info)) return none$1();
 	if (info.value.type !== "File") return yield* fail$2(badArgument({
 		module: "FileSystem",
 		method: "readFile",
@@ -86246,7 +86313,7 @@ const readRegular = (fs, read, file) => gen(function* () {
 	return some(yield* read(file));
 });
 
-// ../../node_modules/.pnpm/@effected+xdg@0.40.0_@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@_264134f92fbbbd9dbd82958cc21f6895/node_modules/@effected/xdg/NativeDirs.js
+// ../../node_modules/.pnpm/@effected+xdg@0.40.1_@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@_eefc73a7a543849d64329830df6027d1/node_modules/@effected/xdg/NativeDirs.js
 /**
 * The OS-native application directories for one namespace.
 *
@@ -86312,11 +86379,11 @@ var NativeDirs = class NativeDirs extends Class("NativeDirs")({
 				state: path.join(local, namespace)
 			}));
 		}
-		return none();
+		return none$1();
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+xdg@0.40.0_@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@_264134f92fbbbd9dbd82958cc21f6895/node_modules/@effected/xdg/Xdg.js
+// ../../node_modules/.pnpm/@effected+xdg@0.40.1_@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@_eefc73a7a543849d64329830df6027d1/node_modules/@effected/xdg/Xdg.js
 /**
 * The operating system the path decisions are taken against.
 *
@@ -86667,7 +86734,7 @@ var Xdg = class Xdg extends Service()("@effected/xdg/Xdg") {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+xdg@0.40.0_@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@_264134f92fbbbd9dbd82958cc21f6895/node_modules/@effected/xdg/AppDirs.js
+// ../../node_modules/.pnpm/@effected+xdg@0.40.1_@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@_eefc73a7a543849d64329830df6027d1/node_modules/@effected/xdg/AppDirs.js
 /**
 * The four directory kinds XDG separates, plus the runtime directory.
 *
@@ -86813,7 +86880,7 @@ const resolveAll = (options, paths, platform, path) => {
 		namespace: options.namespace,
 		paths,
 		path
-	}) : none();
+	}) : none$1();
 	const forKind = (kind, xdgHome) => resolveDir({
 		override: options.dirs?.[kind],
 		xdgHome,
@@ -86967,7 +87034,7 @@ var AppDirs = class AppDirs extends Service()("@effected/xdg/AppDirs") {
 				cause
 			})), as(target));
 			const runtimeDir = dirs.runtime;
-			const ensureRuntime = (runtimeDir === void 0 ? succeed(none()) : map$1(makeDir("runtime", runtimeDir), some)).pipe(sealSpan, withSpan("effected.xdg.AppDirs.ensureRuntime"));
+			const ensureRuntime = (runtimeDir === void 0 ? succeed(none$1()) : map$1(makeDir("runtime", runtimeDir), some)).pipe(sealSpan, withSpan("effected.xdg.AppDirs.ensureRuntime"));
 			return {
 				namespace: options.namespace,
 				dirs,
@@ -86989,7 +87056,7 @@ var AppDirs = class AppDirs extends Service()("@effected/xdg/AppDirs") {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+xdg@0.40.0_@effected+config-file@0.47.0_@effected+glob@0.28.0_effect@4.2.2__@_264134f92fbbbd9dbd82958cc21f6895/node_modules/@effected/xdg/XdgConfig.js
+// ../../node_modules/.pnpm/@effected+xdg@0.40.1_@effected+config-file@0.47.1_@effected+glob@0.28.1_effect@4.2.2__@_eefc73a7a543849d64329830df6027d1/node_modules/@effected/xdg/XdgConfig.js
 /**
 * The bridge from XDG directories into `@effected/config-file`.
 *
@@ -87055,7 +87122,7 @@ var XdgConfig = class {
 					paths,
 					path
 				});
-				if (isNone(native)) return none();
+				if (isNone(native)) return none$1();
 				return yield* Walker$1.firstMatch([path.join(native.value.config, options.filename)], (candidate) => fs.exists(candidate));
 			})
 		};
@@ -87956,7 +88023,7 @@ const make$9 = gen(function* () {
 	const refusable = (spec, self) => self.pipe(map$1((a) => succeed$1(a)), catch_((e) => e instanceof GitCommandError && e.access !== void 0 ? succeed(fail$1(refusalDetail(e, mountScrubber(spec)))) : fail$2(e)));
 	const relativeInside = (spec) => {
 		const relative = path.relative(spec.superproject, spec.path);
-		return relative === "" || relative.split(path.sep)[0] === ".." || path.isAbsolute(relative) ? none() : some(relative);
+		return relative === "" || relative.split(path.sep)[0] === ".." || path.isAbsolute(relative) ? none$1() : some(relative);
 	};
 	/** Every argument is data from config: refuse what could be read as an option, a command or a pattern before git runs. */
 	const validate = (spec) => gen(function* () {
@@ -87976,7 +88043,7 @@ const make$9 = gen(function* () {
 		}
 	});
 	/** Only "nothing there" is absence; any other failure to look is an error, never a reason to clone. */
-	const statOption = (spec, target) => fs.stat(target).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none()) : fail$2(error)), mapError(fail(spec, "stat")));
+	const statOption = (spec, target) => fs.stat(target).pipe(map$1(some), catch_((error) => error.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(error)), mapError(fail(spec, "stat")));
 	const exists$1 = (spec, target) => fs.exists(target).pipe(mapError(fail(spec, "exists")));
 	const sameRemote = (a, b) => sameRemoteOf(a, b).pipe(provideService(FileSystem, fs), provideService(Path$3, path));
 	/**
@@ -87988,7 +88055,7 @@ const make$9 = gen(function* () {
 	const localConfigKeys = (spec) => refusedConfigKeys(spec.path).pipe(provideService(Git, git), mapError(fail(spec, "config-list")));
 	/** The superproject's side: it is the consumer's own repository, so these reads are not under the untrusted mode. */
 	const submoduleOf = (spec) => match(relativeInside(spec), {
-		onNone: () => succeed(none()),
+		onNone: () => succeed(none$1()),
 		onSome: (relative) => git.submoduleState(spec.superproject, relative).pipe(mapError(fail(spec, "submodule-state")))
 	});
 	/**
@@ -88057,7 +88124,7 @@ const make$9 = gen(function* () {
 		const identity = yield* git.treeIdentity(spec.path).pipe(catchIf((error) => error.reason === "work-tree-moved" || error.reason === "repository-config", (error) => {
 			if (error.reason === "repository-config") refused = refusedRepositoryKeys(error) ?? [];
 			else outside = true;
-			return succeed(none());
+			return succeed(none$1());
 		}), mapError(fail(spec, "tree-identity")));
 		if (refused !== void 0) {
 			if (!(yield* fs.exists(path.join(spec.path, ".git")).pipe(orElseSucceed(() => false)))) return {
@@ -88089,7 +88156,7 @@ const make$9 = gen(function* () {
 			fetched: true
 		} : yield* followFacts(spec, following === void 0 ? spec.branch : some(following));
 		const origin = yield* git.remoteUrl(spec.path, { asWritten: true }).pipe(mapError(fail(spec, "remote-url")));
-		let urlMismatch = none();
+		let urlMismatch = none$1();
 		if (isNone(origin)) urlMismatch = some("");
 		else if (!(yield* sameRemote(origin.value, spec.url))) urlMismatch = some(redactUrl(origin.value));
 		return {
@@ -88111,7 +88178,7 @@ const make$9 = gen(function* () {
 	const refusedRepository = (localConfig) => ({
 		_tag: "Repository",
 		head: "",
-		branch: none(),
+		branch: none$1(),
 		following: "",
 		ahead: 0,
 		behind: 0,
@@ -88119,10 +88186,10 @@ const make$9 = gen(function* () {
 		dirty: false,
 		dirtyPaths: [],
 		nestedSubmodules: [],
-		pin: none(),
-		urlMismatch: none(),
+		pin: none$1(),
+		urlMismatch: none$1(),
 		localConfig,
-		operation: none()
+		operation: none$1()
 	});
 	const readStateRaw = (spec, following) => gen(function* () {
 		const info = yield* statOption(spec, spec.path);
@@ -88151,13 +88218,13 @@ const make$9 = gen(function* () {
 			dirty: checkout.changes.dirty,
 			dirtyPaths: checkout.changes.paths,
 			nestedSubmodules: checkout.changes.nested,
-			pin: none(),
+			pin: none$1(),
 			urlMismatch: checkout.urlMismatch,
 			localConfig: checkout.localConfig,
 			operation: fromNullishOr(checkout.work.operation)
 		};
 		let urlMismatch = own.urlMismatch;
-		let pin = none();
+		let pin = none$1();
 		let notInitialized = false;
 		let unregistered = false;
 		if (spec.kind === "submodule") {
@@ -88168,8 +88235,8 @@ const make$9 = gen(function* () {
 				if (sub.value.recorded !== void 0) {
 					const recorded = sub.value.recorded;
 					const committed = yield* match(relativeInside(spec), {
-						onNone: () => succeed(none()),
-						onSome: (relative) => git.revParse(spec.superproject, `HEAD:${relative}`).pipe(map$1(some), catchTag("UnknownRefError", () => succeed(none())), mapError(fail(spec, "superproject-pin")))
+						onNone: () => succeed(none$1()),
+						onSome: (relative) => git.revParse(spec.superproject, `HEAD:${relative}`).pipe(map$1(some), catchTag("UnknownRefError", () => succeed(none$1())), mapError(fail(spec, "superproject-pin")))
 					});
 					pin = some({
 						commit: recorded,
@@ -88215,11 +88282,11 @@ const make$9 = gen(function* () {
 	* The git directory of a registered submodule whose path is empty, when one is already there: `git submodule deinit`
 	* keeps it with its config and hooks, and `submodule update --init` would reuse it. See {@link moduleDirs} for where.
 	*/
-	const leftoverOf = (spec) => spec.kind !== "submodule" ? succeed(none()) : gen(function* () {
+	const leftoverOf = (spec) => spec.kind !== "submodule" ? succeed(none$1()) : gen(function* () {
 		const registered = yield* submoduleOf(spec);
-		if (isNone(registered)) return none();
+		if (isNone(registered)) return none$1();
 		for (const dir of yield* moduleDirs(spec, registered.value.entry.name)) if (yield* exists$1(spec, dir)) return some(yield* describeModule(spec, dir));
-		return none();
+		return none$1();
 	});
 	const readState = (spec, following) => flatMap(readStateRaw(spec, following), (state) => state._tag !== "Missing" || spec.kind !== "submodule" ? succeed(state) : map$1(leftoverOf(spec), (left) => isSome(left) ? {
 		_tag: "Missing",
@@ -88239,7 +88306,7 @@ const make$9 = gen(function* () {
 	/** Up to three of the paths that make a checkout dirty, with a count of the rest. */
 	const dirtyDetail = (state) => {
 		const paths = state.dirtyPaths ?? [];
-		if (paths.length === 0) return none();
+		if (paths.length === 0) return none$1();
 		return some(`local changes: ${namedWithRest(paths, 3)}`);
 	};
 	const missingBranch = (branch) => `the branch "${branch}" no longer exists on the remote`;
@@ -88275,17 +88342,17 @@ const make$9 = gen(function* () {
 		};
 	});
 	/** What a sparse change did: skipped (dirty, or it would delete ignored files), and what git left behind. */
-	const applySparse = (spec, dirty, why = none()) => gen(function* () {
+	const applySparse = (spec, dirty, why = none$1()) => gen(function* () {
 		const nothing = {
-			skip: none(),
-			detail: none()
+			skip: none$1(),
+			detail: none$1()
 		};
-		const skipFor = (reason, detail = none()) => ({
+		const skipFor = (reason, detail = none$1()) => ({
 			skip: some({
 				reason,
 				detail
 			}),
-			detail: none()
+			detail: none$1()
 		});
 		const current = yield* git.sparseCheckoutList(spec.path).pipe(mapError(fail(spec, "sparse-list")));
 		if (isNone(spec.sparse)) {
@@ -88311,8 +88378,8 @@ const make$9 = gen(function* () {
 		const result = yield* git.sparseCheckoutSet(spec.path, wanted, { cone: true }).pipe(mapError(fail(spec, "sparse-set")));
 		const left = [...result.leftBehind, ...result.untrackedDirectories];
 		return {
-			skip: none(),
-			detail: left.length === 0 ? none() : some(`left in place outside the sparse selection: ${left.join(", ")}`)
+			skip: none$1(),
+			detail: left.length === 0 ? none$1() : some(`left in place outside the sparse selection: ${left.join(", ")}`)
 		};
 	}).pipe(inCheckout$1);
 	const addExclude = (spec) => match(relativeInside(spec), {
@@ -88351,8 +88418,8 @@ const make$9 = gen(function* () {
 			fetchedNow: true
 		} : read;
 		const nested = state._tag === "Repository" ? state.nestedSubmodules ?? [] : [];
-		const note = nested.length > 0 && action !== "skipped" && action !== "unavailable" ? some(`${String(nested.length)} nested submodule(s) not updated: ${nested.slice(0, 3).join(", ")}${nested.length > 3 ? ", and more" : ""}`) : none();
-		const own = extra.detail ?? none();
+		const note = nested.length > 0 && action !== "skipped" && action !== "unavailable" ? some(`${String(nested.length)} nested submodule(s) not updated: ${nested.slice(0, 3).join(", ")}${nested.length > 3 ? ", and more" : ""}`) : none$1();
+		const own = extra.detail ?? none$1();
 		return {
 			action,
 			reason: fromNullishOr(extra.reason),
@@ -88361,7 +88428,7 @@ const make$9 = gen(function* () {
 		};
 	});
 	/** Sparse reapplied after a step that left the checkout clean; folds the outcome. */
-	const withSparse = (spec, action, dirty, why = none(), fetched = false) => gen(function* () {
+	const withSparse = (spec, action, dirty, why = none$1(), fetched = false) => gen(function* () {
 		const sparse = yield* applySparse(spec, dirty, why);
 		return isSome(sparse.skip) ? yield* finish(spec, "skipped", {
 			...sparse.skip.value,
@@ -88401,7 +88468,7 @@ const make$9 = gen(function* () {
 				detail: some(wrongOrigin(pre) ?? `run \`git submodule init -- ${relative}\` yourself if this repository is the one you want`)
 			});
 		}
-		return none();
+		return none$1();
 	};
 	/**
 	* The operation the project's own repository is stopped in, from the state files git keeps in its git directory.
@@ -88414,7 +88481,7 @@ const make$9 = gen(function* () {
 		const operation = yield* superprojectOperation(spec);
 		if (isSome(operation)) return some(`the project itself is in the middle of a ${operation.value}`);
 		const registered = yield* submoduleOf(spec);
-		return exists(registered, (sub) => sub.conflicted) ? some("the pinned commit is in conflict in the project") : none();
+		return exists(registered, (sub) => sub.conflicted) ? some("the pinned commit is in conflict in the project") : none$1();
 	});
 	/** `update`'s fast-forward flow, shared by `mount` of a present clone. */
 	const advance = (spec, pre) => gen(function* () {
@@ -88471,7 +88538,7 @@ const make$9 = gen(function* () {
 				action = "pinned";
 			}
 		}
-		return yield* withSparse(spec, action, false, none(), true);
+		return yield* withSparse(spec, action, false, none$1(), true);
 	});
 	/**
 	* A checkout okfit would make from a local address (a path or `file://`) names it as `remote.origin.url`, which the
@@ -88523,7 +88590,7 @@ const make$9 = gen(function* () {
 		});
 		const registered = yield* submoduleOf(spec);
 		if (isSome(registered) && !(yield* sameRemote(yield* registeredUrl(spec, registered.value.entry.url), spec.url))) return yield* finish(spec, "skipped", { reason: "url-mismatch" });
-		let configuredUrl = none();
+		let configuredUrl = none$1();
 		if (isSome(registered)) {
 			configuredUrl = yield* git.configGet(spec.superproject, `submodule.${registered.value.entry.name}.url`).pipe(mapError(fail(spec, "config-get")));
 			if (isSome(configuredUrl) && !(yield* sameRemote(configuredUrl.value, spec.url))) return yield* finish(spec, "skipped", { reason: "url-mismatch" });
@@ -88548,7 +88615,7 @@ const make$9 = gen(function* () {
 				paths: [relative]
 			})).pipe(mapError(fail(spec, "submodule-update")));
 			if (isFailure$2(updated)) return yield* finish(spec, "unavailable", { detail: some(updated.failure) });
-			return yield* withSparse(spec, "initialized", false, none(), true);
+			return yield* withSparse(spec, "initialized", false, none$1(), true);
 		}
 		if (isLocalAddress(spec.url)) return yield* localOriginSkip(spec);
 		const pathExisted = yield* exists$1(spec, spec.path);
@@ -88565,7 +88632,7 @@ const make$9 = gen(function* () {
 			message: left.length === 0 ? scrubbedFailureText(error, mountPaths(spec)) : `${scrubbedFailureText(error, mountPaths(spec))}; the failed add left ${left.join(" and ")} behind and nothing was removed: clear it with \`git submodule deinit -f -- ${relative}\` and by deleting those paths by hand`
 		}))))));
 		if (isFailure$2(added)) return yield* finish(spec, "unavailable", { detail: some(added.failure) });
-		return yield* withSparse(spec, "added", false, none(), true);
+		return yield* withSparse(spec, "added", false, none$1(), true);
 	});
 	const mount = fn("MountPlumbing.mount")(function* (spec) {
 		yield* validate(spec);
@@ -89070,6 +89137,24 @@ const policyOf = (checkout, consumer) => {
 	});
 };
 /**
+* The local branch a writable checkout sits on after a submit: `origin/<followed>` plus one local commit per
+* in-flight pull request.
+*
+* @internal
+*/
+const LOCAL_BRANCH = "okf/local";
+/**
+* Policy refusals that only say "not a candidate": skipped, not refused, when no checkout is named.
+*
+* @internal
+*/
+const NOT_CANDIDATE = /* @__PURE__ */ new Set([
+	"invalid",
+	"not-present",
+	"unmanaged",
+	"read-only"
+]);
+/**
 * A topic: lowercase words joined by single hyphens, at most 60 characters.
 *
 * @public
@@ -89112,6 +89197,22 @@ var InFlightRecordError = class extends TaggedError$1()("InFlightRecordError", {
 	path: String$7,
 	message: String$7
 }) {};
+/**
+* The topic an outcome names: the record's own when it is a topic, else `#<n>`, the entry's position in the record
+* from 1 (what `drop` takes for it).
+*
+* @internal
+*/
+const shownTopic = (entry, index) => isTopic(entry.topic) ? entry.topic : `#${index + 1}`;
+/**
+* The pull request number an outcome names: a positive safe integer, else `0`.
+*
+* @internal
+*/
+const shownPr = (entry) => match(entry.pr, {
+	onNone: () => 0,
+	onSome: (n) => Number.isSafeInteger(n) && n > 0 ? n : 0
+});
 /**
 * A local commit as the record may hold it: `""` (the entry's edits are working changes) or a full object id. Anything
 * else (a ref name, an option-like string) fails the decode, so no reader ever hands git a record value as a name.
@@ -89161,7 +89262,12 @@ const Conflicted = ArraySchema(Union([String$7, Struct({
 	baseline: Natural
 })]));
 const VERSION = 2;
-const FILE = "okfit-submit.json";
+/**
+* The in-flight record's file name in the git directory.
+*
+* @internal
+*/
+const IN_FLIGHT_FILE = "okfit-submit.json";
 /**
 * The in-flight record kept in a repository's git directory (`okfit-submit.json`, `{ version: 2, entries, conflicted, retired, built }`, and `carried` while a move is being made; a version 1 file reads with the settle fields at their defaults, and a `conflicted` of plain paths with baseline 0). The
 * caller supplies the git directory; this service runs no git. The file is confined to it and never followed through
@@ -89180,8 +89286,8 @@ var InFlightRecord = class InFlightRecord extends Service()("okfit/InFlightRecor
 			message
 		});
 		const read = fn("InFlightRecord.read")(function* (gitDir) {
-			const file = path.join(gitDir, FILE);
-			const text = yield* provide(AtomicFile.readText(file, { confineTo: gitDir })).pipe(map$1(({ text }) => some(text)), catchTag("AtomicFileReadError", ({ cause }) => cause.reason._tag === "NotFound" ? succeed(none()) : fail$2(fail(file, `cannot read the in-flight record: ${cause.message}`))));
+			const file = path.join(gitDir, IN_FLIGHT_FILE);
+			const text = yield* provide(AtomicFile.readText(file, { confineTo: gitDir })).pipe(map$1(({ text }) => some(text)), catchTag("AtomicFileReadError", ({ cause }) => cause.reason._tag === "NotFound" ? succeed(none$1()) : fail$2(fail(file, `cannot read the in-flight record: ${cause.message}`))));
 			if (isNone(text)) return {
 				entries: [],
 				conflicted: [],
@@ -89201,14 +89307,14 @@ var InFlightRecord = class InFlightRecord extends Service()("okfit/InFlightRecor
 				return {
 					entries: old.map((entry) => ({
 						...entry,
-						pushedCommit: none(),
+						pushedCommit: none$1(),
 						state: "open",
-						reason: none(),
+						reason: none$1(),
 						conflictPaths: [],
 						repairs: 0,
 						requeues: 0,
 						rejections: 0,
-						attemptedCommit: none()
+						attemptedCommit: none$1()
 					})),
 					conflicted: [],
 					retired: [],
@@ -89242,7 +89348,7 @@ var InFlightRecord = class InFlightRecord extends Service()("okfit/InFlightRecor
 			};
 		});
 		const write = fn("InFlightRecord.write")(function* (gitDir, value) {
-			const file = path.join(gitDir, FILE);
+			const file = path.join(gitDir, IN_FLIGHT_FILE);
 			const entries = yield* encodeEffect(EntriesV2)(value.entries).pipe(mapError(() => fail(file, "the in-flight entries cannot be encoded")));
 			const conflicted = value.conflicted.map(({ path, baseline }) => ({
 				path,
@@ -89944,7 +90050,7 @@ const judgeCover = (grant, key, digest, name, kind = "profile") => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/ModuleImport.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/ModuleImport.js
 /** The longest digest accepted: SHA-512 in hexadecimal is half of it. The table keeps every digest for good. */
 const MAX_DIGEST_LENGTH = 256;
 const IMPORT_PROBLEMS = {
@@ -90137,7 +90243,7 @@ var ModuleImport = class ModuleImport {
 	}, sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/internal/resolverOutput.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/internal/resolverOutput.js
 /** Characters of withheld text a `messageWithOutput()` renders, from the tail, as `@effected/commands`' errors do. */
 const MAX_OUTPUT_TAIL_CHARS = 2e3;
 /**
@@ -90245,7 +90351,7 @@ const outputOf = (node) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/WorkspaceResolver.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/WorkspaceResolver.js
 /**
 * Raised when a `catalog:` or `workspace:` specifier cannot be resolved
 * because the resolution mechanism itself failed — not for an ordinary
@@ -90347,10 +90453,10 @@ var WorkspaceResolver = class WorkspaceResolver extends Service()("@effected/npm
 	* consulting an actual workspace. A pure `Layer.succeed`, bound to a
 	* const so it memoizes by reference.
 	*/
-	static noop = succeed$3(WorkspaceResolver, { versionOf: () => succeed(none()) });
+	static noop = succeed$3(WorkspaceResolver, { versionOf: () => succeed(none$1()) });
 };
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/CatalogAssemblyError.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/CatalogAssemblyError.js
 /**
 * Raised when a workspace's catalogs cannot be assembled — a `pnpm-workspace.yaml`
 * that is unreadable or not valid YAML, a root `package.json` `workspaces` field
@@ -90512,7 +90618,7 @@ const chainHoldsOutput = (cause) => {
 /** Whether `error`'s message withholds its cause: a `hooks` cause always, any other when its chain could hold output. */
 const withholdsCause = (error) => error.cause !== void 0 && (error.source === "hooks" || chainHoldsOutput(error.cause));
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/CatalogResolver.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/CatalogResolver.js
 /**
 * Contract for resolving pnpm `catalog:` dependency specifiers to concrete
 * version ranges.
@@ -90555,7 +90661,7 @@ var CatalogResolver = class CatalogResolver extends Service()("@effected/npm/Cat
 	* so it memoizes by reference — the layer is built once, not once per
 	* reference to `CatalogResolver.noop`.
 	*/
-	static noop = succeed$3(CatalogResolver, { rangeOf: () => succeed(none()) });
+	static noop = succeed$3(CatalogResolver, { rangeOf: () => succeed(none$1()) });
 	/**
 	* The failure a span that encloses a {@link CatalogResolver} or {@link WorkspaceResolver} call may see in place of
 	* `error`, as a stand-in that holds nothing a child process printed; `error` itself when it holds nothing to
@@ -90616,7 +90722,7 @@ var CatalogResolver = class CatalogResolver extends Service()("@effected/npm/Cat
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/DependencySection.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/DependencySection.js
 /**
 * The short dependency kind: which dependency map an entry came from, named the
 * way consumers branch on it.
@@ -90649,7 +90755,7 @@ const KIND_TO_FIELD = {
 };
 const FIELD_TO_KIND = Object.fromEntries(Object.entries(KIND_TO_FIELD).map(([kind, field]) => [field, kind]));
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/DependencySpecifier.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/DependencySpecifier.js
 /**
 * Indicates that a string could not be parsed as a valid dependency specifier.
 *
@@ -90678,7 +90784,7 @@ const isWorkspace = (value) => value.startsWith(WORKSPACE_PREFIX);
 const isUrl$1 = (value) => value.startsWith("http://") || value.startsWith("https://");
 const parseRange = (value) => {
 	const exit = decodeUnknownExit(Range.FromString)(value);
-	return isSuccess$1(exit) ? some(exit.value) : none();
+	return isSuccess$1(exit) ? some(exit.value) : none$1();
 };
 const isRange$1 = (value) => isSome(parseRange(value));
 const protocolOf = (value) => {
@@ -90696,9 +90802,9 @@ const protocolOf = (value) => {
 };
 const isTag = (value) => protocolOf(value) === "tag";
 const catalogNameOf = (specifier) => {
-	if (!isCatalog(specifier)) return none();
+	if (!isCatalog(specifier)) return none$1();
 	const rest = specifier.slice(8).trim();
-	return rest.length === 0 ? none() : some(rest);
+	return rest.length === 0 ? none$1() : some(rest);
 };
 const projectRangeModifier = (range, version) => range === "*" || range === "" ? version : range === "~" ? `~${version}` : range === "^" ? `^${version}` : range;
 const splitWorkspaceRest = (rest) => {
@@ -90718,9 +90824,9 @@ const projectWorkspaceRange = (rest, version) => {
 };
 const resolveWorkspace = (specifier, version) => isWorkspace(specifier) ? projectWorkspaceRange(specifier.slice(10), version) : specifier;
 const workspaceTargetOf = (specifier) => {
-	if (!isWorkspace(specifier)) return none();
+	if (!isWorkspace(specifier)) return none$1();
 	const { target } = splitWorkspaceRest(specifier.slice(10));
-	return target === void 0 ? none() : some(target);
+	return target === void 0 ? none$1() : some(target);
 };
 /**
 * Whether a string is a recognized dependency specifier: a semver range, exact
@@ -90868,7 +90974,7 @@ const DependencySpecifier = Object.assign(brandedSpecifier, {
 	FromString: fromString
 });
 
-// ../../node_modules/.pnpm/@effected+npm@0.42.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_a1644e330d817d4070468f80a920bebf/node_modules/@effected/npm/IntegrityHash.js
+// ../../node_modules/.pnpm/@effected+npm@0.42.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__@effected+se_1437cd89f45dbbd8f7232df388a47bc8/node_modules/@effected/npm/IntegrityHash.js
 const SRI_RE = /^(sha1|sha256|sha384|sha512)-[A-Za-z0-9+/]+={0,2}$/;
 const COREPACK_RE = /^(sha1|sha224|sha256|sha384|sha512)\.[0-9a-f]+$/;
 const isSri = (value) => SRI_RE.test(value);
@@ -90883,7 +90989,7 @@ const isValidIntegrityHash = (value) => isSri(value) || isCorepack(value);
 const algorithmOf = (value) => {
 	if (isSri(value)) return some(value.slice(0, value.indexOf("-")));
 	if (isCorepack(value)) return some(value.slice(0, value.indexOf(".")));
-	return none();
+	return none$1();
 };
 /**
 * Indicates that a string could not be parsed as a valid integrity hash.
@@ -91090,7 +91196,7 @@ const CorepackIntegrityHash = Object.assign(corepackRestricted, {
 	fromSri
 });
 
-// ../../node_modules/.pnpm/@effected+crypto@0.12.0_effect@4.2.2/node_modules/@effected/crypto/HttpRedaction.js
+// ../../node_modules/.pnpm/@effected+crypto@0.12.1_effect@4.2.2/node_modules/@effected/crypto/HttpRedaction.js
 /**
 * The value written in place of a sensitive header or query parameter.
 */
@@ -91171,7 +91277,7 @@ const headers$1 = (input, options) => {
 	}
 	return fromInput$1(out);
 };
-const request = (input) => makeWith$2(input.method, url(input.url), make$40(input.urlParams.params.map(([name, value]) => [name, typeof value !== "string" || isRedactedName$1(name, SENSITIVE_QUERY_NAMES) ? REDACTED$1 : value])), none(), headers$1(input.headers), empty$5);
+const request = (input) => makeWith$2(input.method, url(input.url), make$40(input.urlParams.params.map(([name, value]) => [name, typeof value !== "string" || isRedactedName$1(name, SENSITIVE_QUERY_NAMES) ? REDACTED$1 : value])), none$1(), headers$1(input.headers), empty$5);
 const response = (input, scrubbedRequest = request(input.request)) => {
 	const source = new Response(null, { headers: headers$1(input.headers, { dropCookies: true }) });
 	Object.defineProperty(source, "status", { value: input.status });
@@ -91189,7 +91295,7 @@ const REASON_TAGS = /* @__PURE__ */ new Set([
 ]);
 const isReason = (u) => hasProperty(u, "_tag") && REASON_TAGS.has(read$1(u, "_tag")) && isHttpClientRequest(read$1(u, "request"));
 const MAX_CAUSE_DEPTH = 8;
-const UNREADABLE$2 = "a value that could not be read";
+const UNREADABLE$3 = "a value that could not be read";
 const attempt$2 = (read, fallback) => {
 	try {
 		return read();
@@ -91231,13 +91337,13 @@ const copierOf = (value, depth) => {
 };
 const known = (value, depth) => {
 	const copy = attempt$2(() => copierOf(value, depth), () => void 0);
-	return copy === void 0 ? void 0 : attempt$2(copy, void 0) ?? /* @__PURE__ */ new Error(UNREADABLE$2);
+	return copy === void 0 ? void 0 : attempt$2(copy, void 0) ?? /* @__PURE__ */ new Error(UNREADABLE$3);
 };
 const foreign$1 = (value, depth) => {
 	if (typeof value === "string") return text(value);
 	if (value === null || typeof value !== "object") return value;
 	if (depth >= MAX_CAUSE_DEPTH) return void 0;
-	return known(value, depth + 1) ?? attempt$2(() => rebuilt(value, depth), void 0) ?? /* @__PURE__ */ new Error(UNREADABLE$2);
+	return known(value, depth + 1) ?? attempt$2(() => rebuilt(value, depth), void 0) ?? /* @__PURE__ */ new Error(UNREADABLE$3);
 };
 const shell = (value, message) => {
 	const prototype = Object.getPrototypeOf(value);
@@ -91266,7 +91372,7 @@ const rebuilt = (value, depth) => {
 	if (nested !== void 0) define$1(copy, "cause", nested, true);
 	return copy;
 };
-const safeString = (value) => attempt$2(() => String(value), attempt$2(() => Object.prototype.toString.call(value), UNREADABLE$2));
+const safeString = (value) => attempt$2(() => String(value), attempt$2(() => Object.prototype.toString.call(value), UNREADABLE$3));
 const optional$1 = (key, value) => value === void 0 ? {} : { [key]: value };
 const reason = (input, depth) => {
 	const scrubbedRequest = request(input.request);
@@ -91296,7 +91402,7 @@ const reason = (input, depth) => {
 };
 const error = (input, depth = 0) => attempt$2(() => new HttpClientError({ reason: reason(input.reason, depth) }), void 0) ?? new HttpClientError({ reason: new TransportError({
 	request: empty$6,
-	description: UNREADABLE$2
+	description: UNREADABLE$3
 }) });
 /**
 * Credential-free copies of core HTTP client values, for keeping as an error's
@@ -91420,7 +91526,7 @@ var HttpRedaction = class {
 	static cause = (cause) => known(cause, 0) ?? cause;
 };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/HttpBodyDecodeError.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/HttpBodyDecodeError.js
 /**
 * A message body read as text is not valid UTF-8.
 *
@@ -91440,7 +91546,7 @@ cause: Defect() }) {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/HttpBodyTooLargeError.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/HttpBodyTooLargeError.js
 /**
 * A message body is larger than the cap a bounded read allows.
 *
@@ -91473,7 +91579,7 @@ var HttpBodyTooLargeError = class extends TaggedError$1()("HttpBodyTooLargeError
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/HttpMetrics.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/HttpMetrics.js
 /** The tag keys of the outbound HTTP instruments. */
 const Tag = {
 	method: "http.request.method",
@@ -91620,7 +91726,7 @@ var HttpMetrics = class HttpMetrics {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/HttpTracing.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/HttpTracing.js
 /**
 * Trace-context controls for a core `HttpClient` that talks to third
 * parties.
@@ -91655,7 +91761,7 @@ var HttpTracing = class {
 	static withoutPropagation = (client) => transform$4(client, (effect) => provideService(effect, TracerPropagationEnabled, false));
 };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/internal/telemetry.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/internal/telemetry.js
 /**
 * Span attribute and log annotation keys this package emits.
 *
@@ -91665,7 +91771,7 @@ var HttpTracing = class {
 */
 const Attr$1 = { maxBytes: "effected.http.max_bytes" };
 
-// ../../node_modules/.pnpm/@effected+http@0.1.3_effect@4.2.2/node_modules/@effected/http/ResponseBody.js
+// ../../node_modules/.pnpm/@effected+http@0.1.4_effect@4.2.2/node_modules/@effected/http/ResponseBody.js
 const declaredLength = (header) => header !== void 0 && /^\d+$/.test(header) ? BigInt(header) : void 0;
 const utf8$1 = new TextDecoder("utf-8", { fatal: true });
 const read = (message, limit) => {
@@ -91780,7 +91886,7 @@ var ResponseBody = class {
 	}, veiled$1));
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Dependency.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Dependency.js
 /**
 * A resolved dependency entry pairing a package name with its version
 * specifier and the `kind` of map it came from (`@effected/npm`'s
@@ -91800,7 +91906,7 @@ var Dependency = class extends Class("Dependency")({
 }) {
 	/** The classified protocol, or `None` for an empty specifier. */
 	get protocol() {
-		return this.specifier.length === 0 ? none() : some(DependencySpecifier.protocolOf(this.specifier));
+		return this.specifier.length === 0 ? none$1() : some(DependencySpecifier.protocolOf(this.specifier));
 	}
 	/** Parse the specifier as a semver `Range`, `None` when it is not a range. */
 	get range() {
@@ -91844,7 +91950,7 @@ var Dependency = class extends Class("Dependency")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/DevEngines.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/DevEngines.js
 /**
 * A single `devEngines` constraint with a name and optional `version` / `onFail`.
 *
@@ -91882,7 +91988,7 @@ const DevEnginesSchema = Struct({
 	libc: optionalKey(DevEngineOrArray)
 });
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Funding.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Funding.js
 const entryWires = /* @__PURE__ */ new WeakMap();
 /**
 * Entries that were the WHOLE field, written bare rather than inside an array.
@@ -92024,7 +92130,7 @@ var Funding = class Funding extends Class("Funding")({
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/format.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/format.js
 const KEY_INDEX = new Map([
 	"$schema",
 	"name",
@@ -92258,7 +92364,7 @@ const renderJson = (raw, options) => {
 	return options.newline ? `${json}\n` : json;
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/wire.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/wire.js
 const RawJson = Record(String$7, Unknown);
 /**
 * Build the open-JSON ↔ class wire codec for a `Schema.Class` carrying a
@@ -92289,7 +92395,7 @@ const makeWire = (Class) => {
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/internal/licenseIds.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/internal/licenseIds.js
 /** @internal */
 const ACTIVE_LICENSE_IDS = [
 	"0BSD",
@@ -93035,7 +93141,7 @@ const LICENSE_IDS = new Set(ACTIVE_LICENSE_IDS);
 /** @internal */
 const DEPRECATED_LICENSE_IDS = new Set(DEPRECATED_LICENSE_ID_LIST);
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/internal/licenseMeta.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/internal/licenseMeta.js
 /**
 * One row per license, TAB-separated as `id\tname\tflags`.
 *
@@ -93803,7 +93909,7 @@ const LICENSE_META = new Map(LICENSE_META_ROWS.map((row) => {
 	]];
 }));
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/License.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/License.js
 /**
 * Indicates that a string is not a valid SPDX expression fragment: an
 * unrecognized license or exception identifier, or a malformed
@@ -93986,7 +94092,7 @@ var License = class License extends Class("License")({
 	* ```
 	*/
 	get referenceUrl() {
-		return LICENSE_META.has(this.id) ? some(`https://spdx.org/licenses/${this.id}.html`) : none();
+		return LICENSE_META.has(this.id) ? some(`https://spdx.org/licenses/${this.id}.html`) : none$1();
 	}
 	/**
 	* The license's full title from the SPDX License List — `"MIT License"` for
@@ -93995,7 +94101,7 @@ var License = class License extends Class("License")({
 	*/
 	get name() {
 		const meta = LICENSE_META.get(this.id);
-		return meta === void 0 ? none() : some(meta[1]);
+		return meta === void 0 ? none$1() : some(meta[1]);
 	}
 	/**
 	* Whether the OSI has approved this license. `false` for a reference and for
@@ -94023,7 +94129,7 @@ var License = class License extends Class("License")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/internal/exceptions.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/internal/exceptions.js
 /** @internal */
 const ACTIVE_EXCEPTION_IDS = [
 	"389-exception",
@@ -94100,7 +94206,7 @@ const EXCEPTION_IDS = new Set(ACTIVE_EXCEPTION_IDS);
 /** @internal */
 const DEPRECATED_EXCEPTION_IDS = new Set(DEPRECATED_EXCEPTION_ID_LIST);
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/LicenseException.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/LicenseException.js
 /**
 * A validated SPDX license-exception identifier: an Effect `Schema.Class` whose
 * `id` is a member of the SPDX exception list. The class doubles as its own
@@ -94220,7 +94326,7 @@ var LicenseException = class LicenseException extends Class("LicenseException")(
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/internal/parser.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/internal/parser.js
 const TOKEN_OPEN_PAREN = 0;
 const TOKEN_CLOSE_PAREN = 1;
 const TOKEN_PLUS = 2;
@@ -94448,7 +94554,7 @@ function parse$2(input) {
 	return node;
 }
 
-// ../../node_modules/.pnpm/@effected+spdx@0.23.0_effect@4.2.2/node_modules/@effected/spdx/SpdxExpression.js
+// ../../node_modules/.pnpm/@effected+spdx@0.23.1_effect@4.2.2/node_modules/@effected/spdx/SpdxExpression.js
 /**
 * Serialize a tagged SPDX AST node — a class instance OR its encoded POJO — to
 * the canonical, fully-parenthesized SPDX string. This is the single source of
@@ -94637,7 +94743,7 @@ const FromString = String$7.pipe(decodeTo(SpdxExpressionUnion, transformEffect({
 	encode: (expression) => succeed(serialize(expression))
 })));
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/License.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/License.js
 /**
 * Indicates that a string is not a valid SPDX license identifier or expression.
 *
@@ -94683,7 +94789,7 @@ const isValidSpdx = (value) => {
 */
 const SpdxLicense = String$7.pipe(check(makeFilter((value) => isValidSpdx(value) ? void 0 : "Expected a valid SPDX license expression")), brand("SpdxLicense"));
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManager.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManager.js
 const PACKAGE_MANAGER_NAME_RE$1 = /^[a-z]+$/;
 const invalid = (input, message) => fail$2(new InvalidValue$1({ message }, input));
 /**
@@ -94781,7 +94887,7 @@ var PackageManager = class PackageManager extends Class("PackageManager")({
 			if (plus === -1) return succeed(PackageManager.make({
 				name,
 				version,
-				integrity: none()
+				integrity: none$1()
 			}));
 			const rawIntegrity = rest.slice(plus + 1);
 			const decoded = decodeUnknownExit(CorepackIntegrityHash)(rawIntegrity);
@@ -94803,7 +94909,7 @@ var PackageManager = class PackageManager extends Class("PackageManager")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageName.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageName.js
 /**
 * Indicates that a string could not be used as a valid npm package name.
 *
@@ -94836,9 +94942,9 @@ const ScopedPackageName = String$7.pipe(check(isPattern$1(SCOPED_RE), isMaxLengt
 const UnscopedPackageName = String$7.pipe(check(isPattern$1(UNSCOPED_RE), isMaxLength(MAX_LENGTH)), brand("UnscopedPackageName"));
 const isValid = (name) => name.length > 0 && name.length <= MAX_LENGTH && (UNSCOPED_RE.test(name) || SCOPED_RE.test(name));
 const scope = (name) => {
-	if (!name.startsWith("@")) return none();
+	if (!name.startsWith("@")) return none$1();
 	const slash = name.indexOf("/");
-	return slash === -1 ? none() : some(name.slice(1, slash));
+	return slash === -1 ? none$1() : some(name.slice(1, slash));
 };
 const unscoped = (name) => {
 	if (!name.startsWith("@")) return name;
@@ -94871,7 +94977,7 @@ const PackageName = Object.assign(Union([ScopedPackageName, UnscopedPackageName]
 	isScoped
 });
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Person.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Person.js
 const parsePersonString = (input) => {
 	const emailMatch = input.match(/<([^>]+)>/);
 	const urlMatch = input.match(/\(([^)]+)\)/);
@@ -95024,11 +95130,11 @@ var Person = class Person extends Class("PackageJsonPerson")({
 	*/
 	static wireStringOf(person) {
 		const wire = wireForms.get(person);
-		return typeof wire === "string" && isFaithful(wire, person) ? some(wire) : none();
+		return typeof wire === "string" && isFaithful(wire, person) ? some(wire) : none$1();
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Repository.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Repository.js
 /** The shorthand hosts npm resolves without a scheme. */
 const SHORTHAND_HOSTS = /* @__PURE__ */ new Map([
 	["github", "https://github.com"],
@@ -95061,7 +95167,7 @@ const stripGitSuffix = (value) => value.endsWith(".git") ? value.slice(0, -4) : 
 */
 const browseUrlOf = (raw) => {
 	const url = raw.trim();
-	if (url === "") return none();
+	if (url === "") return none$1();
 	if (BARE_SHORTHAND.test(url)) return some(`https://github.com/${url}`);
 	const prefixed = PREFIXED_SHORTHAND.exec(url);
 	if (prefixed !== null) {
@@ -95074,14 +95180,14 @@ const browseUrlOf = (raw) => {
 	const schemeMatch = /^([a-z][a-z0-9+.-]*):\/\/(.*)$/i.exec(withoutGitPlus);
 	if (schemeMatch !== null) {
 		const withoutCredentials = (schemeMatch[2] ?? "").replace(/^[^/@]+@/, "");
-		return withoutCredentials === "" ? none() : some(`https://${stripGitSuffix(withoutCredentials)}`);
+		return withoutCredentials === "" ? none$1() : some(`https://${stripGitSuffix(withoutCredentials)}`);
 	}
 	const scp = SCP_LIKE.exec(withoutGitPlus);
 	if (scp !== null) {
 		const [, , host, path] = scp;
 		if (host !== void 0 && path !== void 0 && path !== "") return some(`https://${host}/${stripGitSuffix(path)}`);
 	}
-	return none();
+	return none$1();
 };
 /**
 * The forges whose repository paths are exactly `owner/name`. Any other host
@@ -95105,12 +95211,12 @@ const slugOf = (raw) => flatMap$1(browseUrlOf(raw), (url) => {
 	const match = /^https:\/\/([^/]+)\/(.*)$/.exec(url);
 	const authority = match?.[1];
 	const rawPath = match?.[2];
-	if (authority === void 0 || rawPath === void 0) return none();
+	if (authority === void 0 || rawPath === void 0) return none$1();
 	const cut = rawPath.search(/[#?]/);
 	const segments = stripGitSuffix((cut === -1 ? rawPath : rawPath.slice(0, cut)).replace(/\/+$/, "")).split("/");
-	if (segments.some((segment) => !SLUG_SEGMENT.test(segment) || segment === "." || segment === "..")) return none();
+	if (segments.some((segment) => !SLUG_SEGMENT.test(segment) || segment === "." || segment === "..")) return none$1();
 	const host = authority.toLowerCase();
-	if (TWO_SEGMENT_HOSTS.has(host) ? segments.length !== 2 : segments.length < 2) return none();
+	if (TWO_SEGMENT_HOSTS.has(host) ? segments.length !== 2 : segments.length < 2) return none$1();
 	return some(RepositorySlug.make({
 		host,
 		owner: segments.slice(0, -1).join("/"),
@@ -95307,12 +95413,12 @@ var Repository = class Repository extends Class("Repository")({
 		const directory = this.directory;
 		if (directory === void 0) return this.browseUrl;
 		const segments = directory.split("/").map((segment) => segment.trim()).filter((segment) => segment !== "" && segment !== ".");
-		if (segments.some((segment) => segment === "..")) return none();
+		if (segments.some((segment) => segment === "..")) return none$1();
 		if (segments.length === 0) return this.browseUrl;
 		return flatMap$1(this.browseUrl, (url) => {
 			const host = /^https:\/\/([^/]+)/.exec(url)?.[1];
 			const path = host === void 0 ? void 0 : DIRECTORY_PATHS.get(host);
-			if (path === void 0) return none();
+			if (path === void 0) return none$1();
 			return some(`${url}/${path}/${segments.map((segment) => encodeURIComponent(segment)).join("/")}`);
 		});
 	}
@@ -95400,7 +95506,7 @@ var Bugs = class Bugs extends Class("Bugs")({
 	})));
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Package.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/Package.js
 const veiled = veil(CatalogResolver.standIn);
 const toHashMap = transform$2({
 	decode: (record) => fromIterable$1(Object.entries(record)),
@@ -95725,7 +95831,7 @@ var Package = class Package extends Class("Package")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageJsonFormat.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageJsonFormat.js
 /**
 * Indicates that a text input could not be treated as a package.json document:
 * either it is not valid JSON (`"invalid-json"`, carrying the underlying
@@ -96099,7 +96205,7 @@ var PackageJsonFormat = class PackageJsonFormat {
 	static modifyToString = fn("effected.package_json.PackageJsonFormat.modifyToString")((source, path, value, options) => fromResult(PackageJsonFormat.modifyToStringResult(source, path, value, options)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/exports.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/internal/exports.js
 /**
 * The engine's raw failure carrier. Never escapes the package: the facade
 * catches it and builds the typed error.
@@ -96582,7 +96688,7 @@ const starCount = countStars;
 /** Re-exported for the facade's typesVersions and enumeration paths. @internal */
 const isRecord$4 = isPlainObject$1;
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageExports.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageExports.js
 const NODE_CODES = {
 	invalidPackageConfiguration: "ERR_INVALID_PACKAGE_CONFIG",
 	invalidPackageTarget: "ERR_INVALID_PACKAGE_TARGET",
@@ -97048,16 +97154,16 @@ var PackageExports = class PackageExports {
 	* ```
 	*/
 	static splitSpecifier(specifier) {
-		if (specifier === "") return none();
+		if (specifier === "") return none$1();
 		const first = specifier.indexOf("/");
 		let end;
 		if (specifier.startsWith("@")) {
-			if (first === -1) return none();
+			if (first === -1) return none$1();
 			const second = specifier.indexOf("/", first + 1);
 			end = second === -1 ? specifier.length : second;
 		} else end = first === -1 ? specifier.length : first;
 		const name = specifier.slice(0, end);
-		if (name.startsWith(".") || name.includes("\\") || name.includes("%") || name.endsWith("/")) return none();
+		if (name.startsWith(".") || name.includes("\\") || name.includes("%") || name.endsWith("/")) return none$1();
 		return some({
 			name,
 			subpath: `.${specifier.slice(end)}`
@@ -97225,17 +97331,17 @@ var PackageExports = class PackageExports {
 	static typesEntries = fn("effected.package_json.PackageExports.typesEntries")((manifest, options) => fromResult(PackageExports.typesEntriesResult(manifest, options)), sealSpan);
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManagerRange.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManagerRange.js
 const SINGLE_COMPARATOR_RE = /^([\^~]?)(.+)$/;
 const singleComparator = (range) => {
 	const match = SINGLE_COMPARATOR_RE.exec(range);
-	if (match === null) return none();
+	if (match === null) return none$1();
 	const operator = match[1];
 	const version = match[2];
 	return SemVer.isPinnable(version) ? some({
 		operator,
 		version
-	}) : none();
+	}) : none$1();
 };
 const PACKAGE_MANAGER_NAME_RE = /^[a-z]+$/;
 /** `Schema.String` refined to parse as a semver range (`Range.parseResult` succeeds). The check is erased from the built type. */
@@ -97296,7 +97402,7 @@ const fromParts = (input, name, tail) => {
 	if (plus === -1) return succeed$1(PackageManagerRange.make({
 		name,
 		range,
-		integrity: none()
+		integrity: none$1()
 	}));
 	const decoded = decodeUnknownExit(CorepackIntegrityHash)(tail.slice(plus + 1));
 	if (isFailure$1(decoded)) return fail$1(new InvalidPackageManagerRangeError({
@@ -97525,7 +97631,7 @@ var PackageManagerRange = class PackageManagerRange extends Class("PackageManage
 		return succeed$1(PackageManagerRange.make({
 			name: this.name,
 			range: `${parts.value.operator}${version}`,
-			integrity: none()
+			integrity: none$1()
 		}));
 	}
 	/**
@@ -97546,7 +97652,7 @@ var PackageManagerRange = class PackageManagerRange extends Class("PackageManage
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManifest.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageManifest.js
 /**
 * A package.json document as it exists on disk, publishable or not: every
 * field of {@link Package} with `name` and `version` optional and
@@ -97630,7 +97736,7 @@ var PackageManifest = class PackageManifest extends Class("PackageManifest")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+package-json@0.38.0_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageJsonFile.js
+// ../../node_modules/.pnpm/@effected+package-json@0.38.1_@effect+platform-node@4.2.2_effect@4.2.2_redis@6.4.0__effect@4.2.2/node_modules/@effected/package-json/PackageJsonFile.js
 /**
 * Indicates that a package.json file could not be read from the filesystem
 * (a filesystem error other than not-found), or is larger than the caller
@@ -97919,7 +98025,7 @@ var PackageJsonFile = class PackageJsonFile extends Service()("@effected/package
 				return yield* fieldError(field.slice(0, index), new InvalidValue$1({ expected }));
 			}
 			const container = value;
-			if (!Object.hasOwn(container, segment)) return none();
+			if (!Object.hasOwn(container, segment)) return none$1();
 			value = container[segment];
 		}
 		if (nestsDeeperThan(value, MAX_NESTING_DEPTH)) {
@@ -97990,9 +98096,9 @@ var PackageJsonFile = class PackageJsonFile extends Service()("@effected/package
 			for (let index = 0; index < components.length; index++) {
 				current = `${current}/${components[index]}`;
 				const info = yield* infoOf(current);
-				if (isNone(info) || info.value.type === "SymbolicLink") return none();
+				if (isNone(info) || info.value.type === "SymbolicLink") return none$1();
 				if (index === components.length - 1) return info;
-				if (info.value.type !== "Directory") return none();
+				if (info.value.type !== "Directory") return none$1();
 			}
 			return yield* infoOf(".");
 		});
@@ -98474,7 +98580,7 @@ const errorReason = (error) => {
 	return "_tag" in error ? String(error._tag) : "unreadable";
 };
 /** Refuses a manifest file that is not named `okfit-profile.toml`, before it is read: a profile never reads some other file. */
-const named = (manifest, what) => gen(function* () {
+const named$1 = (manifest, what) => gen(function* () {
 	if ((yield* Path$3).basename(manifest) !== "okfit-profile.toml") return yield* new Stop$1({ message: `${what} must be ${MANIFEST_FILE}, or a directory that holds it` });
 	return manifest;
 });
@@ -98488,7 +98594,7 @@ const locatePath = (spec, scope) => gen(function* () {
 	if (isNone(info)) return yield* new Stop$1({ message: "no such path" });
 	const manifest = info.value.type === "Directory" ? yield* confined(scope.confineRoot, path.join(real, MANIFEST_FILE), `${MANIFEST_FILE} of the path`) : real;
 	return {
-		manifest: yield* named(manifest, "the path"),
+		manifest: yield* named$1(manifest, "the path"),
 		base: scope.confineRoot
 	};
 });
@@ -98516,7 +98622,7 @@ const locatePackage = (name, scope) => gen(function* () {
 		if (manifestName === void 0 || manifestName === "" || path.isAbsolute(manifestName)) return yield* new Stop$1({ message: "its package.json names no manifest under \"okfit\": { \"profile\": ... }" });
 		const manifest = yield* confined(pkg, path.resolve(pkg, manifestName), "the manifest the package names");
 		return {
-			manifest: yield* named(manifest, "the manifest the package names"),
+			manifest: yield* named$1(manifest, "the manifest the package names"),
 			base: pkg
 		};
 	}
@@ -98981,7 +99087,7 @@ const ReportSource = String$7.annotate({ description: [
 	...Object.entries(KNOWN_SOURCES).map(([source, holds]) => `\`${source}\`: ${holds}`)
 ].join(" ") });
 
-// ../../node_modules/.pnpm/@effected+facts@0.2.2_effect@4.2.2/node_modules/@effected/facts/FactFailure.js
+// ../../node_modules/.pnpm/@effected+facts@0.2.3_effect@4.2.2/node_modules/@effected/facts/FactFailure.js
 /**
 * A fact whose compute function threw, or that read a fact that had failed.
 *
@@ -99157,7 +99263,7 @@ const failure$3 = (cause, options) => {
 	const result = Object.create(ResultProto);
 	result._tag = "Failure";
 	result.cause = cause;
-	result.previousSuccess = options?.previousSuccess ?? none();
+	result.previousSuccess = options?.previousSuccess ?? none$1();
 	result.waiting = options?.waiting ?? false;
 	return result;
 };
@@ -99169,7 +99275,7 @@ const failure$3 = (cause, options) => {
 * @since 4.0.0
 */
 const failureWithPrevious = (cause, options) => failure$3(cause, {
-	previousSuccess: flatMap$1(options.previous, (result) => isSuccess(result) ? some(result) : isFailure(result) ? result.previousSuccess : none()),
+	previousSuccess: flatMap$1(options.previous, (result) => isSuccess(result) ? some(result) : isFailure(result) ? result.previousSuccess : none$1()),
 	waiting: options.waiting
 });
 /**
@@ -99230,7 +99336,7 @@ const replacePrevious = /*#__PURE__*/ dual(2, (self, previous) => {
 const value = (self) => {
 	if (self._tag === "Success") return some(self.value);
 	else if (self._tag === "Failure") return map$3(self.previousSuccess, (s) => s.value);
-	return none();
+	return none$1();
 };
 /**
 * Returns the available value from `value`, or throws `NoSuchElementError` when no current or previous success exists.
@@ -99688,7 +99794,7 @@ var NodeImpl = class {
 		}
 	}
 	valueOption() {
-		if ((this.state & NodeFlags.initialized) === 0) return none();
+		if ((this.state & NodeFlags.initialized) === 0) return none$1();
 		return some(this._value);
 	}
 	setInitialValue(value, skipInitialRun = false) {
@@ -99891,7 +99997,7 @@ const LifetimeProto = {
 		return this.node.registry.get(atom);
 	},
 	self() {
-		if (this.disposed) return none();
+		if (this.disposed) return none$1();
 		return this.node.valueOption();
 	},
 	refresh(atom) {
@@ -100370,7 +100476,7 @@ function makeStream(ctx, stream, initialValue, services = empty$1()) {
 	}))).pipe(catchCause((cause) => {
 		const current = ctx.self();
 		if (isDoneCause(cause)) {
-			const value$2 = emitted ? flatMap$1(current, value) : none();
+			const value$2 = emitted ? flatMap$1(current, value) : none$1();
 			ctx.setSelf(isSome(value$2) ? success(value$2.value) : failWithPrevious(new NoSuchElementError(), { previous: current }));
 		} else ctx.setSelf(failureWithPrevious(cause, { previous: current }));
 		return void_;
@@ -100624,7 +100730,7 @@ const transform = /*#__PURE__*/ dual((args) => isAtom(args[0]), (self, f, option
 */
 const batch = batch$1;
 
-// ../../node_modules/.pnpm/@effected+facts@0.2.2_effect@4.2.2/node_modules/@effected/facts/FactGraphUsageError.js
+// ../../node_modules/.pnpm/@effected+facts@0.2.3_effect@4.2.2/node_modules/@effected/facts/FactGraphUsageError.js
 /**
 * The caller broke the fact graph's contract.
 *
@@ -100636,7 +100742,7 @@ const batch = batch$1;
 */
 var FactGraphUsageError = class extends TaggedError("FactGraphUsageError") {};
 
-// ../../node_modules/.pnpm/@effected+facts@0.2.2_effect@4.2.2/node_modules/@effected/facts/internal/snapshot.js
+// ../../node_modules/.pnpm/@effected+facts@0.2.3_effect@4.2.2/node_modules/@effected/facts/internal/snapshot.js
 /**
 * Builds the dependency graph of the nodes a registry holds: an edge runs from what is read to the fact that reads it.
 * A registry node the lookup does not know, and any edge to one, is left out.
@@ -100660,7 +100766,7 @@ const buildSnapshot = (nodes, lookup) => directed((mutable) => {
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+facts@0.2.2_effect@4.2.2/node_modules/@effected/facts/internal/graph.js
+// ../../node_modules/.pnpm/@effected+facts@0.2.3_effect@4.2.2/node_modules/@effected/facts/internal/graph.js
 /** Sets a source to a value, for a commit. */
 const set = (source, value) => ({
 	source,
@@ -101347,7 +101453,7 @@ const makeGraph = (options) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+facts@0.2.2_effect@4.2.2/node_modules/@effected/facts/FactGraph.js
+// ../../node_modules/.pnpm/@effected+facts@0.2.3_effect@4.2.2/node_modules/@effected/facts/FactGraph.js
 /**
 * Makes fact graphs and the changes they commit, and labels their nodes.
 *
@@ -101675,7 +101781,7 @@ var ProfileResolver = class ProfileResolver extends Service()("@okfit/engine/Pro
 				lastGood: lastGood.size
 			}),
 			names: [...byName.keys()],
-			resolve: (name) => byName.has(name) ? map$1(get$5(loaded, name), some) : succeed(none()),
+			resolve: (name) => byName.has(name) ? map$1(get$5(loaded, name), some) : succeed(none$1()),
 			checkIds: gen(function* () {
 				const ids = /* @__PURE__ */ new Set();
 				for (const name of byName.keys()) for (const check of (yield* get$5(loaded, name)).checks) ids.add(check.id);
@@ -101791,7 +101897,7 @@ const knowledgeRepoTargets = (projectRoot) => ({
 */
 const projectFrom = (config, projectTitle, now) => {
 	const types = config.types;
-	if (types === void 0 || !Object.hasOwn(types, "Project") || types.Project?.scaffold === void 0) return none();
+	if (types === void 0 || !Object.hasOwn(types, "Project") || types.Project?.scaffold === void 0) return none$1();
 	return some(Scaffold.of("Project", config).pipe(flatMap$2((definition) => Scaffold.render(definition, { title: projectTitle }, { now })), map$4((rendered) => rendered.text)));
 };
 /** Frontmatter capture on — the write seam's own precondition (`MD/index.d.ts:1907-1920`; `CORE/internal/reserved.ts:15` precedent). */
@@ -101876,7 +101982,7 @@ const files = (options) => gen(function* () {
 				raw: frontmatterData
 			}),
 			document: yield* MarkdownDocument.parse(text, PARSE_OPTIONS),
-			computationBody: none()
+			computationBody: none$1()
 		})];
 	}) : [options.project, Bundle.parseFile(ROOT_FILES.project, options.project).concept];
 	const subdirectories = layout.directories.map((directory) => directory.directory);
@@ -102071,7 +102177,7 @@ const resolveProjectRoot = (input) => {
 */
 const resolveBundleRoot = (projectRoot, config, path) => path.resolve(projectRoot, config.bundle?.path ?? "okf");
 
-// ../../node_modules/.pnpm/@effected+app@0.53.0_0cdfab0f69780f1a14e78e19a8be1ab8/node_modules/@effected/app/internal/filename.js
+// ../../node_modules/.pnpm/@effected+app@0.53.1_f6a433d4818f21dc9b638372e5830c57/node_modules/@effected/app/internal/filename.js
 /**
 * A filename is one path component. Anything else escapes the app's own
 * directory, so it dies rather than resolving somewhere surprising — the same
@@ -102084,7 +102190,7 @@ const badFilename = (context, filename) => {
 	if (/[/\\]/.test(filename) || filename === "." || filename === "..") return /* @__PURE__ */ new Error(`${context}: \`filename\` must be a single path component, received ${JSON.stringify(filename)}`);
 };
 
-// ../../node_modules/.pnpm/@effected+app@0.53.0_0cdfab0f69780f1a14e78e19a8be1ab8/node_modules/@effected/app/AppConfig.js
+// ../../node_modules/.pnpm/@effected+app@0.53.1_f6a433d4818f21dc9b638372e5830c57/node_modules/@effected/app/AppConfig.js
 /**
 * The xdg-flavored `ConfigFile` preset: discovery through the app's XDG
 * config search path, saves into the app's own config directory.
@@ -102599,7 +102705,7 @@ const LAYERS = [{
 */
 const SeverityLayers = Reference$1("okfit/SeverityLayers", { defaultValue: () => LAYERS });
 /** Where `[lint]` sets `code`: `broken_links`, or `markdown.line_length` for a code of a family. */
-const placeOf = (code) => code.split("/").map(lintKeyFor).join(".");
+const placeOf$1 = (code) => code.split("/").map(lintKeyFor).join(".");
 /** The places `lint` sets, spelt as {@link placeOf} spells them. */
 const placesIn = (lint) => Object.entries(lint).flatMap(([name, value]) => typeof value === "object" ? Object.keys(value).map((key) => `${name}.${key}`) : [name]);
 /**
@@ -102610,7 +102716,7 @@ const placesIn = (lint) => Object.entries(lint).flatMap(([name, value]) => typeo
 const lintOf = (layers, plain, file) => {
 	const owners = /* @__PURE__ */ new Map();
 	for (const layer of layers) for (const code of layer.codes) {
-		const place = placeOf(code);
+		const place = placeOf$1(code);
 		const owner = owners.get(place);
 		if (owner !== void 0 && owner !== layer) throw new Error(`the severity layers "${owner.id}" and "${layer.id}" both list the code ${code}`);
 		owners.set(place, layer);
@@ -102698,7 +102804,7 @@ const mergeWithProfile = (file, scope, warned = /* @__PURE__ */ new Set()) => ge
 	let profileDigestMatches;
 	if (typeof requested === "string") {
 		profileName = requested;
-		profile = requested === "none" ? none() : yield* resolver.resolve(requested);
+		profile = requested === "none" ? none$1() : yield* resolver.resolve(requested);
 		if (requested !== "none" && isNone(profile) && !warned.has(requested)) {
 			warned.add(requested);
 			yield* error$1(`warning: unknown profile "${UntrustedText.verbatim(requested)}"; continuing with defaults`);
@@ -102706,7 +102812,7 @@ const mergeWithProfile = (file, scope, warned = /* @__PURE__ */ new Set()) => ge
 	} else {
 		profileName = profileLabel(requested);
 		const outcome = yield* externalProfile(resolver, requested, scope);
-		profile = outcome._tag === "Loaded" ? some(outcome.profile) : none();
+		profile = outcome._tag === "Loaded" ? some(outcome.profile) : none$1();
 		const refusal = outcome._tag === "Loaded" ? outcome.retained : outcome.refusal;
 		profileFindings = refusal === void 0 ? [] : [refusal];
 		profileSources = outcome.sources === void 0 ? [] : [{
@@ -102800,7 +102906,7 @@ const otherFiles = (governing, below) => gen(function* () {
 const readProjectConfigFile = (options = {}) => gen(function* () {
 	const sources = yield* (yield* OkfitConfigFile).discover;
 	const source = sources[0];
-	if (source === void 0) return none();
+	if (source === void 0) return none$1();
 	const machine = (source.resolver === "explicit" ? yield* OkfitConfigFile.use((machine) => machine.discover).pipe(provide$1(options.systemConfigDir === void 0 ? MACHINE_TIERS : machineConfigLayer(options))) : sources.slice(1)).filter((other) => tierOfResolver(other.resolver) !== "project");
 	const refusing = machine.find((other) => other.value.profiles?.allow_code === false);
 	const ignored = yield* otherFiles(source.path, machine.filter((other) => other.value.profiles?.allow_code === true).map((other) => other.path));
@@ -102824,7 +102930,7 @@ const readProjectConfigFile = (options = {}) => gen(function* () {
 const readLocalConfigFile = (projectFilePath) => gen(function* () {
 	const fs = yield* FileSystem;
 	const candidate = localConfigPath(projectFilePath);
-	if (!(yield* fs.exists(candidate))) return none();
+	if (!(yield* fs.exists(candidate))) return none$1();
 	return some({
 		path: candidate,
 		value: yield* readLocalOverlay(projectFilePath, candidate)
@@ -102898,7 +103004,7 @@ const resolveProjectConfigFrom = (input, file, found) => gen(function* () {
 			allow_code: false
 		}
 	} : overlaid;
-	const discovered = discoveredSource === void 0 ? none() : some({
+	const discovered = discoveredSource === void 0 ? none$1() : some({
 		path: discoveredSource.path,
 		resolver: discoveredSource.resolver,
 		...discoveredSource.dir !== void 0 ? { dir: discoveredSource.dir } : {}
@@ -102911,7 +103017,7 @@ const resolveProjectConfigFrom = (input, file, found) => gen(function* () {
 		path
 	});
 	const configRoot = resolveProjectRoot({
-		pathArg: none(),
+		pathArg: none$1(),
 		explicitConfigPath: input.explicitConfigPath,
 		discovered,
 		cwd: input.cwd,
@@ -103035,7 +103141,7 @@ const resolveProjectConfig = (input) => gen(function* () {
 	const path = yield* Path$3;
 	const file = yield* readProjectConfigFile(input);
 	const projectFilePath = projectFilePathOf(input, file, path);
-	const local = projectFilePath === void 0 ? none() : input.noLocal === true ? yield* readWithheldLocalFile(projectFilePath) : yield* readLocalConfigFile(projectFilePath);
+	const local = projectFilePath === void 0 ? none$1() : input.noLocal === true ? yield* readWithheldLocalFile(projectFilePath) : yield* readLocalConfigFile(projectFilePath);
 	return yield* resolveProjectConfigFrom(input, file, local);
 }).pipe(withSpan("ProjectConfig.resolve"));
 
@@ -103242,8 +103348,8 @@ const describesOwnBundle = (resolved) => {
 const ownRepository = (resolved, needed) => gen(function* () {
 	const declared = resolved.config.repo;
 	if (declared !== void 0) return RepoIdentity.normalize(declared);
-	if (!needed) return none();
-	const url = yield* (yield* Git).remoteUrl(resolved.projectRoot, { remote: "origin" }).pipe(catch_(() => succeed(none())), catchDefect(() => succeed(none())));
+	if (!needed) return none$1();
+	const url = yield* (yield* Git).remoteUrl(resolved.projectRoot, { remote: "origin" }).pipe(catch_(() => succeed(none$1())), catchDefect(() => succeed(none$1())));
 	return flatMap$1(url, RepoIdentity.normalize);
 });
 /**
@@ -103555,7 +103661,7 @@ const referencesOf$1 = (config, project, own, presentCheckouts, checkouts) => ge
 			name,
 			repo,
 			path: sub,
-			local: state?._tag === "found" ? some(state.dir) : none(),
+			local: state?._tag === "found" ? some(state.dir) : none$1(),
 			missing: state?._tag === "missing",
 			...state?._tag === "escapes" ? { escapes: true } : {},
 			...state?._tag === "unreadable" ? { unreadable: true } : {},
@@ -103566,15 +103672,15 @@ const referencesOf$1 = (config, project, own, presentCheckouts, checkouts) => ge
 });
 /** A draft with the defaults every source starts from. */
 const draftOf = (fields) => ({
-	checkout: none(),
-	purpose: none(),
-	blocked: none(),
-	real: none(),
+	checkout: none$1(),
+	purpose: none$1(),
+	blocked: none$1(),
+	real: none$1(),
 	within: [],
 	readOnlyBy: [],
 	readOnlyTable: false,
 	mounted: false,
-	codeRepository: none(),
+	codeRepository: none$1(),
 	...fields
 });
 /**
@@ -103692,12 +103798,12 @@ const placeDraft = (placement, issueConfig, draft) => gen(function* () {
 		within: placed.within,
 		readOnlyBy: placed.within.filter((name) => accessOf(name) === "read"),
 		...placement.unmanaged(placed.within),
-		real: placed._tag === "resolved" ? some(placed.real) : none(),
+		real: placed._tag === "resolved" ? some(placed.real) : none$1(),
 		blocked: placed._tag === "absent" ? some({
 			state: "not-mounted",
 			absence: "absent",
 			issues: []
-		}) : none()
+		}) : none$1()
 	};
 });
 /**
@@ -103759,7 +103865,7 @@ const placePaths = (input) => gen(function* () {
 				checkout: placed.checkout,
 				link: placed.link,
 				reason: placed.reason
-			}) : none(),
+			}) : none$1(),
 			within,
 			readOnlyBy: within.filter((name) => placement.accessOf(name) === "read"),
 			...placed._tag === "leaves" ? {} : placement.unmanaged(within)
@@ -103779,7 +103885,7 @@ const placePaths = (input) => gen(function* () {
 const ceilingOver = (input) => gen(function* () {
 	const path = yield* Path$3;
 	const projectRoot = path.resolve(input.projectRoot);
-	if (isNone(yield* realOrAbsent(projectRoot))) return none();
+	if (isNone(yield* realOrAbsent(projectRoot))) return none$1();
 	const placement = yield* placeCheckouts(projectRoot, input.declared);
 	const walk = yield* ceilingWalk(yield* ceilingScopeOf(placement, input.declared, projectRoot, path));
 	return fromUndefinedOr(yield* walk.over(path.resolve(input.bundleRoot)));
@@ -103998,7 +104104,7 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 		if (placed._tag === "leaves") {
 			checkouts.push({
 				...entry,
-				contribute: none()
+				contribute: none$1()
 			});
 			issues.push(...severityIssue(consumerConfig, "bundle-config-invalid", dir, placed.reason === "link" ? `checkout "${name}": its path goes through a link stored in checkout "${placed.checkout}" that leaves the checkout (${placed.link}), or one that cannot be resolved, so checkout "${name}" was not used and none of its bundles were resolved` : `checkout "${name}": its path goes through a path inside checkout "${placed.checkout}" that cannot be read (${placed.link}), so containment cannot be proved; checkout "${name}" was not used and none of its bundles were resolved`));
 			continue;
@@ -104021,7 +104127,7 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 			codeBundles.set(name, "unknown");
 			issues.push(...problemIssue(name, rootConfigFile, `checkout "${name}": its okfit.toml is a link that leaves the checkout (${rootPlaced._tag === "leaves" ? rootPlaced.link : rootConfigFile}), so it was not read; the bundles of checkout "${name}" were not resolved`));
 		} else if (rootPlaced?._tag === "resolved") {
-			const rootRead = yield* result(flatMap(fileExists(fs, rootConfigFile), (exists) => exists ? map$1(read(rootConfigFile), some) : succeed(none())));
+			const rootRead = yield* result(flatMap(fileExists(fs, rootConfigFile), (exists) => exists ? map$1(read(rootConfigFile), some) : succeed(none$1())));
 			const rootConfig = rootRead._tag === "Success" ? getOrUndefined$1(rootRead.success) : void 0;
 			if (rootRead._tag === "Failure") {
 				candidates = [];
@@ -104354,6 +104460,10 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 		...isSome(draft.real) ? { realRoot: draft.real.value } : {},
 		...spelledRoot === void 0 ? {} : { spelledRoot }
 	}));
+	const bundleDirectories = drafts.flatMap((draft) => [draft.root, ...toArray(draft.real)]);
+	const directoriesOf = (wanted) => checkouts.filter(wanted).flatMap(({ path: declaredPath, real }) => [declaredPath, ...real === void 0 ? [] : [real]]);
+	const privateDirectories = directoriesOf((checkout) => checkout.private === true);
+	const managedDirectories = directoriesOf((checkout) => checkout.kind !== "path");
 	const bundles = [];
 	let ownEntry;
 	const standingIn = (draft) => gen(function* () {
@@ -104363,6 +104473,7 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 	for (const draft of drafts) {
 		const holder = yield* ceilingOf(draft);
 		const ceiling = holder?.ceiling;
+		const privacy = privacyOf(draft);
 		const accessFields = {
 			access: ceiling === void 0 && isNone(draft.codeRepository) ? draft.access : "read",
 			...draft.readOnlyBy.length > 0 ? { readOnlyBy: draft.readOnlyBy } : {},
@@ -104370,7 +104481,13 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 			...draft.unmanagedCheckout === void 0 ? {} : { unmanagedCheckout: draft.unmanagedCheckout },
 			...ceiling === void 0 ? {} : { ceiling },
 			...holder?.root === void 0 ? {} : { ceilingRoot: holder.root },
-			ceilingScope
+			ceilingScope,
+			...privacy,
+			citedScope: {
+				bundles: bundleDirectories,
+				withheld: privacy.private === void 0 ? privateDirectories : [],
+				managed: managedDirectories
+			}
 		};
 		if (draft === own) {
 			const ownState = yield* placedState(fs, draft);
@@ -104393,7 +104510,6 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 				}),
 				configPath: resolved.configPath,
 				...accessFields,
-				...privacyOf(draft),
 				state: ownState,
 				...ownState === "not-mounted" ? { absence: "absent" } : {},
 				...isSome(draft.codeRepository) ? { repositoryBundle: true } : {},
@@ -104430,7 +104546,6 @@ const resolveBundleSetWith = (given, read) => gen(function* () {
 			grant: governing.grant,
 			configPath: governing.configPath,
 			...accessFields,
-			...privacyOf(draft),
 			state: governing.state,
 			...governing.absence === void 0 ? {} : { absence: governing.absence },
 			...isSome(draft.codeRepository) ? { repositoryBundle: true } : {},
@@ -104544,7 +104659,7 @@ const readSecretsConfig = (path, projectRoot, file, text) => {
 	if (base === void 0) return {
 		...read,
 		toml: text,
-		extended: none()
+		extended: none$1()
 	};
 	const extended = path.resolve(projectRoot, base);
 	if (extended === base) return {
@@ -104759,16 +104874,16 @@ const makeSecrets = (env) => {
 		if (config._tag === "BuiltIn" && rules.ownConfigOnly === true) return {
 			rules,
 			key: void 0,
-			problem: none()
+			problem: none$1()
 		};
 		const key = keyOf(config, rules.markers);
 		const made = yield* result(obtain(root, key, config, rules.markers));
 		if (isSuccess$2(made)) return {
 			rules,
 			key,
-			problem: none()
+			problem: none$1()
 		};
-		const configPath = config._tag === "Toml" && made.failure.reason === "config" ? some(config.path) : none();
+		const configPath = config._tag === "Toml" && made.failure.reason === "config" ? some(config.path) : none$1();
 		return {
 			rules,
 			key: kept,
@@ -104906,33 +105021,12 @@ const openSecrets = gen(function* () {
 		scope: yield* scope$1
 	});
 	return (input) => gen(function* () {
-		if (secretsOff(input, path)) return none();
+		if (secretsOff(input, path)) return none$1();
 		const key = String(asked.push(input) - 1);
 		yield* secrets.refresh(key, "full");
 		return fromUndefinedOr(secrets.status(key));
 	});
 });
-
-// ../engine/src/secrets/findings.ts
-/** What a file the scanner could not finish reports. */
-const UNFINISHED = "This file was not fully checked for secrets: the scan did not finish (it may be too large, or hold too many findings)";
-/**
-* One scan of a file as findings: one for each place, with the rule's id and never the value, and one that says a scan did
-* not finish, so the file never reads as clean.
-*
-* @internal
-*/
-const secretFindings = (file, scan, severity) => {
-	const at = (message, range) => Diagnostic.make({
-		file,
-		code: "secret-detected",
-		severity,
-		message,
-		...range === void 0 ? {} : { range }
-	});
-	const found = scan.found.map(({ rule, range }) => at(`Secret detected by rule ${rule}`, range));
-	return scan._tag === "Scanned" ? found : [...found, at(UNFINISHED)];
-};
 
 // ../engine/src/move/references.ts
 const SCHEME = /^[a-z][a-z0-9+.-]+:/i;
@@ -105315,6 +105409,12 @@ const conceptAt = (disk, path, context, absolute, real) => gen(function* () {
 		};
 	}
 });
+/** The reads of a reference's resolution, from the disk the engine serves. @internal */
+const referenceDiskOf = (disk) => ({
+	realOrAbsent: (target) => realOrAbsentOn(disk, target),
+	confinedReal: disk.confinedReal,
+	exists: disk.exists
+});
 /**
 * Resolves one written value as a named reference.
 *
@@ -105401,7 +105501,7 @@ const resolveReferenceOn = (disk, path, context, value) => gen(function* () {
 *
 * @internal
 */
-const ownReferenceFileOn = (disk, path, context, value) => map$1(resolveReferenceOn(disk, path, context, value), (resolution) => resolution._tag === "file" && resolution.root.own === true ? some(resolution.absolute) : none());
+const ownReferenceFileOn = (disk, path, context, value) => map$1(resolveReferenceOn(disk, path, context, value), (resolution) => resolution._tag === "file" && resolution.root.own === true ? some(resolution.absolute) : none$1());
 /**
 * Where the file {@link ownReferenceFileOn} finds ended up, as the `untracked` check wants it: `found` with its absolute
 * and real path, `missing` for anything else (not one of the consumer's own files, or a path whose real path cannot be
@@ -105642,6 +105742,535 @@ const resourceFindings = (concept, severities, locate) => gen(function* () {
 	return diagnostics;
 });
 
+// ../engine/src/cited/files.ts
+/** How many files of one concept are read. @internal */
+const MAX_CITED_FILES = 64;
+/**
+* The longest value a digest is kept under. It is written as a quoted key on one line, where YAML allows 1024 characters and
+* a quote is written twice.
+*/
+const MAX_VALUE = 500;
+/** Why a cited file has no digest. @public */
+const CitedReason = Literals$2([
+	"not-present",
+	"missing",
+	"outside-project",
+	"private",
+	"too-large",
+	"lfs-pointer",
+	"not-regular",
+	"unreadable",
+	"too-long",
+	"over-limit"
+]);
+/** Each {@link CitedReason} in the words a person reads in brackets after the value. @internal */
+const CITED_REASONS = {
+	"not-present": "not present here",
+	missing: "no such file",
+	"outside-project": "outside the project",
+	private: "in a private checkout",
+	"too-large": "larger than 1 MiB",
+	"lfs-pointer": "a Git LFS pointer, not the file it stands for",
+	"not-regular": "not a regular file",
+	unreadable: "could not be read",
+	"too-long": "too long a value to record",
+	"over-limit": `past the first ${64} files the concept cites`
+};
+/** The {@link CitedSite} of a loaded bundle of a set. @internal */
+const citedSiteOf = (entry, bundle) => ({
+	root: bundle.root,
+	projectRoot: entry.projectRoot,
+	legacyFallbacks: OkfVersion.legacyFallbacks(bundle),
+	references: entry.references,
+	scope: entry.citedScope
+});
+/**
+* Whether `real` lies in one of `directories`, by name whatever the case or the Unicode form, so a file is not outside a
+* directory for being spelled another way.
+*
+* @internal
+*/
+const isUnder$1 = (directories, real, path) => directories.some((directory) => withinRoot(foldedName(directory), foldedName(real), path));
+/**
+* The files `concept` cites, each value once and in order, with the digest of each. It is the one place a cited value is
+* resolved, judged and read: `okfit verify` records what it answers and the `cited-code` check compares with it, so the two
+* cannot differ.
+*
+* A URL, a glob, a directory, an undeclared name and a file inside a bundle of the set are not cited files, and are left
+* out. A file in a checkout marked private is never read unless the bundle is private too: a digest confirms a guess about
+* the file and shows when it changes. A value `wanted` refuses is not looked at. Nothing here fails: a file that cannot be
+* read is one with no digest.
+*
+* @internal
+*/
+const readCited = fnUntraced(function* (disk, path, site, concept, wanted = () => true) {
+	const { root, projectRoot, legacyFallbacks, scope = {
+		bundles: [root],
+		withheld: [],
+		managed: []
+	} } = site;
+	const references = referenceDiskOf(disk);
+	const context = {
+		references: site.references,
+		loaded: /* @__PURE__ */ new Map(),
+		localOnly: /* @__PURE__ */ new Set(),
+		declaredIn: "project"
+	};
+	const targetOf = (value) => gen(function* () {
+		const reference = yield* resolveReferenceOn(references, path, context, value);
+		if (reference._tag === "not-mounted") return { reason: "not-present" };
+		if (reference._tag === "missing") return GLOB_RE.test(reference.path) ? void 0 : { reason: "missing" };
+		if (reference._tag === "file") {
+			const boundary = getOrElse(reference.root.local, () => reference.absolute);
+			const real = yield* disk.confinedReal(boundary, reference.absolute);
+			return isNone(real) ? { reason: "unreadable" } : {
+				boundary,
+				real: real.value
+			};
+		}
+		if (reference._tag !== "none" || isDescriptor(value) || projectRoot === "") return void 0;
+		const found = yield* locateResourceOn(disk, path, {
+			root,
+			legacyFallbacks,
+			from: concept.path,
+			value,
+			projectRoot
+		});
+		if (found._tag !== "found") return { reason: found._tag === "outside" ? "outside-project" : "missing" };
+		const inProject = yield* disk.confinedReal(projectRoot, found.real);
+		return {
+			boundary: isSome(inProject) ? projectRoot : root,
+			real: found.real
+		};
+	}).pipe(orElseSucceed(() => ({ reason: "unreadable" })));
+	const files = [];
+	const seen = /* @__PURE__ */ new Set();
+	for (const cited of resourceValuesOf(concept)) {
+		if (seen.has(cited.value) || !wanted(cited.value)) continue;
+		seen.add(cited.value);
+		const none = (reason) => files.push({
+			...cited,
+			outcome: {
+				_tag: "None",
+				reason
+			}
+		});
+		const target = yield* targetOf(cited.value);
+		if (target === void 0) continue;
+		if ("reason" in target) {
+			none(target.reason);
+			continue;
+		}
+		const { boundary, real } = target;
+		if (isUnder$1(scope.bundles, real, path)) continue;
+		const info = yield* option(disk.stat(real));
+		if (isSome(info) && info.value.type === "Directory") continue;
+		if (isUnder$1(scope.withheld, real, path)) none("private");
+		else if (cited.value.length > MAX_VALUE) none("too-long");
+		else if (files.length >= 64) none("over-limit");
+		else files.push({
+			...cited,
+			real,
+			outcome: yield* disk.digest(boundary, real)
+		});
+	}
+	return files;
+});
+
+// ../engine/src/cited/digest.ts
+/** The largest cited file a digest is taken of. A larger one is not read past the bound. @internal */
+const MAX_CITED_BYTES = 1048576;
+/** How every Git LFS pointer starts, and the size none of them reaches (the LFS specification, "The Pointer"). */
+const LFS_POINTER = new TextEncoder().encode("version https://git-lfs.github.com/spec/v1");
+const LFS_POINTER_MAX = 1024;
+const isLfsPointer = (bytes) => bytes.length < LFS_POINTER_MAX && LFS_POINTER.every((byte, index) => bytes[index] === byte);
+const CR = 13;
+const LF = 10;
+/** `bytes` with each CRLF as LF, so a checkout with Windows line endings gives the digest every other one does. */
+const foldNewlines = (bytes) => {
+	if (!bytes.includes(CR)) return bytes;
+	const out = new Uint8Array(bytes.length);
+	let length = 0;
+	for (let at = 0; at < bytes.length; at++) {
+		if (bytes[at] === CR && bytes[at + 1] === LF) continue;
+		out[length++] = bytes[at];
+	}
+	return out.subarray(0, length);
+};
+/**
+* The digest {@link fileDigest} gives a file that holds `text`, for a version read from git.
+*
+* @internal
+*/
+const textDigest = (text) => Derivation.digestBytes(foldNewlines(new TextEncoder().encode(text)));
+const none = (reason) => ({
+	_tag: "None",
+	reason
+});
+/**
+* The digest of the file `target`, confined to `root`: what both `okfit verify` and the `cited-code` check take, so one
+* file has one digest. At most {@link MAX_CITED_BYTES} are read; a FIFO, a socket or a device is never opened, no link is
+* followed out of `root`, and nothing but the file system is asked. It never fails: a file with no digest says why.
+*
+* @internal
+*/
+const fileDigest = fnUntraced(function* (root, target) {
+	const { bytes, size } = yield* readConfinedPrefix(root, target, 1048577);
+	if (Math.max(bytes.length, size) > 1048576) return none("too-large");
+	if (isLfsPointer(bytes)) return none("lfs-pointer");
+	return {
+		_tag: "Digest",
+		digest: yield* Derivation.digestBytes(foldNewlines(bytes))
+	};
+}, catchTags({
+	ConfinementError: ({ reason }) => succeed(none(reason === "not-regular" ? "not-regular" : "unreadable")),
+	PlatformError: () => succeed(none("unreadable"))
+}));
+
+// ../engine/src/checks/outside.ts
+/** The revision of a root that is in no git work tree: every read of it answers the same. */
+const OUTSIDE$1 = "outside";
+/** What a revision starts with when git could not answer. */
+const UNAVAILABLE = "unavailable:";
+/** Whether git had nothing to say at `revision`: the root is in no repository, or git could not answer. @internal */
+const isWithoutGit$1 = (revision) => revision === OUTSIDE$1 || revision?.startsWith(UNAVAILABLE) === true;
+/** The members of the kit's `Git` service {@link GitFacts} answers, each cached per git revision. */
+const GIT_MEMBERS = [
+	"repoRoot",
+	"show",
+	"log",
+	"treeIdentity",
+	"lsFiles",
+	"checkIgnore",
+	"submoduleStatus",
+	"untrackedFiles",
+	"ignoredFiles"
+];
+/**
+* The members whose answer depends on the work tree beyond `HEAD` and the index: what is untracked or ignored (a new file, a
+* `.gitignore` or `info/exclude` edit, a nested repository) changes with neither moving. They are kept per git revision AND
+* disk revision, so a `full` event asks git again. `lsFiles` reads the index, whose stamp is in the git revision, and
+* `show` and `log` read history, which only `HEAD` moving changes; `show` of any other ref (a branch, a tag) is
+* worktree-dependent too, since a ref can move with neither.
+*/
+const WORKTREE_MEMBERS = /* @__PURE__ */ new Set([
+	"untrackedFiles",
+	"ignoredFiles",
+	"checkIgnore",
+	"submoduleStatus"
+]);
+/** A full commit id: a ref that names one object forever, so an answer read at it needs no revision beyond the git one. */
+const FULL_SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i;
+/** Whether a call of `member` with `args` is answered from the work tree, beyond what the git revision holds. */
+const dependsOnWorktree = (member, args) => {
+	if (WORKTREE_MEMBERS.has(member)) return true;
+	if (member !== "show") return false;
+	const ref = args[1];
+	return !(ref === "HEAD" || typeof ref === "string" && FULL_SHA.test(ref));
+};
+/** Reads that locate the repository from the directory alone, as `Derivation.generatedAt` does first. */
+const CLEAN = { ignoreRepositoryEnv: true };
+/**
+* Runs `effect` once for `key` in `table` and answers every asker with its outcome. A failure is not kept: it leaves the
+* table, so the next ask runs again. An interruption counts as one: the entry is registered and its clean-up attached
+* with no interruption point between them, so an ask interrupted as it starts never leaves a deferred nobody completes.
+*
+* @internal
+*/
+const memoIn = (table, key) => (effect) => uninterruptibleMask((restore) => suspend(() => {
+	const held = table.get(key);
+	if (held !== void 0) return restore(_await(held));
+	const created = makeUnsafe$3();
+	table.set(key, created);
+	return restore(effect).pipe(onExit((exit) => {
+		if (isFailure$1(exit)) table.delete(key);
+		return done$1(created, exit);
+	}));
+}));
+/** Answers an ask from the table `tableOf` names at that moment, or keeps the answer there. */
+const keptIn = (tableOf) => (key, effect) => suspend(() => memoIn(tableOf(), key)(effect));
+/** `DiskFacts` over a file system: each answer is kept for as long as the table it is in. */
+const makeDisk = (env) => {
+	const { fileSystem, saved = fileSystem, digest, path } = env;
+	/** A pattern is its source and options, and the options are private to it: two patterns are the same only when they are the one value. */
+	const patternIds = /* @__PURE__ */ new WeakMap();
+	let patternCount = 0;
+	const idOf = (pattern) => {
+		const held = patternIds.get(pattern);
+		if (held !== void 0) return held;
+		patternCount += 1;
+		patternIds.set(pattern, patternCount);
+		return patternCount;
+	};
+	const onDisk = keptIn(env.table);
+	return {
+		exists: (target) => onDisk(`exists\0${target}`, fileSystem.exists(target)),
+		stat: (target) => onDisk(`stat\0${target}`, fileSystem.stat(target)),
+		lstat: (target) => onDisk(`lstat\0${target}`, fileSystem.lstat(target)),
+		confinedReal: (base, candidate) => onDisk(`confinedReal\0${base}\0${candidate}`, confinedReal(base, candidate).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))),
+		realPath: (target) => onDisk(`realPath\0${target}`, fileSystem.realPath(target)),
+		relativeWithin: (base, absolute) => onDisk(`relativeWithin\0${base}\0${absolute}`, relativeWithin(base, absolute, { missing: "refuse" }).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))),
+		matches: (pattern, options) => onDisk(`matches\0${idOf(pattern)}\0${JSON.stringify(options)}`, descend(pattern, {
+			...options,
+			onUnreadable: options.onUnreadable === "fail" ? "fail" : "skip"
+		}).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))),
+		digest: (root, target) => onDisk(`digest\0${root}\0${target}`, fileDigest(root, target)).pipe(provideService(FileSystem, saved), provideService(Path$3, path), provideService(Digest$1, digest))
+	};
+};
+/**
+* `DiskFacts` for one run outside an engine (a verify, a query): every answer is kept for the life of the value, so a file
+* that several concepts cite is read once.
+*
+* @internal
+*/
+const diskForRun = gen(function* () {
+	const table = /* @__PURE__ */ new Map();
+	return makeDisk({
+		fileSystem: yield* FileSystem,
+		digest: yield* Digest$1,
+		path: yield* Path$3,
+		table: () => table
+	});
+});
+/**
+* Builds the outside-state services over a fact graph. `GitFacts` and `DiskFacts` answer on demand and keep each answer
+* for as long as the revision of its source stays: a repository's (the kit's stamp of its `HEAD` and index, read by
+* {@link Outside.readGitRevision}) or the disk's (the engine's `diskRevision`). Git answers run under the trust of the
+* calling scope (`inBundleRepository`), which is part of what an answer is kept under.
+*
+* @internal
+*/
+const makeOutside = (env) => {
+	const { facts, git, fileSystem, path, diskRevision } = env;
+	/** Every revision an unanswerable git was given: each is new, so nothing is reused after one. */
+	let unavailable = 0;
+	/** The revision of each root's repository as this event read it, and the reads in flight. */
+	const read = /* @__PURE__ */ new Map();
+	const reading = /* @__PURE__ */ new Map();
+	/** The answers kept for a root and a scope (git alone, or git and disk): reset when the key under which they were made moves. */
+	const kept = /* @__PURE__ */ new Map();
+	const tableOf = (root, trust, revision, worktree) => {
+		const key = [
+			revision,
+			trust.consumer ? "consumer" : "checkout",
+			trust.sealed ? "sealed" : "",
+			worktree ? facts.current(diskRevision) : ""
+		].join("\0");
+		const slot = `${root}\0${worktree ? "worktree" : "git"}`;
+		const held = kept.get(slot);
+		if (held !== void 0 && held.key === key) return held.table;
+		const table = /* @__PURE__ */ new Map();
+		kept.set(slot, {
+			key,
+			table
+		});
+		return table;
+	};
+	/** The repo-relative path of `file` and the real path of the root, through the overlay file system. */
+	const locate = (base, file) => gen(function* () {
+		const realRoot = yield* fileSystem.realPath(base);
+		return {
+			root: realRoot,
+			path: yield* relativeWithin(realRoot, file, { missing: "refuse" }).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))
+		};
+	});
+	const gitFor = (root, usage) => {
+		const asked = (key, worktree, effect) => gen(function* () {
+			const trust = yield* RepositoryTrust;
+			const revision = yield* revisionNow(root);
+			usage.revision ??= revision;
+			return yield* memoIn(tableOf(root, trust, revision, worktree), key)(effect);
+		});
+		const members = {};
+		for (const member of GIT_MEMBERS) members[member] = (...args) => asked(`${member}\0${JSON.stringify(args)}`, dependsOnWorktree(member, args), inBundleRepository(suspend(() => Reflect.apply(git[member], git, args))));
+		members.locate = (base, file) => onDisk(`locate\0${base}\0${file}`, locate(base, file));
+		return members;
+	};
+	let diskKept;
+	const diskTable = () => {
+		const revision = facts.current(diskRevision);
+		if (diskKept !== void 0 && diskKept.revision === revision) return diskKept.table;
+		diskKept = {
+			revision,
+			table: /* @__PURE__ */ new Map()
+		};
+		return diskKept.table;
+	};
+	const onDisk = keptIn(diskTable);
+	const disk = makeDisk({
+		fileSystem,
+		saved: env.saved,
+		digest: env.digest,
+		path,
+		table: diskTable
+	});
+	const readGitRevision = (root) => gen(function* () {
+		const clean = yield* git.treeIdentity(root, CLEAN);
+		const tree = isSome(clean) ? clean : yield* git.treeIdentity(root);
+		if (isNone(tree)) return OUTSIDE$1;
+		const options = isSome(clean) ? CLEAN : {};
+		const { key } = yield* git.stamp(root, options);
+		return [
+			tree.value.toplevel,
+			tree.value.commonDir,
+			key
+		].join("\0");
+	}).pipe(inBundleRepository, catchTag("NotARepositoryError", () => succeed(OUTSIDE$1)), catchCause((cause) => {
+		if (hasInterruptsOnly(cause)) return interrupt;
+		const found = findErrorOption(cause);
+		if (isSome(found) && found.value instanceof RepositoryConfigRefusedError) return fail$2(found.value);
+		return logWarning("the git revision could not be read", cause).pipe(map$1(() => `${UNAVAILABLE}${++unavailable}`));
+	}));
+	const revisionNow = (root) => memoIn(reading, root)(readGitRevision(root).pipe(tap((revision) => sync(() => {
+		read.set(root, revision);
+	}))));
+	return {
+		gitFor,
+		disk,
+		begin: (root) => {
+			reading.delete(root);
+			read.delete(root);
+		},
+		revisionNow,
+		peek: (root) => read.get(root),
+		readGitRevision,
+		drop: (root) => {
+			kept.delete(`${root}\0git`);
+			kept.delete(`${root}\0worktree`);
+			diskKept = void 0;
+		},
+		release: (root) => {
+			reading.delete(root);
+			read.delete(root);
+			kept.delete(`${root}\0git`);
+			kept.delete(`${root}\0worktree`);
+		}
+	};
+};
+
+// ../engine/src/cited/signal.ts
+/**
+* What the files a concept cites say of its human verification, beside `integrity`, which is about the concept's own text:
+* `changed` (one is not what it was), `not-checked` (one could not be compared), `not-recorded` (the verification says
+* nothing of one), `unchanged`, and `none` (it cites no file, or no human verification stands that a file could change
+* under). The first that applies wins.
+*
+* @public
+*/
+const CitedState = Literals$2([
+	"unchanged",
+	"changed",
+	"not-checked",
+	"not-recorded",
+	"none"
+]);
+/** @internal */
+const NO_CITED = {
+	state: "none",
+	changed: []
+};
+/** The {@link CitedSignal} `citedSignals` gave a concept id; `none` for an id it was not asked about. @public */
+const citedFor = (cited, id) => cited?.get(id) ?? NO_CITED;
+/** The digest the concept's verification recorded for `value`. @internal */
+const recordedDigest = (concept, value) => {
+	const recorded = concept.frontmatter.integrity?.verified?.resources;
+	return recorded !== void 0 && Object.hasOwn(recorded, value) ? recorded[value] : void 0;
+};
+/** Whether the file is there to compare and is not what was recorded. @internal */
+const hasChanged = (concept, { value, outcome }) => {
+	const recorded = recordedDigest(concept, value);
+	return recorded !== void 0 && outcome._tag === "Digest" && outcome.digest !== recorded;
+};
+/** Whether the concept's verification recorded a digest of any file: what the check asks before it does any work. @internal */
+const recordsDigests = (concept) => Object.keys(concept.frontmatter.integrity?.verified?.resources ?? {}).length > 0;
+/** The `resource-changed` finding of one changed file, at the value that cites it. It never holds text of the file. @internal */
+const changedFinding = (concept, verified, { value, path }, severity) => {
+	const range = DiagnosticRange.forFrontmatterPath(concept.document, path);
+	return Diagnostic.make({
+		file: concept.path,
+		code: "resource-changed",
+		severity,
+		message: `"${value}" changed since ${verified.by} verified this concept at ${encodeSync(Timestamp$1)(verified.at)}; read it again, then run okfit verify ${concept.id}`,
+		...range === void 0 ? {} : { range }
+	});
+};
+/** The signal of a concept whose verification stands, from every file it cites. @internal */
+const citedSignalOf = (concept, files) => {
+	const changed = files.filter((file) => hasChanged(concept, file)).map(({ value }) => value);
+	if (changed.length > 0) return {
+		state: "changed",
+		changed
+	};
+	const named = new Set(files.map(({ value }) => value));
+	const lost = resourceValuesOf(concept).some(({ value }) => !named.has(value) && recordedDigest(concept, value) !== void 0);
+	if (files.length === 0) return lost ? {
+		state: "not-checked",
+		changed
+	} : NO_CITED;
+	const unreadable = files.some(({ outcome }) => outcome._tag === "None");
+	const unrecorded = files.filter(({ outcome }) => outcome._tag === "Digest").some(({ value }) => recordedDigest(concept, value) === void 0);
+	if (concept.frontmatter.integrity?.verified?.resources === void 0 && unrecorded) return {
+		state: "not-recorded",
+		changed
+	};
+	if (unreadable || lost) return {
+		state: "not-checked",
+		changed
+	};
+	return {
+		state: unrecorded ? "not-recorded" : "unchanged",
+		changed
+	};
+};
+/**
+* One concept's {@link CitedSignal} over a disk. No file is read for a concept with no human verification that stands, a
+* draft or a deprecated one.
+*
+* @internal
+*/
+const citedOver = fnUntraced(function* (disk, path, site, concept, signal) {
+	if (signal?.integrity !== "current" || Trust.exempt(concept)) return NO_CITED;
+	return citedSignalOf(concept, yield* readCited(disk, path, site, concept));
+});
+/**
+* The {@link CitedSignal} of every concept of `ids` (absent: of the bundle), by id, reading each cited file once.
+*
+* @public
+*/
+const citedSignals = fn("Cited.signals")(function* (entry, bundle, signals, ids) {
+	const path = yield* Path$3;
+	const disk = yield* diskForRun;
+	const site = citedSiteOf(entry, bundle);
+	const concepts = new Map(bundle.concepts);
+	const out = /* @__PURE__ */ new Map();
+	for (const id of ids ?? concepts.keys()) {
+		const concept = concepts.get(id);
+		if (concept !== void 0) out.set(id, yield* citedOver(disk, path, site, concept, signals.get(id)));
+	}
+	return out;
+});
+
+// ../engine/src/secrets/findings.ts
+/** What a file the scanner could not finish reports. */
+const UNFINISHED = "This file was not fully checked for secrets: the scan did not finish (it may be too large, or hold too many findings)";
+/**
+* One scan of a file as findings: one for each place, with the rule's id and never the value, and one that says a scan did
+* not finish, so the file never reads as clean.
+*
+* @internal
+*/
+const secretFindings = (file, scan, severity) => {
+	const at = (message, range) => Diagnostic.make({
+		file,
+		code: "secret-detected",
+		severity,
+		message,
+		...range === void 0 ? {} : { range }
+	});
+	const found = scan.found.map(({ rule, range }) => at(`Secret detected by rule ${rule}`, range));
+	return scan._tag === "Scanned" ? found : [...found, at(UNFINISHED)];
+};
+
 // ../engine/src/validate/surfaces.ts
 /** The most compiled patterns one cache holds: a source comes from document text, so the cache is bounded. */
 const COMPILED_CAP = 512;
@@ -105865,6 +106494,8 @@ const EngineFacts = {
 	* that reads it reruns for the documents that cite a reference that moved, and for no other.
 	*/
 	CitedReferences: key("CitedReferences", "document"),
+	/** Which files the bundle may take a digest of (`BundleEntry.citedScope`); `undefined` when no set was resolved. */
+	CitedScope: key("CitedScope"),
 	/**
 	* One Markdown file as it was read, concept or not: its text, or why the read was refused. For a check that needs no
 	* parse, so a file nothing else parses stays unparsed.
@@ -105939,12 +106570,6 @@ const citedNamesOf = (concept) => {
 const resourceDiskOf = (disk) => ({
 	realPath: disk.realPath,
 	lstat: disk.lstat
-});
-/** @internal */
-const referenceDiskOf = (disk) => ({
-	realOrAbsent: (target) => realOrAbsentOn(disk, target),
-	confinedReal: disk.confinedReal,
-	exists: disk.exists
 });
 /** The surface disk of each engine's `DiskFacts`: one per disk, so its compiled patterns live and die with the engine. */
 const surfaceDisks = /* @__PURE__ */ new WeakMap();
@@ -106160,6 +106785,44 @@ const EngineChecks = {
 		})
 	}),
 	/**
+	* `resource-changed` for the cited files of one document whose digest is not the one its human verification recorded.
+	* It looks at a value only when the verification recorded it, and at nothing when that verification no longer covers the
+	* concept's own text, which `verified-drift` says. It reads files, so a keystroke never runs it (`onEdit`), and a file two
+	* documents cite is read once for each `full` event. A file with no digest gives no finding: not checked is not changed.
+	*/
+	citedCode: Check.make({
+		id: "cited-code",
+		codes: ["resource-changed"],
+		source: "core.lint",
+		scope: "document",
+		status: "implemented",
+		kind: "memoized",
+		requires: ["disk"],
+		onEdit: "skip",
+		reads: {
+			document: Facts.Document,
+			actors: Facts.Actors,
+			projectRoot: EngineFacts.ProjectRoot,
+			declared: Facts.DeclaredVersion,
+			references: EngineFacts.CitedReferences,
+			scope: EngineFacts.CitedScope
+		},
+		run: ({ root, values: { document, actors, projectRoot, declared, references, scope } }) => gen(function* () {
+			const concept = document.concept;
+			if (concept === void 0 || !recordsDigests(concept)) return [];
+			const verified = yield* Trust.standing(concept, actors?.humans ?? []);
+			if (verified === void 0) return [];
+			const legacyFallbacks = OkfVersion.allowsLegacyFallbacks(declared);
+			return (yield* readCited(yield* DiskFacts, yield* Path$3, {
+				root,
+				projectRoot,
+				legacyFallbacks,
+				references,
+				scope
+			}, concept, (value) => recordedDigest(concept, value) !== void 0)).filter((file) => hasChanged(concept, file)).map((file) => changedFinding(concept, verified, file, AT));
+		})
+	}),
+	/**
 	* The secrets in one Markdown file, concept or not, as the project's scanner finds them: one finding for each place, with
 	* the rule's id and never the value. It asks the scanner alone, which reads only the text, so it runs on a keystroke. A
 	* scan that did not finish is a finding too: the file never reads as clean. A bundle with no scanner gives none here; the
@@ -106182,7 +106845,7 @@ const EngineChecks = {
 	})
 };
 /**
-* The checks of this file, in registration order: resources, untracked, then surfaces, references and secrets, which breaks a tie
+* The checks of this file, in registration order: resources, untracked, then surfaces, references, cited-code and secrets, which breaks a tie
 * between findings of one code and file.
 *
 * @internal
@@ -106192,6 +106855,7 @@ const ENGINE_CHECKS = [
 	EngineChecks.untracked,
 	EngineChecks.surfaces,
 	EngineChecks.references,
+	EngineChecks.citedCode,
 	EngineChecks.secrets
 ];
 
@@ -106204,8 +106868,8 @@ const ENGINE_CHECKS = [
 * gives its codes when it puts a report together), then provenance's two `generated-at-drift`
 * checks (the body digest per document, then git history per document, served by `GitFacts`), then profiles'
 * `verified-drift` (`Trust.check`, one per document, under every profile), then the engine's own lints: `resources`,
-* `untracked`, `surfaces`, `references` and `secrets`, and last core's `markdown` (markdownlint's rules, a family of its own, whose
-* findings a report ranks after every other). Every code a core rule reports, and every code of the engine's five lints,
+* `untracked`, `surfaces`, `references`, `cited-code` and `secrets`, and last core's `markdown` (markdownlint's rules, a family of its own, whose
+* findings a report ranks after every other). Every code a core rule reports, and every code of the engine's six lints,
 * is a code of a check here, so no rule runs outside the registry. The conformance tier is not a check. A profile adds
 * its own checks for the roots it governs (`LoadedProfile.checks`, such as the `software-project` profile's two); they are not listed here.
 *
@@ -106275,7 +106939,11 @@ const withoutDisabled = (checks, disabled) => disabled === void 0 || disabled.si
 	status: "disabled-by-front-end"
 } : check);
 /** The ids of the set step's own findings: names a front end may switch off, and no check. */
-const SET_STEP_IDS = ["config-local-tracked", "private-concept-named"];
+const SET_STEP_IDS = [
+	"config-local-tracked",
+	"private-concept-named",
+	"checkout-unsettled"
+];
 /**
 * The ids in `disabled` that name nothing the engine can switch off: no check of `checks`, none of `profileChecks` (the
 * ids of every check a built-in profile adds: they are added only for a bundle that has the profile, so a front end may
@@ -106304,7 +106972,7 @@ const unknownDisabled = (checks, disabled, profileChecks) => {
 const PRODUCER_ORDER = [...LINT_CODE_ORDER, "generated-at-drift"];
 /**
 * The checks after those, in the order their lints report: trust, then the engine's four and the profile's publications
-* (resources, untracked, surfaces, references), then `secrets`. They are placed by the id of
+* (resources, untracked, surfaces, references, cited-code), then `secrets`. They are placed by the id of
 * the check that reported, not by code, because `resource-outside-project` is reported by two of them, at two places.
 */
 const TRAILING_ORDER = [
@@ -106313,6 +106981,7 @@ const TRAILING_ORDER = [
 	"untracked",
 	"surfaces",
 	"references",
+	"cited-code",
 	"secrets"
 ];
 /** The lint-coded findings of a load: the codes of the two load-time checks. */
@@ -106520,7 +107189,7 @@ const describeChecksOver = (checks, input) => {
 * it runs, in registry order. Pure over the config and the profile: it reads no file, loads no bundle and starts no
 * engine, so `okfit context` and `describe_vocabulary` can answer it on every call.
 *
-* A finding of the set step that is no registered check (`config-local-tracked` and `private-concept-named`, which the
+* A finding of the set step that is no registered check (`config-local-tracked`, `private-concept-named` and `checkout-unsettled`, which the
 * language server also switches off) has no entry here, whatever `disabledChecks` holds.
 *
 * @public
@@ -106579,6 +107248,177 @@ const describeConfigStates = (sources, recorded = [], profiles = []) => {
 		...unnamed,
 		...profile
 	];
+};
+
+// ../engine/src/cited/record.ts
+/**
+* `not recorded: <value> (<reason>)`: the one line every surface says of a cited file a verification did not record.
+*
+* @public
+*/
+const notRecordedText = ({ value, reason }) => `not recorded: ${UntrustedText.line(value, { limit: 500 })} (${CITED_REASONS[reason]})`;
+/**
+* Reads the files cited by the concepts of one bundle, now, for a verification to record: a function of the concept that
+* keeps what it read for its own life, so a file several concepts cite is read once. Make one for each run that writes.
+*
+* @public
+*/
+const citedDigests = fn("Cited.digests")(function* (entry, bundle) {
+	const path = yield* Path$3;
+	const disk = yield* diskForRun;
+	const site = citedSiteOf(entry, bundle);
+	return (concept) => map$1(readCited(disk, path, site, concept), (files) => ({
+		resources: new Map(files.flatMap(({ value, outcome }) => outcome._tag === "Digest" ? [[value, outcome.digest]] : [])),
+		notRecorded: files.flatMap(({ value, outcome }) => outcome._tag === "None" ? [{
+			value,
+			reason: outcome.reason
+		}] : [])
+	}));
+});
+
+// ../engine/src/verify/diff.ts
+/** How many versions of a file are compared with a digest before the search for the verified one ends. */
+const MOST_VERSIONS = 20;
+/**
+* The patch between the version of `file` a human verified (`at`) and what is
+* on disk now.
+*
+* The baseline is the newest commit touching the file whose committer date is
+* at or before `at`; the patch is `git diff <baseline> -- <file>`.
+*
+* With `digest`, the baseline is the commit whose version of the file has that digest, looked for from the one above
+* outwards in at most 20 commits. A time alone misses it when the verified text was committed only
+* after the verification, which is what a squash merge does. When none has it, the time decides (`approximate`).
+*
+* Git access: `@effected/git`'s `Git.log` (scoped to the file, newest first,
+* filtered here on `committedAt`) finds the baseline (`Git.log` has no
+* `until`), and `Git.diffFile` produces the patch with the output-shaping
+* flags pinned, so user git config cannot change its bytes. Every diff
+* failure is reported as `GitCommandError`, the one error callers handle.
+*
+* Every spawn runs in `@effected/git`'s untrusted mode, with `reuse: "scope"` so its discovery reads happen once for
+* the log and the diff: the file can sit in a declared checkout whose own `.git/config` names programs git would run
+* (`core.fsmonitor`, filters). A config key the kit cannot pass as `-c` (one holding `=`) is neutralised, not refused.
+*
+* @param options - `file` is the absolute path of the concept file; `at` is the
+*   time the binding recorded; `digest` is that of the verified file, when one was recorded.
+* @public
+*/
+const changeSince = fn("Verify.changeSince")(function* (options) {
+	const git = yield* Git;
+	const path = yield* Path$3;
+	const cwd = path.dirname(options.file);
+	const name = path.basename(options.file);
+	const log = yield* git.log(cwd, { paths: [name] }).pipe(catchTag("NotARepositoryError", () => succeed(void 0)));
+	if (log === void 0) return {
+		_tag: "no-baseline",
+		reason: "not-a-repository"
+	};
+	const before = log.findIndex((entry) => isLessThanOrEqualTo(entry.committedAt, options.at));
+	const { digest } = options;
+	let exact;
+	if (digest !== void 0) for (const entry of outwards(log, before === -1 ? log.length : before).slice(0, MOST_VERSIONS)) {
+		const text = yield* git.show(cwd, entry.sha, `./${name}`).pipe(catchTags({
+			NotARepositoryError: () => succeedNone,
+			UnknownRefError: () => succeedNone
+		}));
+		if (isSome(text) && (yield* textDigest(text.value)) === digest) {
+			exact = entry;
+			break;
+		}
+	}
+	const baseline = exact ?? log[before];
+	if (baseline === void 0) return {
+		_tag: "no-baseline",
+		reason: "no-commit-before"
+	};
+	const patch = yield* git.diffFile(cwd, baseline.sha, name, { allowMissing: true }).pipe(catchTags({
+		NotARepositoryError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd)),
+		UnknownRefError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd)),
+		FileNotFoundError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd))
+	}));
+	return {
+		_tag: "diff",
+		baseline: baseline.sha.slice(0, 7),
+		patch,
+		...digest !== void 0 && exact === void 0 ? { approximate: true } : {}
+	};
+}, inBundleRepository);
+/** The entries of a newest-first log from `start` outwards: it, the next newer, the next older, and so on. */
+const outwards = (log, start) => {
+	const out = [];
+	for (let step = 0; step <= log.length; step++) {
+		const pair = step === 0 ? [log[start]] : [log[start - step], log[start + step]];
+		for (const entry of pair) if (entry !== void 0) out.push(entry);
+	}
+	return out;
+};
+const asCommandError = (error, ref, name, cwd) => new GitCommandError({
+	kind: "failed",
+	args: [
+		"diff",
+		ref,
+		"--",
+		name
+	],
+	cwd,
+	stderr: "",
+	detail: error.message
+});
+
+// ../engine/src/cited/review.ts
+/** The review of a concept that cites nothing to show. @internal */
+const NO_REVIEW = {
+	changes: [],
+	digests: /* @__PURE__ */ new Map()
+};
+/**
+* Reads, for the concepts of one bundle, which cited files changed since the verification that recorded them and the patch
+* of each: a function of the concept. A draft or a deprecated concept has nothing to review, as it has no signal.
+*
+* @remarks
+* Git runs under the trust of the scope, the bundle's own (`repositoryTrustFor`). A file in a checkout okfit manages is
+* read under the strict allow-list whatever the scope says. A history that cannot be read is a `no-baseline`, never a
+* failure.
+*
+* @public
+*/
+const citedReview = fn("Cited.review")(function* (entry, bundle) {
+	const path = yield* Path$3;
+	const disk = yield* diskForRun;
+	const site = citedSiteOf(entry, bundle);
+	return fnUntraced(function* (concept) {
+		const at = concept.frontmatter.integrity?.verified?.at;
+		if (at === void 0 || Trust.exempt(concept)) return NO_REVIEW;
+		const files = yield* readCited(disk, path, site, concept);
+		const digests = new Map(files.flatMap(({ value, outcome }) => outcome._tag === "Digest" ? [[value, outcome.digest]] : []));
+		const changes = [];
+		for (const file of files) {
+			const digest = recordedDigest(concept, file.value);
+			if (file.real === void 0 || digest === void 0 || !hasChanged(concept, file)) continue;
+			const read = changeSince({
+				file: file.real,
+				at,
+				digest
+			});
+			const change = yield* (site.scope === void 0 || isUnder$1(site.scope.managed, file.real, path) ? asDeclaredCheckout(read) : read).pipe(catchTags({
+				GitCommandError: () => succeed(UNREADABLE$2),
+				RepositoryConfigRefusedError: () => succeed(UNREADABLE$2)
+			}));
+			changes.push({
+				value: file.value,
+				change
+			});
+		}
+		return {
+			changes,
+			digests
+		};
+	});
+});
+const UNREADABLE$2 = {
+	_tag: "no-baseline",
+	reason: "not-a-repository"
 };
 
 // ../engine/src/config/absence.ts
@@ -106786,23 +107626,23 @@ const configIn = (directory) => gen(function* () {
 const declaredIn = (directory, realRoot, noLocal) => gen(function* () {
 	const path = yield* Path$3;
 	const file = yield* configIn(directory);
-	if (isNone(file)) return none();
+	if (isNone(file)) return none$1();
 	const read = yield* readConfigFile(file.value);
-	if (!read.ok) return none();
+	if (!read.ok) return none$1();
 	const project = read.config;
-	const local = noLocal ? none() : yield* readLocalConfigFile(file.value);
+	const local = noLocal ? none$1() : yield* readLocalConfigFile(file.value);
 	const declared = match(local, {
 		onNone: () => project,
 		onSome: (found) => OkfitConfig.merge(project, found.value)
 	});
-	if (Object.keys(declared.checkouts ?? {}).length === 0) return none();
+	if (Object.keys(declared.checkouts ?? {}).length === 0) return none$1();
 	const [placed] = yield* placePaths({
 		projectRoot: directory,
 		declared,
 		paths: [realRoot]
 	});
 	const checkout = placed?.within.at(-1);
-	if (placed === void 0 || isSome(placed.leaves) || checkout === void 0) return none();
+	if (placed === void 0 || isSome(placed.leaves) || checkout === void 0) return none$1();
 	const own = (config, name) => config?.checkouts !== void 0 && Object.hasOwn(config.checkouts, name) ? config.checkouts[name] : void 0;
 	const overlay = getOrUndefined$1(local);
 	const declares = (name) => overlay !== void 0 && own(project, name) === void 0 ? overlay.path : file.value;
@@ -106861,7 +107701,7 @@ const enclosingCheckout = (input) => gen(function* () {
 		}
 		passed.push(directory);
 	}
-	return none();
+	return none$1();
 });
 
 // ../engine/src/config/repositoryTrust.ts
@@ -108012,7 +108852,7 @@ const makeFile = /*#__PURE__*/ (() => {
 						position
 					});
 					return map$1(explicit === void 0 ? this.atCursor(read) : read(explicit), (bytesRead) => {
-						if (bytesRead === 0) return none();
+						if (bytesRead === 0) return none$1();
 						if (bytesRead === size) return some(buffer);
 						const dst = Buffer.allocUnsafeSlow(bytesRead);
 						buffer.copy(dst, 0, 0, bytesRead);
@@ -108119,7 +108959,7 @@ const makeFileInfo = (stat, method = "stat") => try_$1({
 		uid: bigintToNumberOption(stat.uid),
 		gid: bigintToNumberOption(stat.gid),
 		size: bytes(stat.size),
-		blksize: stat.blksize !== void 0 ? some(bytes(stat.blksize)) : none(),
+		blksize: stat.blksize !== void 0 ? some(bytes(stat.blksize)) : none$1(),
 		blocks: fromNullishOr(stat.blocks)
 	}),
 	catch: handleBadArgument(method)
@@ -108976,6 +109816,21 @@ const NUMERIC_DIGEST = /^[0-9]+(?:e[0-9]+)?$/u;
 * @internal
 */
 const formatDigest = (digest) => NUMERIC_DIGEST.test(digest) ? `'${digest}'` : digest;
+/** A character a single-quoted YAML scalar cannot hold on one line, or that a reader may drop or refuse. */
+const NEEDS_ESCAPE = /[\p{Cc}\p{Zl}\p{Zp}\uFEFF]/u;
+/**
+* A cited value as a mapping key: always quoted, so no value (`[x].ts`, `*`, `a: b`, `1e5`) reads as anything but itself.
+* Single quotes, or JSON's double-quoted form with escapes for a value with a control character or a line break.
+*/
+const formatKey = (value) => NEEDS_ESCAPE.test(value) ? JSON.stringify(value).replace(/[\p{Cc}\p{Zl}\p{Zp}\uFEFF]/gu, (character) => `\\u${character.codePointAt(0).toString(16).padStart(4, "0")}`) : `'${value.replaceAll("'", "''")}'`;
+/** The lines of the `verified` slot under `indent`, without terminators. */
+const verifiedLines = ({ by, at, content, resources }, indent) => [
+	`${indent}verified:`,
+	`${indent}  by: ${by}`,
+	`${indent}  at: ${at}`,
+	`${indent}  content: ${formatDigest(content)}`,
+	...resources === void 0 || resources.size === 0 ? [] : [`${indent}  resources:`, ...[...resources].map(([value, digest]) => `${indent}    ${formatKey(value)}: ${formatDigest(digest)}`)]
+];
 /**
 * The canonical block YAML for `fields`, fixed key order, terminator after
 * every line; `""` when both slots are absent. Never a YAML serialiser.
@@ -108985,7 +109840,7 @@ const formatDigest = (digest) => NUMERIC_DIGEST.test(digest) ? `'${digest}'` : d
 const renderIntegrity = (fields, newline) => {
 	const lines = [];
 	if (fields.generated !== void 0) lines.push("  generated:", `    body: ${formatDigest(fields.generated.body)}`);
-	if (fields.verified !== void 0) lines.push("  verified:", `    by: ${fields.verified.by}`, `    at: ${fields.verified.at}`, `    content: ${formatDigest(fields.verified.content)}`);
+	if (fields.verified !== void 0) lines.push(...verifiedLines(fields.verified, "  "));
 	return lines.length === 0 ? "" : [`${INTEGRITY_KEY}:`, ...lines].map((line) => `${line}${newline}`).join("");
 };
 /**
@@ -109061,12 +109916,13 @@ const spliceIntegrityGenerated = (target, text, body, newline) => spliceSlot(tar
 * byte of the block (the `generated` slot, unknown keys, comments, quoting) as it
 * was; the mirror of {@link spliceIntegrityGenerated}. Inserts the whole block
 * when absent or null; otherwise rewrites only the `verified` slot's lines, or
-* appends that slot when missing. `text` is the same BOM-stripped source the
+* appends that slot when missing. A map of cited files of an earlier verification goes with the slot: only what `binding`
+* holds is written. `text` is the same BOM-stripped source the
 * target was located in.
 *
 * @internal
 */
-const spliceIntegrityVerified = (target, text, binding, newline) => spliceSlot(target, text, "verified", (indent, nl) => `${indent}verified:${nl}${indent}  by: ${binding.by}${nl}${indent}  at: ${binding.at}${nl}${indent}  content: ${formatDigest(binding.content)}${nl}`, { verified: binding }, newline);
+const spliceIntegrityVerified = (target, text, binding, newline) => spliceSlot(target, text, "verified", (indent, nl) => verifiedLines(binding, indent).map((line) => `${line}${nl}`).join(""), { verified: binding }, newline);
 /**
 * The one edit that removes the `x-okfit-integrity.verified` slot and nothing else:
 * only that parsed item's lines go (however its key is quoted); every other
@@ -109336,10 +110192,11 @@ var FrontmatterEdits = class {
 	/**
 	* Edits that append one verified entry and bind it with `x-okfit-integrity.verified`
 	* (`content` is the content digest of the source as passed), the same splice
-	* `okfit verify` performs. Only the `verified` slot of an existing `integrity`
+	* `okfit verify` performs. `resources` holds the digests of the files the concept cites (`citedDigests`); a map an earlier
+	* verification left is never kept. Only the `verified` slot of an existing `integrity`
 	* block is rewritten.
 	*/
-	static verified = (source, entry, content) => gen(function* () {
+	static verified = (source, entry, content, resources) => gen(function* () {
 		const { text, bom } = stripBom(source);
 		const target = yield* locate(text);
 		if (target._tag === "unsupported") return yield* new UnsupportedFrontmatterError({
@@ -109355,7 +110212,8 @@ var FrontmatterEdits = class {
 		});
 		const integrityEdit = spliceIntegrityVerified(integrity, text, {
 			...entry,
-			content
+			content,
+			resources
 		}, newline);
 		return orderVerifyEdits(verifiedEdit, void 0, integrityEdit).map((edit) => shift(edit, bom.length));
 	});
@@ -109367,7 +110225,7 @@ var FrontmatterEdits = class {
 	* this always locates `status`, so an unsupported shape on it fails even when its value
 	* already matches.
 	*/
-	static verifiedWithStatus = (source, entry, status, content) => gen(function* () {
+	static verifiedWithStatus = (source, entry, status, content, resources) => gen(function* () {
 		const { text, bom } = stripBom(source);
 		const located = yield* locate(text);
 		if (located._tag === "unsupported") return yield* new UnsupportedFrontmatterError({
@@ -109390,7 +110248,8 @@ var FrontmatterEdits = class {
 		});
 		const integrityEdit = spliceIntegrityVerified(integrity, text, {
 			...entry,
-			content
+			content,
+			resources
 		}, newline);
 		return orderVerifyEdits(verifiedEdit, statusEdit, integrityEdit).map((edit) => shift(edit, bom.length));
 	});
@@ -109669,10 +110528,12 @@ const makeConfigFacts = (facts, inputsOf, prefixOf) => {
 	});
 	const nonConcepts = projection("nonConcepts", void 0, ({ config }) => config.bundle?.non_concepts);
 	const projectRoot = projection("projectRoot", "", (inputs) => inputs.projectRoot);
+	const citedScope = projection("citedScope", void 0, (inputs) => inputs.citedScope);
 	const declaredReferences = projection("declaredReferences", [], ({ config }) => Object.keys(config.references ?? {}).sort());
 	return {
 		declaredReferences: (root) => declaredReferences.get(root),
 		projectRoot: (root) => projectRoot.get(root),
+		citedScope: (root) => citedScope.get(root),
 		typeRules: (root) => typeRules.get(root),
 		shapes: (root) => shapes.get(root),
 		style: (root) => style.get(root),
@@ -109698,6 +110559,7 @@ const makeConfigFacts = (facts, inputsOf, prefixOf) => {
 				markdownScope,
 				nonConcepts,
 				projectRoot,
+				citedScope,
 				declaredReferences
 			]) family.remove(root);
 		}
@@ -109787,197 +110649,6 @@ const makeFileFacts = (facts, env) => {
 			held.delete(root);
 		},
 		size: () => [...held.values()].reduce((sum, ofRoot) => sum + ofRoot.drops.size, 0)
-	};
-};
-
-// ../engine/src/checks/outside.ts
-/** The revision of a root that is in no git work tree: every read of it answers the same. */
-const OUTSIDE$1 = "outside";
-/** What a revision starts with when git could not answer. */
-const UNAVAILABLE = "unavailable:";
-/** Whether git had nothing to say at `revision`: the root is in no repository, or git could not answer. @internal */
-const isWithoutGit$1 = (revision) => revision === OUTSIDE$1 || revision?.startsWith(UNAVAILABLE) === true;
-/** The members of the kit's `Git` service {@link GitFacts} answers, each cached per git revision. */
-const GIT_MEMBERS = [
-	"repoRoot",
-	"show",
-	"log",
-	"treeIdentity",
-	"lsFiles",
-	"checkIgnore",
-	"submoduleStatus",
-	"untrackedFiles",
-	"ignoredFiles"
-];
-/**
-* The members whose answer depends on the work tree beyond `HEAD` and the index: what is untracked or ignored (a new file, a
-* `.gitignore` or `info/exclude` edit, a nested repository) changes with neither moving. They are kept per git revision AND
-* disk revision, so a `full` event asks git again. `lsFiles` reads the index, whose stamp is in the git revision, and
-* `show` and `log` read history, which only `HEAD` moving changes; `show` of any other ref (a branch, a tag) is
-* worktree-dependent too, since a ref can move with neither.
-*/
-const WORKTREE_MEMBERS = /* @__PURE__ */ new Set([
-	"untrackedFiles",
-	"ignoredFiles",
-	"checkIgnore",
-	"submoduleStatus"
-]);
-/** A full commit id: a ref that names one object forever, so an answer read at it needs no revision beyond the git one. */
-const FULL_SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i;
-/** Whether a call of `member` with `args` is answered from the work tree, beyond what the git revision holds. */
-const dependsOnWorktree = (member, args) => {
-	if (WORKTREE_MEMBERS.has(member)) return true;
-	if (member !== "show") return false;
-	const ref = args[1];
-	return !(ref === "HEAD" || typeof ref === "string" && FULL_SHA.test(ref));
-};
-/** Reads that locate the repository from the directory alone, as `Derivation.generatedAt` does first. */
-const CLEAN = { ignoreRepositoryEnv: true };
-/**
-* Runs `effect` once for `key` in `table` and answers every asker with its outcome. A failure is not kept: it leaves the
-* table, so the next ask runs again. An interruption counts as one: the entry is registered and its clean-up attached
-* with no interruption point between them, so an ask interrupted as it starts never leaves a deferred nobody completes.
-*
-* @internal
-*/
-const memoIn = (table, key) => (effect) => uninterruptibleMask((restore) => suspend(() => {
-	const held = table.get(key);
-	if (held !== void 0) return restore(_await(held));
-	const created = makeUnsafe$3();
-	table.set(key, created);
-	return restore(effect).pipe(onExit((exit) => {
-		if (isFailure$1(exit)) table.delete(key);
-		return done$1(created, exit);
-	}));
-}));
-/**
-* Builds the outside-state services over a fact graph. `GitFacts` and `DiskFacts` answer on demand and keep each answer
-* for as long as the revision of its source stays: a repository's (the kit's stamp of its `HEAD` and index, read by
-* {@link Outside.readGitRevision}) or the disk's (the engine's `diskRevision`). Git answers run under the trust of the
-* calling scope (`inBundleRepository`), which is part of what an answer is kept under.
-*
-* @internal
-*/
-const makeOutside = (env) => {
-	const { facts, git, fileSystem, path, diskRevision } = env;
-	/** Every revision an unanswerable git was given: each is new, so nothing is reused after one. */
-	let unavailable = 0;
-	/** The revision of each root's repository as this event read it, and the reads in flight. */
-	const read = /* @__PURE__ */ new Map();
-	const reading = /* @__PURE__ */ new Map();
-	/** The answers kept for a root and a scope (git alone, or git and disk): reset when the key under which they were made moves. */
-	const kept = /* @__PURE__ */ new Map();
-	const tableOf = (root, trust, revision, worktree) => {
-		const key = [
-			revision,
-			trust.consumer ? "consumer" : "checkout",
-			trust.sealed ? "sealed" : "",
-			worktree ? facts.current(diskRevision) : ""
-		].join("\0");
-		const slot = `${root}\0${worktree ? "worktree" : "git"}`;
-		const held = kept.get(slot);
-		if (held !== void 0 && held.key === key) return held.table;
-		const table = /* @__PURE__ */ new Map();
-		kept.set(slot, {
-			key,
-			table
-		});
-		return table;
-	};
-	/** The repo-relative path of `file` and the real path of the root, through the overlay file system. */
-	const locate = (base, file) => gen(function* () {
-		const realRoot = yield* fileSystem.realPath(base);
-		return {
-			root: realRoot,
-			path: yield* relativeWithin(realRoot, file, { missing: "refuse" }).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))
-		};
-	});
-	const gitFor = (root, usage) => {
-		const asked = (key, worktree, effect) => gen(function* () {
-			const trust = yield* RepositoryTrust;
-			const revision = yield* revisionNow(root);
-			usage.revision ??= revision;
-			return yield* memoIn(tableOf(root, trust, revision, worktree), key)(effect);
-		});
-		const members = {};
-		for (const member of GIT_MEMBERS) members[member] = (...args) => asked(`${member}\0${JSON.stringify(args)}`, dependsOnWorktree(member, args), inBundleRepository(suspend(() => Reflect.apply(git[member], git, args))));
-		members.locate = (base, file) => onDisk(`locate\0${base}\0${file}`, locate(base, file));
-		return members;
-	};
-	let diskKept;
-	const diskTable = () => {
-		const revision = facts.current(diskRevision);
-		if (diskKept !== void 0 && diskKept.revision === revision) return diskKept.table;
-		diskKept = {
-			revision,
-			table: /* @__PURE__ */ new Map()
-		};
-		return diskKept.table;
-	};
-	/** A pattern is its source and options, and the options are private to it: two patterns are the same only when they are the one value. */
-	const patternIds = /* @__PURE__ */ new WeakMap();
-	let patternCount = 0;
-	const idOf = (pattern) => {
-		const held = patternIds.get(pattern);
-		if (held !== void 0) return held;
-		patternCount += 1;
-		patternIds.set(pattern, patternCount);
-		return patternCount;
-	};
-	const onDisk = (key, effect) => suspend(() => memoIn(diskTable(), key)(effect));
-	const disk = {
-		exists: (target) => onDisk(`exists\0${target}`, fileSystem.exists(target)),
-		stat: (target) => onDisk(`stat\0${target}`, fileSystem.stat(target)),
-		lstat: (target) => onDisk(`lstat\0${target}`, fileSystem.lstat(target)),
-		confinedReal: (base, candidate) => onDisk(`confinedReal\0${base}\0${candidate}`, confinedReal(base, candidate).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))),
-		realPath: (target) => onDisk(`realPath\0${target}`, fileSystem.realPath(target)),
-		relativeWithin: (base, absolute) => onDisk(`relativeWithin\0${base}\0${absolute}`, relativeWithin(base, absolute, { missing: "refuse" }).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path))),
-		matches: (pattern, options) => onDisk(`matches\0${idOf(pattern)}\0${JSON.stringify(options)}`, descend(pattern, {
-			...options,
-			onUnreadable: options.onUnreadable === "fail" ? "fail" : "skip"
-		}).pipe(provideService(FileSystem, fileSystem), provideService(Path$3, path)))
-	};
-	const readGitRevision = (root) => gen(function* () {
-		const clean = yield* git.treeIdentity(root, CLEAN);
-		const tree = isSome(clean) ? clean : yield* git.treeIdentity(root);
-		if (isNone(tree)) return OUTSIDE$1;
-		const options = isSome(clean) ? CLEAN : {};
-		const { key } = yield* git.stamp(root, options);
-		return [
-			tree.value.toplevel,
-			tree.value.commonDir,
-			key
-		].join("\0");
-	}).pipe(inBundleRepository, catchTag("NotARepositoryError", () => succeed(OUTSIDE$1)), catchCause((cause) => {
-		if (hasInterruptsOnly(cause)) return interrupt;
-		const found = findErrorOption(cause);
-		if (isSome(found) && found.value instanceof RepositoryConfigRefusedError) return fail$2(found.value);
-		return logWarning("the git revision could not be read", cause).pipe(map$1(() => `${UNAVAILABLE}${++unavailable}`));
-	}));
-	const revisionNow = (root) => memoIn(reading, root)(readGitRevision(root).pipe(tap((revision) => sync(() => {
-		read.set(root, revision);
-	}))));
-	return {
-		gitFor,
-		disk,
-		begin: (root) => {
-			reading.delete(root);
-			read.delete(root);
-		},
-		revisionNow,
-		peek: (root) => read.get(root),
-		readGitRevision,
-		drop: (root) => {
-			kept.delete(`${root}\0git`);
-			kept.delete(`${root}\0worktree`);
-			diskKept = void 0;
-		},
-		release: (root) => {
-			reading.delete(root);
-			read.delete(root);
-			kept.delete(`${root}\0git`);
-			kept.delete(`${root}\0worktree`);
-		}
 	};
 };
 
@@ -110235,6 +110906,7 @@ const makeRunner = (env) => {
 		[Facts.DeclaredVersion, (root) => documents.declaredVersion(root)],
 		[Facts.Walk, (root) => documents.walkFindings(root)],
 		[EngineFacts.ProjectRoot, (root) => configFacts.projectRoot(root)],
+		[EngineFacts.CitedScope, (root) => configFacts.citedScope(root)],
 		[EngineFacts.References, (root) => references.get(root)],
 		[Facts.ReferencedConcepts, (root) => referencedConcepts.source(root)],
 		[EngineFacts.DeclaredReferences, (root) => configFacts.declaredReferences(root)],
@@ -110319,6 +110991,8 @@ const makeRunner = (env) => {
 			facts,
 			git: get$7(env.context, Git),
 			fileSystem: get$7(env.context, FileSystem),
+			saved: env.saved,
+			digest: get$7(env.context, Digest$1),
 			path: get$7(env.context, Path$3),
 			diskRevision
 		});
@@ -110338,7 +111012,7 @@ const makeRunner = (env) => {
 	*/
 	const askedOutside = (check) => requiresOf(check, "git") || requiresOf(check, "disk") || requiresOf(check, "secrets");
 	/** A check that does not run on the `edit` tier: it keeps its last result through a keystroke. */
-	const keptOnEdit = (check) => check.kind === "opaque" || requiresOf(check, "git");
+	const keptOnEdit = (check) => check.kind === "opaque" || requiresOf(check, "git") || check.onEdit === "skip";
 	const results = facts.sourceFamily("result", () => void 0, { equals: identical });
 	const severities = facts.family("severity", (key) => {
 		const root = rootOfKey(key);
@@ -111067,7 +111741,7 @@ const makeRunner = (env) => {
 		const table = tableOf(root);
 		const rc = checksOf(root);
 		const inputs = getOrUndefined$1(facts.current(env.inputsOf(root)));
-		const manifest = getOrUndefined$1(inputs?.profile ?? none())?.manifest;
+		const manifest = getOrUndefined$1(inputs?.profile ?? none$1())?.manifest;
 		const named = inputs?.config.bundle?.profile;
 		const codes = /* @__PURE__ */ new Set([
 			...LintCode.literals,
@@ -111213,6 +111887,7 @@ const makeRunner = (env) => {
 		}),
 		clock,
 		diskRevision,
+		disk: () => outside().disk,
 		references,
 		refreshServices: (root, tier, refresh = false) => {
 			const services = suspend(() => {
@@ -112104,19 +112779,19 @@ const overlayIno = (path) => {
 /** A `File.Info` for a document that exists only in the overlay. */
 const overlayInfo = (path, text) => ({
 	type: "File",
-	mtime: none(),
-	atime: none(),
-	birthtime: none(),
+	mtime: none$1(),
+	atime: none$1(),
+	birthtime: none$1(),
 	dev: 0n,
 	ino: some(overlayIno(path)),
 	mode: 420,
-	nlink: none(),
-	uid: none(),
-	gid: none(),
-	rdev: none(),
+	nlink: none$1(),
+	uid: none$1(),
+	gid: none$1(),
+	rdev: none$1(),
 	size: bytes(encoder.encode(text).byteLength),
-	blksize: none(),
-	blocks: none()
+	blksize: none$1(),
+	blocks: none$1()
 });
 /**
 * `read`'s `File.Info` for `path`, with an open document's size, or a plain
@@ -112144,7 +112819,7 @@ const documentAtRealPath = (documents, underlying, path) => gen(function* () {
 		if (parentAndName(key)[1] !== name) continue;
 		if ((yield* overlayRealPath(underlying, key).pipe(orElseSucceed(() => key))) === path) return some([key, document]);
 	}
-	return none();
+	return none$1();
 });
 /**
 * An open document reads as the same file on disk would. A decoder that drops a leading BOM (the loader's, as
@@ -112181,7 +112856,7 @@ const overlayFile = (path, bytes, info) => {
 		}),
 		readAlloc: (size, options) => sync(() => {
 			const from = options?.position === void 0 ? cursor : Number(options.position);
-			if (from >= bytes.length) return none();
+			if (from >= bytes.length) return none$1();
 			const chunk = bytes.slice(from, from + size);
 			if (options?.position === void 0) cursor += chunk.length;
 			return some(chunk);
@@ -112336,8 +113011,8 @@ const makeBoundedReads = (limit, onLateEnd = () => {}) => {
 			const spent = (yield* monotonicTimeNanos) - began;
 			const remaining = BigInt(Math.round(Number(allowed) * part)) - spent;
 			const before = underWay.get(key);
-			if (remaining <= 0n || before?.late === true) return none();
-			if (before === void 0 && underWay.size >= MOST_UNDER_WAY) return none();
+			if (remaining <= 0n || before?.late === true) return none$1();
+			if (before === void 0 && underWay.size >= MOST_UNDER_WAY) return none$1();
 			const next = before === void 0 ? read : andThen(await_(before.fiber), read);
 			const fiber = yield* forkDetach(next, { startImmediately: true });
 			const own = {
@@ -112359,7 +113034,7 @@ const makeBoundedReads = (limit, onLateEnd = () => {}) => {
 			if (over !== void 0 && isSuccess$1(over)) return some(over.value);
 			own.left = true;
 			own.late = true;
-			return none();
+			return none$1();
 		}));
 		return {
 			run,
@@ -112642,7 +113317,7 @@ const makeDocuments = (facts) => {
 	}, { equals });
 	/** What the root index's parse declares as `okf_version`, as written; `None` without a root index or a declaration. */
 	const declaredIn = (read, root) => {
-		if (!read(walks.get(root)).fileSet.has(ROOT_INDEX$1)) return none();
+		if (!read(walks.get(root)).fileSet.has(ROOT_INDEX$1)) return none$1();
 		const index = read(parsedFamily.get(memberKey(root, ROOT_INDEX$1)));
 		return fromNullishOr(index?.index?.okfVersion);
 	};
@@ -112819,7 +113494,7 @@ const makeDocumentReads = (env) => {
 const locationOf = (cause) => cause instanceof ConfigCodecError ? map$3(cause.diagnostic, ({ offset, length }) => ({
 	offset,
 	length
-})) : none();
+})) : none$1();
 /**
 * Reads `file`'s text: the text, or the `NotFound` failure as a value. Any other failure fails the effect.
 */
@@ -112841,7 +113516,7 @@ const decodeWhileSettled = (file, before, decode) => gen(function* () {
 	const after = yield* AtomicFile.readFileStringOption(file);
 	return {
 		answer,
-		text: isSome(after) && after.value === before ? some(before) : none()
+		text: isSome(after) && after.value === before ? some(before) : none$1()
 	};
 });
 /**
@@ -112983,7 +113658,7 @@ const makeConfigFiles = () => {
 				ok: true,
 				config
 			},
-			rejection: none(),
+			rejection: none$1(),
 			again: false
 		};
 		held.set(file, next);
@@ -113055,9 +113730,9 @@ const makeConfigFiles = () => {
 			}),
 			lastGood: (file) => {
 				const answer = recordOf(file)?.answer;
-				return answer?.ok ? some(answer.config) : none();
+				return answer?.ok ? some(answer.config) : none$1();
 			},
-			rejection: (file) => recordOf(file)?.rejection ?? none(),
+			rejection: (file) => recordOf(file)?.rejection ?? none$1(),
 			states: () => [...held].filter(([path]) => !hidden.has(path)).map(([path, record]) => ({
 				kind: "config",
 				path,
@@ -113183,7 +113858,7 @@ const conceptFor = (bundle, absolutePath) => {
 	const root = stripTrailingSlashes(posixOf(bundle.root));
 	const target = posixOf(absolutePath);
 	const prefix = `${root}/`;
-	if (!target.startsWith(prefix)) return none();
+	if (!target.startsWith(prefix)) return none$1();
 	const relative = target.slice(prefix.length);
 	return flatMap$1(ConceptId.fromPath(relative), (id) => fromUndefinedOr(bundle.concepts.get(id)));
 };
@@ -113266,6 +113941,667 @@ const rejectionDiagnostics = (rejection, bundleSeverity) => {
 	}];
 };
 
+// ../engine/src/settle/outcome.ts
+/**
+* Why settle refused a `drop` or a `restore`: `drop-needs-foreground` and `restore-needs-foreground` (outside a
+* foreground run), `drop-needs-one-checkout` and `restore-needs-one-checkout` (without exactly one named checkout).
+*
+* @public
+*/
+const SettleDropRefusalCode = Literals$2([
+	"drop-needs-foreground",
+	"drop-needs-one-checkout",
+	"restore-needs-foreground",
+	"restore-needs-one-checkout"
+]);
+/**
+* The fixed reasons settle records and reports: okfit's own text, one per cause. A front end prints a reason only when
+* it equals one of these values, since the record a reason is read from is not trusted.
+*
+* @public
+*/
+const REASONS$2 = {
+	conflict: "the change conflicts with the followed branch; the clashing files hold conflict markers",
+	notCarried: "the change no longer applies on the followed branch; the clashing files hold conflict markers",
+	repairCap: "the pull request was repaired 3 times, okfit's limit, so okfit leaves it for a person",
+	requeueCap: "okfit asked GitHub to merge this pull request again 3 times, its limit, so okfit leaves it for a person",
+	rejectionCap: "okfit's repair of this pull request ended 10 times in a row without a push; fix the pull request by hand, or drop the entry with okfit bundles settle <checkout> --drop <topic>",
+	alreadyOnBase: "the followed branch already holds this change but the pull request is still open; close the pull request, or drop the entry with okfit bundles settle <checkout> --drop <topic or '#n'>",
+	unfinished: "okfit could not finish moving this checkout after an earlier update, so nothing else was done; run okfit bundles settle <checkout> to see the failing step, or drop the entry with okfit bundles settle <checkout> --drop <topic>, naming in the same run every invalid or untrusted entry and every commit left behind (repeat --drop)",
+	dropMiss: "a --drop name matched no in-flight entry in this checkout; nothing was dropped for it",
+	dropNeedsOne: "--drop forgets entries of one checkout: name exactly one checkout with it",
+	restoreMiss: "the --restore topic matched no in-flight entry in this checkout; nothing was restored",
+	restoreNothing: "--restore puts back edits only for a pull request okfit marked needs-resolution whose change is working edits here; this one is not, so nothing was restored",
+	restoreNeedsOne: "--restore puts back the edits of one checkout: name exactly one checkout with it",
+	blocked: "another in-flight entry in this checkout is invalid, so settle will not move the checkout; drop every invalid entry in one run with okfit bundles settle <checkout> --drop <topic or '#n'> (repeat --drop for each), then run settle again",
+	foreign: "the branch holds a commit okfit did not push",
+	noCommit: "the in-flight entry has no recorded commit okfit pushed, so okfit never rewrites its branch",
+	invalid: "the change does not validate on the new base",
+	checkFailed: "a required check failed",
+	notOurs: "the pull request is not the one okfit opened for the entry's branch into the followed branch",
+	noPullRequest: "the in-flight entry records no pull request and none is open from its branch",
+	outsideRoots: "the rebuilt change reaches outside the bundles okfit may write",
+	noNamespace: "the knowledge repository's [contribute] branch pattern needs a prefix ending in `/` before {topic} (such as okf/{topic}) before okfit rewrites a branch; or drop the entry with okfit bundles settle <checkout> --drop <topic or '#n'>, naming every invalid entry of the checkout in the same run (repeat --drop)",
+	badEntry: "the in-flight entry does not name okfit's own branch for its topic, so okfit will not act on it; drop it with okfit bundles settle <checkout> --drop <topic or '#n'>, naming every invalid entry of the checkout in the same run (repeat --drop)",
+	untrustedCommit: "the in-flight entry names a local commit that is neither in this checkout nor one okfit made for it, so okfit will not push or rebuild it; dropping the entry is the user's call: okfit bundles settle <checkout> --drop <topic or '#n'>",
+	orphanCommit: "this checkout holds a commit of an earlier update whose in-flight entry is gone, so okfit will not move the checkout; dropping it is the user's call: okfit bundles settle <checkout> --drop <topic or '#n'> saves its change as a patch and takes it out of the checkout (repeat --drop to name every such commit in one run)"
+};
+/**
+* The next word of each reason in {@link REASONS}. `submit` only for the causes settle writes as a mark, the ones a
+* submit of the same topic answers by updating the pull request (the update route): a conflict Resolve carried back,
+* a failed required check and a rebuild that does not validate. `blocked` is `settle`: the remedy is the drop of
+* another entry, which that entry's own row names.
+*
+* @public
+*/
+const REASON_NEXT = {
+	conflict: "submit",
+	notCarried: "submit",
+	checkFailed: "submit",
+	invalid: "submit",
+	repairCap: "drop",
+	requeueCap: "drop",
+	rejectionCap: "drop",
+	alreadyOnBase: "drop",
+	unfinished: "drop",
+	foreign: "drop",
+	noCommit: "drop",
+	notOurs: "drop",
+	noPullRequest: "drop",
+	outsideRoots: "drop",
+	noNamespace: "drop",
+	badEntry: "drop",
+	blocked: "settle",
+	dropMiss: "none",
+	dropNeedsOne: "none",
+	restoreMiss: "none",
+	restoreNothing: "none",
+	restoreNeedsOne: "none",
+	untrustedCommit: "drop",
+	orphanCommit: "drop"
+};
+const NEXT_BY_REASON = new Map(Object.keys(REASONS$2).map((key) => [REASONS$2[key], REASON_NEXT[key]]));
+/**
+* The {@link SettleNext} word for an outcome, decided here so every front end picks its line by it. A
+* `NeedsResolution` takes its reason's word ({@link REASON_NEXT}; a reason okfit does not know is `settle`), and a
+* `submit` under a topic that is not a topic (an `#<n>` entry) is `drop`; `NeedsForeground` is `settle`; a `Failed`
+* is `settle`, but `none` for a `--drop` or `--restore` name there was nothing to do for; `Restored` is `submit`; every
+* other outcome is `none`.
+*
+* @public
+*/
+const settleNext = (outcome) => {
+	switch (outcome._tag) {
+		case "NeedsResolution": {
+			const next = NEXT_BY_REASON.get(outcome.reason) ?? "settle";
+			return next === "submit" && !isTopic(outcome.topic) ? "drop" : next;
+		}
+		case "NeedsForeground": return "settle";
+		case "Failed": return NEXT_BY_REASON.get(outcome.message) === "none" ? "none" : "settle";
+		case "Restored": return "submit";
+		default: return "none";
+	}
+};
+
+// ../engine/src/settle/trust.ts
+const LOCAL_REF = `refs/heads/${LOCAL_BRANCH}`;
+/**
+* Commits as a message names them: 12 characters each, at most five, then how many more.
+*
+* @internal
+*/
+const shownCommits = (commits) => {
+	const named = commits.slice(0, 5).map((commit) => commit.slice(0, 12));
+	const more = commits.length - named.length;
+	return `${named.join(", ")}${more > 0 ? `, and ${more} more` : ""}`;
+};
+/**
+* The local commit of the latest submitted entry that has one (an object id): the checkout as okfit last left it, which
+* a refusal over commits okfit did not record may offer to go back to.
+*
+* @internal
+*/
+const latestLocal = (entries) => entries.filter((entry) => OBJECT_ID$1.test(entry.localCommit)).sort((a, b) => a.submittedAt.localeCompare(b.submittedAt)).at(-1)?.localCommit;
+/**
+* The first of `candidates` a branch may go back to: its commits beyond `base` are all in `known`, and hold every one
+* of `must`. None when no candidate does; one whose range cannot be read does not. The caller opens the `inCheckout`
+* scope.
+*
+* @internal
+*/
+const cleanTip = (dir, base, candidates, known, must) => gen(function* () {
+	const git = yield* Git;
+	for (const tip of new Set(candidates)) {
+		const range = yield* git.revList(dir, `${base}..${tip}`).pipe(option);
+		if (exists(range, (commits) => commits.every((commit) => known.has(commit)) && must.every((commit) => commits.includes(commit)))) return some(tip);
+	}
+	return none$1();
+});
+/**
+* The local commits of entries in flight as a refusal names them: "the local commit of <topic> (<id>), still in flight".
+*
+* @internal
+*/
+const inFlightCommits = (entries) => `the local commit${entries.length === 1 ? "" : "s"} of ${entries.map(({ shown, commit }) => `${shown} (${commit.slice(0, 12)})`).join(", ")}, still in flight`;
+/** {@link heldBy}'s read, for a caller that opens the `inCheckout` scope and maps the failure. */
+const heldIn = (dir, commits, tip) => gen(function* () {
+	const git = yield* Git;
+	const held = /* @__PURE__ */ new Set();
+	for (const id of new Set(commits.filter((commit) => commit !== ""))) {
+		const info = yield* git.objectInfo(dir, id);
+		if (!exists(info, (found) => found.type === "commit")) continue;
+		const base = yield* git.mergeBaseOption(dir, id, tip);
+		if (contains(base, id)) held.add(id);
+	}
+	return held;
+});
+/** The ids of `commits` reachable from `HEAD` or `okf/local`, as {@link heldIn} reads them. */
+const heldAnywhere = (dir, commits) => gen(function* () {
+	const git = yield* Git;
+	const inHead = yield* heldIn(dir, commits, "HEAD");
+	const rest = commits.filter((commit) => commit !== "" && !inHead.has(commit));
+	if (rest.length === 0 || !(yield* git.refExists(dir, LOCAL_REF))) return inHead;
+	return /* @__PURE__ */ new Set([...inHead, ...yield* heldIn(dir, rest, LOCAL_REF)]);
+});
+/**
+* The ids of `commits` reachable from `tip` (an object id or a full ref).
+*
+* @remarks
+* An id the checkout has no object for, or whose object is not a commit, is not held; `""` is skipped. A git read that
+* fails is a typed failure (`record-trust`), never "not held": record items are removed on that answer.
+*
+* @internal
+*/
+const heldBy = (job, commits, tip) => heldIn(job.dir, commits, tip).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+/**
+* The record's local commit ids (entries, retired, built) reachable from `HEAD` or `refs/heads/okf/local`. Fails as
+* {@link heldBy} does.
+*
+* @internal
+*/
+const readHeld = (job, file) => heldAnywhere(job.dir, [
+	...file.entries.map((entry) => entry.localCommit),
+	...file.retired.map((item) => item.commit),
+	...file.built
+]).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+/**
+* Whether `HEAD` or `okf/local` holds `commit` and the followed branch (`job.base`) does not: a checkout move that keeps
+* no entry for it leaves it on no branch. Fails as {@link heldBy} does.
+*
+* @internal
+*/
+const heldBeyondBase = (job, commit) => gen(function* () {
+	if (!(yield* heldAnywhere(job.dir, [commit])).has(commit)) return false;
+	return !(yield* heldIn(job.dir, [commit], job.base)).has(commit);
+}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+/**
+* Whether an entry's change is only its pushed commit: what a move still to be finished leaves.
+*
+* @internal
+*/
+const awaitsMove = (entry) => entry.localCommit === "" && isSome(entry.pushedCommit);
+/**
+* Splits the record's retired commits, given the ids {@link readHeld} answered. An unfinished one is kept whether held
+* or not: after a stop between a move's switch and its record write `HEAD` no longer has it, and it still names the
+* change the next run finishes with.
+*
+* @internal
+*/
+const splitRetired = (file, held) => {
+	const waiting = new Set(file.entries.filter(awaitsMove).map((entry) => entry.topic));
+	const settled = file.retired.filter((item) => !waiting.has(item.topic));
+	return {
+		unfinished: file.retired.filter((item) => waiting.has(item.topic)),
+		orphans: settled.filter((item) => held.has(item.commit)),
+		gone: settled.filter((item) => !held.has(item.commit))
+	};
+};
+/**
+* The `built` ids that leave the record: those not in `held` ({@link readHeld}), and only while the checkout is on
+* `okf/local` (`at.onLocal`) with no unfinished move (`at.unfinished`). At any other time an id not held may still be
+* the only name of a commit okfit made, so none leaves.
+*
+* @internal
+*/
+const goneBuilt = (file, held, at) => at.onLocal && !at.unfinished ? file.built.filter((commit) => !held.has(commit)) : [];
+/**
+* Whether `lines` are all whole lines of the message's last paragraph, the trailer block (never the title or the body,
+* and never a substring of a line).
+*
+* @internal
+*/
+const hasTrailers = (message, lines) => {
+	const paragraphs = message.replace(/\s+$/, "").split(/\r?\n[ \t]*\r?\n/);
+	if (paragraphs.length < 2) return false;
+	const trailers = (paragraphs.at(-1) ?? "").split(/\r?\n/);
+	return lines.every((line) => trailers.includes(line));
+};
+/**
+* Whether a commit's raw text has one time for author and committer, which one `git commit` gives. An amend or a rebase
+* keeps the message and the author's time but sets the committer's, so a message alone would pass an edited commit. An
+* amend that also resets the author's time (`--reset-author`), or one in the same second as the commit, still passes.
+*
+* @internal
+*/
+const isUnamended = (text) => {
+	const [header = ""] = text.split("\n\n", 1);
+	const [author, committer] = [/^author .*> (\d+ [+-]\d+)$/m, /^committer .*> (\d+ [+-]\d+)$/m].map((line) => line.exec(header)?.[1]);
+	return author !== void 0 && author === committer;
+};
+const TOPIC_TRAILER = "Okfit-Topic: ";
+/** The trailers every local commit okfit makes for `entry` carries. */
+const trailersOf = (entry) => [`${TOPIC_TRAILER}${entry.topic}`, `Okfit-Branch: ${entry.branch}`];
+/**
+* Whether a commit's raw text carries all of `trailers` ({@link hasTrailers} on its message).
+*
+* @internal
+*/
+const carries = (text, trailers) => {
+	const split = text.indexOf("\n\n");
+	return split !== -1 && hasTrailers(text.slice(split + 2), trailers);
+};
+/** Whether a commit's raw text carries both trailers of `entry`: what every local commit okfit makes for it does. */
+const madeFor = (text, entry) => carries(text, trailersOf(entry));
+/**
+* Whether a commit's raw text reads as one okfit made for one of `entries`, local or pushed: it carries the topic's
+* trailer and was not amended ({@link isUnamended}, with its gaps).
+*
+* @internal
+*/
+const madeEarlier = (text, entries) => isUnamended(text) && entries.some(({ topic }) => carries(text, [`${TOPIC_TRAILER}${topic}`]));
+/** {@link okfitMade}'s read, for a caller that opens the `inCheckout` scope and maps the failure. */
+const madeIn = (dir, entry, commit, made = madeFor) => gen(function* () {
+	const object = yield* (yield* Git).readObject(dir, commit).pipe(catchTag("ObjectHashMismatchError", () => succeedNone));
+	return exists(object, ({ type, text }) => type === "commit" && made(text, entry));
+});
+/**
+* Whether a settle could put the entry's local commit back once the checkout has lost it: only one okfit made for it
+* ({@link okfitMade}), since any other is then not trusted. A git failure stays one, never "no": that answer tells the
+* user to drop the entry. The caller opens the `inCheckout` scope and maps the failure.
+*
+* @internal
+*/
+const comesBack = (dir, entry) => madeIn(dir, entry, entry.localCommit);
+/**
+* The topic the trailer block of a commit's raw text names, or `""`.
+*
+* @internal
+*/
+const topicIn = (text) => {
+	const line = text.replace(/\s+$/, "").split(/\r?\n/).findLast((each) => each.startsWith(TOPIC_TRAILER));
+	return line !== void 0 && carries(text, [line]) ? line.slice(13) : "";
+};
+/**
+* The held `built` commits no entry accounts for, each with the topic its trailers name (`""` when they name none): a
+* checkout move would leave such a commit out of `HEAD` with its change saved nowhere, so they are treated as retired
+* commits whose entry is gone.
+*
+* @remarks
+* An entry accounts for its own `localCommit`, and for a commit carrying both its trailers (its rebuilt copy) while it
+* has a local commit, is `open`, or has an unfinished move: a finish stopped after its switch leaves such a copy. Fails
+* as {@link heldBy} does.
+*
+* @internal
+*/
+const strandedBuilt = (job, file, held) => {
+	const named = /* @__PURE__ */ new Set([...file.entries.map((entry) => entry.localCommit), ...file.retired.map((item) => item.commit)]);
+	const loose = [...new Set(file.built)].filter((commit) => held.has(commit) && !named.has(commit));
+	if (loose.length === 0) return succeed([]);
+	const unfinished = new Set(splitRetired(file, held).unfinished.map((item) => item.topic));
+	const owners = file.entries.filter((entry) => entry.localCommit !== "" || entry.state === "open" || awaitsMove(entry) && unfinished.has(entry.topic));
+	return gen(function* () {
+		const git = yield* Git;
+		const stranded = [];
+		for (const commit of loose) {
+			const object = yield* git.readObject(job.dir, commit).pipe(catchTag("ObjectHashMismatchError", () => succeedNone));
+			const text = match(object, {
+				onNone: () => "",
+				onSome: (found) => found.text
+			});
+			if (!owners.some((entry) => madeFor(text, entry))) stranded.push({
+				topic: topicIn(text),
+				commit
+			});
+		}
+		return stranded;
+	}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+};
+/**
+* The commits the checkout holds, retired or `built`, whose entry is gone: each holds every checkout move back. Asks git.
+* Fails as {@link heldBy} does.
+*
+* @internal
+*/
+const orphansHeld = (job, file) => gen(function* () {
+	const held = yield* readHeld(job, file);
+	return [...splitRetired(file, held).orphans, ...yield* strandedBuilt(job, file, held)];
+});
+/**
+* Why a retired commit still holds the checkout back: `REASONS.unfinished` (a move to finish), `REASONS.orphanCommit`
+* (a held commit, retired or `built`, whose entry is gone), or none. No git call when the record names neither kind.
+* Fails as {@link heldBy} does.
+*
+* @internal
+*/
+const retiredLeft = (job, file) => gen(function* () {
+	if (file.retired.length === 0 && file.built.length === 0) return none$1();
+	if (splitRetired(file, /* @__PURE__ */ new Set()).unfinished.length > 0) return some(REASONS$2.unfinished);
+	return (yield* orphansHeld(job, file)).length > 0 ? some(REASONS$2.orphanCommit) : none$1();
+});
+/**
+* Whether `commit` can be read and carries both of the entry's trailers, held or not.
+*
+* @remarks
+* An id that names no object, no commit, or bytes that do not hash to it is not okfit's own; any other git failure is a
+* typed failure (`record-trust`), never an answer.
+*
+* @internal
+*/
+const okfitMade = (job, entry, commit) => madeIn(job.dir, entry, commit).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+/**
+* Whether `commit` can be read and carries at least one of the entry's two trailers: shows whose commit it is when the
+* recorded topic or branch is damaged, but is weaker than {@link okfitMade} and never stands in for it. Fails as that
+* does.
+*
+* @internal
+*/
+const namesEntry = (job, entry, commit) => madeIn(job.dir, entry, commit, (text) => trailersOf(entry).some((line) => carries(text, [line]))).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+/**
+* The indexes of the entries whose `localCommit` is neither in `held` ({@link readHeld}) nor a commit okfit made for
+* that topic and branch, told by both trailers of the commit's own bytes. Fails as {@link okfitMade} does.
+*
+* @internal
+*/
+const untrustedIndexes = (job, file, held) => gen(function* () {
+	const untrusted = /* @__PURE__ */ new Set();
+	for (const [index, entry] of file.entries.entries()) {
+		if (entry.localCommit === "" || held.has(entry.localCommit)) continue;
+		if (!(yield* madeIn(job.dir, entry, entry.localCommit))) untrusted.add(index);
+	}
+	return untrusted;
+}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
+const NO_ADOPTION = {
+	adopted: [],
+	ambiguous: []
+};
+const ambiguousMessage = (commits) => `the checkout holds ${commits.length} commits okfit made for this entry (${commits.map((id) => id.slice(0, 12)).join(", ")}) and the record names none of them, so okfit will not choose; save them on a branch of your own, switch to the followed branch, delete okf/local, then run it again`;
+/** A commit's first parent, from its raw text: the header lines before the first blank one. */
+const firstParent = (text) => fromNullishOr(text.split("\n\n", 1)[0]?.split("\n").find((line) => line.startsWith("parent "))?.slice(7));
+const sameChange = (a, b) => a.size === b.size && [...a].every(([path, made]) => b.get(path) === made);
+/**
+* The {@link Change} of `commit`, whose raw text is `text`, the generated files under `writable` left out; none when it
+* has no parent the object store holds. The caller opens the `inCheckout` scope.
+*/
+const changeOf$1 = (dir, commit, text, writable) => gen(function* () {
+	const git = yield* Git;
+	const parent = getOrUndefined$1(firstParent(text));
+	if (parent === void 0 || isNone(yield* git.objectInfo(dir, parent))) return none$1();
+	const [after, before] = yield* all([git.lsTree(dir, commit), git.lsTree(dir, parent)]);
+	const was = new Map(before.map((entry) => [entry.path, `${entry.mode} ${entry.oid}`]));
+	const now = new Map(after.map((entry) => [entry.path, `${entry.mode} ${entry.oid}`]));
+	return some(new Map([.../* @__PURE__ */ new Set([...was.keys(), ...now.keys()])].filter((path) => was.get(path) !== now.get(path) && !isGenerated(path, writable)).map((path) => [path, now.get(path) ?? ""])));
+});
+/**
+* Which recorded entries lack the local commit okfit made for them: a run that stopped between its checkout move and
+* its record write made one and never wrote it down. Reads only; empty, with no git call, when no entry qualifies.
+*
+* @remarks
+* An entry qualifies when its commit was never recorded (`open`, no `localCommit`, no retired commit of its topic; a
+* Resolve leaves `needs-resolution`, so an entry whose edits are working changes after one does not), or is out of date
+* (its `localCommit` is held nowhere while `built` names commits). Its commit is one beyond `job.base` that `HEAD` or
+* `okf/local` holds and the record names for nothing else, whose trailers name the entry's topic and branch, and that is
+* in `built` or makes exactly the change its pushed commit makes: the same paths, each with the same mode and blob,
+* generated files aside. Trailers alone prove nothing: a commit the user amended keeps them. For an out-of-date entry
+* only a commit in `built` counts. Every git failure, an unreadable candidate included, is a typed failure (`adopt`).
+*
+* @internal
+*/
+const readAdoption = (job, file) => {
+	const retiredTopics = new Set(file.retired.map((item) => item.topic));
+	const unrecorded = (entry) => entry.state === "open" && entry.localCommit === "" && !retiredTopics.has(entry.topic);
+	const maybeStale = file.built.length === 0 ? [] : file.entries.filter((entry) => entry.localCommit !== "");
+	if (maybeStale.length === 0 && !file.entries.some(unrecorded)) return succeed(NO_ADOPTION);
+	return gen(function* () {
+		const git = yield* Git;
+		const { dir, base } = job;
+		const held = yield* heldAnywhere(dir, maybeStale.map((entry) => entry.localCommit));
+		const wanting = [...file.entries.entries()].filter(([, entry]) => unrecorded(entry) || maybeStale.includes(entry) && !held.has(entry.localCommit));
+		if (wanting.length === 0) return NO_ADOPTION;
+		const beyond = new Set(yield* git.revList(dir, `${base}..HEAD`));
+		if (yield* git.refExists(dir, LOCAL_REF)) for (const commit of yield* git.revList(dir, `${base}..${LOCAL_REF}`)) beyond.add(commit);
+		for (const entry of file.entries) beyond.delete(entry.localCommit);
+		for (const item of file.retired) beyond.delete(item.commit);
+		const candidates = [];
+		for (const commit of beyond) {
+			const object = yield* git.readObject(dir, commit);
+			if (isNone(object)) return yield* fail$2({ message: "a commit the checkout holds could not be read" });
+			candidates.push({
+				commit,
+				text: object.value.text
+			});
+		}
+		const built = new Set(file.built);
+		const writable = bundleRootsOf(job.checkout, job.set, { writable: true });
+		/** What the entry's pushed commit changes; none when it names no commit the object store holds, or a root one. */
+		const pushedChange = (entry) => gen(function* () {
+			const pushed = getOrUndefined$1(filter(entry.pushedCommit, (id) => OBJECT_ID$1.test(id)));
+			if (pushed === void 0) return none$1();
+			const object = yield* git.readObject(dir, pushed);
+			return isSome(object) && object.value.type === "commit" ? yield* changeOf$1(dir, pushed, object.value.text, writable) : none$1();
+		});
+		const adopted = [];
+		const ambiguous = [];
+		for (const [index, entry] of wanting) {
+			const made = candidates.filter(({ text }) => madeFor(text, entry));
+			const matches = made.filter(({ commit }) => built.has(commit)).map(({ commit }) => commit);
+			const others = entry.localCommit === "" ? made.filter(({ commit }) => !built.has(commit)) : [];
+			const wanted = others.length === 0 ? none$1() : yield* pushedChange(entry);
+			if (isSome(wanted)) for (const { commit, text } of others) {
+				const change = yield* changeOf$1(dir, commit, text, writable);
+				if (exists(change, (found) => sameChange(found, wanted.value))) matches.push(commit);
+			}
+			const [only] = matches;
+			if (only === void 0) continue;
+			if (matches.length === 1) adopted.push([index, {
+				...entry,
+				localCommit: only
+			}]);
+			else ambiguous.push({
+				index,
+				message: ambiguousMessage(matches)
+			});
+		}
+		return {
+			adopted,
+			ambiguous
+		};
+	}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "adopt")));
+};
+
+// ../engine/src/settle/unsettled.ts
+/**
+* The code of the finding, and the id it goes by in `EngineOptions.disabledChecks`.
+*
+* @internal
+*/
+const CHECKOUT_UNSETTLED = "checkout-unsettled";
+const NOTHING$2 = {
+	findings: [],
+	records: []
+};
+/** The most topics one unfinished-move message names. */
+const MOST_NAMED = 3;
+const settle$1 = (checkout) => `run okfit bundles settle ${checkout}`;
+const numberOf = (pr) => pr === 0 ? "" : ` (#${pr})`;
+/** An entry as a line names it: its topic, or `entry <n>` for one whose topic is not a topic. */
+const named = (topic) => topic.startsWith("#") ? `entry ${topic.slice(1)}` : topic;
+/**
+* What a pull request that needs a person asks for, in the words of the settle monitor (`plugin/src/settle-monitor/lines.ts`).
+* Dropping an entry is the user's call, so it is never an instruction.
+*/
+const step$2 = (next, topic, checkout) => {
+	if (next === "submit") return `resolve it, then run okfit bundles submit ${checkout} --topic ${topic} --title "<text>"`;
+	if (next === "drop") {
+		const name = topic.startsWith("#") ? `'${topic}'` : topic;
+		return `a submit cannot fix it; ${settle$1(checkout)} to see why, or dropping it is the user's call: okfit bundles settle ${checkout} --drop ${name}`;
+	}
+	return settle$1(checkout);
+};
+/** The one message for a checkout move that did not finish: the entries it was for, as far as the record names them. */
+const unfinishedMove = (checkout, file, commits) => {
+	const topics = [...new Set(commits.map(({ topic }) => topic))];
+	const moved = file.entries.flatMap((entry, index) => topics.includes(entry.topic) ? [{
+		name: named(shownTopic(entry, index)),
+		pr: numberOf(shownPr(entry))
+	}] : []);
+	const names = moved.length > 0 ? moved : topics.filter(isTopic).map((name) => ({
+		name,
+		pr: ""
+	}));
+	const [only] = names;
+	if (only === void 0) return `an earlier checkout move in ${checkout} is unfinished; ${settle$1(checkout)}`;
+	const more = names.length - MOST_NAMED;
+	return `an earlier update's checkout move for ${names.length === 1 ? `${only.name} in ${checkout}${only.pr}` : `${names.slice(0, MOST_NAMED).map(({ name, pr }) => `${name}${pr}`).join(", ")}${more > 0 ? ` and ${more} more` : ""} in ${checkout}`} is unfinished; ${settle$1(checkout)}`;
+};
+/** The messages for the entries settle marked for a person, one each. */
+const needsPerson = (checkout, file) => {
+	const marked = file.entries.flatMap((entry, index) => {
+		if (entry.state !== "needs-resolution") return [];
+		const topic = shownTopic(entry, index);
+		const pr = shownPr(entry);
+		const reason = getOrElse(entry.reason, () => "");
+		return [{
+			topic,
+			pr: numberOf(pr),
+			next: settleNext({
+				_tag: "NeedsResolution",
+				topic,
+				pr,
+				reason,
+				paths: [],
+				check: none$1()
+			})
+		}];
+	});
+	const manyDrops = marked.filter(({ next }) => next === "drop").length > 1;
+	return marked.map(({ topic, pr, next }) => {
+		return `${topic.startsWith("#") ? `the pull request${pr} for ${named(topic)} in ${checkout}` : `the pull request for ${topic} in ${checkout}${pr}`} needs your resolution; ${step$2(next === "drop" && manyDrops ? "settle" : next, topic, checkout)}`;
+	});
+};
+/**
+* The git directory of the checkout at `dir`, read from its `.git` with no git run; none when it has none. A `.git` that
+* is a file (a submodule, a linked worktree) points at it.
+*/
+const gitDirOf = (dir) => gen(function* () {
+	const fs = yield* FileSystem;
+	const path = yield* Path$3;
+	const at = path.join(dir, ".git");
+	const info = yield* fs.stat(at).pipe(asSome, catchReason("PlatformError", "NotFound", () => succeedNone));
+	if (isNone(info)) return none$1();
+	if (info.value.type === "Directory") return some(at);
+	const { gitdir } = yield* fromResult(GitFile.parseResult(yield* fs.readFileString(at)));
+	return some(path.resolve(dir, gitdir));
+});
+/**
+* What the record of one checkout leaves for a person. Asks git only for a record that names commits of an earlier move
+* and no entry that waits for one: whether the checkout still holds them. A checkout whose git config okfit refuses
+* cannot answer, so it fails.
+*/
+const messagesOf = (checkout, dir, gitDir) => gen(function* () {
+	const { name } = checkout;
+	const file = yield* (yield* InFlightRecord).read(gitDir);
+	const waiting = splitRetired(file, /* @__PURE__ */ new Set()).unfinished;
+	if (waiting.length > 0 || file.carried !== void 0) return [unfinishedMove(name, file, waiting)];
+	if (file.retired.length > 0 || file.built.length > 0) {
+		if ((yield* refusedConfigKeys(dir).pipe(inCheckout)).length > 0) return yield* fail$2("refused");
+		const orphans = yield* orphansHeld({
+			checkout,
+			dir
+		}, file);
+		if (orphans.length > 0) return [unfinishedMove(name, file, orphans)];
+	}
+	return needsPerson(name, file);
+});
+/** Where `file` declares the checkout `name`: the key path of its first table or key, or none. */
+const placeOf = (text, name) => {
+	const document = TomlDocument.parseResult(text);
+	if (isFailure$2(document)) return void 0;
+	const target = ["checkouts", name];
+	let table = [];
+	for (const expression of document.success.expressions) {
+		if (expression._tag === "TomlTrivia") continue;
+		const keys = expression.keyPath.map((key) => key.value);
+		const full = expression._tag === "TomlKeyValue" ? [...table, ...keys] : keys;
+		if (expression._tag !== "TomlKeyValue") table = keys;
+		const [first, last] = [expression.keyPath[0], expression.keyPath.at(-1)];
+		if (first === void 0 || last === void 0 || !target.every((key, index) => full[index] === key)) continue;
+		return DiagnosticRange.fromOffset(text, first.offset, last.offset + last.length - first.offset);
+	}
+};
+/** Places the messages of one checkout on the config file that declares it: the project's, or the local one. */
+const place = (set, checkout, severity, messages) => gen(function* () {
+	if (messages.length === 0) return [];
+	const fs = yield* FileSystem;
+	const path = yield* Path$3;
+	const source = set.sources.find(({ tier }) => tier === checkout.declaredIn);
+	const text = source === void 0 ? "" : yield* fs.readFileString(source.path).pipe(orElseSucceed(() => ""));
+	const range = placeOf(text, checkout.name);
+	return messages.map((message) => Diagnostic.make({
+		file: source === void 0 ? "" : path.relative(set.projectRoot, source.path),
+		code: CHECKOUT_UNSETTLED,
+		severity,
+		message: plainLine(message),
+		...range === void 0 ? {} : { range }
+	}));
+});
+/**
+* `checkout-unsettled`: what the checkouts okfit submits from have left over, read from their in-flight records on this
+* machine. A finding of the set itself, not of any bundle.
+*
+* @remarks
+* Per checkout: one finding for a move that did not finish and nothing more, else one for each pull request that settle
+* marked `needs-resolution`. A pull request that is only open gives none, and a record that cannot be read gives one.
+* Whether a move is unfinished and what an entry asks for next are settle's own answers (`trust.ts`, `settleNext`), and
+* the checkouts are the ones settle looks at (`policyOf`). A message is a fixed phrase around a checkout name, a topic
+* (or an entry's position) and a pull request number: no other text of the record is shown.
+*
+* Nothing is read when no checkout takes submissions or the lint is `off` in the consumer's config. No network, and
+* nothing is written.
+*
+* @internal
+*/
+const unsettledOf = (set) => gen(function* () {
+	const severity = OkfitConfig.severityFor(set.config, CHECKOUT_UNSETTLED);
+	if (severity === "off") return NOTHING$2;
+	const candidates = set.checkouts.filter((checkout) => match$2(policyOf(checkout, set.config), {
+		onFailure: ({ code }) => !NOT_CANDIDATE.has(code),
+		onSuccess: () => true
+	}));
+	if (candidates.length === 0) return NOTHING$2;
+	const path = yield* Path$3;
+	const found = yield* forEach(candidates, (checkout) => gen(function* () {
+		const dir = checkout.real ?? checkout.path;
+		const { name } = checkout;
+		const unreadable = `okfit cannot read what is in flight in ${name}, so work may be left there; ${settle$1(name)} to see why`;
+		const gitDir = yield* option(gitDirOf(dir));
+		if (isNone(gitDir)) return {
+			records: [],
+			findings: yield* place(set, checkout, severity, [unreadable])
+		};
+		if (isNone(gitDir.value)) return NOTHING$2;
+		const at = gitDir.value.value;
+		const messages = yield* messagesOf(checkout, dir, at).pipe(orElseSucceed(() => [unreadable]));
+		return {
+			records: [path.join(at, IN_FLIGHT_FILE)],
+			findings: yield* place(set, checkout, severity, messages)
+		};
+	})).pipe(provide$1(InFlightRecord.layer));
+	return {
+		findings: found.flatMap(({ findings }) => findings),
+		records: found.flatMap(({ records }) => records)
+	};
+});
+
 // ../engine/src/engine/failureSite.ts
 /**
 * The path a folder's error names itself, as it spells it, or `undefined` when it names none (a codec or validation error
@@ -113311,7 +114647,7 @@ const settled = (file, decode) => gen(function* () {
 	const before = yield* AtomicFile.readFileStringOption(file);
 	if (isNone(before)) return {
 		answer: yield* decode,
-		text: none()
+		text: none$1()
 	};
 	return yield* decodeWhileSettled(file, before.value, decode);
 });
@@ -113390,7 +114726,7 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 	* the range out: none is invented.
 	*/
 	const rangeOf = (error) => {
-		if (error._tag !== "ConfigMalformedError") return none();
+		if (error._tag !== "ConfigMalformedError") return none$1();
 		const file = absolute(error.path);
 		const judged = actions.findLast((action) => action._tag === "reject" && action.path === file);
 		const text = judged?._tag === "reject" ? some(judged.text) : map$3(configFiles.rejection(file), (r) => r.text);
@@ -113463,22 +114799,22 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 						value: file.value.value
 					},
 					file
-				}) : none();
+				}) : none$1();
 			}
 			const { failure } = found;
 			return failure instanceof ConfigMalformedError && absolute(failure.path) === at ? some({
 				decoded: bad(failure),
-				file: none()
-			}) : none();
+				file: none$1()
+			}) : none$1();
 		};
-		const projectAt = malformed !== void 0 ? some(absolute(malformed.path)) : isSuccess$2(probe) ? map$3(probe.success, (file) => absolute(file.path)) : none();
+		const projectAt = malformed !== void 0 ? some(absolute(malformed.path)) : isSuccess$2(probe) ? map$3(probe.success, (file) => absolute(file.path)) : none$1();
 		if (isSome(projectAt)) {
 			const at = projectAt.value;
 			const first = projectAnswer(probe, at);
 			const examined = yield* examine(at, some(probe), result(discover));
 			const second = projectAnswer(examined.answer, at);
 			const mine = isSome(second) ? second : first;
-			const text = isSome(second) ? examined.text : none();
+			const text = isSome(second) ? examined.text : none$1();
 			if (isSome(mine)) {
 				projectVerdict = {
 					role: "project",
@@ -113506,25 +114842,25 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 		}));
 		const projectFile = (demoted) => {
 			const verdict = projectVerdict;
-			if (verdict === void 0) return none();
+			if (verdict === void 0) return none$1();
 			const value = inForce(verdict, demoted);
 			return verdict.decoded.ok && isSome(verdict.file) && isSome(value) ? some({
 				...verdict.file.value,
 				value: value.value
 			}) : fallbackProject();
 		};
-		let withheldLocal = none();
+		let withheldLocal = none$1();
 		const localFile = (demoted) => {
 			if (resolveInput.noLocal === true) return withheldLocal;
 			const verdict = localVerdict;
-			return verdict === void 0 ? none() : map$3(inForce(verdict, demoted), (value) => ({
+			return verdict === void 0 ? none$1() : map$3(inForce(verdict, demoted), (value) => ({
 				path: verdict.path,
 				value
 			}));
 		};
 		const projectFailure = () => {
 			const decoded = projectVerdict?.decoded;
-			return decoded !== void 0 && !decoded.ok && isNone(projectFile(false)) ? some(decoded.error) : none();
+			return decoded !== void 0 && !decoded.ok && isNone(projectFile(false)) ? some(decoded.error) : none$1();
 		};
 		const projectPath = projectFilePathOf(resolveInput, projectFile(false), path);
 		if (projectPath !== void 0) phase = "local-config";
@@ -113532,7 +114868,7 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 		else if (projectPath !== void 0) {
 			const at = localConfigPath(projectPath);
 			if (yield* fs.exists(at)) {
-				const examined = yield* examine(at, none(), result(readLocalConfigFile(projectPath)));
+				const examined = yield* examine(at, none$1(), result(readLocalConfigFile(projectPath)));
 				const { answer } = examined;
 				if (isSuccess$2(answer)) {
 					if (isSome(answer.success)) localVerdict = {
@@ -113563,7 +114899,7 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 							role: "local",
 							path: at,
 							decoded: bad(failure),
-							text: none(),
+							text: none$1(),
 							tentative: false
 						};
 						if (projectVerdict?.decoded.ok === true) {
@@ -113632,7 +114968,11 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 				};
 			});
 			const config = yield* resolveProjectConfigFrom(resolveInput, project, local);
-			const set = yield* resolveBundleSetWith(config, reader);
+			const described = yield* resolveBundleSetWith(config, reader);
+			const set = {
+				...described,
+				unsettled: yield* unsettledOf(described)
+			};
 			const noted = /* @__PURE__ */ new Map();
 			const rules = (set.ruleModules ?? []).flatMap(({ source }) => source === void 0 ? [] : [source]);
 			for (const note of [
@@ -113647,7 +114987,7 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 				profiles: [...noted.values()]
 			};
 		});
-		const localMissing = () => !resolvedBefore && localFailure !== void 0 && localVerdict !== void 0 && isNone(configFiles.lastGood(localVerdict.path)) ? some(localFailure) : none();
+		const localMissing = () => !resolvedBefore && localFailure !== void 0 && localVerdict !== void 0 && isNone(configFiles.lastGood(localVerdict.path)) ? some(localFailure) : none$1();
 		const missing = orElse(projectFailure(), localMissing);
 		if (isSome(missing)) return failed(missing.value);
 		phase = "bundle-set";
@@ -113702,7 +115042,7 @@ const resolveFolder = (configFiles, input, prior) => gen(function* () {
 		actions
 	};
 	return {
-		settled: resolvedBefore ? none() : some({
+		settled: resolvedBefore ? none$1() : some({
 			state: {
 				_tag: "Failed",
 				error: done.failure,
@@ -113778,18 +115118,18 @@ const unreadInTime = (folder) => ({
 		}),
 		site: {
 			phase: "project-config",
-			path: none(),
-			projectConfig: none(),
-			range: none()
+			path: none$1(),
+			projectConfig: none$1(),
+			range: none$1()
 		}
 	},
 	record: {
-		project: none(),
-		local: none(),
+		project: none$1(),
+		local: none$1(),
 		reads: /* @__PURE__ */ new Set(),
 		profiles: []
 	},
-	lastProject: none()
+	lastProject: none$1()
 });
 /** What a folder given with its set comes to: that set, read from no file, so no config change concerns it. */
 const settledGiven = ({ set }) => ({
@@ -113798,12 +115138,12 @@ const settledGiven = ({ set }) => ({
 		set
 	},
 	record: {
-		project: none(),
-		local: none(),
+		project: none$1(),
+		local: none$1(),
 		reads: /* @__PURE__ */ new Set(),
 		profiles: []
 	},
-	lastProject: none()
+	lastProject: none$1()
 });
 const sameServed = makeEquivalence((a, b) => a.rejection === b.rejection && a.severity === b.severity);
 /**
@@ -113836,7 +115176,7 @@ const makeFolders = (env) => {
 	const sourceIn = (held, name, key, equals = sameOption) => {
 		const found = held.get(key);
 		if (found !== void 0) return found;
-		const created = facts.source(name, none(), { equals });
+		const created = facts.source(name, none$1(), { equals });
 		held.set(key, created);
 		return created;
 	};
@@ -113875,7 +115215,7 @@ const makeFolders = (env) => {
 					root,
 					folders: [],
 					entry,
-					present: none(),
+					present: none$1(),
 					access: entry.access
 				};
 				reached.set(root, held);
@@ -113917,6 +115257,7 @@ const makeFolders = (env) => {
 		checkout: given?.trust === "caller" ? void 0 : entry.checkout,
 		unmanagedCheckout: entry.unmanagedCheckout,
 		secretsPolicy: entry.secretsPolicy,
+		citedScope: entry.citedScope,
 		ruleModules: entry.ruleModules,
 		entryIssues: entry.issues.length
 	});
@@ -114027,7 +115368,7 @@ const makeFolders = (env) => {
 				if (isNone(env.discovery)) return yield* die(/* @__PURE__ */ new Error("a folder with no given set needs an engine built by makeEngine"));
 				const record = records.get(key);
 				if (record !== void 0 && [...pathsOf(record)].some((file) => env.reads.isLate(fileRead(file)))) return;
-				const project = getOrUndefined$1(record?.project ?? none());
+				const project = getOrUndefined$1(record?.project ?? none$1());
 				if (project !== void 0 && !(yield* reads.answers(fileRead(project), exit(fs.readFileString(project))))) return;
 				const answer = yield* reads.run(folderRead(key), resolveFolder(view, folder, {
 					state: filter(fromNullishOr(states.get(key)), isFolderState),
@@ -114094,14 +115435,14 @@ const makeFolders = (env) => {
 	const rejectionInForce = (file) => {
 		const rejection = configFiles.rejection(file);
 		if (isSome(configFiles.lastGood(file)) || isNone(rejection)) return rejection;
-		if (rejection.value.role === "bundle") return none();
+		if (rejection.value.role === "bundle") return none$1();
 		let held = false;
 		for (const [key, record] of records) {
 			if (!pathsOf(record).has(file)) continue;
-			if (states.get(key)?._tag !== "Resolved") return none();
+			if (states.get(key)?._tag !== "Resolved") return none$1();
 			held = true;
 		}
-		return held ? rejection : none();
+		return held ? rejection : none$1();
 	};
 	/**
 	* The profile files the folders hold, as config sources: the manifest and the module of each profile, at the revision of
@@ -114124,12 +115465,12 @@ const makeFolders = (env) => {
 				revision: 0
 			});
 			const revision = profileRevisions.get(manifest)?.revision ?? 0;
-			const rejection = note.refusal === void 0 ? none() : some({
+			const rejection = note.refusal === void 0 ? none$1() : some({
 				path: manifest,
 				role: note.role ?? "profile",
 				text: "",
 				message: note.refusal,
-				location: none()
+				location: none$1()
 			});
 			states.push({
 				kind: "config",
@@ -114142,7 +115483,7 @@ const makeFolders = (env) => {
 				kind: "config",
 				path: note.module,
 				revision,
-				rejection: none(),
+				rejection: none$1(),
 				digest: note.digest
 			});
 		}
@@ -114217,7 +115558,7 @@ const makeFolders = (env) => {
 			if (held !== void 0 && isSome(held.present)) continue;
 			owned.delete(root);
 			const sources = env.sourcesOf(root);
-			changes.push(FactGraph.set(sources.inputs, none()), FactGraph.set(sources.result, none()));
+			changes.push(FactGraph.set(sources.inputs, none$1()), FactGraph.set(sources.result, none$1()));
 			retired.push(root);
 		}
 		committedStates = [...configFiles.states(), ...profileStates()];
@@ -114283,7 +115624,7 @@ const neededBundles = (set, selected) => gen(function* () {
 	const reachedFrom = (local) => gen(function* () {
 		const known = reached.get(local);
 		if (known !== void 0) return known;
-		const real = yield* realOrAbsent(local).pipe(orElseSucceed(() => none()));
+		const real = yield* realOrAbsent(local).pipe(orElseSucceed(() => none$1()));
 		const roots = present.filter((bundle) => overlaps$1(bundle.root, local, path) || bundle.realRoot !== void 0 && isSome(real) && overlaps$1(bundle.realRoot, real.value, path)).map((bundle) => bundle.root);
 		reached.set(local, roots);
 		return roots;
@@ -114488,7 +115829,7 @@ const privateNameFindings = (set) => gen(function* () {
 	const path = yield* Path$3;
 	const { projectRoot } = set;
 	const isConcept = yield* conceptLookup;
-	const real = (target) => realOrAbsent(target).pipe(orElseSucceed(() => none()));
+	const real = (target) => realOrAbsent(target).pipe(orElseSucceed(() => none$1()));
 	const realRoot = getOrElse(yield* real(projectRoot), () => projectRoot);
 	const posix = (relative) => relative.split(path.sep).join("/");
 	const isHeld = heldBy$1(set, path);
@@ -114548,7 +115889,7 @@ const privateNameFindings = (set) => gen(function* () {
 	const diagnostics = [];
 	for (const file of outside) {
 		const absolute = path.join(projectRoot, file);
-		const target = getOrUndefined$1(yield* confinedReal(projectRoot, absolute).pipe(orElseSucceed(() => none())));
+		const target = getOrUndefined$1(yield* confinedReal(projectRoot, absolute).pipe(orElseSucceed(() => none$1())));
 		if (target === void 0 || isHeld(target)) continue;
 		if (target !== path.join(realRoot, file)) {
 			if (read.has(target) || listed?.has(posix(path.relative(realRoot, target))) === false) continue;
@@ -114641,18 +115982,27 @@ const makeSetSteps = (env) => {
 	const refusalSource = (root) => {
 		const held = refusals.get(root);
 		if (held !== void 0) return held;
-		const created = facts.source(`refusal:${root}`, none(), { equals: sameOption });
+		const created = facts.source(`refusal:${root}`, none$1(), { equals: sameOption });
 		refusals.set(root, created);
 		return created;
 	};
 	/** Written under the step queue only, read by no query. */
 	const attempts = /* @__PURE__ */ new Set();
 	const lastContexts = /* @__PURE__ */ new Map();
-	/** Publishes the folder's own findings: `set.issues`, and on the `full` tier those that ask git ({@link gitFindingsOf}). */
+	/**
+	* Publishes the folder's own findings: `set.issues`, what its checkouts have left over, and on the `full` tier those
+	* that ask git ({@link gitFindingsOf}). A folder the engine resolved holds its `unsettled`; a set the caller gave is read here.
+	*/
 	const publishFindings = (folder, bundleSet, event) => gen(function* () {
-		const found = event.tier === "full" ? yield* gitFindingsOf(bundleSet, env.options.disabledChecks).pipe(provideService(FileSystem, env.fileSystem), provideContext(env.context)) : [];
-		facts.commit([FactGraph.set(findingsSource(folder), [...bundleSet.issues, ...found])]);
-	});
+		const { disabledChecks } = env.options;
+		const { findings: left } = disabledChecks?.has("checkout-unsettled") === true ? { findings: NO_FINDINGS } : bundleSet.unsettled ?? (yield* unsettledOf(bundleSet));
+		const asked = event.tier === "full" ? yield* gitFindingsOf(bundleSet, disabledChecks) : NO_FINDINGS;
+		facts.commit([FactGraph.set(findingsSource(folder), [
+			...bundleSet.issues,
+			...left,
+			...asked
+		])]);
+	}).pipe(provideService(FileSystem, env.fileSystem), provideContext(env.context));
 	const rootPrep = (owner, parts) => ({
 		owner,
 		references: parts.references,
@@ -114854,9 +116204,9 @@ const makeSetSteps = (env) => {
 		switch (outcome._tag) {
 			case "Stepped": {
 				const refusal = refusals.get(root);
-				return [FactGraph.set(held.result, some(outcome.step)), ...refusal === void 0 ? [] : [FactGraph.set(refusal, none())]];
+				return [FactGraph.set(held.result, some(outcome.step)), ...refusal === void 0 ? [] : [FactGraph.set(refusal, none$1())]];
 			}
-			case "Refused": return [FactGraph.set(held.result, none()), FactGraph.set(refusalSource(root), some(outcome.finding))];
+			case "Refused": return [FactGraph.set(held.result, none$1()), FactGraph.set(refusalSource(root), some(outcome.finding))];
 			case "Failed": return [];
 		}
 	};
@@ -114864,7 +116214,7 @@ const makeSetSteps = (env) => {
 		const changes = [];
 		for (const root of retired) {
 			const refusal = refusals.get(root);
-			if (refusal !== void 0) changes.push(FactGraph.set(refusal, none()));
+			if (refusal !== void 0) changes.push(FactGraph.set(refusal, none$1()));
 		}
 		for (const folder of removed) {
 			const held = findings.get(folder);
@@ -114880,21 +116230,21 @@ const makeSetSteps = (env) => {
 	const bundleRun = (entry) => {
 		if (entry.state !== "present") return {
 			entry,
-			result: none()
+			result: none$1()
 		};
 		const root = env.path.resolve(entry.root);
-		const refusal = refusals.has(root) ? facts.current(refusalSource(root)) : none();
+		const refusal = refusals.has(root) ? facts.current(refusalSource(root)) : none$1();
 		if (isSome(refusal)) return {
 			entry: {
 				...entry,
 				issues: [...entry.issues, refusal.value]
 			},
-			result: none()
+			result: none$1()
 		};
 		const step = env.resultOf(root);
 		if (isNone(step)) return {
 			entry,
-			result: none()
+			result: none$1()
 		};
 		const { run: ran } = step.value;
 		return {
@@ -114912,14 +116262,14 @@ const makeSetSteps = (env) => {
 	const referenceContext = (root) => gen(function* () {
 		const key = env.path.resolve(root);
 		const owner = env.owners().get(key);
-		if (owner === void 0 || owner.entry.references.size === 0) return none();
+		if (owner === void 0 || owner.entry.references.size === 0) return none$1();
 		const given = givenContext({
 			...owner,
 			root: key
 		});
 		if (given !== void 0) return some(given);
 		const state = env.stateOf(owner.folder);
-		if (isNone(state) || state.value._tag === "Failed") return none();
+		if (isNone(state) || state.value._tag === "Failed") return none$1();
 		const { set } = state.value;
 		const needed = (yield* needsOf(set, [owner.entry])).get(owner.entry.root);
 		const loaded = /* @__PURE__ */ new Map();
@@ -114966,7 +116316,7 @@ const makeSetSteps = (env) => {
 		setRun: (folder, entries) => {
 			const key = env.path.resolve(folder);
 			const state = env.stateOf(key);
-			if (isNone(state) || state.value._tag === "Failed") return none();
+			if (isNone(state) || state.value._tag === "Failed") return none$1();
 			const held = findings.get(key);
 			return some({
 				projectRoot: state.value.set.projectRoot,
@@ -115069,8 +116419,8 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 		const held = bundles.get(root);
 		if (held !== void 0) return held;
 		const created = {
-			inputs: sourceNamed(`inputs:${root}`, none(), sameOption),
-			result: sourceNamed(`result:${root}`, none(), sameOption)
+			inputs: sourceNamed(`inputs:${root}`, none$1(), sameOption),
+			result: sourceNamed(`result:${root}`, none$1(), sameOption)
 		};
 		bundles.set(root, created);
 		return created;
@@ -115097,7 +116447,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 	const rootsWithInputs = () => [...bundles].filter(([, held]) => isSome(facts.current(held.inputs))).map(([root]) => root);
 	const resultOf = (root) => {
 		const held = bundles.get(path.resolve(root));
-		return held === void 0 ? none() : facts.current(held.result);
+		return held === void 0 ? none$1() : facts.current(held.result);
 	};
 	const configReads = makeBoundedReads(options.configReadLimit, options.onLateReadEnd);
 	yield* addFinalizer$1(() => sync(configReads.abandon));
@@ -115132,6 +116482,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 		documents: documentFacts,
 		checks,
 		context: overlayContext,
+		saved: underlying,
 		inputsOf: (root) => sourcesOf(root).inputs,
 		disabledChecks: options.disabledChecks,
 		secrets
@@ -115304,7 +116655,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 	/** Validates one bundle and, when its step succeeds, commits its result. */
 	const validate = (root, event, prepared, recomputed, checkRuns) => gen(function* () {
 		const held = bundles.get(root);
-		const inputs = held === void 0 ? none() : facts.current(held.inputs);
+		const inputs = held === void 0 ? none$1() : facts.current(held.inputs);
 		if (held === void 0 || isNone(inputs)) return yield* die(/* @__PURE__ */ new Error(`bundle "${root}" has no inputs`));
 		const span = makeValidateSpan();
 		return yield* gen(function* () {
@@ -115409,6 +116760,22 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 		bundle: (root) => sync(() => map$3(resultOf(root), (step) => step.run.bundle)),
 		graph: (root) => sync(() => map$3(resultOf(root), (step) => linkGraphOf(step.run.bundle))),
 		signals: (root) => sync(() => map$3(resultOf(root), (step) => step.run.signals)),
+		cited: (root, id) => gen(function* () {
+			const key = path.resolve(root);
+			const step = getOrUndefined$1(resultOf(key));
+			const concept = step?.run.bundle.concepts.get(id);
+			if (step === void 0 || concept === void 0) return none$1();
+			const inputs = getOrUndefined$1(facts.current(sourcesOf(key).inputs));
+			if (inputs === void 0) return none$1();
+			const site = {
+				root: key,
+				projectRoot: inputs.projectRoot,
+				legacyFallbacks: OkfVersion.legacyFallbacks(step.run.bundle),
+				references: facts.current(runner.references.get(key))?.references ?? /* @__PURE__ */ new Map(),
+				scope: inputs.citedScope
+			};
+			return some(yield* citedOver(runner.disk(), path, site, concept, step.run.signals.get(id)));
+		}),
 		bundleDiagnostics: (root) => sync(() => {
 			const key = path.resolve(root);
 			return isNone(resultOf(key)) ? /* @__PURE__ */ new Map() : readByFile(key);
@@ -115422,7 +116789,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 		checkStatus: (root) => sync(() => {
 			const key = path.resolve(root);
 			const held = bundles.get(key);
-			const inputs = held === void 0 ? none() : facts.current(held.inputs);
+			const inputs = held === void 0 ? none$1() : facts.current(held.inputs);
 			const entries = describeChecksOver(allChecks, {
 				config: match(inputs, {
 					onNone: () => OkfitConfig.DEFAULTS,
@@ -115449,12 +116816,12 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 		}),
 		planMigration: (root, plan) => queue.withPermit(gen(function* () {
 			const held = bundles.get(path.resolve(root));
-			const inputs = held === void 0 ? none() : facts.current(held.inputs);
-			if (isNone(inputs)) return none();
+			const inputs = held === void 0 ? none$1() : facts.current(held.inputs);
+			if (isNone(inputs)) return none$1();
 			const { migrationTarget: target, config } = inputs.value;
-			if (target === void 0) return none();
+			if (target === void 0) return none$1();
 			const bundle = yield* Bundle.load({ root: inputs.value.root });
-			if (!readsOlderThan(bundle, target)) return none();
+			if (!readsOlderThan(bundle, target)) return none$1();
 			return some(yield* planMigrationFixes({
 				bundle,
 				config,
@@ -115486,7 +116853,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 			kind: "documents",
 			path: "",
 			revision: facts.revision(documents),
-			rejection: none()
+			rejection: none$1()
 		}]),
 		present: (paths) => gen(function* () {
 			const reads = yield* configReads.begin;
@@ -115516,7 +116883,7 @@ const build = (options, discovery, allChecks, runnerOf = makeRunner) => gen(func
 *
 * @internal
 */
-const makeGivenEngine = (options, extra = {}) => build(options, none(), extra.checks ?? BUILTIN_CHECKS, extra.runner);
+const makeGivenEngine = (options, extra = {}) => build(options, none$1(), extra.checks ?? BUILTIN_CHECKS, extra.runner);
 /**
 * {@link makeEngine} as the engine's own tests build it: with the checks and the runner of `extra`, answering the engine
 * with its internals.
@@ -115545,7 +116912,7 @@ const makeEngine = (options) => makeEngineWith(options);
 * @public
 */
 const projectFolder = (directory, options = {}) => {
-	const { root = none(), config = none(), noLocal, order } = options;
+	const { root = none$1(), config = none$1(), noLocal, order } = options;
 	return {
 		folder: directory,
 		...order === void 0 ? {} : { order },
@@ -116625,13 +117992,13 @@ const fetchUrl = (entry, resolveLocal) => match(entry.url, {
 const stateOf$1 = (state) => state._tag === "Repository" ? {
 	state: "present",
 	git: some(state),
-	leftover: none(),
+	leftover: none$1(),
 	file: false,
 	elsewhere: false,
 	unusable: false
 } : {
 	state: state._tag === "Missing" ? "missing" : "unmanaged-directory",
-	git: none(),
+	git: none$1(),
 	leftover: fromNullishOr(state._tag === "Missing" ? state.leftoverModule : void 0),
 	file: state._tag === "Directory" && state.file === true,
 	elsewhere: state._tag === "Directory" && state.worktreeElsewhere === true,
@@ -116662,7 +118029,7 @@ const run$2 = (set, names, mode) => gen(function* () {
 	});
 	const wanted = new Set(names);
 	const selected = names.length === 0 ? set.checkouts : set.checkouts.filter((entry) => wanted.has(entry.name));
-	const project = selected.filter((entry) => entry.state !== "invalid").length === 0 ? none() : some(yield* gen(function* () {
+	const project = selected.filter((entry) => entry.state !== "invalid").length === 0 ? none$1() : some(yield* gen(function* () {
 		const real = yield* fs.realPath(set.projectRoot).pipe(orElseSucceed(() => set.projectRoot));
 		const identity = yield* git.treeIdentity(real).pipe(mapError((error) => new ProjectGitError({ message: scrubbedFailureText(error, [[real, "<project>"]]).trimEnd() })));
 		return isSome(identity) ? {
@@ -116730,9 +118097,9 @@ const run$2 = (set, names, mode) => gen(function* () {
 	}));
 	/** Where the checkout really is, when a consumer link moved it off the written path. */
 	const resolvedPathOf = (entry) => flatMap$1(project, (root) => {
-		if (entry.real === void 0) return none();
+		if (entry.real === void 0) return none$1();
 		const expected = withinRoot(set.projectRoot, entry.path, path) ? path.resolve(root.real, path.relative(set.projectRoot, entry.path)) : entry.path;
-		return entry.real === expected ? none() : some(displayRelative(entry.real, root.real));
+		return entry.real === expected ? none$1() : some(displayRelative(entry.real, root.real));
 	});
 	/** The report fields a plumbing state decides. */
 	const fromState = (state) => {
@@ -116756,16 +118123,16 @@ const run$2 = (set, names, mode) => gen(function* () {
 		declaredIn: entry.declaredIn,
 		...entry.private === void 0 ? {} : { private: true },
 		state: entry.state === "not-mounted" ? "missing" : "present",
-		git: none(),
+		git: none$1(),
 		bundles: bundlesOf(entry),
-		action: none(),
-		reason: none(),
-		detail: none(),
-		error: none(),
+		action: none$1(),
+		reason: none$1(),
+		detail: none$1(),
+		error: none$1(),
 		purpose: entry.purpose,
 		urlSet: isSome(entry.url),
 		resolvedPath: resolvedPathOf(entry),
-		leftoverModule: none(),
+		leftoverModule: none$1(),
 		...entry.bundlesProblem === void 0 ? {} : { bundlesProblem: entry.bundlesProblem },
 		...entry.noBundles === void 0 ? {} : { noBundles: entry.noBundles },
 		...fields
@@ -116776,7 +118143,7 @@ const run$2 = (set, names, mode) => gen(function* () {
 		path: entry.real ?? entry.path,
 		kind: entry.kind === "submodule" ? "submodule" : "clone",
 		superproject: root.superproject,
-		sparse: entry.managed ? entry.bundles : none(),
+		sparse: entry.managed ? entry.bundles : none$1(),
 		branch: entry.branch
 	});
 	/**
@@ -118504,7 +119871,7 @@ const ConceptQuery = {
 	* and sorts by id. `signals` is `Trust.signals(bundle, config, now)`; a concept with
 	* no signal is a caller defect.
 	*/
-	list: (bundle, config, filter, signals) => gen(function* () {
+	list: (bundle, config, filter, signals, cited) => gen(function* () {
 		const declaredTypes = Object.keys(config.types ?? {}).toSorted();
 		const declaredTags = Object.keys(config.tags ?? {}).toSorted();
 		const types = filter.types ?? [];
@@ -118523,10 +119890,13 @@ const ConceptQuery = {
 		if (filter.verified !== void 0 || filter.drifted !== void 0 || filter.stale !== void 0) {
 			for (const concept of bundle.concepts.values()) if (!signals.has(concept.id)) return yield* die(/* @__PURE__ */ new Error(`ConceptQuery.list: no trust signal for concept "${concept.id}"`));
 		}
+		if (filter.codeChanged !== void 0 && cited === void 0) return yield* die(/* @__PURE__ */ new Error("ConceptQuery.list: `codeChanged` asked for with no cited signals"));
 		const passesOthers = (concept) => {
 			if (types.length > 0 && !types.includes(concept.frontmatter.type)) return false;
 			const tags = concept.frontmatter.tags ?? [];
 			if (!requestedTags.every((tag) => tags.includes(tag))) return false;
+			const changed = citedFor(cited, concept.id).state === "changed";
+			if (filter.codeChanged !== void 0 && changed !== filter.codeChanged) return false;
 			const signal = signals.get(concept.id);
 			if (signal !== void 0) {
 				if (filter.verified === "current" && signal.integrity !== "current") return false;
@@ -118618,7 +119988,7 @@ const ConceptQuery = {
 				...filter,
 				types: ownTypes
 			};
-			const listed = yield* ConceptQuery.list(member.bundle, member.config, narrowed, member.signals);
+			const listed = yield* ConceptQuery.list(member.bundle, member.config, narrowed, member.signals, member.cited);
 			for (const concept of listed) found.push({
 				bundle: member.name,
 				concept
@@ -118702,15 +120072,15 @@ const singleBundleFolder = (bundle) => {
 		access: "read-write",
 		state: "present",
 		declaredIn: "project",
-		checkout: bundle.checkout ?? none(),
+		checkout: bundle.checkout ?? none$1(),
 		...bundle.secretsPolicy === void 0 ? {} : { secretsPolicy: bundle.secretsPolicy },
-		purpose: none(),
+		purpose: none$1(),
 		references: /* @__PURE__ */ new Map(),
 		issues: []
 	};
 	const set = {
 		projectRoot: bundle.projectRoot,
-		repo: none(),
+		repo: none$1(),
 		bundles: [entry],
 		own: some(entry),
 		checkouts: [],
@@ -118746,7 +120116,8 @@ const diagnosticsOf = (bundleRun) => isSome(bundleRun.result) ? [] : bundleRun.e
 * `bundle-config-invalid` error finding (whatever the lint is set to) naming the bundle and the refused keys, so the
 * other bundles still report. A bundle that has to be read and cannot be, or a refusal in the consumer's own
 * repository, fails the whole run, with the first failure in the order of `bundles`. The `full` tier adds the set's
-* `config-local-tracked` and `private-concept-named` findings unless they are disabled.
+* `config-local-tracked` and `private-concept-named` findings, and either tier its `checkout-unsettled`, unless they are
+* disabled.
 *
 * @public
 */
@@ -118851,7 +120222,7 @@ const foldCheckFailures = (diagnostics) => {
 *
 * @public
 */
-const ENGINE_VERSION = "0.34.0";
+const ENGINE_VERSION = "0.35.0";
 
 // ../engine/src/render/distribution.ts
 /** Every envelope's `distribution` field: a `Distribution` or `null`. @public */
@@ -119388,7 +120759,7 @@ const collectSet = (result, path, options = {}) => {
 			const found = collect(ran.report.conformance, ran.report.lint, ran.profileDiagnostics, ran.migration, entry.name);
 			if (!left) add(found);
 			concepts += ran.bundle.concepts.size;
-			const secrets = getOrUndefined$1(run.secrets ?? none());
+			const secrets = getOrUndefined$1(run.secrets ?? none$1());
 			bundles.push({
 				...describeBundle(path, result.projectRoot, entry, ran.bundle),
 				...left ? { uncounted: uncountedOf(found.filter(reported)) } : {},
@@ -120261,7 +121632,11 @@ const ContextTrust = Struct({
 	stale: Int$1,
 	unverified: Int$1,
 	drifted_ids: ArraySchema(String$7),
-	stale_ids: ArraySchema(String$7)
+	stale_ids: ArraySchema(String$7),
+	/** Concepts that cite a file that changed since a human verified them. */
+	code_changed: Int$1,
+	/** Verified concepts that cite files whose digests their verification did not record. */
+	code_not_recorded: Int$1
 });
 /**
 * One declared bundle of a run over a bundle set, as `context` lists it: where it is, its access and state, where it was
@@ -120665,7 +122040,7 @@ const describeProfile = (input) => {
 const contextEnvelope = (input) => {
 	const described = input.profileDescription ?? describeProfile({
 		config: input.config,
-		profile: none(),
+		profile: none$1(),
 		profileProse: NO_PROFILE_PROSE
 	});
 	const style = styleEntry(input.config);
@@ -121196,7 +122571,7 @@ const TrustDrift = Struct({
 	edited_by: NullOr(String$7),
 	edited_at: NullOr(String$7)
 });
-/** The eleven-field shape every list-like query result carries: identity plus the trust signal (N-16). @public */
+/** The shape every list-like query result carries: identity plus the trust signal (N-16). @public */
 const ConceptSummary = Struct({
 	id: String$7,
 	type: String$7,
@@ -121217,6 +122592,8 @@ const ConceptSummary = Struct({
 		"drifted",
 		"none"
 	]),
+	/** What the files the concept cites say of its human verification, beside `integrity`, which is about its own text. */
+	cited: CitedState,
 	stale: Boolean$4,
 	/** `Derive.staleness`: `malformed` is an unreadable `stale_after`, never fresh and never stale (OKF 0.3 section 5.5). */
 	staleness: Staleness,
@@ -121225,8 +122602,8 @@ const ConceptSummary = Struct({
 });
 /** `Derive.rawStatus` when the derived status is `unknown`, else `null` (OKF 0.3 section 5.4: show the raw value). @public */
 const rawStatusOf = (concept) => Derive.status(concept.frontmatter) === "unknown" ? Derive.rawStatus(concept.frontmatter) ?? null : null;
-/** Project one loaded concept and its trust signal into its summary; `bundle` names the bundle it is in. @public */
-const toConceptSummary = (concept, signal, bundle) => ({
+/** Project one loaded concept and its two signals into its summary; `bundle` names the bundle it is in. @public */
+const toConceptSummary = (concept, signal, cited, bundle) => ({
 	id: concept.id,
 	type: concept.frontmatter.type,
 	title: Derive.title(concept),
@@ -121237,6 +122614,7 @@ const toConceptSummary = (concept, signal, bundle) => ({
 	path: concept.path,
 	tier: signal.tier,
 	integrity: signal.integrity,
+	cited,
 	stale: signal.stale,
 	staleness: signal.staleness,
 	...bundle === void 0 ? {} : { bundle }
@@ -121287,6 +122665,8 @@ const QueryGetEnvelope = Struct({
 	concept: Struct({
 		...ConceptSummary.fields,
 		drift: NullOr(TrustDrift),
+		/** The cited values, as written, whose files changed since the concept was verified. */
+		cited_changed: ArraySchema(String$7),
 		/** The concept that replaces a deprecated one (OKF 0.3 section 5.4), or `null`. */
 		replacement: NullOr(String$7),
 		frontmatter: Record(String$7, Unknown),
@@ -121338,6 +122718,7 @@ const queryGetEnvelope = (input) => ({
 	concept: {
 		...input.concept,
 		drift: input.drift,
+		cited_changed: input.citedChanged,
 		replacement: input.replacement ?? null,
 		frontmatter: input.frontmatter,
 		links: input.links
@@ -122425,7 +123806,7 @@ const planSync = fn("Sync.planSync")(function* (options) {
 				});
 				resolvedPaths.set(id, real);
 				if (options.modes.has("log")) {
-					const inHead = yield* git.show(root, "HEAD", rel).pipe(catchTag("UnknownRefError", () => succeed(none())));
+					const inHead = yield* git.show(root, "HEAD", rel).pipe(catchTag("UnknownRefError", () => succeed(none$1())));
 					logProvenance.set(id, {
 						_tag: "committed",
 						at: stagedAt,
@@ -122801,6 +124182,11 @@ const syncEnvelope = (input) => ({
 });
 
 // ../engine/src/render/verify.ts
+/** The cited files whose digest a verification did not record, each value as written with the reason; empty when none. */
+const NotRecordedField = ArraySchema(Struct({
+	value: String$7,
+	reason: CitedReason
+}));
 /**
 * V-11's success envelope, schema 1, snake_case — the same convention as
 * `render/json.ts`'s `JsonEnvelope`. Identical in shape for a dry run,
@@ -122828,6 +124214,7 @@ const VerifyEnvelope = Struct({
 	})),
 	/** Why the prior human verification no longer bound the concept; absent when it did not drift. */
 	prior_integrity: optionalKey(DriftReason),
+	not_recorded: NotRecordedField,
 	dry_run: Boolean$4,
 	exit_code: Literal(0)
 });
@@ -122852,6 +124239,7 @@ const verifyEnvelope = (input) => ({
 	},
 	status: input.status,
 	...input.priorIntegrity === void 0 || input.priorIntegrity === null ? {} : { prior_integrity: input.priorIntegrity },
+	not_recorded: input.notRecorded,
 	dry_run: input.dryRun,
 	exit_code: 0
 });
@@ -122879,7 +124267,8 @@ const VerifyBatchEnvelope = Struct({
 	verified_at: optionalKey(String$7),
 	concepts: ArraySchema(Struct({
 		id: String$7,
-		path: String$7
+		path: String$7,
+		not_recorded: NotRecordedField
 	})),
 	skipped: ArraySchema(Struct({
 		id: String$7,
@@ -122927,7 +124316,11 @@ const verifyBatchEnvelope = (input) => ({
 		verified_by: input.by,
 		verified_at: input.at
 	} : {},
-	concepts: input.refused === void 0 ? input.concepts : [],
+	concepts: input.refused === void 0 ? input.concepts.map(({ id, path, notRecorded }) => ({
+		id,
+		path,
+		not_recorded: notRecorded
+	})) : [],
 	skipped: input.refused === void 0 ? input.skipped.map(({ id, reason }) => ({
 		id,
 		reason
@@ -123111,7 +124504,7 @@ const repositoryFiles = fn("Repository.files")(function* (set) {
 	const selects = selected.success;
 	const path = yield* Path$3;
 	const { projectRoot } = set;
-	const real = getOrElse(yield* realOrAbsent(projectRoot).pipe(orElseSucceed(() => none())), () => projectRoot);
+	const real = getOrElse(yield* realOrAbsent(projectRoot).pipe(orElseSucceed(() => none$1())), () => projectRoot);
 	const held = heldBy$1(set, path);
 	const isHeld = (file) => held(path.join(projectRoot, file)) || held(path.join(real, file));
 	const failed = (error) => new RepositoryFilesError({ reason: describeFailure(error) });
@@ -123345,7 +124738,7 @@ const fixRepository = fn("Repository.fix")(function* (options) {
 // ../engine/src/repository/importMarkdownlint.ts
 /** The most an options file may hold. */
 const MAX_BYTES = 1048576;
-const REASONS$2 = {
+const REASONS$1 = {
 	program: "it is a program, and okfit does not run a markdownlint config; write what it exports as JSON or YAML and import that",
 	unreadable: "it cannot be read",
 	"too-large": "it is larger than 1 MiB",
@@ -123369,7 +124762,7 @@ var MarkdownImportError = class extends TaggedError$1()("MarkdownImportError", {
 		return this.reason === "program" ? 64 : 3;
 	}
 	get message() {
-		return `Cannot import ${UntrustedText.line(this.path, { limit: Number.POSITIVE_INFINITY })}: ${REASONS$2[this.reason]}`;
+		return `Cannot import ${UntrustedText.line(this.path, { limit: Number.POSITIVE_INFINITY })}: ${REASONS$1[this.reason]}`;
 	}
 };
 const isTable = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -123634,7 +125027,7 @@ const makeSecretsReader = gen(function* () {
 			yield* secrets.refresh(root, "full");
 		}
 		return yield* body({
-			status: isOff ? none() : fromUndefinedOr(secrets.status(root)),
+			status: isOff ? none$1() : fromUndefinedOr(secrets.status(root)),
 			levelOf: (file, isConcept) => scopesOf(scope).map((one) => severityAt(one, {
 				path: `${one.prefix}${file}`,
 				kind: kindOf$1(file, isConcept)
@@ -123647,7 +125040,7 @@ const makeSecretsReader = gen(function* () {
 	}).pipe(lock.withPermits(1)) };
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/headers.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/headers.js
 /** A header's value as a string, when it is present and non-empty. */
 const headerString = (headers, name) => {
 	const value = headers?.[name];
@@ -123687,7 +125080,7 @@ const retryAfterMillisFrom = (headers, nowMillis) => {
 	if (remaining !== void 0 && remaining <= 0 && reset !== void 0) return Math.max(0, reset * 1e3 - nowMillis);
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/GitHubError.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/GitHubError.js
 /**
 * Why a GitHub call failed, as a value you can branch on.
 *
@@ -123699,12 +125092,19 @@ const retryAfterMillisFrom = (headers, nowMillis) => {
 * @public
 */
 const GitHubErrorKind = Literals$2([
+	/** The resource is not there (404). Often not an error at all — see the `*Option` reads. */
 	"notFound",
+	/** The resource already exists (422/409 saying so). What makes `upsert` implementable. */
 	"alreadyExists",
+	/** GitHub understood and refused: validation, policy, conflict. */
 	"rejected",
+	/** Credentials are missing, wrong, or lack the required scope. */
 	"unauthorized",
+	/** A rate limit — primary or secondary. Retryable, usually with a server-advised delay. */
 	"rateLimited",
+	/** The request never got a usable answer: 5xx, a network failure, an abort. Retryable. */
 	"transport",
+	/** A response arrived but did not match the schema it was decoded against. */
 	"decode"
 ]);
 /**
@@ -123724,11 +125124,17 @@ const GitHubErrorKind = Literals$2([
 * @public
 */
 const GitHubValidationCode = Literals$2([
+	/** A resource the request referred to does not exist. */
 	"missing",
+	/** A required parameter was not sent. */
 	"missing_field",
+	/** A parameter is badly formatted. */
 	"invalid",
+	/** Another resource already has this value. Classifies as `alreadyExists`. */
 	"already_exists",
+	/** The parameters were invalid. */
 	"unprocessable",
+	/** No fixed meaning: read the entry's `message`. */
 	"custom"
 ]);
 /**
@@ -124066,7 +125472,7 @@ const readRateLimitHeaders = (headers) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/paginate.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/paginate.js
 /**
 * Walk a {@link PageSource} into a stream of its items.
 *
@@ -124084,10 +125490,10 @@ const readRateLimitHeaders = (headers) => {
 const paginate = (openSource, maxPages) => suspend$1(() => {
 	const source = openSource();
 	return paginate$1(0, (pagesTaken) => map$1(source.next, (page) => {
-		if (isNone(page)) return [[], none()];
+		if (isNone(page)) return [[], none$1()];
 		const taken = pagesTaken + 1;
 		const exhausted = maxPages !== void 0 && taken >= maxPages;
-		return [page.value, exhausted ? none() : some(taken)];
+		return [page.value, exhausted ? none$1() : some(taken)];
 	}));
 });
 /**
@@ -124105,15 +125511,15 @@ const fromArray = (items, perPage) => {
 	let offset = 0;
 	let finished = false;
 	return { next: sync(() => {
-		if (finished) return none();
+		if (finished) return none$1();
 		const page = items.slice(offset, offset + perPage);
 		offset += perPage;
 		if (page.length < perPage) finished = true;
-		return page.length === 0 ? none() : some(page);
+		return page.length === 0 ? none$1() : some(page);
 	}) };
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/scrub.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/scrub.js
 const REDACTED = "REDACTED";
 const MAX_DEPTH = 8;
 const asRecord$2 = (value) => typeof value === "object" && value !== null ? value : void 0;
@@ -124223,7 +125629,7 @@ const scrubThrowable = (error) => {
 	return record.request !== void 0 || record.response !== void 0 || record.headers !== void 0 ? copy(error, 0) : error;
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/GraphQL.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/GraphQL.js
 /**
 * One entry from a GraphQL response's `errors` array.
 *
@@ -124404,7 +125810,32 @@ var GraphQLDocument = class GraphQLDocument {
 	decode;
 	encodeVariables;
 	headers;
-	constructor(name, document, decode, encodeVariables, headers) {
+	constructor(
+	/** Names the span and the error's `operation`. */
+	name, 
+	/** The document text sent to GitHub. */
+	document, 
+	/** Decodes the raw `data` payload into the domain value. */
+	decode, 
+	/**
+	* Turns the caller's variables into the wire object.
+	*
+	* @remarks
+	* Identity by default. It exists so `V` is genuinely load-bearing: without
+	* a member mentioning it, TypeScript's structural typing would make
+	* documents with different variable shapes interchangeable and the
+	* call-site checking would be decorative.
+	*/
+	encodeVariables, 
+	/**
+	* Extra request headers the document is sent with, keys lowercased.
+	*
+	* @remarks
+	* Empty unless {@link GraphQLDocument.make} was given `headers`. A
+	* document owns its headers because what they unlock, a preview media
+	* type in `accept` for instance, is a property of the fields it selects.
+	*/
+	headers) {
 		this.name = name;
 		this.document = document;
 		this.decode = decode;
@@ -124459,7 +125890,7 @@ const GraphQLPageInfo = Struct({
 	endCursor: NullOr(String$7)
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/apiVersion.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/apiVersion.js
 /**
 * The REST api-version a client pins when its options name none.
 *
@@ -124473,7 +125904,7 @@ const DEFAULT_API_VERSION = "2026-03-10";
 */
 const API_VERSION_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/requestOptions.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/requestOptions.js
 /**
 * The options the route expansion's `parse` reads off the flat parameter
 * object, plus `data`, which replaces the body.
@@ -124544,7 +125975,7 @@ const RAW_PASSTHROUGH_OPTION_KEYS = /* @__PURE__ */ new Set([
 */
 const reservedRawParam = (key) => OCTOKIT_REQUEST_OPTION_KEYS.has(key) && !RAW_PASSTHROUGH_OPTION_KEYS.has(key) ? key === "url" ? "is read by octokit as the request URL; send a body field called url inside data" : "is an octokit request option the raw surface does not accept" : void 0;
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/uploads.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/uploads.js
 /** The upload host on github.com. @internal */
 const DOTCOM_UPLOADS_BASE_URL = "https://uploads.github.com";
 /** The REST root on github.com, and the base of a client configured with none. @internal */
@@ -124604,7 +126035,7 @@ const originOf = (url) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/confinement.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/confinement.js
 /**
 * Why one of the caller's parameters may not be sent, or `undefined`.
 *
@@ -124661,12 +126092,12 @@ const refusedRequest = (operation, reason) => new GitHubError({
 	reason
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/downloads.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/downloads.js
 const DOWNLOAD = Symbol("@effected/github/download");
 /** Carry the download on a client's shape, off its public type. */
 const withDownload = (shape, download) => Object.assign(shape, { [DOWNLOAD]: download });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/telemetry.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/telemetry.js
 /**
 * Span attribute and log annotation keys this package emits.
 *
@@ -124731,7 +126162,7 @@ const Attr = {
 	workflow: "effected.github.workflow"
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/Resilience.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/Resilience.js
 /**
 * What GitHub's rate-limit headers said on the most recent REST response.
 *
@@ -124875,7 +126306,7 @@ var RetryPolicy = class RetryPolicy extends Class("RetryPolicy")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/endpoint.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/endpoint.js
 /** The `accept` header GitHub's REST API answers JSON for. @internal */
 const DEFAULT_ACCEPT = "application/vnd.github.v3+json";
 /** `value` as a string-keyed record when it is any non-null object. @internal */
@@ -125081,7 +126512,7 @@ const endpoint = (defaults, route, params) => parse(merge({
 	}
 }, route, { ...params }));
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/metrics.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/metrics.js
 /**
 * Metric instruments this package emits, and the tag keys and values each takes.
 *
@@ -125137,7 +126568,7 @@ const outbound = {
 /** The method tag value of an octokit route such as `GET /repos/{owner}/{repo}`; a bare path is a GET. */
 const routeMethod = (route) => HttpMetrics.methodTag(/^(\S+)\s/.exec(route)?.[1] ?? "GET");
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/http.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/http.js
 /**
 * The package's one transport: the application's `HttpClient`, and the send function the REST and GraphQL transport uses.
 *
@@ -125176,7 +126607,7 @@ const githubClient = (client) => transformResponse(HttpMetrics.instrumentWithBod
 */
 const recoverResponse = (effect) => catch_(effect, (error) => (error.reason._tag === "StatusCodeError" || error.reason._tag === "DecodeError") && error.response !== void 0 ? succeed(error.response) : fail$2(error));
 /** The reason tags an `HttpClientError` can carry: the only detail of a failure a {@link TransportFailure} keeps. */
-const REASONS$1 = /* @__PURE__ */ new Set([
+const REASONS = /* @__PURE__ */ new Set([
 	"TransportError",
 	"EncodeError",
 	"InvalidUrlError",
@@ -125206,7 +126637,7 @@ const failureReason$1 = (cause) => {
 	const error = findErrorOption(cause);
 	if (error._tag === "Some") {
 		const tag = isHttpClientError(error.value) ? error.value.reason._tag : void 0;
-		return tag !== void 0 && REASONS$1.has(tag) ? tag : "Unknown";
+		return tag !== void 0 && REASONS.has(tag) ? tag : "Unknown";
 	}
 	return hasDies(cause) ? "Defect" : "Unknown";
 };
@@ -125323,7 +126754,7 @@ const withManualRedirect = (ambientHeaders) => (effect) => contextWith$1((contex
 	});
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/transport.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/transport.js
 /** The user agent every request names; a configured `userAgent` is prepended to it. */
 const USER_AGENT = "@effected/github";
 const defaultsFor = (baseUrl, userAgent) => ({
@@ -125434,7 +126865,7 @@ const serializeBody = (body) => {
 * so the writer and the reader can never see different cells.
 */
 const makeTransport = (options) => gen(function* () {
-	const snapshot = yield* make$18(none());
+	const snapshot = yield* make$18(none$1());
 	const policy = options.retry;
 	const defaults = defaultsFor(options.baseUrl, options.userAgent);
 	const authorization = authorizationFor(options.token);
@@ -125599,7 +127030,7 @@ const makeTransport = (options) => gen(function* () {
 				return restError(operation)(failure);
 			}));
 		};
-		return { next: suspend(() => url === void 0 || url === "" ? succeed(none()) : withRetry(operation, method, page(url))) };
+		return { next: suspend(() => url === void 0 || url === "" ? succeed(none$1()) : withRetry(operation, method, page(url))) };
 	};
 	const graphqlUrl = graphqlEndpoint(options.baseUrl);
 	const graphql = (operation, document, variables, headers) => withRetry(operation, "POST", suspend(() => exchange(endpoint(defaults, "POST /graphql", {
@@ -125756,7 +127187,7 @@ const storageFailure = (operation, reason, cause) => new GitHubError({
 	...cause === void 0 ? {} : { cause }
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/unstubbed.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/unstubbed.js
 /**
 * The die-on-call members of `<double>.makeTest`: `dies("get")` is an `Effect`
 * that defects naming `get()` when run. Each package double binds its own name
@@ -125778,7 +127209,7 @@ const unstubbed = (double, advice) => (member) => die(/* @__PURE__ */ new Error(
 */
 const unstubbedRead = (double) => (member) => die(/* @__PURE__ */ new Error(`${double}: ${member} was read but not stubbed — pass a \`${member}\` override.`));
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/GitHubClient.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/GitHubClient.js
 /** GitHub's own maximum page size, and the default this package requests. */
 const DEFAULT_PER_PAGE = 100;
 /**
@@ -125967,7 +127398,7 @@ var GitHubClient = class GitHubClient extends Service()("@effected/github/GitHub
 		paginate: overrides.paginate ?? (() => dies$5("paginate")),
 		paginateStream: overrides.paginateStream ?? (() => fromEffect(dies$5("paginateStream"))),
 		graphql: overrides.graphql ?? (() => dies$5("graphql")),
-		rateLimit: overrides.rateLimit ?? succeed(none()),
+		rateLimit: overrides.rateLimit ?? succeed(none$1()),
 		apiVersion: overrides.apiVersion ?? "2026-03-10"
 	});
 	/** {@link GitHubClient.makeTest} behind a `Layer`. */
@@ -126142,7 +127573,7 @@ const makeFixture = (fixtures) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/Repo.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/Repo.js
 /**
 * A repository slug was not `owner/repo`.
 *
@@ -126281,7 +127712,7 @@ var Repo = class Repo extends Service()("@effected/github/Repo") {
 	static provide = (ref) => (effect) => provideService(effect, Repo, ref);
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/ids.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/ids.js
 /**
 * Narrows the `number | bigint` resource ids `@octokit/types` v17 declares
 * back to `number`.
@@ -126296,7 +127727,7 @@ var Repo = class Repo extends Service()("@effected/github/Repo") {
 */
 const numericId = (id) => Number(id);
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/CheckRun.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/CheckRun.js
 /** How a check run finished. @public */
 const CheckConclusion = Literals$2([
 	"success",
@@ -126931,7 +128362,7 @@ const make$4 = (client) => {
 		}, sealSpan),
 		findByExternalId: fn("effected.github.CheckRun.findByExternalId")(function* (headSha, name, externalId) {
 			const wanted = matchableIds([externalId]);
-			if (wanted.size === 0) return none();
+			if (wanted.size === 0) return none$1();
 			const { owner, repo } = yield* Repo;
 			yield* annotateCurrentSpan({
 				[Attr.owner]: owner,
@@ -126942,7 +128373,7 @@ const make$4 = (client) => {
 			});
 			const runs = yield* listAllRaw(owner, repo, headSha, name);
 			const newest = newestByExternalId(runs, wanted).get(externalId);
-			return newest === void 0 ? none() : some(yield* refOf("CheckRun.findByExternalId", newest));
+			return newest === void 0 ? none$1() : some(yield* refOf("CheckRun.findByExternalId", newest));
 		}, sealSpan),
 		findAllByExternalId: fn("effected.github.CheckRun.findAllByExternalId")(function* (headSha, externalIds) {
 			const wanted = matchableIds(externalIds);
@@ -126975,7 +128406,7 @@ const make$4 = (client) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/GitHubCommit.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/GitHubCommit.js
 /**
 * A commit, projected to what callers read.
 *
@@ -127178,7 +128609,7 @@ const make$3 = (client) => ({
 			let page = 0;
 			let finished = false;
 			return { next: suspend(() => {
-				if (finished) return succeed(none());
+				if (finished) return succeed(none$1());
 				page += 1;
 				return client.request("GET /repos/{owner}/{repo}/commits/{ref}", {
 					owner,
@@ -127189,7 +128620,7 @@ const make$3 = (client) => ({
 				}).pipe(map$1((commit) => {
 					const files = commit.files ?? [];
 					if (files.length < perPage) finished = true;
-					return files.length === 0 ? none() : some(files.map(fileOf));
+					return files.length === 0 ? none$1() : some(files.map(fileOf));
 				}));
 			}) };
 		};
@@ -127197,7 +128628,7 @@ const make$3 = (client) => ({
 	}, sealSpan)
 });
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/internal/repositoryRestSettingKeys.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/internal/repositoryRestSettingKeys.js
 /**
 * Every key the REST repository PATCH accepts, as GitHub's OpenAPI description declares it.
 *
@@ -127240,7 +128671,7 @@ const REPOSITORY_REST_SETTING_KEYS = /* @__PURE__ */ new Set([
 */
 const REMOVED_BY_PINNED_VERSION = { use_squash_pr_title_as_default: "2026-03-10" };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/GitHubRepository.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/GitHubRepository.js
 /**
 * The parameters of a repository PATCH, with the settings as octokit's `data`.
 *
@@ -127645,7 +129076,7 @@ const make$2 = (client) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/MergeMethod.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/MergeMethod.js
 /**
 * How a pull request is merged, in the kit's lowercase spelling.
 *
@@ -127680,7 +129111,7 @@ const MergeMethodFromGitHub = Literals$2([
 	encode: (method) => method === "merge" ? "MERGE" : method === "squash" ? "SQUASH" : "REBASE"
 })));
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/Rest.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/Rest.js
 /**
 * How far a paginated read should go.
 *
@@ -127721,7 +129152,7 @@ var PageOptions = class PageOptions extends Class("PageOptions")({
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/PullRequest.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/PullRequest.js
 /**
 * The repository a pull request's head branch lives in.
 *
@@ -127828,7 +129259,7 @@ var PullRequestInfo = class extends Class("PullRequestInfo")({
 	* as a pull request whose head repository is gone. A double standing in for
 	* a same-repository pull request must pass it.
 	*/
-	headRepo: Option(PullRequestHeadRepo).pipe(withConstructorDefault(succeed(none()))),
+	headRepo: Option(PullRequestHeadRepo).pipe(withConstructorDefault(succeed(none$1()))),
 	/**
 	* The login of the account that opened the pull request; none when GitHub
 	* reports no user, as it does for a deleted account (the "ghost" author).
@@ -127837,7 +129268,7 @@ var PullRequestInfo = class extends Class("PullRequestInfo")({
 	* Reported by every read and write that answers a pull request. The
 	* constructor defaults it to none.
 	*/
-	author: Option(String$7).pipe(withConstructorDefault(succeed(none()))),
+	author: Option(String$7).pipe(withConstructorDefault(succeed(none$1()))),
 	/**
 	* How many commits the pull request holds; absent when the endpoint that
 	* answered does not report it.
@@ -128094,15 +129525,15 @@ const project = (raw) => try_$1({
 			baseSha: raw.base.sha,
 			draft: raw.draft ?? false,
 			merged,
-			mergedAt: raw.merged_at == null ? none() : some(makeUnsafe$6(raw.merged_at)),
+			mergedAt: raw.merged_at == null ? none$1() : some(makeUnsafe$6(raw.merged_at)),
 			...raw.body != null ? { body: raw.body } : {},
 			...raw.merge_commit_sha != null && merged ? { mergeCommitSha: raw.merge_commit_sha } : {},
-			headRepo: headRepo == null ? none() : some(PullRequestHeadRepo.make({
+			headRepo: headRepo == null ? none$1() : some(PullRequestHeadRepo.make({
 				owner: headRepo.owner.login,
 				name: headRepo.name,
 				fork: headRepo.id !== raw.base.repo.id
 			})),
-			author: raw.user == null ? none() : some(raw.user.login),
+			author: raw.user == null ? none$1() : some(raw.user.login),
 			...raw.commits !== void 0 ? { commits: raw.commits } : {}
 		});
 	},
@@ -128399,7 +129830,7 @@ const make$1 = (client) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+github@0.47.0_effect@4.2.2/node_modules/@effected/github/Ruleset.js
+// ../../node_modules/.pnpm/@effected+github@0.47.1_effect@4.2.2/node_modules/@effected/github/Ruleset.js
 /**
 * Which ruleset a branch rule came from.
 *
@@ -128684,7 +130115,7 @@ var BranchRulesSummary = class BranchRulesSummary extends Class("BranchRulesSumm
 		return BranchRulesSummary.make({
 			mergeQueue,
 			signedCommits,
-			pullRequest: approvals === void 0 ? none() : some({ approvals }),
+			pullRequest: approvals === void 0 ? none$1() : some({ approvals }),
 			requiredChecks: [...checks],
 			directPushBlocked
 		});
@@ -129057,7 +130488,8 @@ const verifyTree = fn("Submit.verifyTree")(function* (tree, touched) {
 		set,
 		bundles: present,
 		now,
-		tier: "edit"
+		tier: "edit",
+		disabledChecks: /* @__PURE__ */ new Set([CHECKOUT_UNSETTLED])
 	});
 	const blocking = [];
 	const resolvedDirs = new Set(touchedEntries.map(dirOf));
@@ -129108,13 +130540,6 @@ const verifyTree = fn("Submit.verifyTree")(function* (tree, touched) {
 }, asDeclaredCheckout);
 
 // ../engine/src/submit/publish.ts
-/**
-* The local branch a writable checkout sits on after a submit: `origin/<followed>` plus one local commit per
-* in-flight pull request.
-*
-* @internal
-*/
-const LOCAL_BRANCH = "okf/local";
 /**
 * The prefix of the temporary local branch a replay builds on; it never outlives the replay.
 *
@@ -129256,7 +130681,7 @@ const reusable = (job, tree, taken) => gen(function* () {
 			tip
 		});
 	}
-	return none();
+	return none$1();
 }).pipe(inCheckout);
 /**
 * The pull-request flow from the replay on: build the branch in a temporary worktree at `origin/<followed>`, push it
@@ -129280,7 +130705,7 @@ const publishPullRequest = (job, onLocal) => gen(function* () {
 			remote: job.url,
 			refspec: `HEAD:refs/heads/${branch}`
 		}).pipe(inCheckout);
-		const local = onLocal ? none() : some(yield* gen(function* () {
+		const local = onLocal ? none$1() : some(yield* gen(function* () {
 			yield* git.reset(tree, {
 				mode: "soft",
 				ref: "HEAD~1"
@@ -129393,7 +130818,7 @@ const wouldLose = (move, target) => gen(function* () {
 */
 const moveCheckout = (job, branch, local) => gen(function* () {
 	const left = (keptBy) => ({
-		moved: none(),
+		moved: none$1(),
 		keptBy,
 		overwrittenGenerated: []
 	});
@@ -129494,474 +130919,6 @@ const publishPush = (job) => gen(function* () {
 		overwrittenGenerated
 	};
 });
-
-// ../engine/src/settle/outcome.ts
-/**
-* Why settle refused a `drop` or a `restore`: `drop-needs-foreground` and `restore-needs-foreground` (outside a
-* foreground run), `drop-needs-one-checkout` and `restore-needs-one-checkout` (without exactly one named checkout).
-*
-* @public
-*/
-const SettleDropRefusalCode = Literals$2([
-	"drop-needs-foreground",
-	"drop-needs-one-checkout",
-	"restore-needs-foreground",
-	"restore-needs-one-checkout"
-]);
-/**
-* The fixed reasons settle records and reports: okfit's own text, one per cause. A front end prints a reason only when
-* it equals one of these values, since the record a reason is read from is not trusted.
-*
-* @public
-*/
-const REASONS = {
-	conflict: "the change conflicts with the followed branch; the clashing files hold conflict markers",
-	notCarried: "the change no longer applies on the followed branch; the clashing files hold conflict markers",
-	repairCap: "the pull request was repaired 3 times, okfit's limit, so okfit leaves it for a person",
-	requeueCap: "okfit asked GitHub to merge this pull request again 3 times, its limit, so okfit leaves it for a person",
-	rejectionCap: "okfit's repair of this pull request ended 10 times in a row without a push; fix the pull request by hand, or drop the entry with okfit bundles settle <checkout> --drop <topic>",
-	alreadyOnBase: "the followed branch already holds this change but the pull request is still open; close the pull request, or drop the entry with okfit bundles settle <checkout> --drop <topic or '#n'>",
-	unfinished: "okfit could not finish moving this checkout after an earlier update, so nothing else was done; run okfit bundles settle <checkout> to see the failing step, or drop the entry with okfit bundles settle <checkout> --drop <topic>, naming in the same run every invalid or untrusted entry and every commit left behind (repeat --drop)",
-	dropMiss: "a --drop name matched no in-flight entry in this checkout; nothing was dropped for it",
-	dropNeedsOne: "--drop forgets entries of one checkout: name exactly one checkout with it",
-	restoreMiss: "the --restore topic matched no in-flight entry in this checkout; nothing was restored",
-	restoreNothing: "--restore puts back edits only for a pull request okfit marked needs-resolution whose change is working edits here; this one is not, so nothing was restored",
-	restoreNeedsOne: "--restore puts back the edits of one checkout: name exactly one checkout with it",
-	blocked: "another in-flight entry in this checkout is invalid, so settle will not move the checkout; drop every invalid entry in one run with okfit bundles settle <checkout> --drop <topic or '#n'> (repeat --drop for each), then run settle again",
-	foreign: "the branch holds a commit okfit did not push",
-	noCommit: "the in-flight entry has no recorded commit okfit pushed, so okfit never rewrites its branch",
-	invalid: "the change does not validate on the new base",
-	checkFailed: "a required check failed",
-	notOurs: "the pull request is not the one okfit opened for the entry's branch into the followed branch",
-	noPullRequest: "the in-flight entry records no pull request and none is open from its branch",
-	outsideRoots: "the rebuilt change reaches outside the bundles okfit may write",
-	noNamespace: "the knowledge repository's [contribute] branch pattern needs a prefix ending in `/` before {topic} (such as okf/{topic}) before okfit rewrites a branch; or drop the entry with okfit bundles settle <checkout> --drop <topic or '#n'>, naming every invalid entry of the checkout in the same run (repeat --drop)",
-	badEntry: "the in-flight entry does not name okfit's own branch for its topic, so okfit will not act on it; drop it with okfit bundles settle <checkout> --drop <topic or '#n'>, naming every invalid entry of the checkout in the same run (repeat --drop)",
-	untrustedCommit: "the in-flight entry names a local commit that is neither in this checkout nor one okfit made for it, so okfit will not push or rebuild it; dropping the entry is the user's call: okfit bundles settle <checkout> --drop <topic or '#n'>",
-	orphanCommit: "this checkout holds a commit of an earlier update whose in-flight entry is gone, so okfit will not move the checkout; dropping it is the user's call: okfit bundles settle <checkout> --drop <topic or '#n'> saves its change as a patch and takes it out of the checkout (repeat --drop to name every such commit in one run)"
-};
-/**
-* The next word of each reason in {@link REASONS}. `submit` only for the causes settle writes as a mark, the ones a
-* submit of the same topic answers by updating the pull request (the update route): a conflict Resolve carried back,
-* a failed required check and a rebuild that does not validate. `blocked` is `settle`: the remedy is the drop of
-* another entry, which that entry's own row names.
-*
-* @public
-*/
-const REASON_NEXT = {
-	conflict: "submit",
-	notCarried: "submit",
-	checkFailed: "submit",
-	invalid: "submit",
-	repairCap: "drop",
-	requeueCap: "drop",
-	rejectionCap: "drop",
-	alreadyOnBase: "drop",
-	unfinished: "drop",
-	foreign: "drop",
-	noCommit: "drop",
-	notOurs: "drop",
-	noPullRequest: "drop",
-	outsideRoots: "drop",
-	noNamespace: "drop",
-	badEntry: "drop",
-	blocked: "settle",
-	dropMiss: "none",
-	dropNeedsOne: "none",
-	restoreMiss: "none",
-	restoreNothing: "none",
-	restoreNeedsOne: "none",
-	untrustedCommit: "drop",
-	orphanCommit: "drop"
-};
-const NEXT_BY_REASON = new Map(Object.keys(REASONS).map((key) => [REASONS[key], REASON_NEXT[key]]));
-/**
-* The {@link SettleNext} word for an outcome, decided here so every front end picks its line by it. A
-* `NeedsResolution` takes its reason's word ({@link REASON_NEXT}; a reason okfit does not know is `settle`), and a
-* `submit` under a topic that is not a topic (an `#<n>` entry) is `drop`; `NeedsForeground` is `settle`; a `Failed`
-* is `settle`, but `none` for a `--drop` or `--restore` name there was nothing to do for; `Restored` is `submit`; every
-* other outcome is `none`.
-*
-* @public
-*/
-const settleNext = (outcome) => {
-	switch (outcome._tag) {
-		case "NeedsResolution": {
-			const next = NEXT_BY_REASON.get(outcome.reason) ?? "settle";
-			return next === "submit" && !isTopic(outcome.topic) ? "drop" : next;
-		}
-		case "NeedsForeground": return "settle";
-		case "Failed": return NEXT_BY_REASON.get(outcome.message) === "none" ? "none" : "settle";
-		case "Restored": return "submit";
-		default: return "none";
-	}
-};
-
-// ../engine/src/settle/trust.ts
-const LOCAL_REF = `refs/heads/${LOCAL_BRANCH}`;
-/**
-* Commits as a message names them: 12 characters each, at most five, then how many more.
-*
-* @internal
-*/
-const shownCommits = (commits) => {
-	const named = commits.slice(0, 5).map((commit) => commit.slice(0, 12));
-	const more = commits.length - named.length;
-	return `${named.join(", ")}${more > 0 ? `, and ${more} more` : ""}`;
-};
-/**
-* The local commit of the latest submitted entry that has one (an object id): the checkout as okfit last left it, which
-* a refusal over commits okfit did not record may offer to go back to.
-*
-* @internal
-*/
-const latestLocal = (entries) => entries.filter((entry) => OBJECT_ID$1.test(entry.localCommit)).sort((a, b) => a.submittedAt.localeCompare(b.submittedAt)).at(-1)?.localCommit;
-/**
-* The first of `candidates` a branch may go back to: its commits beyond `base` are all in `known`, and hold every one
-* of `must`. None when no candidate does; one whose range cannot be read does not. The caller opens the `inCheckout`
-* scope.
-*
-* @internal
-*/
-const cleanTip = (dir, base, candidates, known, must) => gen(function* () {
-	const git = yield* Git;
-	for (const tip of new Set(candidates)) {
-		const range = yield* git.revList(dir, `${base}..${tip}`).pipe(option);
-		if (exists(range, (commits) => commits.every((commit) => known.has(commit)) && must.every((commit) => commits.includes(commit)))) return some(tip);
-	}
-	return none();
-});
-/**
-* The local commits of entries in flight as a refusal names them: "the local commit of <topic> (<id>), still in flight".
-*
-* @internal
-*/
-const inFlightCommits = (entries) => `the local commit${entries.length === 1 ? "" : "s"} of ${entries.map(({ shown, commit }) => `${shown} (${commit.slice(0, 12)})`).join(", ")}, still in flight`;
-/** {@link heldBy}'s read, for a caller that opens the `inCheckout` scope and maps the failure. */
-const heldIn = (dir, commits, tip) => gen(function* () {
-	const git = yield* Git;
-	const held = /* @__PURE__ */ new Set();
-	for (const id of new Set(commits.filter((commit) => commit !== ""))) {
-		const info = yield* git.objectInfo(dir, id);
-		if (!exists(info, (found) => found.type === "commit")) continue;
-		const base = yield* git.mergeBaseOption(dir, id, tip);
-		if (contains(base, id)) held.add(id);
-	}
-	return held;
-});
-/** The ids of `commits` reachable from `HEAD` or `okf/local`, as {@link heldIn} reads them. */
-const heldAnywhere = (dir, commits) => gen(function* () {
-	const git = yield* Git;
-	const inHead = yield* heldIn(dir, commits, "HEAD");
-	const rest = commits.filter((commit) => commit !== "" && !inHead.has(commit));
-	if (rest.length === 0 || !(yield* git.refExists(dir, LOCAL_REF))) return inHead;
-	return /* @__PURE__ */ new Set([...inHead, ...yield* heldIn(dir, rest, LOCAL_REF)]);
-});
-/**
-* The ids of `commits` reachable from `tip` (an object id or a full ref).
-*
-* @remarks
-* An id the checkout has no object for, or whose object is not a commit, is not held; `""` is skipped. A git read that
-* fails is a typed failure (`record-trust`), never "not held": record items are removed on that answer.
-*
-* @internal
-*/
-const heldBy = (job, commits, tip) => heldIn(job.dir, commits, tip).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-/**
-* The record's local commit ids (entries, retired, built) reachable from `HEAD` or `refs/heads/okf/local`. Fails as
-* {@link heldBy} does.
-*
-* @internal
-*/
-const readHeld = (job, file) => heldAnywhere(job.dir, [
-	...file.entries.map((entry) => entry.localCommit),
-	...file.retired.map((item) => item.commit),
-	...file.built
-]).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-/**
-* Whether `HEAD` or `okf/local` holds `commit` and the followed branch (`job.base`) does not: a checkout move that keeps
-* no entry for it leaves it on no branch. Fails as {@link heldBy} does.
-*
-* @internal
-*/
-const heldBeyondBase = (job, commit) => gen(function* () {
-	if (!(yield* heldAnywhere(job.dir, [commit])).has(commit)) return false;
-	return !(yield* heldIn(job.dir, [commit], job.base)).has(commit);
-}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-/**
-* Whether an entry's change is only its pushed commit: what a move still to be finished leaves.
-*
-* @internal
-*/
-const awaitsMove = (entry) => entry.localCommit === "" && isSome(entry.pushedCommit);
-/**
-* Splits the record's retired commits, given the ids {@link readHeld} answered. An unfinished one is kept whether held
-* or not: after a stop between a move's switch and its record write `HEAD` no longer has it, and it still names the
-* change the next run finishes with.
-*
-* @internal
-*/
-const splitRetired = (file, held) => {
-	const waiting = new Set(file.entries.filter(awaitsMove).map((entry) => entry.topic));
-	const settled = file.retired.filter((item) => !waiting.has(item.topic));
-	return {
-		unfinished: file.retired.filter((item) => waiting.has(item.topic)),
-		orphans: settled.filter((item) => held.has(item.commit)),
-		gone: settled.filter((item) => !held.has(item.commit))
-	};
-};
-/**
-* The `built` ids that leave the record: those not in `held` ({@link readHeld}), and only while the checkout is on
-* `okf/local` (`at.onLocal`) with no unfinished move (`at.unfinished`). At any other time an id not held may still be
-* the only name of a commit okfit made, so none leaves.
-*
-* @internal
-*/
-const goneBuilt = (file, held, at) => at.onLocal && !at.unfinished ? file.built.filter((commit) => !held.has(commit)) : [];
-/**
-* Whether `lines` are all whole lines of the message's last paragraph, the trailer block (never the title or the body,
-* and never a substring of a line).
-*
-* @internal
-*/
-const hasTrailers = (message, lines) => {
-	const paragraphs = message.replace(/\s+$/, "").split(/\r?\n[ \t]*\r?\n/);
-	if (paragraphs.length < 2) return false;
-	const trailers = (paragraphs.at(-1) ?? "").split(/\r?\n/);
-	return lines.every((line) => trailers.includes(line));
-};
-/**
-* Whether a commit's raw text has one time for author and committer, which one `git commit` gives. An amend or a rebase
-* keeps the message and the author's time but sets the committer's, so a message alone would pass an edited commit. An
-* amend that also resets the author's time (`--reset-author`), or one in the same second as the commit, still passes.
-*
-* @internal
-*/
-const isUnamended = (text) => {
-	const [header = ""] = text.split("\n\n", 1);
-	const [author, committer] = [/^author .*> (\d+ [+-]\d+)$/m, /^committer .*> (\d+ [+-]\d+)$/m].map((line) => line.exec(header)?.[1]);
-	return author !== void 0 && author === committer;
-};
-const TOPIC_TRAILER = "Okfit-Topic: ";
-/** The trailers every local commit okfit makes for `entry` carries. */
-const trailersOf = (entry) => [`${TOPIC_TRAILER}${entry.topic}`, `Okfit-Branch: ${entry.branch}`];
-/**
-* Whether a commit's raw text carries all of `trailers` ({@link hasTrailers} on its message).
-*
-* @internal
-*/
-const carries = (text, trailers) => {
-	const split = text.indexOf("\n\n");
-	return split !== -1 && hasTrailers(text.slice(split + 2), trailers);
-};
-/** Whether a commit's raw text carries both trailers of `entry`: what every local commit okfit makes for it does. */
-const madeFor = (text, entry) => carries(text, trailersOf(entry));
-/**
-* Whether a commit's raw text reads as one okfit made for one of `entries`, local or pushed: it carries the topic's
-* trailer and was not amended ({@link isUnamended}, with its gaps).
-*
-* @internal
-*/
-const madeEarlier = (text, entries) => isUnamended(text) && entries.some(({ topic }) => carries(text, [`${TOPIC_TRAILER}${topic}`]));
-/** {@link okfitMade}'s read, for a caller that opens the `inCheckout` scope and maps the failure. */
-const madeIn = (dir, entry, commit, made = madeFor) => gen(function* () {
-	const object = yield* (yield* Git).readObject(dir, commit).pipe(catchTag("ObjectHashMismatchError", () => succeedNone));
-	return exists(object, ({ type, text }) => type === "commit" && made(text, entry));
-});
-/**
-* Whether a settle could put the entry's local commit back once the checkout has lost it: only one okfit made for it
-* ({@link okfitMade}), since any other is then not trusted. A git failure stays one, never "no": that answer tells the
-* user to drop the entry. The caller opens the `inCheckout` scope and maps the failure.
-*
-* @internal
-*/
-const comesBack = (dir, entry) => madeIn(dir, entry, entry.localCommit);
-/**
-* The topic the trailer block of a commit's raw text names, or `""`.
-*
-* @internal
-*/
-const topicIn = (text) => {
-	const line = text.replace(/\s+$/, "").split(/\r?\n/).findLast((each) => each.startsWith(TOPIC_TRAILER));
-	return line !== void 0 && carries(text, [line]) ? line.slice(13) : "";
-};
-/**
-* The held `built` commits no entry accounts for, each with the topic its trailers name (`""` when they name none): a
-* checkout move would leave such a commit out of `HEAD` with its change saved nowhere, so they are treated as retired
-* commits whose entry is gone.
-*
-* @remarks
-* An entry accounts for its own `localCommit`, and for a commit carrying both its trailers (its rebuilt copy) while it
-* has a local commit, is `open`, or has an unfinished move: a finish stopped after its switch leaves such a copy. Fails
-* as {@link heldBy} does.
-*
-* @internal
-*/
-const strandedBuilt = (job, file, held) => {
-	const named = /* @__PURE__ */ new Set([...file.entries.map((entry) => entry.localCommit), ...file.retired.map((item) => item.commit)]);
-	const loose = [...new Set(file.built)].filter((commit) => held.has(commit) && !named.has(commit));
-	if (loose.length === 0) return succeed([]);
-	const unfinished = new Set(splitRetired(file, held).unfinished.map((item) => item.topic));
-	const owners = file.entries.filter((entry) => entry.localCommit !== "" || entry.state === "open" || awaitsMove(entry) && unfinished.has(entry.topic));
-	return gen(function* () {
-		const git = yield* Git;
-		const stranded = [];
-		for (const commit of loose) {
-			const object = yield* git.readObject(job.dir, commit).pipe(catchTag("ObjectHashMismatchError", () => succeedNone));
-			const text = match(object, {
-				onNone: () => "",
-				onSome: (found) => found.text
-			});
-			if (!owners.some((entry) => madeFor(text, entry))) stranded.push({
-				topic: topicIn(text),
-				commit
-			});
-		}
-		return stranded;
-	}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-};
-/**
-* Why a retired commit still holds the checkout back: `REASONS.unfinished` (a move to finish), `REASONS.orphanCommit`
-* (a held commit, retired or `built`, whose entry is gone), or none. No git call when the record names neither kind.
-* Fails as {@link heldBy} does.
-*
-* @internal
-*/
-const retiredLeft = (job, file) => gen(function* () {
-	if (file.retired.length === 0 && file.built.length === 0) return none();
-	if (splitRetired(file, /* @__PURE__ */ new Set()).unfinished.length > 0) return some(REASONS.unfinished);
-	const held = yield* readHeld(job, file);
-	return [...splitRetired(file, held).orphans, ...yield* strandedBuilt(job, file, held)].length > 0 ? some(REASONS.orphanCommit) : none();
-});
-/**
-* Whether `commit` can be read and carries both of the entry's trailers, held or not.
-*
-* @remarks
-* An id that names no object, no commit, or bytes that do not hash to it is not okfit's own; any other git failure is a
-* typed failure (`record-trust`), never an answer.
-*
-* @internal
-*/
-const okfitMade = (job, entry, commit) => madeIn(job.dir, entry, commit).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-/**
-* Whether `commit` can be read and carries at least one of the entry's two trailers: shows whose commit it is when the
-* recorded topic or branch is damaged, but is weaker than {@link okfitMade} and never stands in for it. Fails as that
-* does.
-*
-* @internal
-*/
-const namesEntry = (job, entry, commit) => madeIn(job.dir, entry, commit, (text) => trailersOf(entry).some((line) => carries(text, [line]))).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-/**
-* The indexes of the entries whose `localCommit` is neither in `held` ({@link readHeld}) nor a commit okfit made for
-* that topic and branch, told by both trailers of the commit's own bytes. Fails as {@link okfitMade} does.
-*
-* @internal
-*/
-const untrustedIndexes = (job, file, held) => gen(function* () {
-	const untrusted = /* @__PURE__ */ new Set();
-	for (const [index, entry] of file.entries.entries()) {
-		if (entry.localCommit === "" || held.has(entry.localCommit)) continue;
-		if (!(yield* madeIn(job.dir, entry, entry.localCommit))) untrusted.add(index);
-	}
-	return untrusted;
-}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "record-trust")));
-const NO_ADOPTION = {
-	adopted: [],
-	ambiguous: []
-};
-const ambiguousMessage = (commits) => `the checkout holds ${commits.length} commits okfit made for this entry (${commits.map((id) => id.slice(0, 12)).join(", ")}) and the record names none of them, so okfit will not choose; save them on a branch of your own, switch to the followed branch, delete okf/local, then run it again`;
-/** A commit's first parent, from its raw text: the header lines before the first blank one. */
-const firstParent = (text) => fromNullishOr(text.split("\n\n", 1)[0]?.split("\n").find((line) => line.startsWith("parent "))?.slice(7));
-const sameChange = (a, b) => a.size === b.size && [...a].every(([path, made]) => b.get(path) === made);
-/**
-* The {@link Change} of `commit`, whose raw text is `text`, the generated files under `writable` left out; none when it
-* has no parent the object store holds. The caller opens the `inCheckout` scope.
-*/
-const changeOf$1 = (dir, commit, text, writable) => gen(function* () {
-	const git = yield* Git;
-	const parent = getOrUndefined$1(firstParent(text));
-	if (parent === void 0 || isNone(yield* git.objectInfo(dir, parent))) return none();
-	const [after, before] = yield* all([git.lsTree(dir, commit), git.lsTree(dir, parent)]);
-	const was = new Map(before.map((entry) => [entry.path, `${entry.mode} ${entry.oid}`]));
-	const now = new Map(after.map((entry) => [entry.path, `${entry.mode} ${entry.oid}`]));
-	return some(new Map([.../* @__PURE__ */ new Set([...was.keys(), ...now.keys()])].filter((path) => was.get(path) !== now.get(path) && !isGenerated(path, writable)).map((path) => [path, now.get(path) ?? ""])));
-});
-/**
-* Which recorded entries lack the local commit okfit made for them: a run that stopped between its checkout move and
-* its record write made one and never wrote it down. Reads only; empty, with no git call, when no entry qualifies.
-*
-* @remarks
-* An entry qualifies when its commit was never recorded (`open`, no `localCommit`, no retired commit of its topic; a
-* Resolve leaves `needs-resolution`, so an entry whose edits are working changes after one does not), or is out of date
-* (its `localCommit` is held nowhere while `built` names commits). Its commit is one beyond `job.base` that `HEAD` or
-* `okf/local` holds and the record names for nothing else, whose trailers name the entry's topic and branch, and that is
-* in `built` or makes exactly the change its pushed commit makes: the same paths, each with the same mode and blob,
-* generated files aside. Trailers alone prove nothing: a commit the user amended keeps them. For an out-of-date entry
-* only a commit in `built` counts. Every git failure, an unreadable candidate included, is a typed failure (`adopt`).
-*
-* @internal
-*/
-const readAdoption = (job, file) => {
-	const retiredTopics = new Set(file.retired.map((item) => item.topic));
-	const unrecorded = (entry) => entry.state === "open" && entry.localCommit === "" && !retiredTopics.has(entry.topic);
-	const maybeStale = file.built.length === 0 ? [] : file.entries.filter((entry) => entry.localCommit !== "");
-	if (maybeStale.length === 0 && !file.entries.some(unrecorded)) return succeed(NO_ADOPTION);
-	return gen(function* () {
-		const git = yield* Git;
-		const { dir, base } = job;
-		const held = yield* heldAnywhere(dir, maybeStale.map((entry) => entry.localCommit));
-		const wanting = [...file.entries.entries()].filter(([, entry]) => unrecorded(entry) || maybeStale.includes(entry) && !held.has(entry.localCommit));
-		if (wanting.length === 0) return NO_ADOPTION;
-		const beyond = new Set(yield* git.revList(dir, `${base}..HEAD`));
-		if (yield* git.refExists(dir, LOCAL_REF)) for (const commit of yield* git.revList(dir, `${base}..${LOCAL_REF}`)) beyond.add(commit);
-		for (const entry of file.entries) beyond.delete(entry.localCommit);
-		for (const item of file.retired) beyond.delete(item.commit);
-		const candidates = [];
-		for (const commit of beyond) {
-			const object = yield* git.readObject(dir, commit);
-			if (isNone(object)) return yield* fail$2({ message: "a commit the checkout holds could not be read" });
-			candidates.push({
-				commit,
-				text: object.value.text
-			});
-		}
-		const built = new Set(file.built);
-		const writable = bundleRootsOf(job.checkout, job.set, { writable: true });
-		/** What the entry's pushed commit changes; none when it names no commit the object store holds, or a root one. */
-		const pushedChange = (entry) => gen(function* () {
-			const pushed = getOrUndefined$1(filter(entry.pushedCommit, (id) => OBJECT_ID$1.test(id)));
-			if (pushed === void 0) return none();
-			const object = yield* git.readObject(dir, pushed);
-			return isSome(object) && object.value.type === "commit" ? yield* changeOf$1(dir, pushed, object.value.text, writable) : none();
-		});
-		const adopted = [];
-		const ambiguous = [];
-		for (const [index, entry] of wanting) {
-			const made = candidates.filter(({ text }) => madeFor(text, entry));
-			const matches = made.filter(({ commit }) => built.has(commit)).map(({ commit }) => commit);
-			const others = entry.localCommit === "" ? made.filter(({ commit }) => !built.has(commit)) : [];
-			const wanted = others.length === 0 ? none() : yield* pushedChange(entry);
-			if (isSome(wanted)) for (const { commit, text } of others) {
-				const change = yield* changeOf$1(dir, commit, text, writable);
-				if (exists(change, (found) => sameChange(found, wanted.value))) matches.push(commit);
-			}
-			const [only] = matches;
-			if (only === void 0) continue;
-			if (matches.length === 1) adopted.push([index, {
-				...entry,
-				localCommit: only
-			}]);
-			else ambiguous.push({
-				index,
-				message: ambiguousMessage(matches)
-			});
-		}
-		return {
-			adopted,
-			ambiguous
-		};
-	}).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "adopt")));
-};
 
 // ../engine/src/submit/leftoverTrees.ts
 /**
@@ -130221,7 +131178,7 @@ const mergeAt = (dir, { base, ours, theirs }) => gen(function* () {
 	const temp = yield* fs.makeTempDirectoryScoped({ prefix: "okfit-merge-" });
 	const put = (name, at) => gen(function* () {
 		const file = join$1(temp, name);
-		const object = at === void 0 ? none() : yield* git.readObject(dir, at.oid);
+		const object = at === void 0 ? none$1() : yield* git.readObject(dir, at.oid);
 		if (at !== void 0 && isNone(object)) return yield* new PlumbingError({ message: "git no longer has a version of the file" });
 		yield* fs.writeFile(file, match(object, {
 			onNone: () => /* @__PURE__ */ new Uint8Array(),
@@ -130324,15 +131281,15 @@ const unpin = (dir) => gen(function* () {
 */
 const readSetAside = (dir, commit) => gen(function* () {
 	const git = yield* Git;
-	if (!(yield* git.refExists(dir, "refs/worktree/okfit/carried"))) return none();
-	if ((yield* git.revParse(dir, "refs/worktree/okfit/carried")) !== commit) return none();
+	if (!(yield* git.refExists(dir, "refs/worktree/okfit/carried"))) return none$1();
+	if ((yield* git.revParse(dir, "refs/worktree/okfit/carried")) !== commit) return none$1();
 	const object = yield* git.readObject(dir, commit).pipe(catchTag("ObjectHashMismatchError", () => succeedNone));
-	if (isNone(object) || object.value.type !== "commit") return none();
+	if (isNone(object) || object.value.type !== "commit") return none$1();
 	const { text } = object.value;
 	const split = text.indexOf("\n\n");
-	if (text.slice(split + 2) !== MESSAGE) return none();
+	if (text.slice(split + 2) !== MESSAGE) return none$1();
 	const [head, onto = head] = [...text.slice(0, split).matchAll(/^parent ([0-9a-f]+)$/gm)].map((found) => found[1]);
-	return head === void 0 || onto === void 0 ? none() : some({
+	return head === void 0 || onto === void 0 ? none$1() : some({
 		commit,
 		head,
 		onto
@@ -130456,7 +131413,7 @@ const fetchTip = (job, cwd, branch) => gen(function* () {
 		remote: job.url,
 		ref: `+refs/heads/${branch}:${trackingRef(branch)}`,
 		recurseSubmodules: false
-	}).pipe(as(true), catchTag("UnknownRefError", () => succeed(false)), mapError(fail)))) return none();
+	}).pipe(as(true), catchTag("UnknownRefError", () => succeed(false)), mapError(fail)))) return none$1();
 	return some(yield* git.revParse(cwd, trackingRef(branch)).pipe(mapError(fail)));
 }).pipe(inCheckout);
 /** Removes the tracking ref a fetch wrote, so settle leaves no ref of its own behind. Never fails. */
@@ -130634,7 +131591,7 @@ const OTHER = { _tag: "Other" };
 const holding = (job, rel) => gen(function* () {
 	const fs = yield* FileSystem;
 	const file = join$1(job.dir, rel);
-	const info = yield* fs.lstat(file).pipe(map$1(some), catchIf(isAbsence, () => succeed(none())));
+	const info = yield* fs.lstat(file).pipe(map$1(some), catchIf(isAbsence, () => succeed(none$1())));
 	if (isNone(info)) return ABSENT;
 	if (info.value.type === "SymbolicLink") return {
 		_tag: "Link",
@@ -130718,7 +131675,7 @@ const saveFresh = (job, stem, bytes, what, reuse = false) => gen(function* () {
 		}
 		if (reuse && (yield* holdsBytes(job, candidate, bytes))) return some(candidate);
 	}
-	return none();
+	return none$1();
 }).pipe(mapError(saveFailed(what)), flatMap(match({
 	onNone: () => stop$1(`the git directory's okfit-settle already holds 99 saved patches of the name ${what} takes`),
 	onSome: succeed
@@ -130897,7 +131854,7 @@ const backupTopic = (name) => {
 const listLeftovers = (job) => gen(function* () {
 	const fs = yield* FileSystem;
 	const dir = settleDirOf(job);
-	const info = yield* fs.lstat(dir).pipe(map$1(some), catchIf(isAbsence, () => succeed(none())));
+	const info = yield* fs.lstat(dir).pipe(map$1(some), catchIf(isAbsence, () => succeed(none$1())));
 	if (isNone(info) || info.value.type !== "Directory") return [];
 	const names = (yield* fs.readDirectory(dir)).filter((name) => BACKUP_NAME.test(name)).sort();
 	return (yield* filter$1(names, (name) => fs.lstat(join$1(dir, name)).pipe(map$1((entry) => entry.type === "File"), catchIf(isAbsence, () => succeed(false))))).map((name) => `${SETTLE_DIR}/${name}`);
@@ -130932,10 +131889,10 @@ const readStateIn = (job) => gen(function* () {
 const expectationFor = (job, rel, held, write = false) => gen(function* () {
 	if (held._tag === "Absent") return {
 		path: rel,
-		oid: none()
+		oid: none$1()
 	};
 	if (held._tag === "Other") return void 0;
-	const oid = yield* (yield* Git).hashFile(job.dir, rel, { write }).pipe(orElseSucceed(() => none()));
+	const oid = yield* (yield* Git).hashFile(job.dir, rel, { write }).pipe(orElseSucceed(() => none$1()));
 	if (isNone(oid)) return void 0;
 	return {
 		path: rel,
@@ -130953,7 +131910,7 @@ const recordable = (job, rel, held) => gen(function* () {
 	if (held._tag === "Absent") return some({ at: void 0 });
 	const found = yield* expectationFor(job, rel, held, true);
 	const oid = found === void 0 ? void 0 : getOrUndefined$1(found.oid);
-	if (oid === void 0 || found?.mode === void 0) return none();
+	if (oid === void 0 || found?.mode === void 0) return none$1();
 	return some({ at: {
 		mode: found.mode,
 		oid
@@ -131020,13 +131977,13 @@ const UNREADABLE$1 = /* @__PURE__ */ new Set(["worktree-add", "entry-patch"]);
 const firstReadable = (job, sources) => gen(function* () {
 	for (const commit of sources) {
 		if (!OBJECT_ID$1.test(commit)) continue;
-		const patch = yield* commitPatch(job, commit).pipe(map$1(some), catchIf((error) => UNREADABLE$1.has(error.operation), () => succeed(none())));
+		const patch = yield* commitPatch(job, commit).pipe(map$1(some), catchIf((error) => UNREADABLE$1.has(error.operation), () => succeed(none$1())));
 		if (isSome(patch)) return some({
 			commit,
 			patch: patch.value
 		});
 	}
-	return none();
+	return none$1();
 });
 /**
 * Saves the first readable of `sources`; none when no commit can be read. A failed save fails.
@@ -131043,7 +132000,7 @@ const saveDropped = (job, drop) => gen(function* () {
 	const read = yield* firstReadable(job, drop.sources).pipe(mapError(notBuilt(job, "entry-patch")));
 	if (isNone(read)) {
 		yield* detachedTree(job, "HEAD").pipe(scoped, mapError(notBuilt(job, "entry-patch")));
-		return none();
+		return none$1();
 	}
 	const file = yield* saveFresh(job, stemOf(drop.patchPath), read.value.patch, "the dropped change", true);
 	return some({
@@ -131348,13 +132305,13 @@ const stoppedFor = (job, onto, edited) => gen(function* () {
 	const read = (name) => gen(function* () {
 		const bytes = yield* fs.readFile(join$1(job.gitDir, name));
 		const line = firstLine(bytes);
-		if (!line.startsWith(STOPPED)) return none();
+		if (!line.startsWith(STOPPED)) return none$1();
 		const paths = yield* decodeUnknownEffect(CarriedPaths)(line.slice(79));
 		const same = paths.every(({ path, oid, mode }) => {
 			const at = edited.get(path);
 			return oid === null ? at === void 0 : oid === at?.oid && mode === at?.mode;
 		});
-		if (paths.length === 0 || !same) return none();
+		if (paths.length === 0 || !same) return none$1();
 		const patches = GitPatch.entries(bytes);
 		const holds = ({ path }) => {
 			const at = edited.get(path);
@@ -131364,7 +132321,7 @@ const stoppedFor = (job, onto, edited) => gen(function* () {
 			name,
 			paths: new Set(paths.filter(holds).map(({ path }) => path))
 		});
-	}).pipe(orElseSucceed(() => none()));
+	}).pipe(orElseSucceed(() => none$1()));
 	const names = (yield* listLeftovers(job)).filter((name) => name.includes(`-${onto}`));
 	return (yield* forEach(names, read)).flatMap((found) => toArray(found));
 });
@@ -131716,7 +132673,7 @@ const githubRepoRef = (repo) => {
 	return host === "github.com" && owner !== void 0 && owner !== "" && name !== void 0 && name !== "" && extra.length === 0 ? some(RepoRef.make({
 		owner,
 		repo: name
-	})) : none();
+	})) : none$1();
 };
 const notChecked = (reason) => ({
 	_tag: "NotChecked",
@@ -131741,7 +132698,7 @@ const readRules = fn("SubmitRules.read")(function* (repo, branch, options = {}) 
 	const client = yield* GitHubClient;
 	const file = yield* fromResult(AppDirs.segment(`${ref.value.owner}__${ref.value.repo}__${branch}`)).pipe(flatMap((segment) => dirs.ensureCache.pipe(map$1((cache) => path.join(cache, "submit-rules")), tap((dir) => fs.makeDirectory(dir, { recursive: true })), map$1((dir) => path.join(dir, `${segment}.json`)))), option);
 	const now = yield* currentTimeMillis;
-	const cached = isNone(file) ? none() : yield* fs.readFileString(file.value).pipe(flatMap(decodeUnknownEffect(CacheRecord)), map$1((record) => record.repo === repo && record.branch === branch && now - record.fetchedAt >= 0 && now - record.fetchedAt < maxAgeSeconds * 1e3 ? some(record.rules) : none()), catch_(() => succeed(none())));
+	const cached = isNone(file) ? none$1() : yield* fs.readFileString(file.value).pipe(flatMap(decodeUnknownEffect(CacheRecord)), map$1((record) => record.repo === repo && record.branch === branch && now - record.fetchedAt >= 0 && now - record.fetchedAt < maxAgeSeconds * 1e3 ? some(record.rules) : none$1()), catch_(() => succeed(none$1())));
 	const checked = (rules) => ({
 		_tag: "Checked",
 		rules,
@@ -131819,9 +132776,9 @@ const FAILED = /* @__PURE__ */ new Set([
 ]);
 const nonEmpty = (text) => {
 	const trimmed = text.trim();
-	return trimmed === "" ? none() : some(make$37(trimmed));
+	return trimmed === "" ? none$1() : some(make$37(trimmed));
 };
-const fromEnv = (name) => option$1(String$6(name)).pipe(map$1(flatMap$1(nonEmpty)), orElseSucceed(() => none()));
+const fromEnv = (name) => option$1(String$6(name)).pipe(map$1(flatMap$1(nonEmpty)), orElseSucceed(() => none$1()));
 /** `gh auth token`: its stdout when it exits 0, none when gh is missing, logged out or slow. */
 const fromGh = gen(function* () {
 	const handle = yield* (yield* ChildProcessSpawner).spawn(make$14("gh", ["auth", "token"], {
@@ -131829,8 +132786,8 @@ const fromGh = gen(function* () {
 		stderr: "ignore"
 	}));
 	const [text, code] = yield* all([mkString(decodeText(handle.stdout)), handle.exitCode], { concurrency: "unbounded" });
-	return code === 0 ? nonEmpty(text) : none();
-}).pipe(scoped, timeoutOption("10 seconds"), map$1(flatten$1), orElseSucceed(() => none()));
+	return code === 0 ? nonEmpty(text) : none$1();
+}).pipe(scoped, timeoutOption("10 seconds"), map$1(flatten$1), orElseSucceed(() => none$1()));
 /**
 * The token a submit talks to GitHub with: `injected` (a GitHub App's, slice 5), else `GH_TOKEN`, else `GITHUB_TOKEN`
 * (both through the ambient `ConfigProvider`), else what `gh auth token` prints. An empty value counts as unset. None
@@ -131918,21 +132875,10 @@ const followedOffline = (checkout, dir) => gen(function* () {
 	const head = yield* git.defaultBranch(dir);
 	if (isSome(head)) return head;
 	const current = yield* git.currentBranch(dir);
-	return isSome(current) && current.value !== "okf/local" && !current.value.startsWith("okfit-submit/") ? current : none();
+	return isSome(current) && current.value !== "okf/local" && !current.value.startsWith("okfit-submit/") ? current : none$1();
 }).pipe(inCheckout);
 
 // ../engine/src/submit/preflight.ts
-/**
-* Policy refusals that only say "not a candidate": skipped, not refused, when no checkout is named.
-*
-* @internal
-*/
-const NOT_CANDIDATE = /* @__PURE__ */ new Set([
-	"invalid",
-	"not-present",
-	"unmanaged",
-	"read-only"
-]);
 /** @internal */
 const LOCAL_REMOTE_MESSAGE = "the checkout's origin is not a network remote (a repository on this machine, or a helper transport); okfit submits only to a network remote, because a push to a local repository runs its own hooks";
 /**
@@ -131999,10 +132945,10 @@ const checkoutOrigin = (set, checkout, dir) => gen(function* () {
 * @internal
 */
 const githubSession = (injected, access, scope) => {
-	let token = none();
-	let services = none();
+	let token = none$1();
+	let services = none$1();
 	return {
-		tokenValue: () => flatMap$1(token, (result) => isSuccess$2(result) ? some(result.success) : none()),
+		tokenValue: () => flatMap$1(token, (result) => isSuccess$2(result) ? some(result.success) : none$1()),
 		token: suspend(() => isSome(token) ? succeed(token.value) : result(resolveToken(injected))).pipe(tap((result) => sync(() => token = some(result)))),
 		services: (value) => isSome(services) ? succeed(services.value) : buildWithScope(access.connect(value), scope).pipe(tap((context) => sync(() => services = some(context))))
 	};
@@ -132086,7 +133032,7 @@ const changeOf = (dir, commit) => gen(function* () {
 		onNone: () => void 0,
 		onSome: ({ text }) => /^parent ([0-9a-f]+)$/m.exec(text.split("\n\n", 1)[0] ?? "")?.[1]
 	});
-	if (parent === void 0) return none();
+	if (parent === void 0) return none$1();
 	return some({
 		before: yield* filesOf(dir, parent),
 		after: yield* filesOf(dir, commit)
@@ -132111,7 +133057,7 @@ const missingFrom = (dir, pushed, ours, base, skip, replaced = []) => gen(functi
 	const change = yield* changeOf(dir, pushed);
 	if (isNone(change)) return yield* new PlumbingError({ message: "the commit okfit pushed cannot be read" });
 	const { before, after } = change.value;
-	const earlier = yield* cached(forEach(replaced, (commit) => changeOf(dir, commit).pipe(orElseSucceed(() => none()))));
+	const earlier = yield* cached(forEach(replaced, (commit) => changeOf(dir, commit).pipe(orElseSucceed(() => none$1()))));
 	/** Whether `now` is what an earlier commit of the pull request has there, or what its change makes of `base`. */
 	const isEarlier = (path, now) => gen(function* () {
 		for (const old of yield* earlier) {
@@ -132184,7 +133130,7 @@ const isOurs = (job, entry, info) => {
 */
 const verifiedCommit = (job, tree, commit) => gen(function* () {
 	const object = yield* (yield* Git).readObject(tree, commit);
-	if (isNone(object) || object.value.type !== "commit") return none();
+	if (isNone(object) || object.value.type !== "commit") return none$1();
 	const text = object.value.text;
 	const split = text.indexOf("\n\n");
 	const headers = (split === -1 ? text : text.slice(0, split)).split("\n");
@@ -132258,7 +133204,7 @@ const leasePush = (job, entry, pushed, tree, base, made) => gen(function* () {
 		}
 	}).pipe(inCheckout, as("pushed"), catchTag("NonFastForwardError", () => succeed("refused")), mapError(failWith(job.checkout, job.dir, tree, "push")), result);
 	if (isFailure$2(sent)) {
-		const head = yield* fetchTip(job, tree, branch).pipe(retry(REREAD), orElseSucceed(() => none()));
+		const head = yield* fetchTip(job, tree, branch).pipe(retry(REREAD), orElseSucceed(() => none$1()));
 		if (contains(head, made) && OBJECT_ID$1.test(made)) return {
 			_tag: "Pushed",
 			info
@@ -132266,7 +133212,7 @@ const leasePush = (job, entry, pushed, tree, base, made) => gen(function* () {
 		return yield* fail$2(sent.failure);
 	}
 	if (sent.success === "refused") {
-		const head = yield* fetchTip(job, tree, branch).pipe(orElseSucceed(() => none()));
+		const head = yield* fetchTip(job, tree, branch).pipe(orElseSucceed(() => none$1()));
 		return foreign(getOrUndefined$1(head));
 	}
 	return {
@@ -132331,7 +133277,7 @@ const rebuildEntry = (job, entry, options) => gen(function* () {
 		const conflicts = yield* gen(function* () {
 			if (patch !== void 0) yield* git.apply(tree, patch, { threeWay: true });
 			if (isSome(options.extra)) yield* git.apply(tree, options.extra.value, { threeWay: true });
-			return none();
+			return none$1();
 		}).pipe(inCheckout, catchTags({
 			ApplyConflictError: (error) => succeed(some(error.paths)),
 			PatchDoesNotApplyError: (error) => succeed(some(error.paths))
@@ -132394,18 +133340,6 @@ const CAP = 3;
 /** The cap on consecutive rebuild attempts that pushed nothing, per entry. */
 const REJECTION_CAP = 10;
 /**
-* The topic an outcome names: the record's own when it is a topic, else `#<n>`, the entry's position in the record
-* from 1 (what `drop` takes for it).
-*
-* @internal
-*/
-const shownTopic = (entry, index) => isTopic(entry.topic) ? entry.topic : `#${index + 1}`;
-/** The pull request number an outcome names: a positive safe integer, else `0`. */
-const shownPr = (entry) => match(entry.pr, {
-	onNone: () => 0,
-	onSome: (n) => Number.isSafeInteger(n) && n > 0 ? n : 0
-});
-/**
 * Why an entry is invalid, or none: a branch pattern with no namespace, or a record value `validateEntry` refuses. An
 * invalid entry is never acted on, and while one is in the record no checkout move is made (rebuilding the checkout
 * vets every entry it keeps).
@@ -132413,8 +133347,8 @@ const shownPr = (entry) => match(entry.pr, {
 * @internal
 */
 const invalidReason = (job, entry) => {
-	if (!hasNamespace(job.policy.branchPattern)) return some(REASONS.noNamespace);
-	return isFailure$2(checkEntry(job, entry)) ? some(REASONS.badEntry) : none();
+	if (!hasNamespace(job.policy.branchPattern)) return some(REASONS$2.noNamespace);
+	return isFailure$2(checkEntry(job, entry)) ? some(REASONS$2.badEntry) : none$1();
 };
 /** The indexes of the record's entries that are invalid ({@link invalidReason}): no checkout move is made while any is. */
 const invalidIndexes = (job, file) => new Set(file.entries.flatMap((entry, index) => isSome(invalidReason(job, entry)) ? [index] : []));
@@ -132424,7 +133358,7 @@ const invalidIndexes = (job, file) => new Set(file.entries.flatMap((entry, index
 *
 * @internal
 */
-const refusalReason = (run, entry, index) => orElse(invalidReason(run.job, entry), () => run.untrusted.has(index) ? some(REASONS.untrustedCommit) : none());
+const refusalReason = (run, entry, index) => orElse(invalidReason(run.job, entry), () => run.untrusted.has(index) ? some(REASONS$2.untrustedCommit) : none$1());
 /** Every local commit the record names: the entries' own, the retired ones and the ones a rebuild made (`built`). */
 const recordedCommits = (file) => /* @__PURE__ */ new Set([
 	...file.entries.map((entry) => entry.localCommit).filter((commit) => commit !== ""),
@@ -132432,7 +133366,7 @@ const recordedCommits = (file) => /* @__PURE__ */ new Set([
 	...file.built
 ]);
 /** A mark from Resolve: the entry's edits are working changes with markers, until a submit updates the pull request. */
-const RESOLVE_MARKS = /* @__PURE__ */ new Set([REASONS.conflict, REASONS.notCarried]);
+const RESOLVE_MARKS = /* @__PURE__ */ new Set([REASONS$2.conflict, REASONS$2.notCarried]);
 const done = (outcome) => ({
 	_tag: "Done",
 	outcome
@@ -132446,7 +133380,7 @@ const entryContext = (run, index, read) => {
 		entry = next;
 		return run.ledger.update(index, next);
 	});
-	const needsResolution = (reason, paths = [], check = none()) => done({
+	const needsResolution = (reason, paths = [], check = none$1()) => done({
 		_tag: "NeedsResolution",
 		topic: topic(),
 		pr: pr(),
@@ -132465,7 +133399,7 @@ const entryContext = (run, index, read) => {
 		/** Reports a cause that clears by itself: never written to the record. */
 		report: (reason) => needsResolution(reason),
 		/** Marks the entry `needs-resolution` with a cause the agent must act on, and reports it. */
-		mark: (reason, paths = [], check = none()) => save({
+		mark: (reason, paths = [], check = none$1()) => save({
 			...entry,
 			state: "needs-resolution",
 			reason: some(reason),
@@ -132475,7 +133409,7 @@ const entryContext = (run, index, read) => {
 		clear: () => save({
 			...entry,
 			state: "open",
-			reason: none(),
+			reason: none$1(),
 			conflictPaths: []
 		}),
 		needsResolution,
@@ -132528,7 +133462,7 @@ const settleEntry = (run, index) => gen(function* () {
 	if (isSome(refused)) return it.report(refused.value);
 	if (it.pr() === 0) {
 		const open = (yield* pulls.listMergeStates({ head: it.entry.branch }))[0];
-		if (open === void 0 || !Number.isSafeInteger(open.pullRequest.number) || open.pullRequest.number <= 0) return it.report(REASONS.noPullRequest);
+		if (open === void 0 || !Number.isSafeInteger(open.pullRequest.number) || open.pullRequest.number <= 0) return it.report(REASONS$2.noPullRequest);
 		yield* it.save({
 			...it.entry,
 			pr: some(open.pullRequest.number)
@@ -132536,7 +133470,7 @@ const settleEntry = (run, index) => gen(function* () {
 	}
 	const number = it.pr();
 	const [info, mergeState] = yield* all([pulls.get(number), pulls.mergeState(number)]);
-	if (info.number !== number || info.head !== it.entry.branch || info.base !== job.followed) return it.report(REASONS.notOurs);
+	if (info.number !== number || info.head !== it.entry.branch || info.base !== job.followed) return it.report(REASONS$2.notOurs);
 	const checks = info.merged || info.state === "closed" || isSome(mergeState.mergeQueueEntry) || mergeState.mergeStateStatus === "DIRTY" ? { failedRequired: [] } : yield* access.headChecks(number, info.headSha);
 	const standing = classifyForSettle({
 		pullRequest: info,
@@ -132546,7 +133480,7 @@ const settleEntry = (run, index) => gen(function* () {
 	const gone = standing === "merged" || standing === "closed";
 	if (it.entry.state === "needs-resolution") {
 		const stored = getOrElse(it.entry.reason, () => "");
-		if (!gone && (RESOLVE_MARKS.has(stored) && it.entry.localCommit === "" || stored === REASONS.checkFailed && standing === "check-failed" || stored === REASONS.invalid && standing === "conflicting")) return it.needsResolution(stored, it.entry.conflictPaths.map(printable$1), standing === "check-failed" ? failedCheck : none());
+		if (!gone && (RESOLVE_MARKS.has(stored) && it.entry.localCommit === "" || stored === REASONS$2.checkFailed && standing === "check-failed" || stored === REASONS$2.invalid && standing === "conflicting")) return it.needsResolution(stored, it.entry.conflictPaths.map(printable$1), standing === "check-failed" ? failedCheck : none$1());
 		yield* it.clear();
 	}
 	if (acts && standing !== "merged" && isNone(it.entry.pushedCommit)) {
@@ -132559,7 +133493,7 @@ const settleEntry = (run, index) => gen(function* () {
 	if (acts && OBJECT_ID$1.test(info.headSha) && contains(it.entry.attemptedCommit, info.headSha)) yield* it.save({
 		...it.entry,
 		pushedCommit: it.entry.attemptedCommit,
-		attemptedCommit: none(),
+		attemptedCommit: none$1(),
 		repairs: it.entry.repairs + 1,
 		rejections: 0
 	});
@@ -132570,7 +133504,7 @@ const settleEntry = (run, index) => gen(function* () {
 		} : it.needsForeground("land");
 		case "closed":
 			if (!foreground) return it.needsForeground("withdraw");
-			if (it.entry.localCommit === "" && isNone(it.entry.pushedCommit)) return it.report(REASONS.noCommit);
+			if (it.entry.localCommit === "" && isNone(it.entry.pushedCommit)) return it.report(REASONS$2.noCommit);
 			return {
 				_tag: "Withdraw",
 				index
@@ -132578,10 +133512,10 @@ const settleEntry = (run, index) => gen(function* () {
 		case "queued": return it.waiting("queue");
 		case "awaiting-checks": return it.waiting("checks");
 		case "awaiting-approval": return it.waiting("approval");
-		case "check-failed": return yield* it.mark(REASONS.checkFailed, [], failedCheck);
+		case "check-failed": return yield* it.mark(REASONS$2.checkFailed, [], failedCheck);
 		case "dequeued": {
 			if (!acts) return it.waiting("checks");
-			if (it.entry.requeues >= CAP) return it.report(REASONS.requeueCap);
+			if (it.entry.requeues >= CAP) return it.report(REASONS$2.requeueCap);
 			yield* it.save({
 				...it.entry,
 				requeues: it.entry.requeues + 1
@@ -132604,30 +133538,30 @@ const settleEntry = (run, index) => gen(function* () {
 * decide any push. The tracking ref the fetch writes is removed again.
 */
 const adoptHead = (job, entry, info) => gen(function* () {
-	if (!OBJECT_ID$1.test(info.headSha)) return none();
+	if (!OBJECT_ID$1.test(info.headSha)) return none$1();
 	const tip = yield* fetchTip(job, job.dir, entry.branch).pipe(ensuring(dropTracking(job, entry.branch)));
-	if (isNone(tip) || tip.value !== info.headSha) return none();
-	return (yield* (yield* Git).aheadBehind(job.dir, job.base, tip.value).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "adopt-head")))).behind === 1 ? tip : none();
+	if (isNone(tip) || tip.value !== info.headSha) return none$1();
+	return (yield* (yield* Git).aheadBehind(job.dir, job.base, tip.value).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "adopt-head")))).behind === 1 ? tip : none$1();
 });
 /** The reason for each typed refusal the rebuild makes about the entry or its pull request, by `operation`. */
 const REFUSED_REASONS = {
-	[REFUSAL.noNamespace]: REASONS.noNamespace,
-	[REFUSAL.invalidEntry]: REASONS.badEntry,
-	[REFUSAL.invalidCommit]: REASONS.badEntry,
-	[REFUSAL.noCommit]: REASONS.noCommit,
-	[REFUSAL.noPullRequest]: REASONS.noPullRequest,
-	[REFUSAL.notOurs]: REASONS.notOurs,
-	[REFUSAL.outsideRoots]: REASONS.outsideRoots
+	[REFUSAL.noNamespace]: REASONS$2.noNamespace,
+	[REFUSAL.invalidEntry]: REASONS$2.badEntry,
+	[REFUSAL.invalidCommit]: REASONS$2.badEntry,
+	[REFUSAL.noCommit]: REASONS$2.noCommit,
+	[REFUSAL.noPullRequest]: REASONS$2.noPullRequest,
+	[REFUSAL.notOurs]: REASONS$2.notOurs,
+	[REFUSAL.outsideRoots]: REASONS$2.outsideRoots
 };
 /** The reason for a typed refusal, or none for any other failure, which stays a failure. */
-const refusedReason = (error) => error instanceof MountGitError && Object.hasOwn(REFUSED_REASONS, error.operation) ? fromNullishOr(REFUSED_REASONS[error.operation]) : none();
+const refusedReason = (error) => error instanceof MountGitError && Object.hasOwn(REFUSED_REASONS, error.operation) ? fromNullishOr(REFUSED_REASONS[error.operation]) : none$1();
 /** A conflicting pull request: the rebuild and lease push, bounded, and what its result calls for. */
 const repair = (run, it) => gen(function* () {
 	const { job, mode } = run;
 	if (mode === "check") return it.waiting("checks");
-	if (it.entry.repairs >= CAP) return it.report(contains(it.entry.reason, REASONS.alreadyOnBase) ? REASONS.alreadyOnBase : REASONS.repairCap);
-	if (it.entry.rejections >= REJECTION_CAP) return it.report(REASONS.rejectionCap);
-	if (isNone(it.entry.pushedCommit)) return it.report(REASONS.noCommit);
+	if (it.entry.repairs >= CAP) return it.report(contains(it.entry.reason, REASONS$2.alreadyOnBase) ? REASONS$2.alreadyOnBase : REASONS$2.repairCap);
+	if (it.entry.rejections >= REJECTION_CAP) return it.report(REASONS$2.rejectionCap);
+	if (isNone(it.entry.pushedCommit)) return it.report(REASONS$2.noCommit);
 	if (mode === "remote-only" && job.policy.sign && !run.signInBackground) return it.needsForeground("sign");
 	const signing = yield* run.signing;
 	const before = it.entry;
@@ -132639,7 +133573,7 @@ const repair = (run, it) => gen(function* () {
 		...job,
 		signing
 	}, before, {
-		extra: none(),
+		extra: none$1(),
 		signTimeoutMillis: run.signTimeoutMillis,
 		beforePush: (commit) => it.save({
 			...it.entry,
@@ -132649,7 +133583,7 @@ const repair = (run, it) => gen(function* () {
 	const giveBack = (rise) => it.save({
 		...before,
 		rejections: before.rejections + (rise ? 1 : 0),
-		reason: none(),
+		reason: none$1(),
 		attemptedCommit: it.entry.attemptedCommit
 	}).pipe(catch_((error) => logWarning(`settle could not give the repair count back: ${error._tag}`)));
 	if (isFailure$2(attempt)) {
@@ -132663,17 +133597,17 @@ const repair = (run, it) => gen(function* () {
 		yield* it.save({
 			...it.entry,
 			pushedCommit: some(rebuilt.pushedCommit),
-			attemptedCommit: none(),
+			attemptedCommit: none$1(),
 			requeues: it.entry.requeues + missed,
 			rejections: 0,
-			reason: none()
+			reason: none$1()
 		});
 		return it.outcome("Repaired");
 	}
 	if (rebuilt._tag === "Nothing") {
 		yield* it.save({
 			...it.entry,
-			reason: some(REASONS.alreadyOnBase)
+			reason: some(REASONS$2.alreadyOnBase)
 		});
 		if (!(yield* (yield* PullRequest).get(it.pr())).merged) return it.waiting("checks");
 		return mode === "foreground" ? {
@@ -132688,8 +133622,8 @@ const repair = (run, it) => gen(function* () {
 			index: it.index,
 			paths: rebuilt.paths.map(printable$1)
 		} : it.needsForeground("resolve");
-		case "Invalid": return yield* it.mark(REASONS.invalid);
-		case "Foreign": return it.report(REASONS.foreign);
+		case "Invalid": return yield* it.mark(REASONS$2.invalid);
+		case "Foreign": return it.report(REASONS$2.foreign);
 		case "InQueue": return it.waiting("queue");
 		case "NotOpen": return it.waiting("checks");
 		case "SigningUnavailable": return it.needsForeground("sign");
@@ -132806,18 +133740,18 @@ const orphanDrop = (gitDir, { topic, commit }) => {
 	const entry = {
 		topic,
 		branch: "",
-		pr: none(),
+		pr: none$1(),
 		localCommit: commit,
 		paths: [],
 		submittedAt: "",
-		pushedCommit: none(),
+		pushedCommit: none$1(),
 		state: "open",
-		reason: none(),
+		reason: none$1(),
 		conflictPaths: [],
 		repairs: 0,
 		requeues: 0,
 		rejections: 0,
-		attemptedCommit: none()
+		attemptedCommit: none$1()
 	};
 	return {
 		entry,
@@ -132849,7 +133783,7 @@ const movesOf = (steps) => {
 			kind: "resolve",
 			index: step.index,
 			paths: step.paths,
-			reason: REASONS.conflict
+			reason: REASONS$2.conflict
 		}] : [])
 	];
 };
@@ -133003,7 +133937,7 @@ const checkoutMoves = (run, recorded, invalid) => {
 						...base,
 						reason: move.reason,
 						paths,
-						check: none()
+						check: none$1()
 					});
 				}
 			}
@@ -133052,7 +133986,7 @@ const checkoutMoves = (run, recorded, invalid) => {
 		const switching = move.kind !== "drop" || move.orphans.length > 0 || [...sources.values()].some(({ commits }) => commits.length > 0);
 		const blocking = move.kind === "drop" || move.kind === "rebuild" ? keep.some((index) => blocked.has(index)) : blocked.size > 0;
 		if (switching && blocking) {
-			failMove(move, "blocked", REASONS.blocked);
+			failMove(move, "blocked", REASONS$2.blocked);
 			return;
 		}
 		if (!switching) {
@@ -133073,11 +134007,11 @@ const checkoutMoves = (run, recorded, invalid) => {
 			marked: move.kind === "resolve" ? some(move.from === void 0 ? entryAt(move.index) : {
 				...entryAt(move.index),
 				localCommit: move.from
-			}) : none(),
+			}) : none$1(),
 			withdraw: move.kind === "withdraw" ? some({
 				entry: entryAt(move.index),
 				patchPath: patchPathFor(job.gitDir, entryAt(move.index))
-			}) : none(),
+			}) : none$1(),
 			recorded: [...known],
 			...restore === void 0 ? {} : { restore },
 			waiting: rebuilds ? [] : keep.flatMap((index) => {
@@ -133129,12 +134063,12 @@ const checkoutMoves = (run, recorded, invalid) => {
 			const index = keep.find((at) => ledger.at(at)?.topic === topic);
 			if (index === void 0 || queue.some((next) => indexesOf(next).includes(index))) continue;
 			if (move.kind === "rebuild" && move.leaving.has(index)) continue;
-			const from = move.kind === "rebuild" ? getOrUndefined$1(move.replace.get(index)?.from ?? none()) : void 0;
+			const from = move.kind === "rebuild" ? getOrUndefined$1(move.replace.get(index)?.from ?? none$1()) : void 0;
 			queue.push({
 				kind: "resolve",
 				index,
 				paths: [],
-				reason: REASONS.notCarried,
+				reason: REASONS$2.notCarried,
 				...from === void 0 ? {} : { from }
 			});
 		}
@@ -133225,7 +134159,7 @@ const checkoutMoves = (run, recorded, invalid) => {
 const NOT_BACK = "the working edits an earlier checkout move set aside are not all back yet, so okfit moves nothing more; run settle again, which puts them back first";
 /** What a drop that switches nothing records from: no new local commit, nothing conflicted. */
 const emptyResult = {
-	withdrawn: none(),
+	withdrawn: none$1(),
 	dropped: [],
 	localCommits: [],
 	conflicted: [],
@@ -133296,7 +134230,7 @@ const writeFiles = (dir, head, writes) => gen(function* () {
 */
 const listedAs = (dir, rel, held, merged) => gen(function* () {
 	const git = yield* Git;
-	const object = merged === void 0 ? none() : yield* git.readObject(dir, merged.oid);
+	const object = merged === void 0 ? none$1() : yield* git.readObject(dir, merged.oid);
 	const now = match(object, {
 		onNone: () => 0,
 		onSome: ({ text }) => markerLines(text)
@@ -133420,7 +134354,7 @@ const putBackCarried = (job, ledger, carried, options) => gen(function* () {
 	const fs = yield* FileSystem;
 	const forget = ledger.setCarried(void 0).pipe(andThen(unpin(dir)));
 	const read = yield* readSetAside(dir, carried.commit);
-	const trees = isNone(read) ? none() : yield* all([
+	const trees = isNone(read) ? none$1() : yield* all([
 		filesOf(dir, read.value.commit),
 		filesOf(dir, read.value.head),
 		filesOf(dir, read.value.onto)
@@ -133562,10 +134496,10 @@ const restoreEntry = (run, index) => gen(function* () {
 		saved: [],
 		unapplied: []
 	});
-	if (entry === void 0) return refused("", REASONS.restoreMiss);
+	if (entry === void 0) return refused("", REASONS$2.restoreMiss);
 	const topic = shownTopic(entry, index);
 	const { pushed } = yield* validateEntry(job, entry);
-	if (entry.state !== "needs-resolution" || entry.localCommit !== "" || isNone(pushed)) return refused(topic, REASONS.restoreNothing);
+	if (entry.state !== "needs-resolution" || entry.localCommit !== "" || isNone(pushed)) return refused(topic, REASONS$2.restoreNothing);
 	const writable = bundleRootsOf(job.checkout, job.set, { writable: true });
 	const known = yield* git.objectInfo(dir, pushed.value).pipe(inCheckout);
 	if (isNone(known)) yield* fetchTip(job, dir, entry.branch);
@@ -133681,13 +134615,13 @@ const settleWithSession = fnUntraced(function* (set, options, session) {
 		_tag: "Refused",
 		checkout: "",
 		code: "drop-needs-one-checkout",
-		message: REASONS.dropNeedsOne
+		message: REASONS$2.dropNeedsOne
 	}];
 	if (options.restore !== void 0 && options.names.length !== 1) return [{
 		_tag: "Refused",
 		checkout: "",
 		code: "restore-needs-one-checkout",
-		message: REASONS.restoreNeedsOne
+		message: REASONS$2.restoreNeedsOne
 	}];
 	const declared = set.checkouts.map((entry) => entry.name);
 	for (const name of options.names) if (!declared.includes(name)) return yield* new UnknownCheckoutError({
@@ -133726,11 +134660,11 @@ const settleWithSession = fnUntraced(function* (set, options, session) {
 			message
 		});
 		const decided = policyOf(checkout, set.config);
-		if (isFailure$2(decided) && NOT_CANDIDATE.has(decided.failure.code)) return named ? refused(decided.failure.code, decided.failure.message) : none();
+		if (isFailure$2(decided) && NOT_CANDIDATE.has(decided.failure.code)) return named ? refused(decided.failure.code, decided.failure.message) : none$1();
 		const origin = yield* result(checkoutOrigin(set, checkout, dir));
 		if (isFailure$2(origin) && origin.failure instanceof SubmitRefusal) {
 			const refusal = origin.failure;
-			if (CONFIG_REFUSED.has(refusal.code)) return named ? refused(refusal.code, refusal.message) : none();
+			if (CONFIG_REFUSED.has(refusal.code)) return named ? refused(refusal.code, refusal.message) : none$1();
 		}
 		const gitDir = yield* git.gitDir(dir).pipe(inCheckout);
 		const scrub = (text) => scrubber(dir, tokenValue)(text.split(gitDir).join("<git-dir>"));
@@ -133838,7 +134772,7 @@ const settleWithSession = fnUntraced(function* (set, options, session) {
 * @public
 */
 const settleCheckouts = fn("Settle.settleCheckouts")(function* (set, options) {
-	const session = githubSession(options.token ?? none(), yield* SubmitGitHub, yield* scope$1);
+	const session = githubSession(options.token ?? none$1(), yield* SubmitGitHub, yield* scope$1);
 	return yield* settleWithSession(set, options, session);
 }, scoped);
 /** A `restore` topic that matched no entry: reported, never echoed. */
@@ -133846,14 +134780,14 @@ const RESTORE_MISS = {
 	_tag: "Failed",
 	topic: "",
 	operation: "restore",
-	message: REASONS.restoreMiss
+	message: REASONS$2.restoreMiss
 };
 /** A `drop` name that matched no entry: reported, never echoed. */
 const dropMiss = () => ({
 	_tag: "Failed",
 	topic: "",
 	operation: "drop",
-	message: REASONS.dropMiss
+	message: REASONS$2.dropMiss
 });
 /**
 * A checkout with nothing in flight: no report, and no network call; under a `drop` or a `restore` (one named
@@ -133861,7 +134795,7 @@ const dropMiss = () => ({
 */
 const nothingInFlight = (checkout, options) => {
 	const misses = [...(options.drop ?? []).map(dropMiss), ...options.restore === void 0 ? [] : [RESTORE_MISS]];
-	return misses.length === 0 ? none() : some(settledWith(checkout, misses));
+	return misses.length === 0 ? none$1() : some(settledWith(checkout, misses));
 };
 /**
 * `report` with the backups whose move stopped in `leftover`: a report of its own when nothing is in flight. A notice
@@ -133977,9 +134911,9 @@ const orphanRows = (orphans, moves) => orphans.map(({ commit, shown }) => moves?
 	_tag: "NeedsResolution",
 	topic: shown,
 	pr: 0,
-	reason: REASONS.orphanCommit,
+	reason: REASONS$2.orphanCommit,
 	paths: [],
-	check: none()
+	check: none$1()
 });
 /** Record order. */
 const byIndex = (a, b) => a - b;
@@ -134023,9 +134957,9 @@ const unfinishedReport = (run, file, moves, drops, forgotten, orphans, tried) =>
 			pr: shownPr(entry),
 			reason,
 			paths: [],
-			check: none()
+			check: none$1()
 		});
-		if (unfinished.includes(index)) return needs(REASONS.unfinished);
+		if (unfinished.includes(index)) return needs(REASONS$2.unfinished);
 		return match(refusalReason(run, entry, index), {
 			onSome: needs,
 			onNone: () => ({
@@ -134132,7 +135066,7 @@ const settleLocked = (set, checkout, prepared) => gen(function* () {
 		set,
 		policy,
 		signing: { sign: false },
-		consumer: none()
+		consumer: none$1()
 	};
 	const tip = yield* fetchTip(draft, dir, followed);
 	if (isNone(tip) || !OBJECT_ID$1.test(tip.value)) return fail("fetch", `the followed branch ${followed} is not on the remote`);
@@ -134153,7 +135087,7 @@ const settleLocked = (set, checkout, prepared) => gen(function* () {
 	const file = ledger.file();
 	const held = /* @__PURE__ */ new Set([...recordedHeld, ...adopted.map(([, entry]) => entry.localCommit)]);
 	const untrusted = yield* untrustedIndexes(job, file, held);
-	let signing = none();
+	let signing = none$1();
 	const run = {
 		job,
 		mode: options.mode,
@@ -134217,7 +135151,7 @@ const settleLocked = (set, checkout, prepared) => gen(function* () {
 			if (lost !== void 0 && entry !== void 0 && invalidIndexes(job, file).size + untrusted.size === 0) {
 				if (yield* refuseStrays(job, { recorded: [...recordedCommits(run.ledger.file())] }).pipe(as(true), orElseSucceed(() => false))) yield* moves.rebuild(lost, {
 					as: entry,
-					from: none()
+					from: none$1()
 				});
 			}
 		}
@@ -134243,7 +135177,7 @@ const settleLocked = (set, checkout, prepared) => gen(function* () {
 	}
 	const movedTo = moves?.done();
 	const headRead = yield* result(git.revParse(dir, "HEAD").pipe(inCheckout));
-	const head = isSuccess$2(headRead) ? some(headRead.success) : none();
+	const head = isSuccess$2(headRead) ? some(headRead.success) : none$1();
 	const unread = isFailure$2(headRead) ? [{
 		_tag: "Failed",
 		topic: "",
@@ -134251,7 +135185,7 @@ const settleLocked = (set, checkout, prepared) => gen(function* () {
 		message: printable$1(scrub(failureText(headRead.failure)))
 	}] : [];
 	const behind = isNone(head) ? 0 : yield* git.revList(dir, `${head.value}..${job.base}`).pipe(inCheckout, map$1((commits) => commits.length), orElseSucceed(() => 0));
-	const branch = yield* git.currentBranch(dir).pipe(inCheckout, orElseSucceed(() => none()));
+	const branch = yield* git.currentBranch(dir).pipe(inCheckout, orElseSucceed(() => none$1()));
 	return some({
 		_tag: "Settled",
 		checkout: checkout.name,
@@ -134322,11 +135256,11 @@ const contributionRules = (set, checkouts, options = {}) => gen(function* () {
 	if (candidates.length === 0) return checkouts;
 	const byName = /* @__PURE__ */ new Map();
 	yield* gen(function* () {
-		const token = yield* resolveToken(options.token ?? none()).pipe(timeoutOption(TOKEN_MILLIS), map$1(some), map$1(flatten$1), catch_(() => succeed(none())));
-		const services = isSome(token) ? yield* build$4(access.connect(token.value)).pipe(map$1(some), orElseSucceed(() => none())) : none();
+		const token = yield* resolveToken(options.token ?? none$1()).pipe(timeoutOption(TOKEN_MILLIS), map$1(some), map$1(flatten$1), catch_(() => succeed(none$1())));
+		const services = isSome(token) ? yield* build$4(access.connect(token.value)).pipe(map$1(some), orElseSucceed(() => none$1())) : none$1();
 		const one = ({ entry, policy }) => gen(function* () {
 			const dir = entry.real ?? entry.path;
-			if ((yield* refusedConfigKeys(dir).pipe(inCheckout)).length > 0) return none();
+			if ((yield* refusedConfigKeys(dir).pipe(inCheckout)).length > 0) return none$1();
 			const followed = yield* followedOffline(entry, dir);
 			const base = {
 				flow: policy.flow,
@@ -134347,7 +135281,7 @@ const contributionRules = (set, checkouts, options = {}) => gen(function* () {
 				rules: "checked",
 				mismatches: check.mismatches.map((mismatch) => mismatch.message)
 			} : notChecked);
-		}).pipe(catch_(() => succeed(none())), catchDefect(() => succeed(none())), tap((submit) => sync(() => {
+		}).pipe(catch_(() => succeed(none$1())), catchDefect(() => succeed(none$1())), tap((submit) => sync(() => {
 			if (isSome(submit)) byName.set(entry.name, submit.value);
 		})));
 		yield* forEach(candidates, one, {
@@ -134536,7 +135470,7 @@ const NOTHING_SETTLED = {
 */
 const settledBy = (reports, before) => {
 	const report = reports[0];
-	if (report?._tag !== "Settled") return none();
+	if (report?._tag !== "Settled") return none$1();
 	const listed = new Set(before.map(({ path }) => printable$1(path)));
 	const settled = {
 		landed: report.outcomes.flatMap((outcome) => outcome._tag === "Landed" ? [{
@@ -134555,7 +135489,7 @@ const settledBy = (reports, before) => {
 		overwrittenGenerated: report.overwrittenGenerated,
 		...report.putBack === void 0 ? {} : { putBack: report.putBack }
 	};
-	return Object.values(settled).every((list) => list.length === 0) ? none() : some(settled);
+	return Object.values(settled).every((list) => list.length === 0) ? none$1() : some(settled);
 };
 /**
 * The `unsettled` refusal's message while the record still names working edits a stopped move took out of the checkout.
@@ -134620,7 +135554,7 @@ const incompleteMessage = (checkout, topic, title, paths) => {
 /** The followed branch's commit as the last fetch left it: the base the checkout is measured and rebuilt on. */
 const fetchedBase = (job) => gen(function* () {
 	const base = yield* (yield* Git).revParse(job.dir, `refs/remotes/origin/${job.followed}^{commit}`).pipe(inCheckout, mapError(failWith(job.checkout, job.dir, "", "base")));
-	return OBJECT_ID$1.test(base) ? some(base) : none();
+	return OBJECT_ID$1.test(base) ? some(base) : none$1();
 });
 /** Every commit `HEAD` holds beyond `base`, by object id, and `HEAD` itself. */
 const beyondBase = (job, base) => gen(function* () {
@@ -134658,17 +135592,17 @@ const lostCommits = (job, file, base, beyond) => gen(function* () {
 * that branch's newer changes would read as the user's edits.
 */
 const resetTip = (job, file, base, { head, beyond }, lost) => gen(function* () {
-	if (lost.length > 0) return none();
+	if (lost.length > 0) return none$1();
 	const git = yield* Git;
 	const known = recordedCommits(file);
 	const fork = yield* git.mergeBaseOption(job.dir, base, head);
-	if (isNone(fork)) return none();
+	if (isNone(fork)) return none$1();
 	const must = beyond.filter((commit) => known.has(commit));
 	const tip = yield* cleanTip(job.dir, base, [...must, fork.value], known, must);
 	if (isNone(tip)) return tip;
 	const leaves = yield* git.mergeBaseOption(job.dir, base, tip.value);
-	return contains(leaves, fork.value) ? tip : none();
-}).pipe(inCheckout, orElseSucceed(() => none()));
+	return contains(leaves, fork.value) ? tip : none$1();
+}).pipe(inCheckout, orElseSucceed(() => none$1()));
 /** Commits a way out has the user act on one by one: every one of them, where {@link shownCommits} stops at five. */
 const listed$1 = (commits) => commits.map((commit) => commit.slice(0, 12)).join(", ");
 /**
@@ -134733,7 +135667,7 @@ const wholeChange = (job, file, shown, topic) => gen(function* () {
 	if (entry === void 0 || entry.localCommit !== "") return "";
 	const git = yield* Git;
 	const pushed = getOrElse(entry.pushedCommit, () => "");
-	const info = OBJECT_ID$1.test(pushed) ? yield* git.objectInfo(job.dir, pushed).pipe(inCheckout, orElseSucceed(() => none())) : none();
+	const info = OBJECT_ID$1.test(pushed) ? yield* git.objectInfo(job.dir, pushed).pipe(inCheckout, orElseSucceed(() => none$1())) : none$1();
 	const id = pushed.slice(0, 12);
 	return ` make sure the files then hold the pull request's whole change: okfit has no local commit of it, so an update replaces it with what they hold${isSome(info) ? ` (git -C ${shown} show ${id} prints it, git -C ${shown} cherry-pick -n ${id} brings back what they lack)` : ""},`;
 });
@@ -134749,7 +135683,7 @@ const wholeChange = (job, file, shown, topic) => gen(function* () {
 */
 const commitFirst = (job, shown, add, branchOff = "") => gen(function* () {
 	const uncommitted = yield* (yield* Git).status(job.dir, { untrackedFiles: add === "-u" ? "no" : "all" }).pipe(inCheckout, map$1((changes) => changes.length > 0), orElseSucceed(() => void 0));
-	if (uncommitted === false) return none();
+	if (uncommitted === false) return none$1();
 	const has = uncommitted ? "also has changes that are not committed" : "may also have changes that are not committed (git status could not be read there)";
 	return some(`the checkout ${has}, and the way back can undo some of them without a word, such as a file you deleted; commit them in a commit of their own first (${branchOff}git -C ${shown} add ${add}, then git -C ${shown} commit), then submit again, which says how to keep your commits`);
 });
@@ -134797,10 +135731,10 @@ const straysIn = (job, file, base, shown, topic, held) => gen(function* () {
 	const lost = yield* lostCommits(job, file, base, held.beyond);
 	if (strays.length === 0) {
 		const branchOff = branch === job.followed ? `git -C ${shown} switch -c <name>, then ` : "";
-		const first = file.entries.some((entry) => entry.topic === topic && lost.includes(entry.localCommit)) ? yield* commitFirst(job, shown, "-A", branchOff) : none();
+		const first = file.entries.some((entry) => entry.topic === topic && lost.includes(entry.localCommit)) ? yield* commitFirst(job, shown, "-A", branchOff) : none$1();
 		if (isSome(first)) return some(`HEAD no longer holds the local commit of a change still in flight (${shownCommits(lost)}), so okfit will not update the pull request; ${first.value}`);
 		const away = localBeyond.filter((commit) => !known.has(commit));
-		if (away.length === 0) return none();
+		if (away.length === 0) return none$1();
 		return some(`${LOCAL_BRANCH} holds commits okfit did not record (${shownCommits(away)}) and the checkout is not on it, so okfit will not update the pull request: they may be the change it was opened for; ${goBack}, then submit again, which says how to keep them`);
 	}
 	const on = branch === LOCAL_BRANCH;
@@ -134829,18 +135763,18 @@ const straysIn = (job, file, base, shown, topic, held) => gen(function* () {
 */
 const unrecordedIn = (job, file, shown, topic) => gen(function* () {
 	const base = yield* fetchedBase(job);
-	if (isNone(base)) return none();
+	if (isNone(base)) return none$1();
 	const { adopted, ambiguous } = yield* readAdoption({
 		...job,
 		base: base.value
 	}, file);
-	if (ambiguous.length > 0) return none();
+	if (ambiguous.length > 0) return none$1();
 	const now = {
 		...file,
 		entries: withAdopted(file, adopted)
 	};
 	return yield* straysIn(job, now, base.value, shown, topic, yield* beyondBase(job, base.value));
-}).pipe(orElseSucceed(() => none()));
+}).pipe(orElseSucceed(() => none$1()));
 /** The record's entries, the adopted ones with the commit okfit made for each. */
 const withAdopted = (file, adopted) => {
 	const recorded = new Map(adopted);
@@ -134859,7 +135793,7 @@ const sourceOf = (job, file, entry, base, shown) => gen(function* () {
 	const strays = yield* straysIn(job, file, base, shown, entry.topic, held);
 	if (isSome(strays)) return fail$1(strays.value);
 	if (entry.localCommit !== "" && !held.beyond.includes(entry.localCommit)) return fail$1(alreadyFollowed(job.checkout.name, entry.topic));
-	return succeed$1(entry.localCommit === "" ? none() : some(entry.localCommit));
+	return succeed$1(entry.localCommit === "" ? none$1() : some(entry.localCommit));
 });
 /**
 * Whether the next foreground settle finishes a move that failed after the push of an entry with no local commit: only
@@ -134990,12 +135924,12 @@ const updateMarked = (input) => gen(function* () {
 				paths: [.../* @__PURE__ */ new Set([...entry.paths, ...edits.paths])].sort(),
 				pushedCommit: some(rebuilt.pushedCommit),
 				state: "open",
-				reason: none(),
+				reason: none$1(),
 				conflictPaths: [],
 				repairs: 0,
 				requeues: 0,
 				rejections: 0,
-				attemptedCommit: none(),
+				attemptedCommit: none$1(),
 				replaced: [...entry.replaced ?? [], ...toArray(entry.pushedCommit)].slice(-20)
 			};
 			const next = {
@@ -135007,7 +135941,7 @@ const updateMarked = (input) => gen(function* () {
 				}))]
 			};
 			yield* (yield* InFlightRecord).write(job.gitDir, next);
-			const base = yield* fetchedBase(job).pipe(orElseSucceed(() => none()));
+			const base = yield* fetchedBase(job).pipe(orElseSucceed(() => none$1()));
 			let moved = false;
 			if (isSome(base)) {
 				const moves = yield* movesFor(input, next, base.value);
@@ -135222,7 +136156,7 @@ const localState = (job, live, shown, retired, known) => gen(function* () {
 	const head = yield* git.revParse(dir, "HEAD");
 	const lost = [];
 	for (const entry of recorded) {
-		const base = yield* git.mergeBaseOption(dir, entry.localCommit, head).pipe(orElseSucceed(() => none()));
+		const base = yield* git.mergeBaseOption(dir, entry.localCommit, head).pipe(orElseSucceed(() => none$1()));
 		if (getOrUndefined$1(base) !== entry.localCommit) lost.push(entry);
 	}
 	if (lost.length > 0) {
@@ -135245,7 +136179,7 @@ const localState = (job, live, shown, retired, known) => gen(function* () {
 	if (on) {
 		if (known === void 0) return {
 			on,
-			refusal: none()
+			refusal: none$1()
 		};
 		const beyond = yield* beyondOrigin;
 		if (beyond === void 0) return refuse(unread);
@@ -135268,7 +136202,7 @@ const localState = (job, live, shown, retired, known) => gen(function* () {
 		}
 		return {
 			on,
-			refusal: none()
+			refusal: none$1()
 		};
 	}
 	if (recorded.length + retired.length > 0) return refuse(`the checkout left ${LOCAL_BRANCH}, where ${recorded.length + retired.length} in-flight change(s) are recorded; ${back}`);
@@ -135285,7 +136219,7 @@ const localState = (job, live, shown, retired, known) => gen(function* () {
 	}
 	return {
 		on,
-		refusal: none()
+		refusal: none$1()
 	};
 }).pipe(inCheckout);
 /** The outcome for a failure that got past the preflight: a typed error of a step, never a defect. */
@@ -135408,7 +136342,7 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 	const consumerFor = (client) => consumer !== void 0 ? succeed(consumer) : match(set.repo, {
 		onNone: () => succeed(false),
 		onSome: (repo) => isPublicRepository(repo).pipe(provideService(GitHubClient, client))
-	}).pipe(map$1((open) => open ? set.repo : none()), tap((named) => sync(() => consumer = named)));
+	}).pipe(map$1((open) => open ? set.repo : none$1()), tap((named) => sync(() => consumer = named)));
 	const session = githubSession(options.token, access, scope);
 	const tokenValue = session.tokenValue;
 	/** The backups the settle steps' reports name, each in its outcome's `settled`. */
@@ -135420,13 +136354,13 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 		/** The checkout as a command prints it, relative to the project. */
 		const shown = path.relative(set.projectRoot, checkout.path).split(path.sep).join("/") || ".";
 		let notCarried = [];
-		let settled = none();
+		let settled = none$1();
 		return yield* gen(function* () {
 			const decided = policyOf(checkout, set.config);
-			let deferred = none();
+			let deferred = none$1();
 			if (isFailure$2(decided)) {
 				const refusal = decided.failure;
-				if (!named && NOT_CANDIDATE.has(refusal.code)) return none();
+				if (!named && NOT_CANDIDATE.has(refusal.code)) return none$1();
 				if (named || NOT_CANDIDATE.has(refusal.code)) return yield* refused$1(name, refusal.code, refusal.message);
 				deferred = some(refusal);
 			}
@@ -135439,8 +136373,8 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 			const sameTopicIn = (file) => file.entries.find((entry) => options.topic !== "" && entry.topic === options.topic);
 			const sameTopic = sameTopicIn(inflight);
 			/** {@link unrecordedIn} for this checkout; none when its followed branch is not known without the network. */
-			const unrecordedFor = (file) => followedOffline(checkout, dir).pipe(inCheckout, orElseSucceed(() => none()), flatMap(match({
-				onNone: () => succeed(none()),
+			const unrecordedFor = (file) => followedOffline(checkout, dir).pipe(inCheckout, orElseSucceed(() => none$1()), flatMap(match({
+				onNone: () => succeed(none$1()),
 				onSome: (followed) => unrecordedIn({
 					checkout,
 					dir,
@@ -135454,10 +136388,10 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 					_tag: "NothingToSubmit",
 					checkout: name,
 					notCarried: now.notCarried,
-					alreadyOn: none()
+					alreadyOn: none$1()
 				});
 				const drop = dropTopicOf(same);
-				const unrecorded = drop.dropTopic === void 0 ? none() : yield* unrecordedFor(file);
+				const unrecorded = drop.dropTopic === void 0 ? none$1() : yield* unrecordedFor(file);
 				return some({
 					_tag: "AlreadyOpen",
 					checkout: name,
@@ -135491,7 +136425,7 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 					checkout,
 					dir
 				}, inflight));
-				if (left !== void 0) return yield* refused$1(name, "unsettled", left === REASONS.orphanCommit ? `${left}; ${ORPHAN_UNFETCHED}` : left);
+				if (left !== void 0) return yield* refused$1(name, "unsettled", left === REASONS$2.orphanCommit ? `${left}; ${ORPHAN_UNFETCHED}` : left);
 				const markers = yield* recordedConflicts(dir, inflight);
 				if (markers.unresolved.length > 0) return yield* refuseUnresolved(markers);
 				const marked = entries.find((entry) => entry.state === "needs-resolution" && entry.topic !== options.topic);
@@ -135504,7 +136438,7 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 				} : {
 					_tag: "Submitted",
 					checkout: name,
-					pr: none(),
+					pr: none$1(),
 					pushed: "",
 					waitingOnApproval: approval.length > 0,
 					branch: "",
@@ -135530,7 +136464,7 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 					if (isNone(repo)) return yield* refused$1(name, "not-github", `${checkout.repo} is not on github.com, so no pull request can be opened; use flow = "push"`);
 					if (isFailure$2(resolvedToken)) return yield* refused$1(name, "no-token", resolvedToken.failure?.message ?? "no GitHub token");
 				}
-				const context = isSuccess$2(resolvedToken) ? some(yield* session.services(resolvedToken.success)) : none();
+				const context = isSuccess$2(resolvedToken) ? some(yield* session.services(resolvedToken.success)) : none$1();
 				if (isSome(context)) {
 					const rules = yield* readRules(checkout.repo, followed, { policy }).pipe(provideService(GitHubClient, get$7(context.value, GitHubClient)));
 					if (rules._tag === "Checked" && rules.mismatches.length > 0) return yield* refused$1(name, "rules-mismatch", rules.mismatches.map((mismatch) => mismatch.message).join("; "));
@@ -135583,14 +136517,14 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 					topic: options.topic,
 					title: options.title,
 					body: options.body,
-					consumer: isSome(context) ? yield* consumerFor(get$7(context.value, GitHubClient)) : none()
+					consumer: isSome(context) ? yield* consumerFor(get$7(context.value, GitHubClient)) : none$1()
 				};
 				if (policy.flow === "push") {
 					const { pushed, moved, keptBy, overwrittenGenerated } = yield* publishPush(job);
 					return some({
 						_tag: "Submitted",
 						checkout: name,
-						pr: none(),
+						pr: none$1(),
 						pushed,
 						waitingOnApproval: false,
 						branch: followed,
@@ -135656,12 +136590,12 @@ const submitCheckouts = fn("Submit.submitCheckouts")(function* (set, options) {
 					submittedAt: formatIso(yield* now$1),
 					pushedCommit: some(published.pushed),
 					state: "open",
-					reason: none(),
+					reason: none$1(),
 					conflictPaths: [],
 					repairs: 0,
 					requeues: 0,
 					rejections: 0,
-					attemptedCommit: none()
+					attemptedCommit: none$1()
 				};
 				yield* record.write(gitDir, {
 					...file,
@@ -135971,7 +136905,7 @@ const syncSkipText = (skip, again = "run okfit sync again") => skip.reason === "
 // ../engine/src/sync/stagedSecrets.ts
 const NOTHING = {
 	findings: [],
-	status: none()
+	status: none$1()
 };
 /**
 * The secrets a commit would take in: every staged Markdown file of the bundle, concept or not, as the index holds it, and
@@ -136076,7 +137010,9 @@ const FIRST = 5;
 */
 const runContextTrust = (options) => gen(function* () {
 	const bundle = yield* Bundle.load({ root: options.bundleRoot });
-	const entries = [...(yield* Trust.signals(bundle, options.config, options.now)).entries()].toSorted(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+	const signals = yield* Trust.signals(bundle, options.config, options.now);
+	const cited = options.entry === void 0 ? [] : [...(yield* citedSignals(options.entry, bundle, signals)).values()];
+	const entries = [...signals.entries()].toSorted(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
 	const driftedIds = entries.filter(([, s]) => s.integrity === "drifted").map(([id]) => id);
 	const staleIds = entries.filter(([, s]) => s.stale).map(([id]) => id);
 	return {
@@ -136085,7 +137021,9 @@ const runContextTrust = (options) => gen(function* () {
 		stale: staleIds.length,
 		unverified: entries.filter(([, s]) => s.tier === "unverified").length,
 		drifted_ids: driftedIds.slice(0, FIRST),
-		stale_ids: staleIds.slice(0, FIRST)
+		stale_ids: staleIds.slice(0, FIRST),
+		code_changed: cited.filter(({ state }) => state === "changed").length,
+		code_not_recorded: cited.filter(({ state }) => state === "not-recorded").length
 	};
 });
 
@@ -136143,67 +137081,6 @@ const run$1 = (options) => scoped(gen(function* () {
 	if (result === void 0) return yield* die(/* @__PURE__ */ new Error("the engine gave no run for the bundle"));
 	return result;
 }));
-
-// ../engine/src/verify/diff.ts
-/**
-* The patch between the version of `file` a human verified (`at`) and what is
-* on disk now.
-*
-* The baseline is the newest commit touching the file whose committer date is
-* at or before `at`; the patch is `git diff <baseline> -- <file>`.
-*
-* Git access: `@effected/git`'s `Git.log` (scoped to the file, newest first,
-* filtered here on `committedAt`) finds the baseline (`Git.log` has no
-* `until`), and `Git.diffFile` produces the patch with the output-shaping
-* flags pinned, so user git config cannot change its bytes. Every diff
-* failure is reported as `GitCommandError`, the one error callers handle.
-*
-* Every spawn runs in `@effected/git`'s untrusted mode, with `reuse: "scope"` so its discovery reads happen once for
-* the log and the diff: the file can sit in a declared checkout whose own `.git/config` names programs git would run
-* (`core.fsmonitor`, filters). A config key the kit cannot pass as `-c` (one holding `=`) is neutralised, not refused.
-*
-* @param options - `file` is the absolute path of the concept file; `at` is the
-*   time the binding recorded.
-* @public
-*/
-const changeSince = fn("Verify.changeSince")(function* (options) {
-	const git = yield* Git;
-	const path = yield* Path$3;
-	const cwd = path.dirname(options.file);
-	const name = path.basename(options.file);
-	const log = yield* git.log(cwd, { paths: [name] }).pipe(catchTag("NotARepositoryError", () => succeed(void 0)));
-	if (log === void 0) return {
-		_tag: "no-baseline",
-		reason: "not-a-repository"
-	};
-	const baseline = log.find((entry) => isLessThanOrEqualTo(entry.committedAt, options.at));
-	if (baseline === void 0) return {
-		_tag: "no-baseline",
-		reason: "no-commit-before"
-	};
-	const patch = yield* git.diffFile(cwd, baseline.sha, name, { allowMissing: true }).pipe(catchTags({
-		NotARepositoryError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd)),
-		UnknownRefError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd)),
-		FileNotFoundError: (error) => fail$2(asCommandError(error, baseline.sha, name, cwd))
-	}));
-	return {
-		_tag: "diff",
-		baseline: baseline.sha.slice(0, 7),
-		patch
-	};
-}, inBundleRepository);
-const asCommandError = (error, ref, name, cwd) => new GitCommandError({
-	kind: "failed",
-	args: [
-		"diff",
-		ref,
-		"--",
-		name
-	],
-	cwd,
-	stderr: "",
-	detail: error.message
-});
 
 // ../engine/src/verify/revoke.ts
 const byActor = (actor) => (map) => map.items.some((entry) => entry.key instanceof YamlScalar && entry.key.value === "by" && entry.value instanceof YamlScalar && entry.value.value === actor);
@@ -136399,22 +137276,23 @@ const boundAtOf = (concept) => {
 * Every concept whose type sets `require_verified` that `actor` has not
 * attested, plus every drifted concept of any type (a human verified it once
 * and its content has changed since, so the `verified-drift` lint sends the
-* reader here): drafts included, deprecated concepts and the actor's own
-* still-bound attestations excluded, unknown-status concepts too (a drifted one is offered again). Sorted
+* reader here) and every one that cites a file that changed since it was verified: drafts included, deprecated concepts and the actor's own
+* still-bound attestations over unchanged code excluded, unknown-status concepts too (a drifted one is offered again). Sorted
 * by type, then id; grouping is the caller's.
 *
 * @public
 */
-const selectPickerCandidates = (bundle, config, actor, signals) => {
+const selectPickerCandidates = (bundle, config, actor, signals, cited) => {
 	const types = requireVerifiedTypes(config);
 	const rows = [];
 	for (const [id, concept] of bundle.concepts) {
 		const { type, title, description } = concept.frontmatter;
 		const status = Derive.status(concept.frontmatter);
 		const drifted = signals.get(id)?.integrity === "drifted";
-		if (!types.has(type) && !drifted || status === "deprecated" || status === "unknown") continue;
+		const changed = citedFor(cited, id).state === "changed";
+		if (!types.has(type) && !drifted && !changed || status === "deprecated" || status === "unknown") continue;
 		const verified = concept.frontmatter.verified ?? [];
-		if (attestedBy(concept, actor, signals)) continue;
+		if (attestedBy(concept, actor, signals) && !changed) continue;
 		rows.push({
 			id,
 			type,
@@ -136423,6 +137301,7 @@ const selectPickerCandidates = (bundle, config, actor, signals) => {
 			description: description ?? null,
 			otherAttestations: verified.filter((entry) => entry.by !== actor).length,
 			integrity: signals.get(id)?.integrity ?? "none",
+			cited: citedFor(cited, id).state,
 			stale: signals.get(id)?.stale ?? false,
 			path: concept.path,
 			boundAt: boundAtOf(concept),
@@ -136440,7 +137319,7 @@ const selectPickerCandidates = (bundle, config, actor, signals) => {
 *
 * @public
 */
-const selectStaleCandidates = (bundle, items, actor, signals) => {
+const selectStaleCandidates = (bundle, items, actor, signals, cited) => {
 	const rows = [];
 	for (const item of items) {
 		const concept = bundle.concepts.get(item.id);
@@ -136456,6 +137335,7 @@ const selectStaleCandidates = (bundle, items, actor, signals) => {
 			description: description ?? null,
 			otherAttestations: (concept.frontmatter.verified ?? []).filter((entry) => entry.by !== actor).length,
 			integrity: signals.get(item.id)?.integrity ?? "none",
+			cited: citedFor(cited, item.id).state,
 			stale: signals.get(item.id)?.stale ?? false,
 			path: concept.path,
 			boundAt: boundAtOf(concept),
@@ -136505,6 +137385,8 @@ const UNDECODABLE_CODES = /* @__PURE__ */ new Set([
 * longer a concept, changed under this run) is a change since then.
 */
 const sinceShown = (reason) => reason === "symlinked" || reason === "symlink-escape" ? reason : "changed-since-shown";
+/** Whether a cited file the person was shown no longer has the digest it had then, or can no longer be read. */
+const citedMoved = (shown, now) => shown !== void 0 && [...shown].some(([value, digest]) => now.get(value) !== digest);
 /** `readConfined`, with an absent file answered as `changed-during-read`: the load read it, so it was there. */
 const readAgain = (root, target) => readConfined(root, target).pipe(catchReason("PlatformError", "NotFound", () => succeed({ refused: "changed-during-read" })));
 /**
@@ -136556,7 +137438,7 @@ const notCurrentRefusal = (concept, at, now) => {
 * Steps 9-14 of runVerify: read, locate (fail closed), splice; no write. A file that a link stands at now, or whose text
 * is no longer the one the load read (#605), is an answer, not a failure: `{ refused }`.
 */
-const prepareVerify = fn("Verify.prepareVerify")(function* (bundle, concept, actor, when, status, now, staleAfter = void 0) {
+const prepareVerify = fn("Verify.prepareVerify")(function* (bundle, citedOf, concept, actor, when, status, now, staleAfter = void 0) {
 	const refusal = unknownStatusRefusal(concept, status);
 	if (refusal !== void 0) return yield* refusal;
 	const stale = notCurrentRefusal(concept, when, now);
@@ -136623,10 +137505,12 @@ const prepareVerify = fn("Verify.prepareVerify")(function* (bundle, concept, act
 		shape: integrity.shape,
 		key: INTEGRITY_KEY
 	});
+	const { resources, notRecorded } = yield* citedOf(concept);
 	const integrityEdit = spliceIntegrityVerified(integrity, text, {
 		by: actor,
 		at,
-		content
+		content,
+		resources
 	}, newline);
 	const ordered = orderVerifyEdits(verifiedEdit, statusEdit, integrityEdit);
 	const edits = staleEdit === void 0 ? ordered : [...ordered, staleEdit].toSorted((a, b) => a.offset - b.offset);
@@ -136637,6 +137521,8 @@ const prepareVerify = fn("Verify.prepareVerify")(function* (bundle, concept, act
 		statusFragment: statusEdit?.content ?? null,
 		priorAt,
 		content,
+		resources,
+		notRecorded,
 		before
 	};
 });
@@ -136755,7 +137641,8 @@ const resolveConcept = (bundle, rawId) => gen(function* () {
 * With `options.shown`, a concept whose text differs from what the person was shown, or that is gone, no longer loads
 * or changes under this run, fails with `VerifyConceptNotFoundError` (`changed-since-shown`), a dry run included, and
 * nothing is written (#605). The whole text counts, `status` and `stale_after` included: the content digest leaves out
-* the keys a verification writes, so it would let one undo an edit to them.
+* the keys a verification writes, so it would let one undo an edit to them. With `options.shownCited`, the same holds for
+* a cited file whose digest is no longer the one it had when it was shown.
 *
 * @public
 */
@@ -136780,8 +137667,14 @@ const runVerify = fn("Verify.runVerify")(function* (options) {
 		config: options.config
 	});
 	const at = encodeSync(Timestamp$1)(options.at);
-	const prepared = yield* prepareVerify(bundle, concept, actor, options.at, options.status, options.now);
+	const citedOf = yield* citedDigests(options.entry, bundle);
+	const prepared = yield* prepareVerify(bundle, citedOf, concept, actor, options.at, options.status, options.now);
 	if ("refused" in prepared) return yield* asShown(linkRefusal(bundle.root, id, prepared.refused));
+	if (citedMoved(options.shownCited, prepared.resources)) return yield* new VerifyConceptNotFoundError({
+		id,
+		root: bundle.root,
+		reason: "changed-since-shown"
+	});
 	const prior = yield* Trust.signal(concept, options.config, options.at);
 	if (!options.dryRun) yield* writeVerified(options.entry, bundle.root, id, prepared).pipe(catchTag("VerifyConceptNotFoundError", (error) => fail$2(asShown(error))));
 	return {
@@ -136799,12 +137692,13 @@ const runVerify = fn("Verify.runVerify")(function* (options) {
 		},
 		statusFragment: prepared.statusFragment,
 		content: prepared.content,
-		priorDrift: prior.drift?.reason ?? null
+		priorDrift: prior.drift?.reason ?? null,
+		notRecorded: prepared.notRecorded
 	};
 });
 /**
 * Read-only: is the concept's prior human verification drifted, and if so from
-* when was it bound? The CLI asks this before `runVerify` so it can show what
+* when was it bound, and which files it cites changed? The CLI asks this before `runVerify` so it can show what
 * changed. Writes nothing. Fails with `VerifyStatusUnknownError` or `VerifyNotCurrentError` exactly when the write would
 * (a status outside the vocabulary and no `status` option; `now` before `generated.at`), so a prompt is never shown for a refusal.
 *
@@ -136826,6 +137720,7 @@ const inspectDrift = fn("Verify.inspectDrift")(function* (options) {
 		absolutePath: path.join(bundle.root, concept.path),
 		drift: signal.drift?.reason ?? null,
 		source: concept.document.source,
+		cited: options.entry === void 0 ? NO_REVIEW : yield* (yield* citedReview(options.entry, bundle))(concept),
 		...boundAt === void 0 ? {} : { boundAt }
 	};
 });
@@ -136978,6 +137873,7 @@ const runVerifyBatch = fn("Verify.runVerifyBatch")(function* (options) {
 		at: options.at,
 		...options.now === void 0 ? {} : { now: options.now }
 	});
+	const citedOf = yield* citedDigests(options.entry, bundle);
 	const prepared = [];
 	const linkedSkips = [];
 	for (const concept of selection.candidates) {
@@ -136989,7 +137885,7 @@ const runVerifyBatch = fn("Verify.runVerifyBatch")(function* (options) {
 			});
 			continue;
 		}
-		const plan = yield* prepareVerify(bundle, concept, actor, options.at, void 0, options.now);
+		const plan = yield* prepareVerify(bundle, citedOf, concept, actor, options.at, void 0, options.now);
 		if ("refused" in plan) {
 			linkedSkips.push({
 				id: concept.id,
@@ -137012,10 +137908,11 @@ const runVerifyBatch = fn("Verify.runVerifyBatch")(function* (options) {
 		by: actor,
 		at,
 		dryRun: options.dryRun,
-		verified: written.map(({ id, conceptPath, fragment }) => ({
+		verified: written.map(({ id, conceptPath, fragment, notRecorded }) => ({
 			id,
 			conceptPath,
-			fragment
+			fragment,
+			notRecorded
 		})),
 		skipped: [
 			...selection.skipped,
@@ -137080,6 +137977,7 @@ const runVerifyIds = fn("Verify.runVerifyIds")(function* (options) {
 			reason: sinceShown(reason)
 		});
 	}
+	const citedOf = yield* citedDigests(options.entry, bundle);
 	const prepared = [];
 	for (const [id, concept] of concepts) {
 		if (concept === void 0) continue;
@@ -137119,9 +138017,16 @@ const runVerifyIds = fn("Verify.runVerifyIds")(function* (options) {
 			continue;
 		}
 		const status = options.promote === true && Derive.status(concept.frontmatter) === "draft" ? "stable" : void 0;
-		const plan = yield* prepareVerify(bundle, concept, actor, options.at, status, options.now, staleAfter);
+		const plan = yield* prepareVerify(bundle, citedOf, concept, actor, options.at, status, options.now, staleAfter);
 		if ("refused" in plan) {
 			skipRefused(id, plan.refused);
+			continue;
+		}
+		if (citedMoved(options.shownCited?.get(id), plan.resources)) {
+			skip({
+				id,
+				reason: "changed-since-shown"
+			});
 			continue;
 		}
 		prepared.push({
@@ -137140,10 +138045,11 @@ const runVerifyIds = fn("Verify.runVerifyIds")(function* (options) {
 		by: actor,
 		at,
 		dryRun: options.dryRun,
-		verified: written.map(({ id, conceptPath, fragment }) => ({
+		verified: written.map(({ id, conceptPath, fragment, notRecorded }) => ({
 			id,
 			conceptPath,
-			fragment
+			fragment,
+			notRecorded
 		})),
 		skipped: [...concepts.keys()].flatMap((id) => skips.get(id) ?? [])
 	};
@@ -137188,7 +138094,7 @@ const loadPickerCandidates = fn("Verify.loadPickerCandidates")(function* (option
 	});
 	const now = options.now ?? (yield* now$1);
 	const signals = yield* Trust.signals(bundle, options.config, now);
-	const kept = leaveOutNotCurrent(bundle, selectPickerCandidates(bundle, options.config, by, signals), options.at ?? now, now);
+	const kept = leaveOutNotCurrent(bundle, selectPickerCandidates(bundle, options.config, by, signals, yield* citedSignals(options.entry, bundle, signals)), options.at ?? now, now);
 	return {
 		by,
 		candidates: yield* offeredRows(bundle, kept.candidates),
@@ -137209,48 +138115,61 @@ const loadStaleCandidates = fn("Verify.loadStaleCandidates")(function* (options)
 		config: options.config
 	});
 	const signals = yield* Trust.signals(bundle, options.config, options.now);
-	const kept = leaveOutNotCurrent(bundle, selectStaleCandidates(bundle, Derive.staleReport(bundle, options.now), by, signals), options.at ?? options.now, options.now);
+	const items = Derive.staleReport(bundle, options.now);
+	const cited = yield* citedSignals(options.entry, bundle, signals, items.map(({ id }) => id));
+	const kept = leaveOutNotCurrent(bundle, selectStaleCandidates(bundle, items, by, signals, cited), options.at ?? options.now, options.now);
 	return {
 		by,
 		candidates: yield* offeredRows(bundle, kept.candidates),
 		leftOut: kept.leftOut
 	};
 });
+/** How many rows have their previews read at once: each runs git a few times. */
+const PREVIEWS_AT_ONCE = 6;
 /**
-* The verify picker's diff previews: for each drifted candidate, in candidate
-* order and one at a time, what changed in its file since its verification was
-* bound ({@link changeSince}). A candidate with no binding is `no-baseline`
-* `unbound` without touching git, and a git failure reading the history is
-* `no-baseline` `not-a-repository`, so a preview never fails the picker. Rows
-* that are not drifted get no entry. Reads only.
+* The verify picker's diff previews: for each drifted candidate, what changed in its file since its verification was
+* bound ({@link changeSince}), and for each candidate with cited files that changed, the patch of each
+* ({@link citedReview}; only with `entry`). A candidate with no binding is `no-baseline` `unbound` without touching git,
+* and a git failure reading the history is `no-baseline` `not-a-repository`, so a preview never fails the picker. Rows
+* with neither get no entry. Reads only.
 *
 * @public
 */
-const loadPreviews = fn("Verify.loadPreviews")(function* (candidates) {
-	const previews = /* @__PURE__ */ new Map();
-	for (const candidate of candidates) {
-		if (candidate.integrity !== "drifted") continue;
-		const at = candidate.boundAt === null ? void 0 : make$38(candidate.boundAt);
-		const preview = at === void 0 || isNone(at) ? {
-			_tag: "no-baseline",
-			reason: "unbound"
-		} : yield* changeSince({
-			file: candidate.path,
-			at: toUtc(at.value)
-		}).pipe(catchTags({
-			GitCommandError: () => succeed({
-				_tag: "no-baseline",
-				reason: "not-a-repository"
-			}),
-			RepositoryConfigRefusedError: () => succeed({
-				_tag: "no-baseline",
-				reason: "not-a-repository"
-			})
-		}));
-		previews.set(candidate.id, preview);
-	}
-	return previews;
+const loadPreviews = fn("Verify.loadPreviews")(function* (candidates, entry) {
+	const wanted = candidates.filter(({ integrity, cited }) => integrity === "drifted" || cited === "changed");
+	if (wanted.length === 0) return /* @__PURE__ */ new Map();
+	const bundle = entry === void 0 ? void 0 : yield* Bundle.load({ root: entry.root });
+	const review = entry === void 0 || bundle === void 0 ? void 0 : yield* citedReview(entry, bundle);
+	const concepts = new Map(bundle?.concepts ?? []);
+	const previews = yield* forEach(wanted, (candidate) => gen(function* () {
+		const concept = concepts.get(candidate.id);
+		const cited = review === void 0 || concept === void 0 ? NO_REVIEW : yield* review(concept);
+		const own = candidate.integrity === "drifted" ? { own: yield* ownChange(candidate) } : {};
+		return [candidate.id, {
+			...own,
+			cited
+		}];
+	}), { concurrency: PREVIEWS_AT_ONCE });
+	return new Map(previews);
 });
+const ownChange = (candidate) => {
+	const unreadable = {
+		_tag: "no-baseline",
+		reason: "not-a-repository"
+	};
+	const at = candidate.boundAt === null ? none$1() : make$38(candidate.boundAt);
+	if (isNone(at)) return succeed({
+		_tag: "no-baseline",
+		reason: "unbound"
+	});
+	return changeSince({
+		file: candidate.path,
+		at: toUtc(at.value)
+	}).pipe(catchTags({
+		GitCommandError: () => succeed(unreadable),
+		RepositoryConfigRefusedError: () => succeed(unreadable)
+	}));
+};
 
 // ../engine/src/verify/plan.ts
 /**
@@ -137307,6 +138226,7 @@ const rowsOf = (options, entry, now) => {
 		bundleRoot: entry.root,
 		projectRoot: entry.projectRoot,
 		config: entry.config,
+		entry,
 		now,
 		...options.at === void 0 ? {} : { at: options.at }
 	};
@@ -138730,11 +139650,11 @@ const selectSet = (resolved, set, input) => gen(function* () {
 				set: {
 					...set,
 					bundles: [],
-					own: none()
+					own: none$1()
 				},
 				selected: [],
 				named: false,
-				own: none(),
+				own: none$1(),
 				absent
 			};
 		}
@@ -139593,7 +140513,7 @@ const humanBundles = (reports, options) => {
 const INVALID_TOPIC = "(invalid topic)";
 const UNKNOWN_REASON = "(okfit does not recognise the recorded reason)";
 const OUTSIDE = "<outside the checkout>";
-const KNOWN_REASONS = new Set(Object.values(REASONS));
+const KNOWN_REASONS = new Set(Object.values(REASONS$2));
 /** An entry's position in the record, `#<n>` from 1: what an outcome names an entry whose topic is not a topic, and what `--drop` takes for it. */
 const POSITION = /^#[1-9][0-9]{0,8}$/;
 const OPERATION = /^[A-Za-z0-9_.-]{1,40}$/;
@@ -139855,10 +140775,10 @@ const nextLine = (next, topic, drops, here) => {
 };
 /** The reasons whose rows one run drops together: settle moves the checkout off none of them while another stays. */
 const DROPPED_TOGETHER = /* @__PURE__ */ new Set([
-	REASONS.orphanCommit,
-	REASONS.badEntry,
-	REASONS.noNamespace,
-	REASONS.untrustedCommit
+	REASONS$2.orphanCommit,
+	REASONS$2.badEntry,
+	REASONS$2.noNamespace,
+	REASONS$2.untrustedCommit
 ]);
 const isDroppedTogether = (outcome) => outcome._tag === "NeedsResolution" && DROPPED_TOGETHER.has(outcome.reason);
 /**
@@ -139869,7 +140789,7 @@ const isDroppedTogether = (outcome) => outcome._tag === "NeedsResolution" && DRO
 */
 const humanOutcome = (outcome, name, here, together, at) => {
 	const topic = topicOf(outcome.topic);
-	const unfinished = outcome._tag === "NeedsResolution" && outcome.reason === REASONS.unfinished;
+	const unfinished = outcome._tag === "NeedsResolution" && outcome.reason === REASONS$2.unfinished;
 	const drops = isDroppedTogether(outcome) ? together : unfinished ? [.../* @__PURE__ */ new Set([...together, topic])] : [topic];
 	return {
 		...humanOwn(outcome, name, at),
@@ -140484,7 +141404,7 @@ const namesArg = String$2("name").pipe(variadic({ min: 0 }), withDescription$2("
 const mergeFresh = (written, fresh) => written.map((report) => {
 	const now = fresh.find((candidate) => candidate.name === report.name);
 	if (now === void 0) return report;
-	const freshError = isNone(report.error) ? now.error : none();
+	const freshError = isNone(report.error) ? now.error : none$1();
 	const keepState = report.state === "unavailable" || isSome(report.error) || isSome(freshError);
 	const fetchedNow = exists(report.git, (git) => git.fetchedNow === true);
 	const { bundlesProblem: _problem, noBundles: _none, ...rest } = report;
@@ -140621,7 +141541,7 @@ const handle = (mode, input) => gen(function* () {
 	const resolve = (enclosingNote) => resolveSet({
 		root: input.root,
 		config: input.config,
-		bundle: none(),
+		bundle: none$1(),
 		noLocal: input.noLocal,
 		cwd,
 		requireRoot: false,
@@ -140818,7 +141738,7 @@ const handleAdd = (input) => gen(function* () {
 			const again = yield* resolveSet({
 				root: input.root,
 				config: input.config,
-				bundle: none(),
+				bundle: none$1(),
 				noLocal: false,
 				cwd,
 				requireRoot: false,
@@ -140922,7 +141842,7 @@ const handleSubmit = (input) => gen(function* () {
 		const project = yield* resolveSet({
 			root: input.root,
 			config: input.config,
-			bundle: none(),
+			bundle: none$1(),
 			noLocal: input.noLocal,
 			cwd,
 			requireRoot: false
@@ -140934,7 +141854,7 @@ const handleSubmit = (input) => gen(function* () {
 			body: input.body,
 			check: input.check,
 			confirmRemoved: input.confirmRemoved,
-			token: none()
+			token: none$1()
 		}));
 		const view = yield* settleViewOf(project.set);
 		if (json) {
@@ -140989,7 +141909,7 @@ const settleUsage = (input) => {
 		const bad = input.drop.find((name) => !isTopic(name) && !POSITION.test(name));
 		if (bad !== void 0) return refuse(`okfit bundles settle: --drop "${oneLine$1(bad).slice(0, 80)}" is neither a topic nor a '#<n>' position: write a position quoted, for example '#12' (an unquoted # starts a shell comment)`);
 	}
-	const restore = getOrUndefined$1(input.restore ?? none());
+	const restore = getOrUndefined$1(input.restore ?? none$1());
 	if (restore !== void 0) {
 		if (input.check || input.remoteOnly) return refuse("okfit bundles settle: --restore writes the checkout's files, so leave out --check and --remote-only");
 		if (input.names.length !== 1) return refuse("okfit bundles settle: --restore puts back the edits of one checkout: name exactly one checkout with it");
@@ -141025,7 +141945,7 @@ const handleSettle = (input) => gen(function* () {
 		const project = yield* resolveSet({
 			root: input.root,
 			config: input.config,
-			bundle: none(),
+			bundle: none$1(),
 			noLocal: input.noLocal,
 			cwd,
 			requireRoot: false
@@ -141039,7 +141959,7 @@ const handleSettle = (input) => gen(function* () {
 				onNone: () => ({}),
 				onSome: (restore) => ({ restore })
 			}),
-			token: none()
+			token: none$1()
 		});
 		const view = yield* settleViewOf(project.set);
 		const human = humanSettle(reports, view);
@@ -141179,11 +142099,12 @@ const markdownRuleLines = ({ markdown_rules }) => {
 };
 /** The one-line drift legend; the session-start hook prints the same sentence. */
 const DRIFT_LEGEND = "drift: concepts changed since a human verified them; editing is fine, a human re-verifies (okfit query list --drifted).";
-/** The `--trust` block: a summary line, the drift legend when anything drifted, then the first drifted and stale ids. */
+/** The `--trust` block: a summary line, the drift legend when anything drifted, then the first drifted ids, what is known of cited code, and the first stale ids. */
 const trustLines = (envelope) => envelope.trust === null ? [] : [
 	`trust: ${envelope.trust.drifted} drifted, ${envelope.trust.stale} stale, ${envelope.trust.unverified} unverified (of ${envelope.trust.concepts})`,
 	...envelope.trust.drifted > 0 ? [DRIFT_LEGEND] : [],
 	...envelope.trust.drifted_ids.length > 0 ? [`drifted: ${envelope.trust.drifted_ids.map(oneLine$1).join(", ")}`] : [],
+	...envelope.trust.code_changed + envelope.trust.code_not_recorded > 0 ? [`cited code: ${envelope.trust.code_changed} changed since a human verified the concept, ${envelope.trust.code_not_recorded} not recorded (okfit query list --code-changed)`] : [],
 	...envelope.trust.stale_ids.length > 0 ? [`stale: ${envelope.trust.stale_ids.map(oneLine$1).join(", ")}`] : []
 ];
 /**
@@ -141382,7 +142303,7 @@ const contextCommand = make$12("context", {
 		const isOwn = primary === void 0 || isSome(project.own) && primary.name === project.own.value.name;
 		const bundleRoot = primary?.root ?? resolved.bundleRoot;
 		const merged = primary?.state === "invalid" ? { extensions: {} } : primary?.config ?? resolved.config;
-		const profile = primary === void 0 ? resolved.profile : primary.state === "invalid" ? none() : primary.profile;
+		const profile = primary === void 0 ? resolved.profile : primary.state === "invalid" ? none$1() : primary.profile;
 		const ownless = !project.named && !describesOwnBundle(resolved);
 		const unloadable = ownless || primary?.state === "invalid";
 		const { indexPath, indexExists, indexText, indexBytes, indexUnreadable } = !ownless && (primary === void 0 || primary.state === "present") ? yield* runContext({
@@ -141407,7 +142328,8 @@ const contextCommand = make$12("context", {
 			return yield* runContextTrust({
 				bundleRoot,
 				config: merged,
-				now
+				now,
+				entry: primary
 			});
 		}) : void 0;
 		const declared = yield* runContextSet({ set });
@@ -141419,7 +142341,7 @@ const contextCommand = make$12("context", {
 		});
 		const profileDescription = describeProfile({
 			config: ownless ? { extensions: {} } : merged,
-			profile: ownless || requestedNone ? none() : profile,
+			profile: ownless || requestedNone ? none$1() : profile,
 			profileProse: primary === void 0 ? resolved.profileProse : primary.profileProse,
 			...primary === void 0 ? {} : { standing: {
 				held: primary.held,
@@ -141762,7 +142684,7 @@ const placeInitTargets = (input) => gen(function* () {
 	});
 	if (declared.checkouts === void 0) {
 		yield* refuseCeiling;
-		return { checkout: none() };
+		return { checkout: none$1() };
 	}
 	const targets = [
 		input.bundleRoot,
@@ -141857,7 +142779,7 @@ const refuseLinkedTargets = fn("Init.refuseLinkedTargets")(function* (projectRoo
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/ErrorBoundary.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/ErrorBoundary.js
 /**
 * The screen's error boundary: catches a render error anywhere in the screen, renders nothing, and reports it.
 *
@@ -141883,7 +142805,7 @@ const errorBoundary = fromReact((react) => class ScreenErrorBoundary extends rea
 	}
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/Holder.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/Holder.js
 /**
 * A component that shows one element and lets its owner swap it in place.
 *
@@ -141953,7 +142875,7 @@ const holderSlot = () => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/processStreams.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/processStreams.js
 /**
 * The process's own standard streams, the default `UiStreams`.
 *
@@ -141970,7 +142892,7 @@ const processStreams = () => ({
 	stderr: process.stderr
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/UiStreams.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/UiStreams.js
 /**
 * The streams a screen mounts on, the process's own standard streams by default.
 *
@@ -141983,7 +142905,7 @@ const processStreams = () => ({
 */
 var UiStreams = class extends Reference$1("@effected/cli-kit/ui/UiStreams", { defaultValue: () => processStreams() }) {};
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/inkConsole.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/inkConsole.js
 /** One argument as a console shows it: a string as is, an `Error` with its stack, anything else as data (JSON). */
 const shown = (arg) => arg instanceof Error ? arg.stack ?? String(arg) : toStringUnknown(arg, 0);
 /** A console call's arguments as one line of text, joined by spaces. */
@@ -142128,7 +143050,7 @@ const makeInkConsole = gen(function* () {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/lazyView.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/lazyView.js
 /** Where a lazy view keeps its loader: a `Symbol.for` key, so two copies of the package agree on it. */
 const LOAD = Symbol.for("@effected/cli-kit/ui/lazyView");
 const NOT_LOADED = "@effected/cli-kit/ui: a CliUi.lazyView render was called before its module loaded; only CliUi.live loads it first";
@@ -142198,7 +143120,7 @@ const loadView = (render) => {
 	}));
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/mountPermit.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/mountPermit.js
 /**
 * One Ink mount at a time, process-wide: a `CliUi.run` screen, or one run of a live view.
 *
@@ -142210,7 +143132,7 @@ const loadView = (render) => {
 */
 const mountPermit = makeUnsafe$4(1);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/renderOptions.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/renderOptions.js
 /**
 * The render-option overrides in force: none by default. Internal, so `CliUi.run`'s public signature stays as
 * specified; `CliUiTest` sets it.
@@ -142219,7 +143141,7 @@ const mountPermit = makeUnsafe$4(1);
 */
 var UiRenderOptions = class extends Reference$1("@effected/cli-kit/ui/UiRenderOptions", { defaultValue: () => ({}) }) {};
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/UiProviders.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/UiProviders.js
 /**
 * Wrap `children` in the kit's providers: the theme, the glyph set, the optional size override, and a screen's cancel
 * and defect route when it has them.
@@ -142262,7 +143184,7 @@ const treeBase = (theme) => gen(function* () {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/CliUiLive.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/CliUiLive.js
 /**
 * The live tree's height clamp: at most the terminal's rows less one, re-read on every render and when the terminal
 * resizes, so a tall frame never takes Ink's clear-terminal path, which wipes the scrollback. No width: Ink sizes the root itself.
@@ -142679,7 +143601,7 @@ const live = (options) => gen(function* () {
 	};
 });
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/CliUiDetached.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/CliUiDetached.js
 /** @internal */
 const liveDetached = (options, env) => {
 	const scope = runSync$1(make$26());
@@ -142711,7 +143633,7 @@ const liveDetached = (options, env) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/lineRouter.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/lineRouter.js
 /** The text a printer is handed for one line: a CRLF's `\r` dropped, and under `last` only what the line ends on. */
 const printable = (line, carriageReturn) => {
 	const text = line.endsWith("\r") ? line.slice(0, -1) : line;
@@ -142778,7 +143700,7 @@ const makeLineRouter = (options) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/CliUiRouteStream.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/CliUiRouteStream.js
 /** The terminal facts a writer reads off its stream, delegated only where the original carries them. */
 const DELEGATED = [
 	"isTTY",
@@ -142846,7 +143768,7 @@ const routeStream = (original, printer, options) => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/CliUi.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/CliUi.js
 /**
 * stdout's theme as the audience sees it: colourless for an agent (as `Render.context` makes it), so a screen's
 * `useTheme`, `Styled` and the widgets' colour-none markers never carry an escape for one. `Audience` is read only when
@@ -143330,7 +144252,7 @@ var CliUi = class CliUi {
 	});
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/Select.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/Select.js
 const enabled = (choices, index) => index >= 0 && index < choices.length && choices[index]?.disabled !== true;
 /** The nearest enabled index from `from` in `direction`, or `undefined`. */
 const nearest = (choices, from, direction) => {
@@ -143474,7 +144396,7 @@ var Select = class Select {
 	*/
 	static chosen = (state) => {
 		const choice = state.choices[state.viewport.cursor];
-		return state.submitted && choice !== void 0 ? some(choice.value) : none();
+		return state.submitted && choice !== void 0 ? some(choice.value) : none$1();
 	};
 	/** The keys: the viewport's moves, enter choose, q cancel. */
 	static keys = KEYS;
@@ -143557,7 +144479,7 @@ var Select = class Select {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/TextInput.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/TextInput.js
 /** DEL, built at run time: a bundler may print a control-character escape into a bundle as a raw byte. */
 const DEL = String.fromCodePoint(127);
 const init = (options = {}) => {
@@ -144088,7 +145010,7 @@ const initProgram = (input, cwd) => gen(function* () {
 		const anchoredRoot = () => resolveProjectRoot({
 			pathArg: input.root,
 			explicitConfigPath: input.config,
-			discovered: winner === void 0 ? none() : some({
+			discovered: winner === void 0 ? none$1() : some({
 				path: winner.path,
 				resolver: winner.resolver
 			}),
@@ -144150,7 +145072,7 @@ const initProgram = (input, cwd) => gen(function* () {
 			location: CONFIG_RELATIVE_PATH
 		}, resolver.names);
 		const profileName = answers.profile;
-		const loaded = profileName === "none" ? none() : yield* resolver.resolve(profileName);
+		const loaded = profileName === "none" ? none$1() : yield* resolver.resolve(profileName);
 		if (isNone(loaded) && profileName !== "none") yield* error$1(`warning: unknown profile "${profileName}"; continuing with defaults`);
 		const mergedBase = yield* mergeResolvedConfig(getOrUndefined$1(loaded)?.config, fileConfig);
 		const bundlePath = isSome(input.addBundle) ? "." : answers.bundle;
@@ -144250,7 +145172,7 @@ const nestedProject = (options) => gen(function* () {
 		const target = resolveProjectRoot({
 			pathArg: input.root,
 			explicitConfigPath: input.config,
-			discovered: none(),
+			discovered: none$1(),
 			cwd,
 			path
 		});
@@ -144296,7 +145218,7 @@ const projectConfigAbove = (dir, path) => gen(function* () {
 	if (parent === dir) return void 0;
 	if (yield* (yield* FileSystem).exists(path.join(dir, ".git")).pipe(orElseSucceed(() => false))) return void 0;
 	const found = yield* provideConfig({
-		explicitConfigPath: none(),
+		explicitConfigPath: none$1(),
 		discoveryCwd: parent
 	})(gen(function* () {
 		return (yield* (yield* OkfitConfigFile).discover)[0];
@@ -144925,7 +145847,7 @@ const askRepository = (project, targets, cwd) => gen(function* () {
 	const files = new Set(listed.files);
 	const named = /* @__PURE__ */ new Set();
 	const rest = [];
-	const identity = (at) => fs.stat(at).pipe(map$1(({ dev, ino }) => map$3(ino, (inode) => `${dev}:${inode}`)), orElseSucceed(() => none()));
+	const identity = (at) => fs.stat(at).pipe(map$1(({ dev, ino }) => map$3(ino, (inode) => `${dev}:${inode}`)), orElseSucceed(() => none$1()));
 	/** The listed file a path is another spelling of: the disk may find a name in any case and any Unicode form. */
 	const respelled = (file) => gen(function* () {
 		const alike = listed.files.filter((one) => folded(one) === folded(file));
@@ -145630,6 +146552,7 @@ const statusFlag = Literals("status", [
 const verifiedFlag = Boolean$1("verified").pipe(withDefault(false), withDescription$1("only concepts whose latest human verification is current"));
 const unverifiedFlag = Boolean$1("unverified").pipe(withDefault(false), withDescription$1("only concepts with no current verification (tier unverified)"));
 const driftedFlag = Boolean$1("drifted").pipe(withDefault(false), withDescription$1("only concepts whose human verification no longer matches their content"));
+const codeChangedFlag = Boolean$1("code-changed").pipe(withDefault(false), withDescription$1("only concepts that cite a file that changed since a human verified them"));
 const staleFlag = Boolean$1("stale").pipe(withDefault(false), withDescription$1("only concepts whose stale_after has passed"));
 const currentFlag = Boolean$1("current").pipe(withDefault(false), withDescription$1("only draft and stable concepts; deprecated and unknown-status concepts are dropped, so a replacement is listed only if it passes the other filters"));
 /**
@@ -145670,11 +146593,13 @@ const membersOf = (project, now) => gen(function* () {
 	for (const entry of project.selected) {
 		const bundle = loaded.get(entry.name);
 		if (entry.state !== "present" || bundle === void 0) continue;
+		const signals = yield* Trust.signals(bundle, entry.config, now);
 		members.push({
 			name: entry.name,
 			bundle,
 			config: entry.config,
-			signals: yield* Trust.signals(bundle, entry.config, now)
+			signals,
+			cited: yield* citedSignals(entry, bundle, signals)
 		});
 	}
 	return {
@@ -145685,7 +146610,7 @@ const membersOf = (project, now) => gen(function* () {
 const distributionOf = (distribution) => isSome(distribution) ? { distribution: distribution.value } : {};
 /**
 * `okfit query list [--root <dir>] [--type <T>]... [--tag <t>]... [--status <s>]...
-* [--verified|--unverified] [--drifted] [--stale] [--config <file>] [--format human|json]`.
+* [--verified|--unverified] [--drifted] [--code-changed] [--stale] [--config <file>] [--format human|json]`.
 *
 * @internal
 */
@@ -145700,6 +146625,7 @@ const queryListCommand = make$12("list", {
 	verified: verifiedFlag,
 	unverified: unverifiedFlag,
 	drifted: driftedFlag,
+	codeChanged: codeChangedFlag,
 	stale: staleFlag,
 	current: currentFlag
 }, withFormat((input) => {
@@ -145710,6 +146636,7 @@ const queryListCommand = make$12("list", {
 		...input.verified ? { verified: "current" } : {},
 		...input.unverified ? { verified: "unverified" } : {},
 		...input.drifted ? { drifted: true } : {},
+		...input.codeChanged ? { codeChanged: true } : {},
 		...input.stale ? { stale: true } : {},
 		...input.current ? { current: true } : {}
 	};
@@ -145719,8 +146646,11 @@ const queryListCommand = make$12("list", {
 		const found = yield* ConceptQuery.listInSet(members, filter);
 		yield* exitForNamedInvalid(project, { printFindings: input.format === "json" });
 		const setFindings = setLevel(project, cwd);
-		const signals = new Map(members.map((member) => [member.name, member.signals]));
-		const items = found.map(({ bundle, concept }) => toConceptSummary(concept, signalFor(signals.get(bundle) ?? /* @__PURE__ */ new Map(), concept.id), bundle));
+		const byName = new Map(members.map((member) => [member.name, member]));
+		const items = found.map(({ bundle, concept }) => {
+			const member = byName.get(bundle);
+			return toConceptSummary(concept, signalFor(member?.signals ?? /* @__PURE__ */ new Map(), concept.id), citedFor(member?.cited, concept.id).state, bundle);
+		});
 		if (input.format === "json") {
 			const envelope = queryListEnvelope({
 				okfitVersion: CLI_VERSION,
@@ -145769,22 +146699,26 @@ const queryGetCommand = make$12("get", {
 	const resolved = yield* Targets.resolve(input.targets, bundle, cwd);
 	const found = [];
 	for (const target of resolved) found.push(yield* ConceptQuery.get(bundle, target.id));
+	const cited = yield* citedSignals(entry, bundle, signals, found.map(({ concept }) => concept.id));
 	const views = found.map(({ concept, links, replacement }) => {
 		const signal = signalFor(signals, concept.id);
+		const { state, changed } = citedFor(cited, concept.id);
 		return {
 			concept,
 			links,
 			replacement,
 			signal,
-			summary: toConceptSummary(concept, signal, entry.name)
+			changed,
+			summary: toConceptSummary(concept, signal, state, entry.name)
 		};
 	});
 	if (input.format === "json") {
 		const bundles = jsonBundles(yield* Path$3, project.set, [entry], /* @__PURE__ */ new Map([[entry.name, bundle]]));
-		const encoded = views.map(({ concept, links, replacement, signal, summary }) => encodeSync(QueryGetEnvelope)(queryGetEnvelope({
+		const encoded = views.map(({ concept, links, replacement, signal, changed, summary }) => encodeSync(QueryGetEnvelope)(queryGetEnvelope({
 			okfitVersion: CLI_VERSION,
 			concept: summary,
 			drift: toTrustDrift(signal),
+			citedChanged: changed,
 			replacement,
 			frontmatter: concept.frontmatter.raw,
 			links,
@@ -145795,12 +146729,13 @@ const queryGetCommand = make$12("get", {
 		yield* printJson(encoded.length === 1 ? encoded[0] : encoded);
 	} else {
 		let first = true;
-		for (const { concept, links, replacement, signal, summary } of views) {
+		for (const { concept, links, replacement, signal, changed, summary } of views) {
 			if (!first) yield* log("");
 			first = false;
 			for (const line of humanQueryGet({
 				summary,
 				drift: toTrustDrift(signal),
+				changed,
 				verified: concept.frontmatter.verified ?? [],
 				links,
 				replacement
@@ -145838,23 +146773,39 @@ const queryNeighborsCommand = make$12("neighbors", {
 		bundle: entry.name,
 		id: target.id
 	});
-	const signals = /* @__PURE__ */ new Map();
+	const known = /* @__PURE__ */ new Map();
 	const signalsIn = (name) => gen(function* () {
-		const cached = signals.get(name);
+		const cached = known.get(name);
 		if (cached !== void 0) return cached;
 		const bundle = graph.present.get(name);
-		const config = set.bundles.find((candidate) => candidate.name === name)?.config;
-		if (bundle === void 0 || config === void 0) return /* @__PURE__ */ new Map();
-		const computed = yield* Trust.signals(bundle, config, now);
-		signals.set(name, computed);
+		const member = set.bundles.find((candidate) => candidate.name === name);
+		if (bundle === void 0 || member === void 0) return {
+			signals: /* @__PURE__ */ new Map(),
+			cited: /* @__PURE__ */ new Map()
+		};
+		const signals = yield* Trust.signals(bundle, member.config, now);
+		const ids = [...result.outgoing, ...result.incoming].flatMap((n) => n.bundle === name ? [n.id] : []);
+		const computed = {
+			signals,
+			cited: yield* citedSignals(member, bundle, signals, ids)
+		};
+		known.set(name, computed);
 		return computed;
 	});
 	const project_ = (neighbors) => forEach(neighbors, (n) => gen(function* () {
 		const concept = n.concept;
+		if (concept === null) return {
+			id: n.id,
+			kind: n.kind,
+			summary: null,
+			bundle: n.bundle
+		};
+		const { signals, cited } = yield* signalsIn(n.bundle);
+		const summary = toConceptSummary(concept, signalFor(signals, concept.id), citedFor(cited, concept.id).state, n.bundle);
 		return {
 			id: n.id,
 			kind: n.kind,
-			summary: concept === null ? null : toConceptSummary(concept, signalFor(yield* signalsIn(n.bundle), concept.id), n.bundle),
+			summary,
 			bundle: n.bundle
 		};
 	}));
@@ -145880,7 +146831,7 @@ const queryNeighborsCommand = make$12("neighbors", {
 })))).pipe(withGlobalFlags([Format]), withDescription("Show the concepts a concept links to and the ones that link to it."));
 const browseNeedsTerminal = () => new QuerySelectionError({ reason: "browse-needs-terminal" });
 /** Mounts the browser over `data`; a session that cannot mount a screen is the usage error. */
-const mountBrowser = (data) => CliUi.prompt(CliUi.lazy(() => import("./query-browser-56d3dbe2.js").then((module) => ({ default: module.browserScreen(data) })))).pipe(catchTag("NotInteractive", () => fail$2(browseNeedsTerminal())));
+const mountBrowser = (data) => CliUi.prompt(CliUi.lazy(() => import("./query-browser-92754dbc.js").then((module) => ({ default: module.browserScreen(data) })))).pipe(catchTag("NotInteractive", () => fail$2(browseNeedsTerminal())));
 /**
 * The interactive browser's handler. Decides before touching the bundle: a run
 * that cannot mount a screen is a plain usage error (64). The rows, every
@@ -145904,13 +146855,14 @@ const browse = (input) => gen(function* () {
 			const bundle = yield* Bundle.load({ root: entry.root });
 			const { config } = entry;
 			const signals = yield* Trust.signals(bundle, config, now);
+			const cited = yield* citedSignals(entry, bundle, signals);
 			const root = displayRoot(cwd, entry.root);
 			const concepts = yield* ConceptQuery.list(bundle, config, {}, signals);
 			if (concepts.length === 0) {
 				yield* log(`no concepts in ${root}`);
 				return;
 			}
-			const rows = concepts.map((c) => toConceptSummary(c, signalFor(signals, c.id)));
+			const rows = concepts.map((c) => toConceptSummary(c, signalFor(signals, c.id), citedFor(cited, c.id).state));
 			const titles = new Map(rows.map((row) => [row.id, row.title]));
 			const toNeighbor = (n) => ({
 				id: n.id,
@@ -145956,8 +146908,9 @@ const browse = (input) => gen(function* () {
 		const members = [];
 		for (const { entry: member, bundle } of graph.loaded) {
 			const signals = yield* Trust.signals(bundle, member.config, now);
+			const cited = yield* citedSignals(member, bundle, signals);
 			const concepts = yield* ConceptQuery.list(bundle, member.config, {}, signals);
-			const summaries = concepts.map((c) => toConceptSummary(c, signalFor(signals, c.id), member.name));
+			const summaries = concepts.map((c) => toConceptSummary(c, signalFor(signals, c.id), citedFor(cited, c.id).state, member.name));
 			rows.push(...summaries);
 			members.push({
 				name: member.name,
@@ -146105,7 +147058,7 @@ const notCurrentReason = (detail) => {
 };
 /** A skip for a link that leaves the bundle: there is no file inside the bundle to name instead. */
 const SYMLINK_ESCAPE_SKIP = "is, or sits under, a symbolic link that leaves the bundle, so okfit never writes through it";
-const skippedReason = (entry, input) => entry.reason === "draft" ? `status draft, so a batch leaves it out; verify it on its own with okfit verify ${entry.id} --stable to settle it, or --draft to keep it a draft` : entry.reason === "deprecated" ? `status deprecated, so a batch leaves it out, and a batch has nothing to verify while it is retired; if it is current again, set its status, or verify it with okfit verify ${entry.id} --stable` : entry.reason === "already-verified" ? `already verified by ${input.by}, and that verification still covers its content; nothing to do; if it is past stale_after, okfit stale --verify rolls that date forward` : entry.reason === "unknown-status" && entry.status !== void 0 ? `status "${entry.status}" is not draft, stable or deprecated, so it cannot be verified; set its status in the frontmatter, or verify it on its own with okfit verify ${entry.id} --stable or --draft` : entry.reason === "not-current" && entry.notCurrent !== void 0 ? notCurrentReason(entry.notCurrent) : entry.reason === "changed-during-read" ? "changed or was removed while okfit was running, so it was not verified; run okfit verify again" : entry.reason === "symlinked" ? "is, or sits under, a symbolic link, so okfit never writes through it; verify the file it points to" : entry.reason === "symlink-escape" ? SYMLINK_ESCAPE_SKIP : entry.reason === "changed-since-shown" ? "changed or was removed since it was shown, so it was not verified; run okfit verify again" : entry.reason === "content-unhashable" ? "its content cannot be hashed, so it was not verified" : entry.reason;
+const skippedReason = (entry, input) => entry.reason === "draft" ? `status draft, so a batch leaves it out; verify it on its own with okfit verify ${entry.id} --stable to settle it, or --draft to keep it a draft` : entry.reason === "deprecated" ? `status deprecated, so a batch leaves it out, and a batch has nothing to verify while it is retired; if it is current again, set its status, or verify it with okfit verify ${entry.id} --stable` : entry.reason === "already-verified" ? `already verified by ${input.by}, and that verification still covers its content; nothing to do; if code it cites changed, read that code and verify it by its id; if it is past stale_after, okfit stale --verify rolls that date forward` : entry.reason === "unknown-status" && entry.status !== void 0 ? `status "${entry.status}" is not draft, stable or deprecated, so it cannot be verified; set its status in the frontmatter, or verify it on its own with okfit verify ${entry.id} --stable or --draft` : entry.reason === "not-current" && entry.notCurrent !== void 0 ? notCurrentReason(entry.notCurrent) : entry.reason === "changed-during-read" ? "changed or was removed while okfit was running, so it was not verified; run okfit verify again" : entry.reason === "symlinked" ? "is, or sits under, a symbolic link, so okfit never writes through it; verify the file it points to" : entry.reason === "symlink-escape" ? SYMLINK_ESCAPE_SKIP : entry.reason === "changed-since-shown" ? "changed or was removed since it was shown, or code it cites did, so it was not verified; run okfit verify again" : entry.reason === "content-unhashable" ? "its content cannot be hashed, so it was not verified" : entry.reason;
 const skippedLine = (entry, input) => `skipped ${entry.id}: ${skippedReason(entry, input)}`;
 /**
 * The line for a concept a `--revoke` of several left alone, because a link stood at it, or it changed, after the plan
@@ -146114,6 +147067,8 @@ const skippedLine = (entry, input) => `skipped ${entry.id}: ${skippedReason(entr
 * @internal
 */
 const humanRevokeSkipped = (entry) => entry.reason === "symlinked" ? `skipped ${entry.id}: is, or sits under, a symbolic link, so okfit never writes through it; revoke from the file it points to` : entry.reason === "symlink-escape" ? `skipped ${entry.id}: ${SYMLINK_ESCAPE_SKIP}` : `skipped ${entry.id}: changed or was removed while okfit was running, so nothing was revoked; run okfit verify --revoke again`;
+/** What a batch says under a concept of the cited files it did not record. */
+const batchNotRecorded = (entry) => entry.notRecorded.map((one) => `  ${notRecordedText(one)}`);
 /** One fact line: kept whole at any width, so a reader (or grep) sees it as one line. */
 const fact$1 = (text) => Doc.line(text, { wrap: false });
 const paragraphs = (lines) => lines.map(fact$1);
@@ -146125,18 +147080,18 @@ const paragraphs = (lines) => lines.map(fact$1);
 *
 * @internal
 */
-const humanVerifyDoc = (input) => Doc.concat(priorLines(input).map(fact$1), fact$1(input.dryRun ? `would verify ${input.id} by ${input.by} at ${input.at}${statusSuffixOf(input.status)} (dry run, nothing written)` : `verified ${input.id} by ${input.by} at ${input.at}${statusSuffixOf(input.status)}`), input.dryRun && [fact$1("would write:"), fragmentBlock(input.fragment)], input.dryRun && input.statusFragment !== null && [fact$1("would set status:"), fragmentBlock(input.statusFragment)]);
+const humanVerifyDoc = (input) => Doc.concat(priorLines(input).map(fact$1), fact$1(input.dryRun ? `would verify ${input.id} by ${input.by} at ${input.at}${statusSuffixOf(input.status)} (dry run, nothing written)` : `verified ${input.id} by ${input.by} at ${input.at}${statusSuffixOf(input.status)}`), input.dryRun && [fact$1("would write:"), fragmentBlock(input.fragment)], input.dryRun && input.statusFragment !== null && [fact$1("would set status:"), fragmentBlock(input.statusFragment)], input.notRecorded.map((one) => fact$1(notRecordedText(one))));
 /**
 * The `Doc` form of `humanVerifyBatch`; plain output is byte-identical
 * to `humanVerifyBatch(input).join("\n")`.
 *
 * @internal
 */
-const humanVerifyBatchDoc = (input) => Doc.concat(paragraphs(input.skipped.map((entry) => skippedLine(entry, input))), input.verified.flatMap((entry) => input.dryRun ? [
+const humanVerifyBatchDoc = (input) => Doc.concat(paragraphs(input.skipped.map((entry) => skippedLine(entry, input))), input.verified.flatMap((entry) => [...input.dryRun ? [
 	fact$1(`would verify ${entry.id} by ${input.by} at ${input.at}`),
 	fact$1("would write:"),
 	fragmentBlock(entry.fragment)
-] : [fact$1(`verified ${entry.id} by ${input.by} at ${input.at}`)]), fact$1(input.dryRun ? `would verify ${input.verified.length}, skipped ${input.skipped.length} (dry run, nothing written)` : `verified ${input.verified.length}, skipped ${input.skipped.length}`));
+] : [fact$1(`verified ${entry.id} by ${input.by} at ${input.at}`)], ...batchNotRecorded(entry).map(fact$1)]), fact$1(input.dryRun ? `would verify ${input.verified.length}, skipped ${input.skipped.length} (dry run, nothing written)` : `verified ${input.verified.length}, skipped ${input.skipped.length}`));
 /**
 * `okfit verify --revoke`'s human output: one headline, then one line per
 * removed entry and one for the integrity binding. Under `--dry-run` every line
@@ -146173,11 +147128,15 @@ const refusalLine = (set, plan) => {
 };
 
 // src/commands/verify-picker.ts
-/** One compact row: id, status, how many other actors already attested it, then `drifted` (its verification no longer binds) and `stale` markers. */
+/** One compact row: id, status, how many other actors already attested it, then `drifted` (its verification no longer binds), `code changed` (a file it cites did) and `stale` markers. */
 const pickerLabel = (candidate) => {
 	const id = oneLine$1(candidate.id);
 	const base = candidate.otherAttestations === 0 ? `${id}  ${candidate.status}` : `${id}  ${candidate.status}  ${candidate.otherAttestations} other attestation(s)`;
-	const markers = [...candidate.integrity === "drifted" ? ["drifted"] : [], ...candidate.stale ? ["stale"] : []];
+	const markers = [
+		...candidate.integrity === "drifted" ? ["drifted"] : [],
+		...candidate.cited === "changed" ? ["code changed"] : [],
+		...candidate.stale ? ["stale"] : []
+	];
 	return markers.length === 0 ? base : `${base}  ${markers.join("  ")}`;
 };
 const detailOf = (candidate) => {
@@ -146220,7 +147179,7 @@ const pickerSections = (ready, headings) => ready.flatMap((bundle, index) => {
 /**
 * The list screen over `sections`. A list with no line to pin and no diff to preview is the kit's stock
 * `MultiSelect.screen`, exactly as before there were several bundles. Any other list is the same screen with the
-* footer lines pinned, the list filling the terminal and, when a row is drifted, the highlighted row's diff in its
+* footer lines pinned, the list filling the terminal and, when a row drifted or cites code that changed, the highlighted row's diff in its
 * `aside` (`verify-preview.tsx`).
 *
 * @remarks
@@ -146237,8 +147196,12 @@ const screenPrompt = (input) => gen(function* () {
 	const interactive = yield* CliInteractive;
 	const candidates = input.ready.map((bundle) => new Map(bundle.candidates.map((candidate) => [candidate.id, candidate])));
 	const previews = [];
-	for (const bundle of input.ready) previews.push(input.pane && interactive ? yield* loadPreviews(bundle.candidates).pipe(repositoryTrustFor(bundle.entry)) : /* @__PURE__ */ new Map());
-	return yield* CliUi.prompt(CliUi.lazy(() => import("./verify-preview-cd766e65.js").then((module) => ({ default: module.previewScreen({
+	for (const bundle of input.ready) {
+		const read = input.pane && interactive ? yield* loadPreviews(bundle.candidates, bundle.entry).pipe(repositoryTrustFor(bundle.entry)) : /* @__PURE__ */ new Map();
+		input.onPreviews(read);
+		previews.push(read);
+	}
+	return yield* CliUi.prompt(CliUi.lazy(() => import("./verify-preview-7e8f2e09.js").then((module) => ({ default: module.previewScreen({
 		message: input.message,
 		sections: input.sections,
 		candidates,
@@ -146262,8 +147225,8 @@ const screenPrompt = (input) => gen(function* () {
 * scrolls it (`requireDetail`) and yes is unavailable until its last line has been drawn; enter before that answers
 * no. A row's key is its bundle's name
 * and its id, so the same id in two bundles is two rows; a plan that repeats a bundle is a defect and dies before
-* anything mounts. When a row is drifted the list gains a preview pane showing the highlighted row's diff since its
-* verification was bound. Text that came from a bundle is cleaned where this module builds a string from it and again
+* anything mounts. When a row drifted or cites code that changed the list gains a preview pane showing the highlighted row's diffs
+* since its verification was bound. Text that came from a bundle is cleaned where this module builds a string from it and again
 * where the screen draws it; cleaning is idempotent, so the second pass changes nothing.
 *
 * Resolves to `undefined` (after printing why) when there is nothing to do, with no screen mounted: each `Ready`
@@ -146298,14 +147261,18 @@ const pickConcepts = (input, source) => gen(function* () {
 	const sections = pickerSections(ready, grouped ? headings : void 0);
 	const refusals = refused.map((bundle) => refusalLine(input.set, bundle));
 	const footer = [...refusals, ...ready.flatMap((bundle, index) => bundle.candidates.length === 0 && grouped ? [`${headings[index] ?? ""}: nothing to verify`] : [])];
-	const drifted = ready.some((bundle) => bundle.candidates.some((candidate) => candidate.integrity === "drifted"));
+	const changed = ready.some((bundle) => bundle.candidates.some(({ integrity, cited }) => integrity === "drifted" || cited === "changed"));
+	const shownCited = [];
 	const drawn = { footer: 0 };
 	const picks = yield* screenPrompt({
 		message: source.message,
 		sections,
 		ready,
 		footer,
-		pane: drifted,
+		pane: changed,
+		onPreviews: (previews) => {
+			shownCited.push(new Map([...previews].flatMap(([id, { cited }]) => cited.digests.size === 0 ? [] : [[id, cited.digests]])));
+		},
 		onFooterDrawn: (fit) => {
 			drawn.footer = fit.shown;
 		}
@@ -146318,7 +147285,8 @@ const pickConcepts = (input, source) => gen(function* () {
 		const ids = picks.filter((pick) => pick.bundle === index).map((pick) => pick.id);
 		return ids.length === 0 ? [] : [{
 			bundle,
-			ids
+			ids,
+			shownCited: shownCited[index] ?? /* @__PURE__ */ new Map()
 		}];
 	});
 	const drafts = chosen.reduce((count, { bundle, ids }) => count + bundle.candidates.filter((candidate) => ids.includes(candidate.id) && candidate.status === "draft").length, 0);
@@ -146339,10 +147307,11 @@ const pickConcepts = (input, source) => gen(function* () {
 	}));
 	if (!answer.confirmed) return yield* new Cancelled({ reason: "escape" });
 	return {
-		bundles: chosen.map(({ bundle, ids }) => ({
-			entry: bundle.entry,
-			by: bundle.by,
-			ids
+		bundles: chosen.map((each) => ({
+			entry: each.bundle.entry,
+			by: each.bundle.by,
+			ids: each.ids,
+			...each.shownCited.size === 0 ? {} : { shownCited: each.shownCited }
 		})),
 		promote: answer.toggles.promote ?? false
 	};
@@ -146366,9 +147335,10 @@ const encodedBatchEnvelope = (result, options) => {
 		okfitVersion: CLI_VERSION,
 		by: result.by,
 		at: result.at,
-		concepts: result.verified.map((verified) => ({
-			id: verified.id,
-			path: `${root}/${verified.conceptPath}`
+		concepts: result.verified.map(({ id, conceptPath, notRecorded }) => ({
+			id,
+			path: `${root}/${conceptPath}`,
+			notRecorded
 		})),
 		skipped: result.skipped,
 		dryRun: result.dryRun,
@@ -146394,6 +147364,7 @@ const planFor = (options) => gen(function* () {
 		bundleRoot: only.root,
 		projectRoot: only.projectRoot,
 		config: only.config,
+		entry: only,
 		now: options.now,
 		at: options.at
 	};
@@ -146424,7 +147395,7 @@ const verifyPicked = (options) => gen(function* () {
 	for (const bundle of options.plan.bundles) if (bundle._tag === "Refused") yield* CliExit.set(bundle.exitCode);
 	if (picked === void 0) return;
 	const shownIn = (name) => new Map(options.plan.bundles.flatMap((bundle) => bundle._tag === "Ready" && bundle.entry.name === name ? bundle.candidates.map((row) => [row.id, row.source]) : []));
-	const write = (entry, ids) => runVerifyIds({
+	const write = (entry, { ids, shownCited }) => runVerifyIds({
 		entry,
 		bundleRoot: entry.root,
 		projectRoot: entry.projectRoot,
@@ -146435,21 +147406,22 @@ const verifyPicked = (options) => gen(function* () {
 		ids,
 		promote: picked.promote,
 		shown: shownIn(entry.name),
+		...shownCited === void 0 ? {} : { shownCited },
 		...options.refreshStaleAfter ? { refreshStaleAfter: true } : {}
 	});
 	const [only] = picked.bundles;
 	if (options.plan.bundles.length === 1 && only !== void 0) {
-		yield* printWritten(yield* write(only.entry, only.ids));
+		yield* printWritten(yield* write(only.entry, only));
 		return;
 	}
 	yield* perBundle({
 		set: options.set,
 		entries: picked.bundles.map((bundle) => ({
 			...bundle.entry,
-			ids: bundle.ids
+			picked: bundle
 		})),
 		grouped: options.plan.bundles.length > 1,
-		run: (job) => write(job, job.ids),
+		run: (job) => write(job, job.picked),
 		print: (_job, result) => printWritten(result),
 		onFailure: (_job, error, heading) => andThen(heading === void 0 ? void_ : error$1(heading), reportFailure(error))
 	});
@@ -147640,12 +148612,36 @@ const REASON_TEXT = {
 	"content-unhashable": "its content cannot be hashed (a frontmatter value holds an unpaired surrogate)",
 	"verified-before-change": "it was verified before its last change"
 };
+/** Prints what a patch is measured from and the patch, or why there is none. */
+const printChange = (change, cap) => gen(function* () {
+	if (change === void 0) yield* log("could not read git history to show what changed");
+	else if (change._tag === "no-baseline") yield* log(`no baseline to compare: ${change.reason}`);
+	else {
+		yield* log(sinceText(change));
+		yield* printPatch(change.patch, cap);
+	}
+});
+/** Prints why the concept drifted and what changed in its own file. */
+const printOwnChange = (inspection) => gen(function* () {
+	const change = inspection.drift === "unbound" || inspection.boundAt === void 0 ? {
+		_tag: "no-baseline",
+		reason: "unbound"
+	} : yield* changeSince({
+		file: inspection.absolutePath,
+		at: inspection.boundAt
+	}).pipe(catchTags({
+		GitCommandError: () => succeed(void 0),
+		RepositoryConfigRefusedError: () => succeed(void 0)
+	}));
+	yield* log(`${inspection.id}: ${REASON_TEXT[inspection.drift]}`);
+	yield* printChange(change);
+});
 /**
-* An interactive single-id `okfit verify <id>` on a drifted concept shows what
-* changed since the verification was bound and asks `Re-verify <id>?` before
+* An interactive single-id `okfit verify <id>` on a concept that drifted, or that cites a file that changed, shows what
+* changed since the verification was bound, the concept's own patch first, and asks `Re-verify <id>?` before
 * `runVerify` writes anything. Resolves to `{ proceed: false }` when the person
 * declines (the caller exits 0 with nothing written) and to `{ proceed: true }`
-* for everything else: a "yes", not drifted, not interactive, `--no-diff`,
+* for everything else: a "yes", nothing changed, not interactive, `--no-diff`,
 * `--dry-run`, or a prompt that cannot mount (a pipe never blocks). Only a run
 * that printed what changed carries `shown`, so an edit made while the prompt
 * was up is refused by the write and never verified unseen.
@@ -147680,25 +148676,18 @@ const confirmReverify = (options) => gen(function* () {
 		config: options.config,
 		now: options.now,
 		...options.clock === void 0 ? {} : { clock: options.clock },
-		...options.status === void 0 ? {} : { status: options.status }
+		...options.status === void 0 ? {} : { status: options.status },
+		...options.entry === void 0 ? {} : { entry: options.entry }
 	});
-	if (inspection.drift === null) return { proceed: true };
-	const change = inspection.drift === "unbound" || inspection.boundAt === void 0 ? {
-		_tag: "no-baseline",
-		reason: "unbound"
-	} : yield* changeSince({
-		file: inspection.absolutePath,
-		at: inspection.boundAt
-	}).pipe(catchTags({
-		GitCommandError: () => succeed(void 0),
-		RepositoryConfigRefusedError: () => succeed(void 0)
-	}));
-	yield* log(`${inspection.id}: ${REASON_TEXT[inspection.drift]}`);
-	if (change === void 0) yield* log("could not read git history to show what changed");
-	else if (change._tag === "no-baseline") yield* log(`no baseline to compare: ${change.reason}`);
-	else {
-		yield* log(`changed since ${change.baseline}:`);
-		yield* log(change.patch.length === 0 ? "(no textual difference)" : change.patch.replace(/\n$/, ""));
+	const { cited } = inspection;
+	if (inspection.drift === null && cited.changes.length === 0) return { proceed: true };
+	if (inspection.drift !== null) yield* printOwnChange({
+		...inspection,
+		drift: inspection.drift
+	});
+	for (const { value, change } of cited.changes) {
+		yield* log(`${inspection.id} cites ${oneLine$1(value)}, which changed since it was verified`);
+		yield* printChange(change, 200);
 	}
 	const answer = yield* CliUi.prompt(Confirm$1.screen({
 		message: `Re-verify ${inspection.id}?`,
@@ -147706,7 +148695,8 @@ const confirmReverify = (options) => gen(function* () {
 	})).pipe(catchTag("NotInteractive", () => succeed(void 0)));
 	return answer === void 0 || answer.confirmed ? {
 		proceed: true,
-		shown: inspection.source
+		shown: inspection.source,
+		shownCited: cited.digests
 	} : { proceed: false };
 });
 
@@ -147727,8 +148717,8 @@ const revokeFlag = Boolean$1("revoke").pipe(withDefault(false), withDescription$
 const atFlag = String$1("at").pipe(optional$2, withDescription$1(`ISO 8601 timestamp with an explicit offset, or a date (YYYY-MM-DD, read as midnight UTC), to record instead of now; a value that is not a timestamp, or one more than ${GENERATED_AT_TOLERANCE_TEXT} later than now, is a usage error, and one earlier than the concept's generated.at (OKF 0.3 5.3) is refused`));
 /** V-6/V-8: the preview is a flag, never a prompt. */
 const dryRunFlag = Boolean$1("dry-run").pipe(withDefault(false), withDescription$1("print the exact fragment a real run would splice in; write nothing"));
-/** Skip the interactive "what changed" patch and re-verify prompt for a drifted concept. */
-const noDiffFlag = Boolean$1("no-diff").pipe(withDefault(false), withDescription$1("do not show what changed or ask before re-verifying a drifted concept; the interactive prompt is the only thing this turns off"));
+/** Skip the interactive "what changed" patch and re-verify prompt for a concept that drifted or cites code that changed. */
+const noDiffFlag = Boolean$1("no-diff").pipe(withDefault(false), withDescription$1("do not show what changed or ask before re-verifying a concept that drifted or cites code that changed; the interactive prompt is the only thing this turns off"));
 /**
 * `okfit verify [<target>...] [--root <dir>] [--all] [--type <Type>]... [--stable|--draft]
 * [--revoke] [--config <file>] [--at <iso>] [--dry-run] [--no-diff] [--format human|json]`.
@@ -147922,6 +148912,7 @@ const verifyCommand = make$12("verify", {
 		const [singleId] = ids;
 		if (singleId === void 0) return yield* new VerifySelectionError({ reason: "no-selection" });
 		const decision = yield* confirmReverify({
+			entry,
 			id: singleId,
 			bundleRoot: resolved.bundleRoot,
 			projectRoot: resolved.projectRoot,
@@ -147946,7 +148937,8 @@ const verifyCommand = make$12("verify", {
 			now,
 			dryRun: input.dryRun,
 			...status === void 0 ? {} : { status },
-			...decision.shown === void 0 ? {} : { shown: decision.shown }
+			...decision.shown === void 0 ? {} : { shown: decision.shown },
+			...decision.shownCited === void 0 ? {} : { shownCited: decision.shownCited }
 		});
 		const displayPath = `${dataRoot(cwd, result.bundleRoot)}/${result.conceptPath}`;
 		if (input.format === "json") {
@@ -147959,6 +148951,7 @@ const verifyCommand = make$12("verify", {
 				dryRun: result.dryRun,
 				status: result.status,
 				priorIntegrity: result.priorDrift,
+				notRecorded: result.notRecorded,
 				...isSome(distribution) ? { distribution: distribution.value } : {}
 			});
 			yield* printJson(encodeSync(VerifyEnvelope)(envelope));
@@ -147971,7 +148964,8 @@ const verifyCommand = make$12("verify", {
 			fragment: result.fragment,
 			status: result.status,
 			statusFragment: result.statusFragment,
-			priorDrift: result.priorDrift
+			priorDrift: result.priorDrift,
+			notRecorded: result.notRecorded
 		}));
 	}).pipe(provide$1(Git.layer), provideConfig({
 		explicitConfigPath: input.config,

@@ -1,12 +1,12 @@
 import { __toESM } from "./rolldown-runtime-1b6cd553.js";
-import { Doc, MultiSelect, Render, identity } from "./MultiSelect-49e1b8c3.js";
-import { Styled, fromReact, inkModules, screenContext, useTerminalSize } from "./Viewport-abe915e0.js";
+import { MultiSelect, Render, hunksDoc, hunksOf, identity, sinceText } from "./patch-31dbc4bf.js";
+import { Styled, fromReact, inkModules, screenContext, useTerminalSize } from "./Viewport-f02694fd.js";
 import { Box, Text } from "./build-5cc29246.js";
 import { require_react } from "./react-193e6ae1.js";
 import { oneLine } from "./text-a6876936.js";
 import { require_jsx_runtime } from "./jsx-runtime-e65e806d.js";
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/DocView.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/DocView.js
 const OUTSIDE = "@effected/cli-kit/ui: DocView was drawn with no ctx outside a screen, a live view or a UiProvider, so it has no theme";
 const unlinked = (_target, label) => label;
 /** The context a `DocView` builds from its tree's theme: the theme's own paint, so token overrides hold. */
@@ -86,89 +86,97 @@ const docView = fromReact((react) => {
 const DocView = (props) => inkModules().react.createElement(docView(), props);
 
 // src/commands/verify-preview.tsx
-/** @jsxRuntime automatic */
-/** @jsxImportSource react */
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();
-/**
-* The patch from its first hunk on: the `diff --git`, `index`, `---` and `+++`
-* lines name the one file the row already names, and `---`/`+++` would be
-* painted as a removal and an addition. The diff text is file content from a
-* repository that may belong to someone else, and a diff exists to show what
-* changed, so it is drawn revealing: the kit's `Doc.diffText` writes each bidi, invisible, TAG, line-separator and
-* control character, each non-ASCII space look-alike (an NBSP) and, with `escapes: "reveal"`, the control character of
-* an escape sequence as a `<U+XXXX>` marker (painted as a warning), where removing it would draw a tampered line and
-* the original alike. The patch is split here at LF only and every CR stays where it was, so the kit reads the same
-* line ends this count does (a CR directly before an LF is the end of a CRLF line, any other CR is marked), and the
-* line count and the cap see the lines the screen draws. The patch's final break is stripped as `\n` alone: stripping
-* `\r?\n` would take the CR of a CRLF line end and leave the last line's own CR at the very end of the text, where the
-* kit drops one trailing CR unseen. The `+`, `-` and space prefix and the indentation stay.
-*/
-const hunksOf = (patch) => {
-	const lines = patch.replace(/\n$/, "").split("\n");
-	const first = lines.findIndex((line) => line.startsWith("@@"));
-	return first === -1 ? patch.length === 0 ? [] : lines : lines.slice(first);
-};
 const REASON_TEXT = {
 	unbound: "no integrity binding records what was verified",
 	"no-commit-before": "no commit at or before the verification",
 	"not-a-repository": "not in a git repository (or its history could not be read)"
 };
-/** The highlighted row's preview, cut to `lines` rows: its id, then the patch or why there is none. */
+const partOf = (change, of) => {
+	const prefix = of === void 0 ? "" : `${oneLine(of)}: `;
+	if (change._tag === "no-baseline") return {
+		title: `${prefix}no baseline to compare: ${REASON_TEXT[change.reason]}`,
+		hunks: []
+	};
+	const hunks = hunksOf(change.patch);
+	return {
+		title: `${prefix}${sinceText(change)}${hunks.length === 0 ? " (no textual difference)" : ""}`,
+		hunks
+	};
+};
+/**
+* As many parts as `lines` holds, in order, each with the lines its hunks get. A part that does not fit whole is cut and
+* is the last one drawn; the parts after it are counted in `more`, for which a line is kept.
+*/
+const fitParts = (parts, lines) => {
+	const drawn = [];
+	let left = lines;
+	for (const [index, part] of parts.entries()) {
+		const rest = parts.length - index - 1;
+		const room = left - 1 - (rest > 0 ? 1 : 0);
+		if (room < 0) return {
+			drawn,
+			more: rest + 1
+		};
+		const used = Math.min(room, part.hunks.length);
+		drawn.push({
+			...part,
+			lines: used
+		});
+		left -= 1 + used;
+	}
+	return {
+		drawn,
+		more: 0
+	};
+};
+const Part = (props) => {
+	const { title, hunks, lines } = props.part;
+	const doc = import_react.useMemo(() => hunks.length === 0 || lines === 0 ? void 0 : [hunksDoc(hunks, hunks.length > lines ? Math.max(1, lines - 1) : void 0)], [hunks, lines]);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(Box, {
+		flexDirection: "column",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Text, {
+			wrap: hunks.length === 0 ? "wrap" : "truncate-end",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
+				token: "muted",
+				children: title
+			})
+		}), doc === void 0 ? null : /* @__PURE__ */ import_jsx_runtime.jsx(DocView, { doc })]
+	});
+};
+/** The highlighted row's preview, cut to `lines` rows: its id, then its own patch and those of the code it cites, or why there is none. */
 const Preview = (props) => {
 	const { candidate, preview } = props;
-	const body = Math.max(1, props.lines - 1);
-	const doc = import_react.useMemo(() => {
-		if (preview?._tag !== "diff") return void 0;
-		const hunks = hunksOf(preview.patch);
-		if (hunks.length === 0) return void 0;
-		const budget = Math.max(1, body - 1);
-		return [Doc.diffText(hunks.join("\n"), {
-			escapes: "reveal",
-			...hunks.length > budget ? { cap: Math.max(1, budget - 1) } : {}
-		})];
-	}, [preview, body]);
-	let content;
-	if (candidate === void 0) content = /* @__PURE__ */ import_jsx_runtime.jsx(Text, { children: " " });
-	else if (candidate.integrity !== "drifted") content = /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-		token: "muted",
-		children: "not drifted"
-	});
-	else if (preview === void 0) content = /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-		token: "muted",
-		children: "no preview"
-	});
-	else if (preview._tag === "no-baseline") content = /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-		token: "muted",
-		children: `no baseline to compare: ${REASON_TEXT[preview.reason]}`
-	});
-	else content = /* @__PURE__ */ import_jsx_runtime.jsxs(Box, {
-		flexDirection: "column",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-			token: "muted",
-			children: `changed since ${oneLine(preview.baseline)}:`
-		}), doc === void 0 ? /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-			token: "muted",
-			children: "(no textual difference)"
-		}) : /* @__PURE__ */ import_jsx_runtime.jsx(DocView, { doc })]
-	});
+	const { drawn, more } = import_react.useMemo(() => fitParts(preview === void 0 ? [] : [...preview.own === void 0 ? [] : [partOf(preview.own)], ...preview.cited.changes.map(({ value, change }) => partOf(change, value))], Math.max(1, props.lines - 1)), [preview, props.lines]);
+	const wanted = candidate?.integrity === "drifted" || candidate?.cited === "changed";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs(Box, {
 		flexDirection: "column",
 		flexGrow: 1,
 		overflow: "hidden",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Text, {
-			wrap: "truncate-end",
-			children: /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
-				token: "emphasis",
-				children: oneLine(props.id)
-			})
-		}), content]
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Text, {
+				wrap: "truncate-end",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
+					token: "emphasis",
+					children: oneLine(props.id)
+				})
+			}),
+			candidate === void 0 ? /* @__PURE__ */ import_jsx_runtime.jsx(Text, { children: " " }) : drawn.length > 0 || more > 0 ? drawn.map((part) => /* @__PURE__ */ import_jsx_runtime.jsx(Part, { part }, part.title)) : /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
+				token: "muted",
+				children: wanted ? "no preview" : "not drifted"
+			}),
+			more > 0 ? /* @__PURE__ */ import_jsx_runtime.jsx(Styled, {
+				token: "muted",
+				children: `${more} more changed file(s); okfit verify <id> shows them all`
+			}) : null
+		]
 	});
 };
 /**
 * The picker screen for `CliUi.run`: the kit's `MultiSelect` with the footer pinned, the list taking every line the
-* terminal has left (`height: "fill"`) and, when a row is drifted, the highlighted row's preview in its `aside` (the
-* patch since its verification was bound, why there is no baseline, or `not drifted`). Resolves the selected rows
+* terminal has left (`height: "fill"`) and, when a row drifted or cites code that changed, the highlighted row's preview
+* in its `aside` (the patches since its verification was bound, why there is no baseline, or `not drifted`). Resolves the selected rows
 * exactly as `MultiSelect.screen` does. Load this module through `CliUi.lazy` so React and Ink load only when the
 * screen mounts.
 */

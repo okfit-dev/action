@@ -11,6 +11,6 @@
 *
 * @public
 */
-const CLI_VERSION = "0.27.0";
+const CLI_VERSION = "0.28.0";
 
 export { CLI_VERSION };

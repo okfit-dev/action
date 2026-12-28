@@ -1414,7 +1414,7 @@ const layer$1 = (loggers, options) => effect(CurrentLoggers, withFiber(fnUntrace
 	return currentLoggers;
 })));
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/TelemetryRedaction.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/TelemetryRedaction.js
 const nameOnly = (failure) => ({ message: failure.name });
 /** Keeps an error's own text, so only the live error is lost: what every carrier applies when nothing else does. */
 const textOnly = (failure) => ({

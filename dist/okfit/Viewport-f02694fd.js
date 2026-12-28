@@ -1,7 +1,7 @@
 import { __toESM } from "./rolldown-runtime-1b6cd553.js";
 import { acquireRelease, asVoid, flatMap as flatMap$1, flatMap$4 as flatMap, fromInput, getOrUndefined$2 as getOrUndefined, hasProperty, isCause, isDieReason, isExit, isFailReason, isFailure, isFinite, isFunction, isNegative, isNone, isSome, isString, logWarning, match$3 as match, none, parts, promise, some, succeed, suspend, sync, tap, toMillis, void_ } from "./Effect-4c02638a.js";
 
-// ../../node_modules/.pnpm/@effected+telemetry@0.1.0_effect@4.2.2/node_modules/@effected/telemetry/CauseMessage.js
+// ../../node_modules/.pnpm/@effected+telemetry@0.1.1_effect@4.2.2/node_modules/@effected/telemetry/CauseMessage.js
 /** How many nodes of a cause chain the walk reads before stopping, so a cyclic chain cannot spin. */
 const CAUSE_DEPTH = 8;
 /**
@@ -59,7 +59,7 @@ const causeMessage = (cause) => {
 	return message;
 };
 
-// ../../node_modules/.pnpm/@effected+source@0.6.0/node_modules/@effected/source/EditDistance.js
+// ../../node_modules/.pnpm/@effected+source@0.6.1/node_modules/@effected/source/EditDistance.js
 /**
 * The Levenshtein distance between `a` and `b` when it is at most `limit`, and `limit + 1` otherwise.
 *
@@ -151,7 +151,7 @@ var EditDistance = class {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+source@0.6.0/node_modules/@effected/source/TerminalText.js
+// ../../node_modules/.pnpm/@effected+source@0.6.1/node_modules/@effected/source/TerminalText.js
 /**
 * The characters that are unsafe to print in text from another party, as code-point classes.
 *
@@ -275,7 +275,7 @@ var TerminalText = class TerminalText {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/DurationWords.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/DurationWords.js
 const WORD_UNITS = [
 	{
 		unit: "days",
@@ -372,7 +372,7 @@ var DurationWords = class {
 	static format = format;
 };
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/ErrorText.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/ErrorText.js
 /** One value as error text: its cause chain's messages, else `describe`. */
 const text = (value) => causeMessage(value) ?? describe(value);
 /**
@@ -569,7 +569,7 @@ var ErrorText = class {
 	static withOutput = withOutput;
 };
 
-// ../../node_modules/.pnpm/@effected+kit@0.26.0_effect@4.2.2/node_modules/@effected/kit/UntrustedText.js
+// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/UntrustedText.js
 /** What a cut line ends with. One code unit, counted in the limit, and left alone by a second pass. */
 const ELLIPSIS = "…";
 /** A lone surrogate: in a `u` pattern a paired one is read as its code point and is no match. */
@@ -1300,7 +1300,7 @@ var UntrustedText = class UntrustedText {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/internal/displayWidth.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/internal/displayWidth.js
 const segmenter = new Intl.Segmenter(void 0, { granularity: "grapheme" });
 const ANSI = /\u001B(?:\[[0-?]*[ -/]*[@-~]|\][^\u0007\u001B]*(?:\u0007|\u001B\\)|[PX^_][^\u001B]*\u001B\\|[()*+\-./][0-~]|\$[()*+\-./]?[@-~]|#[3-68]| [FGLMN]|[0-?@-Z\\^_c])/g;
 const EMOJI = /^\p{RGI_Emoji}$/v;
@@ -1352,7 +1352,7 @@ const displayWidth = (input) => {
 */
 const graphemes = (input) => Array.from(segmenter.segment(input), (s) => s.segment);
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/Fmt.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/Fmt.js
 /** What the default does first: complete escape sequences removed, a tab a space. With escapes revealed, the tab alone. */
 const prepared = (input, options) => (options?.escapes === "reveal" ? input : stripAnsi(input)).replace(/\t/g, " ");
 /**
@@ -1775,7 +1775,7 @@ var Fmt = class {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/inkChalk.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/inkChalk.js
 const isInkChalk = (value) => (typeof value === "function" || typeof value === "object" && value !== null) && typeof value.level === "number";
 /**
 * The runtime's `import.meta.resolve` for THIS module, when it has one. It resolves relative to the module that owns
@@ -1803,7 +1803,7 @@ const esmResolve = typeof import.meta.resolve === "function" ? (specifier) => im
 */
 const inkChalk = async (esm = esmResolve) => {
 	try {
-		const { ModuleResolver } = await import("./node-sync-1559a0a0.js");
+		const { ModuleResolver } = await import("./node-sync-8be5a145.js");
 		const chalkPath = flatMap(ModuleResolver.resolve("ink", {
 			from: import.meta.url,
 			esm
@@ -1819,7 +1819,7 @@ const inkChalk = async (esm = esmResolve) => {
 	}
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/ink.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/ink.js
 const MISSING_PEERS = "@effected/cli-kit/ui could not load its optional peers ink and react: install both beside @effected/cli-kit to mount a screen";
 const READ_BEFORE_LOAD = "@effected/cli-kit/ui read Ink before loading it: run CliUi.context (or mount a screen with CliUi.run) before rendering UiProvider or a kit component in a tree of your own";
 const UNRESOLVED_CHALK = "@effected/cli-kit/ui could not resolve the chalk Ink uses (is ink bundled?), so Ink decides its own colour level";
@@ -1934,7 +1934,7 @@ const holdChalkLevel = (found, colour) => match(found, {
 */
 const withInkColour = (colour) => flatMap$1(resolveChalk, (found) => holdChalkLevel(found, colour));
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/ScreenContext.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/ScreenContext.js
 /**
 * The React context carrying {@link ScreenContextValue}, built on the loaded React.
 *
@@ -1982,7 +1982,7 @@ const useScreenGuard = () => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/UiTheme.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/UiTheme.js
 const OUTSIDE = "@effected/cli-kit/ui: a theme hook was used outside a screen mounted by CliUi.run or a UiProvider";
 const useScreen = () => {
 	const screen = inkModules().react.useContext(screenContext());
@@ -2125,7 +2125,7 @@ const useTerminalSize = () => {
 	};
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/UiKey.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/UiKey.js
 const named = (name) => ({
 	_tag: "Named",
 	name
@@ -2172,7 +2172,7 @@ const UiKey = {
 	})
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/KeyTable.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/KeyTable.js
 /** DEL, built at run time: a bundler may print a control-character escape into a bundle as a raw byte. */
 const DEL = String.fromCodePoint(127);
 /** Arrows under a Unicode glyph set; everything else, and everything under ASCII, as words. */
@@ -2365,7 +2365,7 @@ const useKeys = (table, dispatch, options = {}) => {
 	}), { isActive: options.isActive ?? true });
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/internal/lineText.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/internal/lineText.js
 /**
 * Consumer text made safe for one row of a widget: sanitised as `Fmt.sanitize` does (no escape sequence, no other
 * control character, no bidi control and no invisible character), with each line break (CR, LF or CR LF) folded to
@@ -2387,7 +2387,7 @@ const useKeys = (table, dispatch, options = {}) => {
 */
 const lineText = (text) => sanitize(text).replace(/\r\n|\r|\n/g, " ");
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/KeyHelp.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/KeyHelp.js
 /** The fewest cells worth giving the widget's own keys when the line is cut; below it they are left out. */
 const MIN_OWN = 4;
 /**
@@ -2441,7 +2441,7 @@ const KeyHelp = (props) => {
 	return inkModules().react.createElement(Styled, { token: "muted" }, line);
 };
 
-// ../../node_modules/.pnpm/@effected+cli-kit@0.45.0_@effected+env@0.16.0_effect@4.2.2__@effected+glob@0.28.0_effec_018a0c6a084ad735fd2f9a7fda6074b9/node_modules/@effected/cli-kit/ui/Viewport.js
+// ../../node_modules/.pnpm/@effected+cli-kit@0.45.1_@effected+env@0.16.1_effect@4.2.2__@effected+glob@0.28.1_effec_195907d57b7d6e4c9c47623665278fd3/node_modules/@effected/cli-kit/ui/Viewport.js
 /**
 * Throws on a repeated item key. Checked before React sees the rows: React reports a duplicate key on
 * `console.error`, which under a screen's unpatched console lands on the real stderr, over the frame.

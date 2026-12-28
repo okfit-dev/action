@@ -1,12 +1,12 @@
 import { existsSync, realpathSync, statSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { dynamicImport, errorCode, errorCodeField, sealSpan } from "./importer-75d910dd.js";
+import { dynamicImport, errorCode, errorCodeField, sealSpan } from "./importer-5c2589b6.js";
 import { asSome, catch_, fail, fn, isNone, none, some, succeedNone, tryPromise, try_ } from "./Effect-4c02638a.js";
 import { Defect, Literals, Redacted, String, TaggedError, make$1 as make, optionalKey } from "./Schema-bf825bef.js";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/internal/installed.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/internal/installed.js
 /**
 * Whether `packageName` is installed at all, judged by resolving its manifest
 * and then its root: any answer other than `MODULE_NOT_FOUND` — success, or
@@ -23,7 +23,7 @@ const isInstalled = (resolve, packageName) => {
 	return false;
 };
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/internal/anchor.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/internal/anchor.js
 /** A path or a `file:` URL (string or object) as a filesystem path. */
 const toPath = (location) => location instanceof URL || location.startsWith("file:") ? fileURLToPath(location) : location;
 /** Whether `path` names an existing directory. Never throws. */
@@ -52,7 +52,7 @@ const requireFrom = (from) => createRequire(anchorFile(from));
 /** Resolves `specifier` as the module at `from` would through `require.resolve`. Throws like `require.resolve`. */
 const requireResolve = (specifier, from) => requireFrom(from).resolve(specifier);
 
-// ../../node_modules/.pnpm/@effected+commands@0.31.0_effect@4.2.2/node_modules/@effected/commands/ModuleResolver.js
+// ../../node_modules/.pnpm/@effected+commands@0.31.1_effect@4.2.2/node_modules/@effected/commands/ModuleResolver.js
 /**
 * Why an installed optional module could not be loaded.
 *

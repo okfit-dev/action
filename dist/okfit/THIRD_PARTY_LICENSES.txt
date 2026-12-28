@@ -85,7 +85,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/app@0.53.0
+@effected/app@0.53.1
 License: MIT
 
 LICENSE:
@@ -113,7 +113,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/cli-kit@0.45.0
+@effected/cli-kit@0.45.1
 License: MIT
 
 LICENSE:
@@ -141,7 +141,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/commands@0.31.0
+@effected/commands@0.31.1
 License: MIT
 
 LICENSE:
@@ -169,7 +169,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/config-file@0.47.0
+@effected/config-file@0.47.1
 License: MIT
 
 LICENSE:
@@ -197,7 +197,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/crypto@0.12.0
+@effected/crypto@0.12.1
 License: MIT
 
 LICENSE:
@@ -225,7 +225,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/env@0.16.0
+@effected/env@0.16.1
 License: MIT
 
 LICENSE:
@@ -253,7 +253,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/facts@0.2.2
+@effected/facts@0.2.3
 License: MIT
 
 LICENSE:
@@ -281,7 +281,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/files@0.18.0
+@effected/files@0.18.1
 License: MIT
 
 LICENSE:
@@ -309,7 +309,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/git@0.51.0
+@effected/git@0.51.1
 License: MIT
 
 LICENSE:
@@ -337,7 +337,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/github@0.47.0
+@effected/github@0.47.1
 License: MIT
 
 LICENSE:
@@ -365,7 +365,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/github-commands@0.11.1
+@effected/github-commands@0.11.2
 License: MIT
 
 LICENSE:
@@ -393,7 +393,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/glob@0.28.0
+@effected/glob@0.28.1
 License: MIT
 
 LICENSE:
@@ -421,7 +421,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/http@0.1.3
+@effected/http@0.1.4
 License: MIT
 
 LICENSE:
@@ -449,7 +449,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/jsonc@0.28.0
+@effected/jsonc@0.28.1
 License: MIT
 
 LICENSE:
@@ -477,7 +477,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/kit@0.26.0
+@effected/kit@0.26.1
 License: MIT
 
 LICENSE:
@@ -505,7 +505,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/markdown@0.46.0
+@effected/markdown@0.46.1
 License: MIT
 
 LICENSE:
@@ -533,7 +533,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/markdown-lint@0.6.0
+@effected/markdown-lint@0.6.1
 License: MIT
 
 LICENSE:
@@ -561,7 +561,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/npm@0.42.0
+@effected/npm@0.42.1
 License: MIT
 
 LICENSE:
@@ -589,7 +589,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/package-json@0.38.0
+@effected/package-json@0.38.1
 License: MIT
 
 LICENSE:
@@ -705,7 +705,7 @@ const licenseExpressionOf = (license) => Result.getSuccess(SpdxExpression.parseR
 export { InvalidSpdxLicenseError, SpdxLicense, isValidSpdx, licenseExpressionOf };
 
 --------------------------------------------------------------------------------
-@effected/schemastore@0.39.0
+@effected/schemastore@0.39.1
 License: MIT
 
 LICENSE:
@@ -733,7 +733,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/semver@0.27.0
+@effected/semver@0.27.1
 License: MIT
 
 LICENSE:
@@ -761,7 +761,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/source@0.6.0
+@effected/source@0.6.1
 License: MIT
 
 LICENSE:
@@ -789,7 +789,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/spdx@0.23.0
+@effected/spdx@0.23.1
 License: MIT
 
 LICENSE:
@@ -1046,7 +1046,7 @@ var License = class License extends Schema.Class("License")({
 export { InvalidSpdxExpressionError, License };
 
 --------------------------------------------------------------------------------
-@effected/telemetry@0.1.0
+@effected/telemetry@0.1.1
 License: MIT
 
 LICENSE:
@@ -1074,7 +1074,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/toml@0.26.0
+@effected/toml@0.26.1
 License: MIT
 
 LICENSE:
@@ -1102,7 +1102,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/walker@0.41.0
+@effected/walker@0.41.1
 License: MIT
 
 LICENSE:
@@ -1130,7 +1130,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/xdg@0.40.0
+@effected/xdg@0.40.1
 License: MIT
 
 LICENSE:
@@ -1158,7 +1158,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@effected/yaml@0.36.0
+@effected/yaml@0.36.1
 License: MIT
 
 LICENSE:
@@ -1186,7 +1186,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@okfit/core@0.23.0
+@okfit/core@0.24.0
 License: MIT
 
 LICENSE:
@@ -1214,7 +1214,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@okfit/engine@0.34.0
+@okfit/engine@0.35.0
 License: MIT
 
 LICENSE:
@@ -1242,7 +1242,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-@okfit/profiles@0.19.1
+@okfit/profiles@0.20.0
 License: MIT
 
 LICENSE:
