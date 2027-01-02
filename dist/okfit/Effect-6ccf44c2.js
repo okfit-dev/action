@@ -1,4 +1,4 @@
-import { __exportAll } from "./rolldown-runtime-1b6cd553.js";
+import { __exportAll } from "./rolldown-runtime-f96cd85b.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Function.js
 /**
@@ -1069,17 +1069,6 @@ function compareHashed(self, that, hashOf, equivalent) {
 }
 const entryHash = (entry) => hash(entry[0]);
 const equalEntries = (self, that) => compareBoth(self[0], that[0]) && compareBoth(self[1], that[1]);
-const sameGroup = () => 0;
-/** @internal */
-function makeCompareMap(keyEquivalence, valueEquivalence) {
-	return makeCompareSet((self, that) => keyEquivalence(self[0], that[0]) && valueEquivalence(self[1], that[1]));
-}
-/** @internal */
-function makeCompareSet(equivalence) {
-	return function compareSets(self, that) {
-		return compareHashed(self, that, sameGroup, equivalence);
-	};
-}
 /**
 * Checks whether a value implements the {@link Equal} interface.
 *
@@ -1804,35 +1793,6 @@ function isNever(_) {
 */
 function isUnknown(_) {
 	return true;
-}
-/**
-* Checks whether a value is an object or an array (non-null object).
-*
-* **When to use**
-*
-* Use when you need a `Predicate` guard that accepts plain objects and arrays,
-* but not `null`.
-*
-* **Details**
-*
-* Uses `typeof input === "object" && input !== null` and includes arrays.
-*
-* **Example** (Checking objects or arrays)
-*
-* ```ts import.meta.vitest
-* import { Predicate } from "effect"
-*
-* Predicate.isObjectOrArray([]) // => true
-* ```
-*
-* @see {@link isObject}
-* @see {@link isObjectKeyword}
-* @stability stable
-* @category guards
-* @since 4.0.0
-*/
-function isObjectOrArray(input) {
-	return typeof input === "object" && input !== null;
 }
 /**
 * Checks whether a value is a non-null object value that is not an array.
@@ -3354,6 +3314,106 @@ const runtimeKeys = [
 */
 const fiberCachedKeys = /*#__PURE__*/ new Set(runtimeKeys);
 
+// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Combiner.js
+/**
+* Creates a `Combiner` from a binary function.
+*
+* **When to use**
+*
+* Use when you have a custom combining operation that is not covered by
+* the built-in constructors (`min`, `max`, `first`, `last`, `constant`).
+*
+* **Details**
+*
+* The returned combiner's `combine` method delegates to the provided function.
+* Any purity, associativity, or mutation behavior comes from that function.
+*
+* **Example** (Multiplying numbers)
+*
+* ```ts import.meta.vitest
+* import { Combiner } from "effect"
+*
+* const Product = Combiner.make<number>((self, that) => self * that)
+*
+* Product.combine(3, 5) // => 15
+* ```
+*
+* @see {@link Combiner} – the interface this creates
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+function make$8(combine) {
+	return { combine };
+}
+
+// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Reducer.js
+/**
+* Reusable strategies for reducing many values into one value. A `Reducer<A>`
+* extends `Combiner.Combiner` with an `initialValue` for empty collections and
+* a `combineAll` method for folding an entire iterable. This module provides a
+* constructor for reducers and a helper for reversing the order in which values
+* are combined.
+*
+* @stability stable
+* @since 4.0.0
+*/
+/**
+* Creates a `Reducer` from a `combine` function and an `initialValue`.
+*
+* **When to use**
+*
+* Use when you have a custom reducing operation not covered by a pre-built reducer.
+* - You want to provide an optimized `combineAll` (e.g. short-circuiting on
+*   a known absorbing element like `0` for multiplication).
+*
+* **Details**
+*
+* - If `combineAll` is omitted, a default left-to-right fold starting from
+*   `initialValue` is used.
+* - If `combineAll` is provided, it completely replaces the default fold.
+*
+* **Example** (Multiplying with short-circuit)
+*
+* ```ts import.meta.vitest
+* import { Reducer } from "effect"
+*
+* const Product = Reducer.make<number>(
+*   (a, b) => a * b,
+*   1,
+*   (collection) => {
+*     let acc = 1
+*     for (const n of collection) {
+*       if (n === 0) return 0
+*       acc *= n
+*     }
+*     return acc
+*   }
+* )
+*
+* Product.combineAll([2, 3, 4]) // => 24
+* Product.combineAll([2, 0, 4]) // => 0
+* ```
+*
+* @see {@link Reducer} – the interface this creates
+* @see {@link flip} – reverse the argument order
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+function make$7(combine, initialValue, combineAll) {
+	return {
+		combine,
+		initialValue,
+		combineAll: combineAll ?? ((collection) => {
+			let out = initialValue;
+			for (const value of collection) out = combine(out, value);
+			return out;
+		})
+	};
+}
+
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Equivalence.js
 /**
 * Creates a custom equivalence relation with an optimized reference equality check.
@@ -3404,7 +3464,7 @@ const fiberCachedKeys = /*#__PURE__*/ new Set(runtimeKeys);
 * @category constructors
 * @since 2.0.0
 */
-const make$7 = (isEquivalent) => (self, that) => self === that || isEquivalent(self, that);
+const make$6 = (isEquivalent) => (self, that) => self === that || isEquivalent(self, that);
 const isStrictEquivalent = (x, y) => x === y;
 /**
 * Creates an equivalence relation that uses strict equality (`===`) to compare values.
@@ -3514,7 +3574,7 @@ const strictEqual = () => isStrictEquivalent;
 * @since 4.0.0
 */
 function Tuple(elements) {
-	return make$7((self, that) => {
+	return make$6((self, that) => {
 		if (self.length !== that.length) return false;
 		for (let i = 0; i < self.length; i++) if (!elements[i](self[i], that[i])) return false;
 		return true;
@@ -3524,7 +3584,7 @@ function Tuple(elements) {
 * @since 4.0.0
 */
 function Array_(item) {
-	return make$7((self, that) => {
+	return make$6((self, that) => {
 		if (self.length !== that.length) return false;
 		for (let i = 0; i < self.length; i++) if (!item(self[i], that[i])) return false;
 		return true;
@@ -3533,14 +3593,14 @@ function Array_(item) {
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/doNotation.js
 /** @internal */
-const let_$2 = (map) => dual(3, (self, name, f) => map(self, (a) => ({
+const let_$3 = (map) => dual(3, (self, name, f) => map(self, (a) => ({
 	...a,
 	[name]: f(a)
 })));
 /** @internal */
-const bindTo$2 = (map) => dual(2, (self, name) => map(self, (a) => ({ [name]: a })));
+const bindTo$3 = (map) => dual(2, (self, name) => map(self, (a) => ({ [name]: a })));
 /** @internal */
-const bind$2 = (map, flatMap) => dual(3, (self, name, f) => flatMap(self, (a) => map(f(a), (b) => ({
+const bind$3 = (map, flatMap) => dual(3, (self, name, f) => flatMap(self, (a) => map(f(a), (b) => ({
 	...a,
 	[name]: b
 }))));
@@ -3690,6 +3750,10 @@ SuccessImpl.prototype = SuccessProto;
 /** @internal */
 const succeed$6 = (success) => new SuccessImpl(success);
 /** @internal */
+const getFailure$1 = (self) => isSuccess$4(self) ? none$1 : some$1(self.failure);
+/** @internal */
+const getSuccess$1 = (self) => isFailure$4(self) ? none$1 : some$1(self.success);
+/** @internal */
 const fromOption$3 = /*#__PURE__*/ dual(2, (self, onNone) => isNone$1(self) ? fail$6(onNone()) : succeed$6(self.value));
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Order.js
@@ -3742,7 +3806,7 @@ const fromOption$3 = /*#__PURE__*/ dual(2, (self, onNone) => isNone$1(self) ? fa
 * @category constructors
 * @since 2.0.0
 */
-function make$6(compare) {
+function make$5(compare) {
 	return (self, that) => self === that ? 0 : compare(self, that);
 }
 /**
@@ -3773,7 +3837,7 @@ function make$6(compare) {
 * @category instances
 * @since 4.0.0
 */
-const String$1 = /*#__PURE__*/ make$6((self, that) => self < that ? -1 : 1);
+const String$1 = /*#__PURE__*/ make$5((self, that) => self < that ? -1 : 1);
 /**
 * Order instance for numbers that compares them numerically.
 *
@@ -3806,7 +3870,7 @@ const String$1 = /*#__PURE__*/ make$6((self, that) => self < that ? -1 : 1);
 * @category instances
 * @since 4.0.0
 */
-const Number$1 = /*#__PURE__*/ make$6((self, that) => {
+const Number$1 = /*#__PURE__*/ make$5((self, that) => {
 	if (globalThis.Number.isNaN(self) && globalThis.Number.isNaN(that)) return 0;
 	if (globalThis.Number.isNaN(self)) return -1;
 	if (globalThis.Number.isNaN(that)) return 1;
@@ -3840,7 +3904,7 @@ const Number$1 = /*#__PURE__*/ make$6((self, that) => {
 * @category instances
 * @since 4.0.0
 */
-const BigInt$1 = /*#__PURE__*/ make$6((self, that) => self < that ? -1 : 1);
+const BigInt$1 = /*#__PURE__*/ make$5((self, that) => self < that ? -1 : 1);
 /**
 * Combines two `Order` instances to create a new `Order` that first compares using the first `Order`,
 * and if the values are equal, then compares using the second `Order`.
@@ -3884,7 +3948,7 @@ const BigInt$1 = /*#__PURE__*/ make$6((self, that) => self < that ? -1 : 1);
 * @category combining
 * @since 2.0.0
 */
-const combine$1 = /*#__PURE__*/ dual(2, (self, that) => make$6((a1, a2) => {
+const combine$1 = /*#__PURE__*/ dual(2, (self, that) => make$5((a1, a2) => {
 	const out = self(a1, a2);
 	if (out !== 0) return out;
 	return that(a1, a2);
@@ -3922,7 +3986,7 @@ const combine$1 = /*#__PURE__*/ dual(2, (self, that) => make$6((a1, a2) => {
 * @category mapping
 * @since 2.0.0
 */
-const mapInput = /*#__PURE__*/ dual(2, (self, f) => make$6((b1, b2) => self(f(b1), f(b2))));
+const mapInput = /*#__PURE__*/ dual(2, (self, f) => make$5((b1, b2) => self(f(b1), f(b2))));
 /**
 * Checks whether one value is strictly less than another according to the given order.
 *
@@ -4082,6 +4146,81 @@ const isGreaterThanOrEqualTo$1 = (O) => dual(2, (self, that) => O(self, that) !=
 const max$1 = (O) => dual(2, (self, that) => self === that || O(self, that) > -1 ? self : that);
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Option.js
+/**
+* Models a value that may be present or absent.
+*
+* An `Option<A>` is `Some<A>` when a value is available and `None` when it is
+* not. This lets code handle missing values explicitly instead of relying on
+* `null` or `undefined`. The module includes helpers for creating, checking,
+* transforming, combining, and extracting optional values, plus conversions to
+* and from common nullable or result-like shapes. It also includes `Option.gen`
+* for writing small generator-based computations that stop at the first `None`.
+*
+* @stability stable
+* @since 2.0.0
+*/
+var Option_exports = /* @__PURE__ */ __exportAll({
+	Do: () => Do$2,
+	all: () => all$3,
+	andThen: () => andThen$2,
+	as: () => as$2,
+	asVoid: () => asVoid$2,
+	bind: () => bind$2,
+	bindTo: () => bindTo$2,
+	composeK: () => composeK,
+	contains: () => contains,
+	containsWith: () => containsWith,
+	exists: () => exists,
+	filter: () => filter$3,
+	filterMap: () => filterMap$2,
+	firstSomeOf: () => firstSomeOf,
+	flatMap: () => flatMap$4,
+	flatMapNullishOr: () => flatMapNullishOr,
+	flatten: () => flatten$3,
+	fromIterable: () => fromIterable$1,
+	fromNullOr: () => fromNullOr,
+	fromNullishOr: () => fromNullishOr$2,
+	fromUndefinedOr: () => fromUndefinedOr,
+	gen: () => gen$2,
+	getFailure: () => getFailure,
+	getOrElse: () => getOrElse$1,
+	getOrNull: () => getOrNull,
+	getOrThrow: () => getOrThrow$1,
+	getOrThrowWith: () => getOrThrowWith$1,
+	getOrUndefined: () => getOrUndefined$2,
+	getSuccess: () => getSuccess,
+	isNone: () => isNone,
+	isOption: () => isOption,
+	isSome: () => isSome,
+	let: () => let_$2,
+	lift2: () => lift2,
+	liftNullishOr: () => liftNullishOr,
+	liftPredicate: () => liftPredicate,
+	liftThrowable: () => liftThrowable,
+	makeCombinerFailFast: () => makeCombinerFailFast,
+	makeEquivalence: () => makeEquivalence$1,
+	makeOrder: () => makeOrder,
+	makeReducer: () => makeReducer,
+	makeReducerFailFast: () => makeReducerFailFast,
+	map: () => map$5,
+	match: () => match$5,
+	none: () => none,
+	orElse: () => orElse,
+	orElseResult: () => orElseResult,
+	orElseSome: () => orElseSome,
+	partitionMap: () => partitionMap,
+	product: () => product,
+	productMany: () => productMany,
+	reduceCompact: () => reduceCompact,
+	some: () => some,
+	tap: () => tap$2,
+	toArray: () => toArray,
+	toRefinement: () => toRefinement,
+	void: () => void_$3,
+	zipLeft: () => zipLeft,
+	zipRight: () => zipRight,
+	zipWith: () => zipWith$2
+});
 /**
 * Creates an `Option` representing the absence of a value.
 *
@@ -4260,6 +4399,136 @@ const isSome = isSome$1;
 */
 const match$5 = /*#__PURE__*/ dual(2, (self, { onNone, onSome }) => isNone(self) ? onNone() : onSome(self.value));
 /**
+* Converts an `Option`-returning function into a type guard (refinement).
+*
+* **When to use**
+*
+* Use when you need to turn an `Option`-returning parser into a type-narrowing
+* predicate, such as for `Array.prototype.filter`.
+*
+* **Details**
+*
+* - Returns `true` when the original function returns `Some`
+* - Returns `false` when the original function returns `None`
+* - Narrows the input type to `B` on success
+*
+* **Example** (Converting a parser to a type guard)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* type MyData = string | number
+*
+* const parseString = (data: MyData): Option.Option<string> =>
+*   typeof data === "string" ? Option.some(data) : Option.none()
+*
+* //      ┌─── (a: MyData) => a is string
+* //      ▼
+* const isString = Option.toRefinement(parseString)
+*
+* isString("a") // => true
+* isString(1) // => false
+* ```
+*
+* @see {@link liftPredicate} for the reverse direction
+*
+* @stability stable
+* @category converting
+* @since 2.0.0
+*/
+const toRefinement = (f) => (a) => isSome(f(a));
+/**
+* Wraps the first element of an `Iterable` in a `Some`, or returns `None` if
+* the iterable is empty.
+*
+* **When to use**
+*
+* Use when you need to safely extract the head of a collection, including
+* generators or lazy iterables.
+*
+* **Details**
+*
+* - Only consumes the first element; does not iterate the rest
+* - Returns `None` for empty iterables
+*
+* **Example** (Getting the first element)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.fromIterable([1, 2, 3]) // => Option.some(1)
+* Option.fromIterable([]) // => Option.none()
+* ```
+*
+* @see {@link toArray} for the inverse direction
+*
+* @stability stable
+* @category constructors
+* @since 2.0.0
+*/
+const fromIterable$1 = (collection) => {
+	for (const a of collection) return some(a);
+	return none();
+};
+/**
+* Converts a `Result` into an `Option`, keeping only the success value.
+*
+* **When to use**
+*
+* Use when you need to discard a `Result` failure and keep only the success
+* value as an `Option`.
+*
+* **Details**
+*
+* - `Success` becomes `Some` with the success value
+* - `Failure` becomes `None` and the failure value is discarded
+*
+* **Example** (Extracting the success side)
+*
+* ```ts import.meta.vitest
+* import { Option, Result } from "effect"
+*
+* Option.getSuccess(Result.succeed("ok")) // => Option.some("ok")
+* Option.getSuccess(Result.fail("err")) // => Option.none()
+* ```
+*
+* @see {@link getFailure} for the opposite operation.
+*
+* @stability stable
+* @category converting
+* @since 4.0.0
+*/
+const getSuccess = getSuccess$1;
+/**
+* Converts a `Result` into an `Option`, keeping only the failure value.
+*
+* **When to use**
+*
+* Use when you need to discard a `Result` success and keep only the failure
+* value as an `Option`.
+*
+* **Details**
+*
+* - `Failure` becomes `Some` with the failure value
+* - `Success` becomes `None` and the success value is discarded
+*
+* **Example** (Extracting the failure side)
+*
+* ```ts import.meta.vitest
+* import { Option, Result } from "effect"
+*
+* Option.getFailure(Result.succeed("ok")) // => Option.none()
+* Option.getFailure(Result.fail("err")) // => Option.some("err")
+* ```
+*
+* @see {@link getSuccess} for the opposite operation.
+*
+* @stability stable
+* @category converting
+* @since 4.0.0
+*/
+const getFailure = getFailure$1;
+/**
 * Extracts the value from a `Some`, or evaluates a fallback thunk on `None`.
 *
 * **When to use**
@@ -4322,6 +4591,67 @@ const getOrElse$1 = /*#__PURE__*/ dual(2, (self, onNone) => isNone(self) ? onNon
 * @since 2.0.0
 */
 const orElse = /*#__PURE__*/ dual(2, (self, that) => isNone(self) ? that() : self);
+/**
+* Returns `Some` of the fallback value if `self` is `None`; otherwise returns
+* `self`.
+*
+* **When to use**
+*
+* Use when providing a default plain value (not an `Option`) as fallback
+*
+* **Details**
+*
+* - `Some` → returns `self` unchanged
+* - `None` → calls `onNone()`, wraps result in `Some`, and returns it
+*
+* **Example** (Providing a fallback value)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.none().pipe(Option.orElseSome(() => "b")) // => Option.some("b")
+* Option.some("a").pipe(Option.orElseSome(() => "b")) // => Option.some("a")
+* ```
+*
+* @see {@link orElse} when the fallback is itself an `Option`
+*
+* @stability stable
+* @category error handling
+* @since 2.0.0
+*/
+const orElseSome = /*#__PURE__*/ dual(2, (self, onNone) => isNone(self) ? some(onNone()) : self);
+/**
+* Returns the first available value and marks whether it came from the fallback.
+*
+* **When to use**
+*
+* Use when you need to know whether a present value came from the primary or
+* fallback `Option`.
+*
+* **Details**
+*
+* - `self` is `Some` → `Some(Result.fail(value))` (value from primary)
+* - `self` is `None`, `that()` is `Some` → `Some(Result.succeed(value))` (value from fallback)
+* - Both `None` → `None`
+*
+* **Example** (Tracking value source)
+*
+* ```ts import.meta.vitest
+* import { Option, Result } from "effect"
+*
+* const fallback = () => Option.some("fallback")
+*
+* Option.orElseResult(Option.some("primary"), fallback) // => Option.some(Result.fail("primary"))
+* Option.orElseResult(Option.none(), fallback) // => Option.some(Result.succeed("fallback"))
+* ```
+*
+* @see {@link orElse} for the simpler variant without source tracking
+*
+* @stability stable
+* @category error handling
+* @since 4.0.0
+*/
+const orElseResult = /*#__PURE__*/ dual(2, (self, that) => isNone(self) ? map$5(that(), succeed$6) : map$5(self, fail$6));
 /**
 * Returns the first `Some` found in an iterable of `Option`s, or `None` if
 * all are `None`.
@@ -4454,6 +4784,43 @@ const fromUndefinedOr = (a) => a === void 0 ? none() : some(a);
 * @since 4.0.0
 */
 const fromNullOr = (a) => a === null ? none() : some(a);
+/**
+* Lifts a function that may return `null` or `undefined` into one that returns
+* an `Option`.
+*
+* **When to use**
+*
+* Use to wrap existing nullable-returning functions for use in `Option` pipelines
+*
+* **Details**
+*
+* - Calls the original function with the given arguments
+* - Wraps the result via {@link fromNullishOr}
+*
+* **Example** (Lifting a parser)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const parse = (s: string): number | undefined => {
+*   const n = parseFloat(s)
+*   return isNaN(n) ? undefined : n
+* }
+*
+* const parseOption = Option.liftNullishOr(parse)
+*
+* parseOption("1") // => Option.some(1)
+* parseOption("not a number") // => Option.none()
+* ```
+*
+* @see {@link fromNullishOr} for converting a single value
+* @see {@link liftThrowable} for functions that throw instead
+*
+* @stability stable
+* @category converting
+* @since 4.0.0
+*/
+const liftNullishOr = (f) => (...a) => fromNullishOr$2(f(...a));
 /**
 * Extracts the value from a `Some`, or returns `null` for `None`.
 *
@@ -4654,6 +5021,57 @@ const getOrThrow$1 = /*#__PURE__*/ getOrThrowWith$1(() => /* @__PURE__ */ new Er
 */
 const map$5 = /*#__PURE__*/ dual(2, (self, f) => isNone(self) ? none() : some(f(self.value)));
 /**
+* Replaces the value inside a `Some` with a constant, leaving `None` unchanged.
+*
+* **When to use**
+*
+* Use when you need to replace a present `Option` value while preserving
+* whether it was `Some` or `None`.
+*
+* **Example** (Replacing a value)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.as(Option.some(42), "new value") // => Option.some("new value")
+* Option.as(Option.none(), "new value") // => Option.none()
+* ```
+*
+* @see {@link asVoid} to replace with `undefined`
+* @see {@link map} for a general transformation
+*
+* @stability stable
+* @category mapping
+* @since 2.0.0
+*/
+const as$2 = /*#__PURE__*/ dual(2, (self, b) => map$5(self, () => b));
+/**
+* Replaces the value inside a `Some` with `void` (`undefined`), leaving `None`
+* unchanged.
+*
+* **When to use**
+*
+* Use when you need to discard a present `Option` value while preserving
+* whether it was `Some` or `None`.
+*
+* **Example** (Voiding the value)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.asVoid(Option.some(42)) // => Option.some(undefined)
+* Option.asVoid(Option.none()) // => Option.none()
+* ```
+*
+* @see {@link as} to replace with a specific constant
+*
+* @stability stable
+* @category mapping
+* @since 2.0.0
+*/
+const asVoid$2 = /*#__PURE__*/ as$2(void 0);
+const void_$3 = /*#__PURE__*/ some(void 0);
+/**
 * Applies a function that returns an `Option` to the value of a `Some`,
 * flattening the result. Returns `None` if the input is `None`.
 *
@@ -4697,6 +5115,48 @@ const map$5 = /*#__PURE__*/ dual(2, (self, f) => isNone(self) ? none() : some(f(
 * @since 2.0.0
 */
 const flatMap$4 = /*#__PURE__*/ dual(2, (self, f) => isNone(self) ? none() : f(self.value));
+/**
+* Chains a second computation onto an `Option`. The second value can be a
+* plain value, an `Option`, or a function returning either.
+*
+* **When to use**
+*
+* Use when you need to chain an `Option` with a next step that may be another
+* `Option`, a plain value, or a function.
+*
+* **Details**
+*
+* - If `self` is `None`, returns `None` immediately
+* - If `f` is a function, calls it with the `Some` value
+* - If `f` returns an `Option`, returns it as-is; if a plain value, wraps in `Some`
+* - If `f` is not a function, uses it directly (same wrapping rules)
+*
+* **Example** (Chaining with andThen)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* // Chain with a function returning Option
+* Option.andThen(Option.some(5), (x) => Option.some(x * 2)) // => Option.some(10)
+*
+* // Chain with a static value
+* Option.andThen(Option.some(5), "hello") // => Option.some("hello")
+*
+* // Chain with None - skips
+* Option.andThen(Option.none(), (x) => Option.some(x * 2)) // => Option.none()
+* ```
+*
+* @see {@link flatMap} for the standard monadic bind
+* @see {@link map} when you always return a plain value
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const andThen$2 = /*#__PURE__*/ dual(2, (self, f) => flatMap$4(self, (a) => {
+	const b = isFunction(f) ? f(a) : f;
+	return isOption(b) ? b : some(b);
+}));
 /**
 * Combines {@link flatMap} with {@link fromNullishOr}: applies a function that
 * may return `null`/`undefined` to the value of a `Some`.
@@ -4767,6 +5227,212 @@ const flatMapNullishOr = /*#__PURE__*/ dual(2, (self, f) => isNone(self) ? none(
 */
 const flatten$3 = /*#__PURE__*/ flatMap$4(identity);
 /**
+* Sequences two `Option`s, keeping the value from the second if both are `Some`.
+*
+* **When to use**
+*
+* Use when you need two `Option` values to both be `Some`, then keep only the
+* second value.
+*
+* **Details**
+*
+* - Both `Some` → returns `that`
+* - Either `None` → returns `None`
+*
+* **Example** (Keeping the second value)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.zipRight(Option.some(1), Option.some("hello")) // => Option.some("hello")
+* Option.zipRight(Option.none(), Option.some("hello")) // => Option.none()
+* ```
+*
+* @see {@link zipLeft} to keep the first value instead
+* @see {@link zipWith} to combine both values
+*
+* @stability stable
+* @category zipping
+* @since 2.0.0
+*/
+const zipRight = /*#__PURE__*/ dual(2, (self, that) => flatMap$4(self, () => that));
+/**
+* Sequences two `Option`s, keeping the value from the first if both are `Some`.
+*
+* **When to use**
+*
+* Use when you need two `Option` values to both be `Some`, then keep only the
+* first value.
+*
+* **Details**
+*
+* - Both `Some` → returns `self`
+* - Either `None` → returns `None`
+*
+* **Example** (Keeping the first value)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.zipLeft(Option.some("hello"), Option.some(1)) // => Option.some("hello")
+* Option.zipLeft(Option.some("hello"), Option.none()) // => Option.none()
+* ```
+*
+* @see {@link zipRight} to keep the second value instead
+* @see {@link zipWith} to combine both values
+*
+* @stability stable
+* @category zipping
+* @since 2.0.0
+*/
+const zipLeft = /*#__PURE__*/ dual(2, (self, that) => tap$2(self, () => that));
+/**
+* Composes two `Option`-returning functions into a single function that chains
+* them together.
+*
+* **When to use**
+*
+* Use when you need to compose two functions that each return an `Option`, so
+* `None` short-circuits without calling the next function.
+*
+* **Details**
+*
+* - Calls `afb(a)`, then if `Some`, calls `bfc` with its value
+* - Short-circuits to `None` if either function returns `None`
+*
+* **Example** (Composing parsers)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const parse = (s: string): Option.Option<number> =>
+*   isNaN(Number(s)) ? Option.none() : Option.some(Number(s))
+*
+* const double = (n: number): Option.Option<number> =>
+*   n > 0 ? Option.some(n * 2) : Option.none()
+*
+* const parseAndDouble = Option.composeK(parse, double)
+*
+* parseAndDouble("42") // => Option.some(84)
+* parseAndDouble("not a number") // => Option.none()
+* ```
+*
+* @see {@link flatMap} for single-step chaining
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const composeK = /*#__PURE__*/ dual(2, (afb, bfc) => (a) => flatMap$4(afb(a), bfc));
+/**
+* Runs a side-effecting `Option`-returning function on the value of a `Some`,
+* returning the original `Option` if the function returns `Some`, or `None`
+* if it returns `None`.
+*
+* **When to use**
+*
+* Use to validate an `Option`'s present value without transforming it, such as
+* adding a side-condition check in a pipeline.
+*
+* **Details**
+*
+* - `None` → `None`
+* - `Some` → calls `f(value)`; if result is `Some`, returns original `self`; if `None`, returns `None`
+*
+* **Example** (Validating without transforming)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const getInteger = (n: number) =>
+*   Number.isInteger(n) ? Option.some(n) : Option.none()
+*
+* Option.tap(Option.some(1), getInteger) // => Option.some(1)
+* Option.tap(Option.some(1.14), getInteger) // => Option.none()
+* ```
+*
+* @see {@link flatMap} when you want to transform the value
+* @see {@link filter} for predicate-based filtering
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const tap$2 = /*#__PURE__*/ dual(2, (self, f) => flatMap$4(self, (a) => map$5(f(a), () => a)));
+/**
+* Combines two `Option`s into a `Some` containing a tuple `[A, B]` if both
+* are `Some`.
+*
+* **When to use**
+*
+* Use when you need to require two `Option` values to both be `Some` and keep
+* both values as a tuple.
+*
+* **Details**
+*
+* - Both `Some` → `Some([a, b])`
+* - Either `None` → `None`
+*
+* **Example** (Pairing two Options)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.product(Option.some("hello"), Option.some(42)) // => Option.some(["hello", 42])
+* Option.product(Option.none(), Option.some(42)) // => Option.none()
+* ```
+*
+* @see {@link zipWith} to combine with a function instead of a tuple
+* @see {@link all} to combine many `Option`s
+*
+* @stability stable
+* @category combining
+* @since 2.0.0
+*/
+const product = /*#__PURE__*/ dual(2, (self, that) => isSome(self) && isSome(that) ? some([self.value, that.value]) : none());
+/**
+* Combines a primary `Option` with an iterable of `Option`s into a tuple if
+* all are `Some`.
+*
+* **When to use**
+*
+* Use when you need several `Option` values of the same type to all be `Some`
+* and return them as a non-empty tuple.
+*
+* **Details**
+*
+* - All `Some` → `Some([self.value, ...rest])`
+* - Any `None` → `None`
+*
+* **Example** (Combining many Options)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const first = Option.some(1)
+* const rest = [Option.some(2), Option.some(3)]
+*
+* Option.productMany(first, rest) // => Option.some([1, 2, 3])
+* Option.productMany(first, [Option.some(2), Option.none()]) // => Option.none()
+* ```
+*
+* @see {@link product} for combining exactly two
+* @see {@link all} for tuples, structs, and iterables
+*
+* @stability stable
+* @category combining
+* @since 2.0.0
+*/
+const productMany = /*#__PURE__*/ dual(2, (self, collection) => {
+	if (isNone(self)) return none();
+	const out = [self.value];
+	for (const o of collection) {
+		if (isNone(o)) return none();
+		out.push(o.value);
+	}
+	return some(out);
+});
+/**
 * Combines a structure of `Option`s (tuple, struct, or iterable) into a single
 * `Option` containing the unwrapped structure.
 *
@@ -4828,6 +5494,72 @@ const all$3 = (input) => {
 	return some(out);
 };
 /**
+* Combines two `Option`s using a provided function.
+*
+* **When to use**
+*
+* Use when you need to combine two present `Option` values into a computed
+* result.
+*
+* **Details**
+*
+* - Both `Some` → applies `f(a, b)` and wraps in `Some`
+* - Either `None` → `None`
+*
+* **Example** (Combining with a function)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* Option.zipWith(
+*   Option.some("John"),
+*   Option.some(25),
+*   (name, age) => ({ name: name.toUpperCase(), age })
+* ) // => Option.some({ name: "JOHN", age: 25 })
+* ```
+*
+* @see {@link product} to combine into a tuple instead
+* @see {@link lift2} to lift a binary function
+*
+* @stability stable
+* @category zipping
+* @since 2.0.0
+*/
+const zipWith$2 = /*#__PURE__*/ dual(3, (self, that, f) => map$5(product(self, that), ([a, b]) => f(a, b)));
+/**
+* Reduces an iterable of `Option`s to a single value, skipping `None` entries.
+*
+* **When to use**
+*
+* Use when you need to aggregate values from a collection where some may be
+* absent.
+*
+* **Details**
+*
+* - Iterates through the collection, applying `f` only to `Some` values
+* - `None` values are skipped entirely
+* - Returns the accumulated result
+*
+* **Example** (Summing present values)
+*
+* ```ts import.meta.vitest
+* import { Option, pipe } from "effect"
+*
+* const items = [Option.some(1), Option.none(), Option.some(2), Option.none()]
+*
+* pipe(items, Option.reduceCompact(0, (b, a) => b + a)) // => 3
+* ```
+*
+* @stability stable
+* @category folding
+* @since 2.0.0
+*/
+const reduceCompact = /*#__PURE__*/ dual(3, (self, b, f) => {
+	let out = b;
+	for (const oa of self) if (isSome(oa)) out = f(out, oa.value);
+	return out;
+});
+/**
 * Converts an `Option` into an `Array`.
 *
 * **When to use**
@@ -4856,6 +5588,81 @@ const all$3 = (input) => {
 * @since 2.0.0
 */
 const toArray = (self) => isNone(self) ? [] : [self.value];
+/**
+* Splits an `Option` into two `Option`s using a function that returns a `Result`.
+*
+* **When to use**
+*
+* Use when you need to split an optional value into success and failure
+* channels using a `Result`-returning function.
+*
+* **Details**
+*
+* - `None` → `[None, None]`
+* - `Some` where `f` returns `Ok` → `[Some(value), None]`
+* - `Some` where `f` returns `Err` → `[None, Some(error)]`
+*
+* **Example** (Partitioning by Result)
+*
+* ```ts import.meta.vitest
+* import { Option, Result } from "effect"
+*
+* const parseNumber = (s: string): Result.Result<number, string> => {
+*   const n = Number(s)
+*   return isNaN(n) ? Result.fail("Not a number") : Result.succeed(n)
+* }
+*
+* Option.partitionMap(Option.some("42"), parseNumber) // => [Option.some(42), Option.none()]
+* Option.partitionMap(Option.some("abc"), parseNumber) // => [Option.none(), Option.some("Not a number")]
+* Option.partitionMap(Option.none(), parseNumber) // => [Option.none(), Option.none()]
+* ```
+*
+* @see {@link filter} for simple predicate-based filtering
+*
+* @stability stable
+* @category filtering
+* @since 2.0.0
+*/
+const partitionMap = /*#__PURE__*/ dual(2, (self, f) => {
+	if (isNone(self)) return [none(), none()];
+	const e = f(self.value);
+	return isFailure$4(e) ? [none(), some(e.failure)] : [some(e.success), none()];
+});
+/**
+* Transforms and filters an `Option` using a `Filter` callback.
+*
+* **When to use**
+*
+* Use to transform an `Option`'s present value and discard it when the `Filter`
+* fails.
+*
+* **Details**
+*
+* The callback returns a `Result`: `Result.succeed` keeps and transforms the
+* value, while `Result.fail` discards it.
+*
+* **Example** (Filtering and transforming)
+*
+* ```ts import.meta.vitest
+* import { Option, Result } from "effect"
+*
+* Option.filterMap(
+*   Option.some(2),
+*   (n) => (n % 2 === 0 ? Result.succeed(`Even: ${n}`) : Result.failVoid)
+* ) // => Option.some("Even: 2")
+* ```
+*
+* @see {@link filter} for predicate-based filtering
+*
+* @stability stable
+* @category filtering
+* @since 2.0.0
+*/
+const filterMap$2 = /*#__PURE__*/ dual(2, (self, f) => {
+	if (isNone(self)) return none();
+	const next = f(self.value);
+	return isSuccess$4(next) ? some(next.success) : none();
+});
 /**
 * Filters an `Option` using a predicate. Returns `None` if the predicate is
 * not satisfied or the input is `None`.
@@ -4923,7 +5730,104 @@ const filter$3 = /*#__PURE__*/ dual(2, (self, predicate) => isNone(self) ? none(
 * @category instances
 * @since 4.0.0
 */
-const makeEquivalence$1 = (isEquivalent) => make$7((x, y) => isNone(x) ? isNone(y) : isNone(y) ? false : isEquivalent(x.value, y.value));
+const makeEquivalence$1 = (isEquivalent) => make$6((x, y) => isNone(x) ? isNone(y) : isNone(y) ? false : isEquivalent(x.value, y.value));
+/**
+* Creates an `Order` for `Option<A>` from an `Order` for `A`.
+*
+* **When to use**
+*
+* Use when you need to sort `Some` and `None` values, with `None` ordered
+* before present values and present values compared by a supplied ordering
+* rule.
+*
+* **Details**
+*
+* - `None` is considered less than any `Some`
+* - Two `Some` values are compared using the provided `Order`
+* - Two `None` values are equal (returns `0`)
+*
+* **Example** (Ordering Options)
+*
+* ```ts import.meta.vitest
+* import { Number as N, Option } from "effect"
+*
+* const ord = Option.makeOrder(N.Order)
+*
+* ord(Option.none(), Option.some(1)) // => -1
+* ord(Option.some(1), Option.none()) // => 1
+* ord(Option.some(1), Option.some(2)) // => -1
+* ```
+*
+* @stability stable
+* @category sorting
+* @since 4.0.0
+*/
+const makeOrder = (O) => make$5((self, that) => isSome(self) ? isSome(that) ? O(self.value, that.value) : 1 : -1);
+/**
+* Lifts a binary function to operate on two `Option` values.
+*
+* **When to use**
+*
+* Use when you need to reuse an existing binary function with two `Option`
+* values.
+*
+* **Details**
+*
+* - Both `Some` → applies `f` and wraps in `Some`
+* - Either `None` → `None`
+*
+* **Example** (Lifting addition)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const addOptions = Option.lift2((a: number, b: number) => a + b)
+*
+* addOptions(Option.some(2), Option.some(3)) // => Option.some(5)
+* addOptions(Option.some(2), Option.none()) // => Option.none()
+* ```
+*
+* @see {@link zipWith} for a non-lifted variant
+*
+* @stability stable
+* @category lifting
+* @since 2.0.0
+*/
+const lift2 = (f) => dual(2, (self, that) => zipWith$2(self, that, f));
+/**
+* Lifts a `Predicate` or `Refinement` into the `Option` context: returns
+* `Some(value)` when the predicate holds, `None` otherwise.
+*
+* **When to use**
+*
+* Use to convert a boolean check into an `Option`-returning function
+* - Validating input and wrapping it in `Option`
+*
+* **Details**
+*
+* - `predicate(value)` is `true` → `Some(value)`
+* - `predicate(value)` is `false` → `None`
+* - Supports refinements for type narrowing
+*
+* **Example** (Validating positive numbers)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const parsePositive = Option.liftPredicate((n: number) => n > 0)
+*
+* parsePositive(1) // => Option.some(1)
+* parsePositive(-1) // => Option.none()
+* ```
+*
+* @see {@link filter} to apply a predicate to an existing `Option`
+* @see {@link toRefinement} for the inverse direction
+*
+* @stability stable
+* @category lifting
+* @since 2.0.0
+*/
+const liftPredicate = /*#__PURE__*/ dual(2, (b, predicate) => predicate(b) ? some(b) : none());
 /**
 * Checks whether an `Option` contains a value equivalent to the given one, using a
 * custom `Equivalence`.
@@ -5023,6 +5927,267 @@ const contains = /*#__PURE__*/ containsWith(/*#__PURE__*/ asEquivalence());
 * @since 2.0.0
 */
 const exists = /*#__PURE__*/ dual(2, (self, refinement) => isNone(self) ? false : refinement(self.value));
+/**
+* Gives a name to the value of an `Option`, creating a single-key record
+* inside `Some`. Starting point for the do notation pipeline.
+*
+* **When to use**
+*
+* Use when you need to start an `Option` do notation chain by naming the first
+* value.
+*
+* **Example** (Starting do notation)
+*
+* ```ts import.meta.vitest
+* import { Option, pipe } from "effect"
+*
+* pipe(
+*   Option.some(2),
+*   Option.bindTo("x"),
+*   Option.bind("y", () => Option.some(3)),
+*   Option.let("sum", ({ x, y }) => x + y)
+* ) // => Option.some({ x: 2, y: 3, sum: 5 })
+* ```
+*
+* @see {@link Do} for starting with an empty record
+* @see {@link bind} to add `Option` values
+* @see {@link let_ let} to add plain values
+*
+* @stability stable
+* @category mapping
+* @since 2.0.0
+*/
+const bindTo$2 = /*#__PURE__*/ bindTo$3(map$5);
+const let_$2 = /*#__PURE__*/ let_$3(map$5);
+/**
+* Adds an `Option` value to the do notation record under a given name. If the
+* `Option` is `None`, the whole pipeline short-circuits to `None`.
+*
+* **When to use**
+*
+* Use when you need to sequence `Option` computations in do notation.
+*
+* **Example** (Binding Option values)
+*
+* ```ts import.meta.vitest
+* import { Option, pipe } from "effect"
+*
+* pipe(
+*   Option.Do,
+*   Option.bind("x", () => Option.some(2)),
+*   Option.bind("y", () => Option.some(3)),
+*   Option.let("sum", ({ x, y }) => x + y),
+*   Option.filter(({ x, y }) => x * y > 5)
+* ) // => Option.some({ x: 2, y: 3, sum: 5 })
+* ```
+*
+* @see {@link Do} for starting the chain
+* @see {@link let_ let} to add plain values
+* @see {@link bindTo} to start by naming an existing `Option`
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const bind$2 = /*#__PURE__*/ bind$3(map$5, flatMap$4);
+/**
+* Provides an `Option` containing an empty record `{}`, used as the starting point for
+* do notation chains.
+*
+* **When to use**
+*
+* Use when you need to start an `Option` do notation pipeline before adding
+* bindings.
+*
+* **Example** (Building Option pipelines with do notation)
+*
+* ```ts import.meta.vitest
+* import { Option, pipe } from "effect"
+*
+* pipe(
+*   Option.Do,
+*   Option.bind("x", () => Option.some(2)),
+*   Option.bind("y", () => Option.some(3)),
+*   Option.let("sum", ({ x, y }) => x + y),
+*   Option.filter(({ x, y }) => x * y > 5)
+* ) // => Option.some({ x: 2, y: 3, sum: 5 })
+* ```
+*
+* @see {@link bind} to add `Option` values
+* @see {@link let_ let} to add plain values
+* @see {@link bindTo} to start by naming an existing `Option`
+*
+* @stability stable
+* @category constructors
+* @since 2.0.0
+*/
+const Do$2 = /*#__PURE__*/ some({});
+/**
+* Provides generator-based syntax for `Option`, similar to `async`/`await` but for
+* optional values. Yielding a `None` short-circuits the generator to `None`.
+*
+* **When to use**
+*
+* Use when you need generator syntax for a sequence of `Option` steps that
+* should short-circuit on `None`.
+*
+* **Details**
+*
+* - Each `yield*` unwraps a `Some` value or short-circuits to `None`
+* - The return value is wrapped in `Some`
+* - No `Effect` runtime is needed
+*
+* **Example** (Sequencing Option computations with generator syntax)
+*
+* ```ts import.meta.vitest
+* import { Option } from "effect"
+*
+* const maybeName: Option.Option<string> = Option.some("John")
+* const maybeAge: Option.Option<number> = Option.some(25)
+*
+* Option.gen(function*() {
+*   const name = (yield* maybeName).toUpperCase()
+*   const age = yield* maybeAge
+*   return { name, age }
+* }) // => Option.some({ name: "JOHN", age: 25 })
+* ```
+*
+* @see {@link Do} / {@link bind} for the do notation alternative
+*
+* @stability stable
+* @category generators
+* @since 2.0.0
+*/
+const gen$2 = (...args) => {
+	const iterator = (args.length === 1 ? args[0] : args[1].bind(args[0]))();
+	let state = iterator.next();
+	while (!state.done) {
+		const current = state.value;
+		if (isNone(current)) return current;
+		state = iterator.next(current.value);
+	}
+	return some(state.value);
+};
+/**
+* Creates a `Reducer` for `Option<A>` that prioritizes the first non-`None`
+* value and combines values when both are `Some`.
+*
+* **When to use**
+*
+* Use to build an `Option` reducer that falls back to the first available value
+* when either side may be absent.
+*
+* **Details**
+*
+* - `None` + `None` → `None`
+* - `Some(a)` + `None` → `Some(a)`
+* - `None` + `Some(b)` → `Some(b)`
+* - `Some(a)` + `Some(b)` → `Some(combine(a, b))`
+* - Initial value is `None`
+*
+* **Example** (Reducing with first-wins semantics)
+*
+* ```ts import.meta.vitest
+* import { Number, Option } from "effect"
+*
+* const reducer = Option.makeReducer(Number.ReducerSum)
+* reducer.combineAll([Option.some(1), Option.none(), Option.some(2)]) // => Option.some(3)
+* ```
+*
+* @see {@link makeReducerFailFast} for fail-fast semantics
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+function makeReducer(combiner) {
+	return make$7((self, that) => {
+		if (isNone(self)) return that;
+		if (isNone(that)) return self;
+		return some(combiner.combine(self.value, that.value));
+	}, none());
+}
+/**
+* Creates a `Combiner` for `Option<A>` with fail-fast semantics: returns `None`
+* if either operand is `None`.
+*
+* **When to use**
+*
+* Use when you need an `Option` combiner that returns `None` unless both
+* operands are `Some`.
+*
+* **Details**
+*
+* - `None` + anything → `None`
+* - anything + `None` → `None`
+* - `Some(a)` + `Some(b)` → `Some(combine(a, b))`
+*
+* **Example** (Fail-fast combining)
+*
+* ```ts import.meta.vitest
+* import { Number, Option } from "effect"
+*
+* const combiner = Option.makeCombinerFailFast(Number.ReducerSum)
+* combiner.combine(Option.some(1), Option.some(2)) // => Option.some(3)
+* combiner.combine(Option.some(1), Option.none()) // => Option.none()
+* ```
+*
+* @see {@link makeReducerFailFast} to get a full `Reducer`
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+function makeCombinerFailFast(combiner) {
+	return make$8((self, that) => {
+		if (isNone(self) || isNone(that)) return none();
+		return some(combiner.combine(self.value, that.value));
+	});
+}
+/**
+* Creates a `Reducer` for `Option<A>` by lifting an existing `Reducer` with
+* fail-fast semantics.
+*
+* **When to use**
+*
+* Use when you need to reduce `Option` values with fail-fast semantics, where
+* any `None` aborts the entire result instead of being skipped.
+*
+* **Details**
+*
+* - Initial value is `Some(reducer.initialValue)`
+* - Combines only when both operands are `Some`
+* - Any `None` causes the result to become `None` immediately
+*
+* **Example** (Fail-fast reducing)
+*
+* ```ts import.meta.vitest
+* import { Number, Option } from "effect"
+*
+* const reducer = Option.makeReducerFailFast(Number.ReducerSum)
+* reducer.combineAll([Option.some(1), Option.some(2)]) // => Option.some(3)
+* reducer.combineAll([Option.some(1), Option.none()]) // => Option.none()
+* ```
+*
+* @see {@link makeCombinerFailFast} for just the combiner
+* @see {@link makeReducer} for non-fail-fast semantics
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+function makeReducerFailFast(reducer) {
+	const combine = makeCombinerFailFast(reducer).combine;
+	const initialValue = some(reducer.initialValue);
+	return make$7(combine, initialValue, (collection) => {
+		let out = initialValue;
+		for (const value of collection) {
+			out = combine(out, value);
+			if (isNone(out)) return out;
+		}
+		return out;
+	});
+}
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Context.js
 /**
@@ -5117,7 +6282,7 @@ const ServiceProto = /*#__PURE__*/ Object.assign({ [ServiceTypeId]: ServiceTypeI
 		return self;
 	},
 	context(self) {
-		return make$5(this, self);
+		return make$4(this, self);
 	},
 	use(f) {
 		return withFiber$1((fiber) => f(get$1(fiber.context, this)));
@@ -5388,7 +6553,7 @@ const emptyContext = /*#__PURE__*/ makeUnsafe$2(/*#__PURE__*/ new Map());
 * @category constructors
 * @since 2.0.0
 */
-const make$5 = (key, service) => makeUnsafe$2((/* @__PURE__ */ new Map()).set(key.key, service));
+const make$4 = (key, service) => makeUnsafe$2((/* @__PURE__ */ new Map()).set(key.key, service));
 /**
 * Adds a service to a given `Context`.
 *
@@ -6522,18 +7687,6 @@ const filter$2 = /*#__PURE__*/ dual(2, (self, predicate) => ({ *[Symbol.iterator
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Array.js
 /**
-* Works with JavaScript arrays, readonly arrays, and non-empty arrays.
-*
-* The helpers cover common collection work such as creating arrays, reading
-* elements, transforming values, sorting, grouping, splitting, combining, and
-* reducing many values to one result. Helpers that change contents return new
-* arrays and preserve non-empty array types when the result is guaranteed to
-* contain values.
-*
-* @stability stable
-* @since 2.0.0
-*/
-/**
 * Exposes the global array constructor.
 *
 * **When to use**
@@ -6609,7 +7762,7 @@ const allocate = (n) => new Array$1(normalize(n));
 * @category constructors
 * @since 2.0.0
 */
-const fromIterable$1 = (collection) => Array$1.isArray(collection) ? collection : Array$1.from(collection);
+const fromIterable = (collection) => Array$1.isArray(collection) ? collection : Array$1.from(collection);
 /**
 * Normalizes a value that is either a single element or an array into an array.
 *
@@ -6704,7 +7857,7 @@ const match$3 = /*#__PURE__*/ dual(2, (self, { onEmpty, onNonEmpty }) => isReado
 * @category combining
 * @since 2.0.0
 */
-const appendAll = /*#__PURE__*/ dual(2, (self, that) => fromIterable$1(self).concat(fromIterable$1(that)));
+const appendAll = /*#__PURE__*/ dual(2, (self, that) => fromIterable(self).concat(fromIterable(that)));
 /**
 * Checks whether a value is an `Array`.
 *
@@ -6914,7 +8067,7 @@ const findFirst$2 = findFirst$3;
 * @since 2.0.0
 */
 const findLast = /*#__PURE__*/ dual(2, (self, f) => {
-	const input = fromIterable$1(self);
+	const input = fromIterable(self);
 	for (let i = input.length - 1; i >= 0; i--) {
 		const a = input[i];
 		const o = f(a, i);
@@ -6984,17 +8137,6 @@ const sort = /*#__PURE__*/ dual(2, (self, O) => {
 * @since 2.0.0
 */
 const sortWith = /*#__PURE__*/ dual(3, (self, f, order) => Array$1.from(self).map((a) => [a, f(a)]).sort(([, a], [, b]) => order(a, b)).map(([_]) => _));
-const hashBucketsAdd = (buckets, value) => {
-	const hash$5 = hash(value);
-	const bucket = buckets.get(hash$5);
-	if (bucket === void 0) {
-		buckets.set(hash$5, [value]);
-		return true;
-	}
-	for (const previous of bucket) if (equals$1(previous, value)) return false;
-	bucket.push(value);
-	return true;
-};
 /**
 * Creates an empty array.
 *
@@ -7159,7 +8301,7 @@ const partition$2 = /*#__PURE__*/ dual(2, (self, f) => {
 * @category folding
 * @since 2.0.0
 */
-const reduce$2 = /*#__PURE__*/ dual(3, (self, b, f) => fromIterable$1(self).reduce((b, a, i) => f(b, a, i), b));
+const reduce$2 = /*#__PURE__*/ dual(3, (self, b, f) => fromIterable(self).reduce((b, a, i) => f(b, a, i), b));
 /**
 * Creates an `Equivalence` for arrays based on an element `Equivalence`. Two
 * arrays are equivalent when they have the same length and all elements are
@@ -7182,38 +8324,6 @@ const reduce$2 = /*#__PURE__*/ dual(3, (self, b, f) => fromIterable$1(self).redu
 * @since 4.0.0
 */
 const makeEquivalence = Array_;
-/**
-* Removes duplicates using `Equal.asEquivalence()`, preserving the order of the
-* first occurrence.
-*
-* **When to use**
-*
-* Use to remove repeated values from an iterable when Effect's default equality
-* is the right comparison, preserving the first occurrence.
-*
-* **Example** (Removing duplicates)
-*
-* ```ts import.meta.vitest
-* import { Array } from "effect"
-*
-* Array.dedupe([1, 2, 1, 3, 2, 4]) // => [1, 2, 3, 4]
-* ```
-*
-* @see {@link dedupeWith} — use custom equality
-* @see {@link dedupeAdjacent} — only dedupes consecutive elements
-*
-* @stability stable
-* @category deduplication
-* @since 2.0.0
-*/
-const dedupe = (self) => {
-	const input = fromIterable$1(self);
-	if (input.length < 2) return [...input];
-	const buckets = /* @__PURE__ */ new Map();
-	const out = [];
-	for (const value of input) if (hashBucketsAdd(buckets, value)) out.push(value);
-	return out;
-};
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Duration.js
 const TypeId$7 = "~effect/Duration";
@@ -7232,7 +8342,7 @@ const bigintNanosPerDay = /*#__PURE__*/ BigInt(864e11);
 const bigintNanosPerWeek = /*#__PURE__*/ BigInt(6048e11);
 const roundTiesAwayFromZero = (input) => BigInt(Math.sign(input) * Math.round(Math.abs(input)));
 const roundMillisToNanos = (millis) => Number.isInteger(millis) ? BigInt(millis) * bigint1e6 : roundTiesAwayFromZero(millis * 1e6);
-const fromNanosNumber = (nanos) => make$4(Number.isFinite(nanos) ? roundTiesAwayFromZero(nanos) : nanos);
+const fromNanosNumber = (nanos) => make$3(Number.isFinite(nanos) ? roundTiesAwayFromZero(nanos) : nanos);
 const nanosToUnit = (nanos, divisor) => {
 	const value = Number(nanos);
 	if (Number.isFinite(value)) return value / divisor;
@@ -7253,11 +8363,24 @@ const divideTiesAwayFromZero = (numerator, denominator) => {
 	const rounded = absolute / denominator + (absolute % denominator * bigint2 >= denominator ? bigint1 : bigint0$2);
 	return numerator < bigint0$2 ? -rounded : rounded;
 };
+const toDyadic = (input) => {
+	let denominator = bigint1;
+	while (!Number.isInteger(input)) {
+		input *= 2;
+		denominator *= bigint2;
+	}
+	return [BigInt(input), denominator];
+};
+const divideNanos = (nanos, by) => {
+	if (Number.isInteger(by)) return make$3(nanos / BigInt(by));
+	const [numerator, denominator] = toDyadic(by);
+	return make$3(numerator < bigint0$2 ? divideTiesAwayFromZero(-nanos * denominator, -numerator) : divideTiesAwayFromZero(nanos * denominator, numerator));
+};
 const fromMillisString = (input, scale) => {
 	const millis = Number(input) * scale;
-	if (!Number.isFinite(millis)) return make$4(millis);
+	if (!Number.isFinite(millis)) return make$3(millis);
 	const nanos = parseNanos(input, BigInt(scale) * bigint1e6);
-	return make$4(Number.isInteger(millis) && BigInt(millis) * bigint1e6 === nanos ? millis : nanos);
+	return make$3(Number.isInteger(millis) && BigInt(millis) * bigint1e6 === nanos ? millis : nanos);
 };
 const DURATION_REGEXP = /^(-?\d+(?:\.\d+)?)\s+(nanos?|micros?|millis?|seconds?|minutes?|hours?|days?|weeks?)$/;
 /**
@@ -7324,7 +8447,7 @@ const fromInputUnsafe = (input) => {
 				if (input[0] === -1e400 || input[1] === -1e400) return negativeInfinity;
 				if (input[0] === 1e400 || input[1] === 1e400) return infinity;
 				const nanos = input[0] * 1e9 + input[1];
-				return Number.isFinite(nanos) && Number.isInteger(input[0]) && Number.isInteger(input[1]) ? make$4(BigInt(input[0]) * bigint1e9 + BigInt(input[1])) : fromNanosNumber(nanos);
+				return Number.isFinite(nanos) && Number.isInteger(input[0]) && Number.isInteger(input[1]) ? make$3(BigInt(input[0]) * bigint1e9 + BigInt(input[1])) : fromNanosNumber(nanos);
 			}
 			const obj = input;
 			let millis = 0;
@@ -7335,13 +8458,13 @@ const fromInputUnsafe = (input) => {
 			if (obj.seconds) millis += obj.seconds * 1e3;
 			if (obj.milliseconds) millis += obj.milliseconds;
 			if (!obj.microseconds && !obj.nanoseconds) {
-				if (!Number.isFinite(millis)) return make$4(millis);
+				if (!Number.isFinite(millis)) return make$3(millis);
 				const exact = sumObjectNanos(obj);
-				return exact === void 0 || BigInt(millis) * bigint1e6 === exact ? make$4(millis) : make$4(exact);
+				return exact === void 0 || BigInt(millis) * bigint1e6 === exact ? make$3(millis) : make$3(exact);
 			}
 			const nanos = millis * 1e6 + (obj.microseconds ?? 0) * 1e3 + (obj.nanoseconds ?? 0);
 			const exact = Number.isFinite(nanos) ? sumObjectNanos(obj) : void 0;
-			return exact === void 0 ? fromNanosNumber(nanos) : make$4(exact);
+			return exact === void 0 ? fromNanosNumber(nanos) : make$3(exact);
 		}
 	}
 	return invalid(input);
@@ -7436,7 +8559,7 @@ const DurationProto = {
 		return pipeArguments(this, arguments);
 	}
 };
-const make$4 = (input) => {
+const make$3 = (input) => {
 	const duration = Object.create(DurationProto);
 	if (typeof input === "number") {
 		if (isNaN(input) || input === 0 || Object.is(input, -0)) duration.value = zeroDurationValue;
@@ -7559,8 +8682,8 @@ const abs = (self) => {
 	switch (self.value._tag) {
 		case "Infinity":
 		case "NegativeInfinity": return infinity;
-		case "Millis": return self.value.millis < 0 ? make$4(-self.value.millis) : self;
-		case "Nanos": return self.value.nanos < bigint0$2 ? make$4(-self.value.nanos) : self;
+		case "Millis": return self.value.millis < 0 ? make$3(-self.value.millis) : self;
+		case "Nanos": return self.value.nanos < bigint0$2 ? make$3(-self.value.nanos) : self;
 	}
 };
 /**
@@ -7578,7 +8701,7 @@ const abs = (self) => {
 * @category constructors
 * @since 2.0.0
 */
-const zero = /*#__PURE__*/ make$4(0);
+const zero = /*#__PURE__*/ make$3(0);
 /**
 * A Duration representing infinite time.
 *
@@ -7594,7 +8717,7 @@ const zero = /*#__PURE__*/ make$4(0);
 * @category constructors
 * @since 2.0.0
 */
-const infinity = /*#__PURE__*/ make$4(1e400);
+const infinity = /*#__PURE__*/ make$3(1e400);
 /**
 * A Duration representing negative infinite time.
 *
@@ -7610,7 +8733,7 @@ const infinity = /*#__PURE__*/ make$4(1e400);
 * @category constructors
 * @since 4.0.0
 */
-const negativeInfinity = /*#__PURE__*/ make$4(-1e400);
+const negativeInfinity = /*#__PURE__*/ make$3(-1e400);
 /**
 * Creates a Duration from nanoseconds.
 *
@@ -7626,7 +8749,7 @@ const negativeInfinity = /*#__PURE__*/ make$4(-1e400);
 * @category constructors
 * @since 2.0.0
 */
-const nanos = (nanos) => make$4(nanos);
+const nanos = (nanos) => make$3(nanos);
 /**
 * Creates a Duration from milliseconds.
 *
@@ -7642,7 +8765,7 @@ const nanos = (nanos) => make$4(nanos);
 * @category constructors
 * @since 2.0.0
 */
-const millis = (millis) => make$4(millis);
+const millis = (millis) => make$3(millis);
 /**
 * Creates a Duration from seconds.
 *
@@ -7658,7 +8781,7 @@ const millis = (millis) => make$4(millis);
 * @category constructors
 * @since 2.0.0
 */
-const seconds = (seconds) => make$4(seconds * 1e3);
+const seconds = (seconds) => make$3(seconds * 1e3);
 /**
 * Creates a Duration from minutes.
 *
@@ -7674,7 +8797,7 @@ const seconds = (seconds) => make$4(seconds * 1e3);
 * @category constructors
 * @since 2.0.0
 */
-const minutes = (minutes) => make$4(minutes * 6e4);
+const minutes = (minutes) => make$3(minutes * 6e4);
 /**
 * Creates a Duration from hours.
 *
@@ -7690,7 +8813,7 @@ const minutes = (minutes) => make$4(minutes * 6e4);
 * @category constructors
 * @since 2.0.0
 */
-const hours = (hours) => make$4(hours * 36e5);
+const hours = (hours) => make$3(hours * 36e5);
 /**
 * Creates a Duration from days.
 *
@@ -7706,7 +8829,7 @@ const hours = (hours) => make$4(hours * 36e5);
 * @category constructors
 * @since 2.0.0
 */
-const days = (days) => make$4(days * 864e5);
+const days = (days) => make$3(days * 864e5);
 /**
 * Creates a Duration from weeks.
 *
@@ -7722,7 +8845,7 @@ const days = (days) => make$4(days * 864e5);
 * @category constructors
 * @since 2.0.0
 */
-const weeks = (weeks) => make$4(weeks * 6048e5);
+const weeks = (weeks) => make$3(weeks * 6048e5);
 /**
 * Converts a Duration to milliseconds.
 *
@@ -7910,7 +9033,7 @@ const matchPair = /*#__PURE__*/ dual(3, (self, that, options) => {
 * @category instances
 * @since 2.0.0
 */
-const Order = /*#__PURE__*/ make$6((self, that) => matchPair(self, that, {
+const Order = /*#__PURE__*/ make$5((self, that) => matchPair(self, that, {
 	onMillis: (self, that) => self < that ? -1 : self > that ? 1 : 0,
 	onNanos: (self, that) => self < that ? -1 : self > that ? 1 : 0,
 	onInfinity: (self, that) => {
@@ -7958,6 +9081,50 @@ const Equivalence = (self, that) => matchPair(self, that, {
 */
 const max = /*#__PURE__*/ max$1(Order);
 /**
+* Divides a `Duration` by a number using fallback rules instead of returning
+* an `Option`.
+*
+* **When to use**
+*
+* Use when dividing a `Duration` should return `Duration.zero` or signed
+* infinity for invalid cases instead of forcing callers to handle `Option.none`.
+*
+* **Details**
+*
+* Non-finite divisors return `Duration.zero`. Division by positive or negative
+* zero can produce signed infinity for non-zero finite durations, while zero
+* or infinite durations divided by zero produce `Duration.zero`. Results are
+* rounded like `divide`.
+*
+* **Example** (Dividing durations unsafely)
+*
+* ```ts import.meta.vitest
+* import { Duration } from "effect"
+*
+* Duration.divideUnsafe(Duration.seconds(10), 2) // => Duration.seconds(5)
+* Duration.divideUnsafe(Duration.seconds(10), 0) // => Duration.infinity
+* ```
+*
+* @stability stable
+* @category math
+* @since 4.0.0
+*/
+const divideUnsafe = /*#__PURE__*/ dual(2, (self, by) => {
+	if (!Number.isFinite(by)) return zero;
+	return match$2(self, {
+		onMillis: (millis) => make$3(millis / by),
+		onNanos: (nanos) => {
+			if (Object.is(by, 0) || Object.is(by, -0)) {
+				if (nanos === bigint0$2) return zero;
+				return nanos > bigint0$2 === Object.is(by, 0) ? infinity : negativeInfinity;
+			}
+			return divideNanos(nanos, by);
+		},
+		onInfinity: () => by > 0 ? infinity : by < 0 ? negativeInfinity : zero,
+		onNegativeInfinity: () => by > 0 ? negativeInfinity : by < 0 ? infinity : zero
+	});
+});
+/**
 * Subtracts one Duration from another. The result can be negative.
 *
 * **Details**
@@ -7982,8 +9149,8 @@ const max = /*#__PURE__*/ max$1(Order);
 * @since 2.0.0
 */
 const subtract = /*#__PURE__*/ dual(2, (self, that) => matchPair(self, that, {
-	onMillis: (self, that) => make$4(self - that),
-	onNanos: (self, that) => make$4(self - that),
+	onMillis: (self, that) => make$3(self - that),
+	onNanos: (self, that) => make$3(self - that),
 	onInfinity: (self, that) => {
 		const s = self.value._tag;
 		const t = that.value._tag;
@@ -8018,8 +9185,8 @@ const subtract = /*#__PURE__*/ dual(2, (self, that) => matchPair(self, that, {
 * @since 2.0.0
 */
 const sum = /*#__PURE__*/ dual(2, (self, that) => matchPair(self, that, {
-	onMillis: (self, that) => make$4(self + that),
-	onNanos: (self, that) => make$4(self + that),
+	onMillis: (self, that) => make$3(self + that),
+	onNanos: (self, that) => make$3(self + that),
 	onInfinity: (self, that) => {
 		const s = self.value._tag;
 		const t = that.value._tag;
@@ -8958,7 +10125,7 @@ var ParentSpan = class extends (/*#__PURE__*/ Service()(ParentSpanKey)) {};
 * @category constructors
 * @since 2.0.0
 */
-const make$3 = (options) => options;
+const make$2 = (options) => options;
 /**
 * Context reference for disabling trace propagation.
 *
@@ -9090,7 +10257,7 @@ const Tracer = /*#__PURE__*/ Reference(TracerKey, { defaultValue: () => nativeTr
 * @category references
 * @since 4.0.0
 */
-const nativeTracer = /*#__PURE__*/ make$3({ span: (options) => new NativeSpan(options) });
+const nativeTracer = /*#__PURE__*/ make$2({ span: (options) => new NativeSpan(options) });
 /**
 * Default in-memory `Span` implementation used by the native tracer. It
 * generates span and trace identifiers, stores attributes, events, and links,
@@ -10244,7 +11411,7 @@ const raceAll$1 = (all, options) => withFiber$1((parent) => {
 	const fibers = /* @__PURE__ */ new Set();
 	onExitUnsafe(parent, () => fibers.size === 0 ? void 0 : fiberInterruptAll(fibers));
 	return callbackNoSignal((resume) => {
-		const effects = fromIterable$1(all);
+		const effects = fromIterable(all);
 		const len = effects.length;
 		let doneCount = 0;
 		let done = false;
@@ -11121,7 +12288,7 @@ const all$1 = (arg, options) => {
 const partition$1 = /*#__PURE__*/ dual((args) => isIterable(args[0]) && !isEffect$1(args[0]), (elements, f, options) => map$2(forEach$1(elements, (a, i) => result$1(f(a, i)), options), (results) => partition$2(results, identity)));
 /** @internal */
 const reduce$1 = /*#__PURE__*/ dual(3, (elements, zero, f) => {
-	const arr = fromIterable$1(elements);
+	const arr = fromIterable(elements);
 	if (arr.length === 0) return sync$2(zero);
 	return suspend$1(() => {
 		let index = 0;
@@ -11190,7 +12357,7 @@ const whileLoop$1 = /*#__PURE__*/ makePrimitive({
 const forEach$1 = /*#__PURE__*/ dual((args) => typeof args[1] === "function", (iterable, f, options) => suspend$1(() => {
 	const concurrency = resolveConcurrency(options?.concurrency);
 	if (concurrency === 1) return forEachSequential(iterable, f, options);
-	const items = fromIterable$1(iterable);
+	const items = fromIterable(iterable);
 	let length = items.length;
 	if (length === 0) return options?.discard ? void_$2 : succeed$4([]);
 	const out = options?.discard ? void 0 : new Array(length);
@@ -11386,11 +12553,11 @@ const filterMapEffect$1 = /*#__PURE__*/ dual((args) => isIterable(args[0]) && !i
 /** @internal */
 const Do$1 = /*#__PURE__*/ succeed$4({});
 /** @internal */
-const bindTo$1 = /*#__PURE__*/ bindTo$2(map$2);
+const bindTo$1 = /*#__PURE__*/ bindTo$3(map$2);
 /** @internal */
-const bind$1 = /*#__PURE__*/ bind$2(map$2, flatMap$2);
+const bind$1 = /*#__PURE__*/ bind$3(map$2, flatMap$2);
 /** @internal */
-const let_$1 = /*#__PURE__*/ let_$2(map$2);
+const let_$1 = /*#__PURE__*/ let_$3(map$2);
 /** @internal */
 const forkChild$1 = /*#__PURE__*/ dual((args) => isEffect$1(args[0]), (self, options) => withFiberSucceed$1((fiber) => {
 	interruptChildrenPatch();
@@ -13259,7 +14426,7 @@ const makeUnsafe$1 = () => new DeferredImpl();
 * @category constructors
 * @since 2.0.0
 */
-const make$2 = () => sync$2(() => makeUnsafe$1());
+const make$1 = () => sync$2(() => makeUnsafe$1());
 const _await = (self) => callbackNoSignal((resume) => {
 	if (self.effect) return resume(self.effect);
 	self.resumes ??= [];
@@ -13923,7 +15090,7 @@ const Scope = scopeTag;
 * @category constructors
 * @since 2.0.0
 */
-const make$1 = scopeMake;
+const make = scopeMake;
 /**
 * Creates a new `Scope` synchronously without wrapping it in an `Effect`.
 * The finalizer strategy defaults to `"sequential"`.
@@ -14616,8 +15783,8 @@ const buildWithScope = /*#__PURE__*/ dual(2, (self, scope) => withFiber$1((fiber
 * @since 2.0.0
 */
 const succeed$1 = function() {
-	if (arguments.length === 1) return (resource) => succeedContext(make$5(arguments[0], resource));
-	return succeedContext(make$5(arguments[0], arguments[1]));
+	if (arguments.length === 1) return (resource) => succeedContext(make$4(arguments[0], resource));
+	return succeedContext(make$4(arguments[0], arguments[1]));
 };
 /**
 * Constructs a layer that provides all services in an already available
@@ -14729,8 +15896,8 @@ const empty$1 = /*#__PURE__*/ succeedContext(/*#__PURE__*/ empty$3());
 * @since 2.0.0
 */
 const sync$1 = function() {
-	if (arguments.length === 1) return (evaluate) => syncContext(() => make$5(arguments[0], evaluate()));
-	return syncContext(() => make$5(arguments[0], arguments[1]()));
+	if (arguments.length === 1) return (evaluate) => syncContext(() => make$4(arguments[0], evaluate()));
+	return syncContext(() => make$4(arguments[0], arguments[1]()));
 };
 /**
 * Constructs a layer lazily that provides all services in a `Context`.
@@ -14814,7 +15981,7 @@ const effect = function() {
 	if (arguments.length === 1) return (effect) => effectImpl(arguments[0], effect);
 	return effectImpl(arguments[0], arguments[1]);
 };
-const effectImpl = (service, effect) => effectContext(map$2(effect, (value) => make$5(service, value)));
+const effectImpl = (service, effect) => effectContext(map$2(effect, (value) => make$4(service, value)));
 /**
 * Constructs a layer from an effect that produces all services in a `Context`.
 *
@@ -16324,76 +17491,6 @@ const empty = () => {
 	return self;
 };
 /**
-* Creates a MutableHashMap from a variable number of key-value pairs.
-*
-* **When to use**
-*
-* Use to create a mutable hash map from explicit entries known at the call site.
-*
-* **Example** (Creating a map from entries)
-*
-* ```ts import.meta.vitest
-* import { MutableHashMap, Option } from "effect"
-*
-* const map = MutableHashMap.make(
-*   ["key1", 42],
-*   ["key2", 100],
-*   ["key3", 200]
-* )
-*
-* MutableHashMap.get(map, "key1") // => Option.some(42)
-* MutableHashMap.size(map) // => 3
-* ```
-*
-* @see {@link empty} for creating an empty map
-* @see {@link fromIterable} for creating a map from an iterable of entries
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const make = (...entries) => fromIterable(entries);
-/**
-* Creates a MutableHashMap from an iterable collection of key-value pairs.
-*
-* **When to use**
-*
-* Use to create a mutable hash map from an existing iterable of entries.
-*
-* **Example** (Creating a map from an iterable)
-*
-* ```ts import.meta.vitest
-* import { MutableHashMap, Option } from "effect"
-*
-* const entries = [
-*   ["apple", 1],
-*   ["banana", 2],
-*   ["cherry", 3]
-* ] as const
-*
-* const map = MutableHashMap.fromIterable(entries)
-*
-* MutableHashMap.get(map, "banana") // => Option.some(2)
-* MutableHashMap.size(map) // => 3
-*
-* // Works with any iterable
-* const fromMap = MutableHashMap.fromIterable(new Map([["x", 10], ["y", 20]]))
-* MutableHashMap.get(fromMap, "x") // => Option.some(10)
-* ```
-*
-* @see {@link make} for creating a map from explicit entries
-* @see {@link empty} for creating an empty map
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const fromIterable = (entries) => {
-	const self = empty();
-	for (const [key, value] of entries) set(self, key, value);
-	return self;
-};
-/**
 * Looks up a key in the `MutableHashMap` safely.
 *
 * **When to use**
@@ -16595,39 +17692,6 @@ const remove = /*#__PURE__*/ dual(2, (self, key_) => {
 	if (bucket.length === 0) self.buckets.delete(hash$2);
 	return self;
 });
-/**
-* Returns the number of key-value pairs in the MutableHashMap.
-*
-* **When to use**
-*
-* Use to read how many entries are currently stored in the mutable hash map.
-*
-* **Example** (Checking map size)
-*
-* ```ts import.meta.vitest
-* import { MutableHashMap } from "effect"
-*
-* const map = MutableHashMap.empty<string, number>()
-* MutableHashMap.size(map) // => 0
-*
-* MutableHashMap.set(map, "key1", 42)
-* MutableHashMap.set(map, "key2", 100)
-* MutableHashMap.size(map) // => 2
-*
-* MutableHashMap.remove(map, "key1")
-* MutableHashMap.size(map) // => 1
-*
-* MutableHashMap.clear(map)
-* MutableHashMap.size(map) // => 0
-* ```
-*
-* @see {@link isEmpty} for checking whether the map has no entries
-*
-* @stability stable
-* @category getters
-* @since 2.0.0
-*/
-const size = (self) => self.backing.size;
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Request.js
 const TypeId$2 = "~effect/Request";
@@ -26989,4 +28053,4 @@ const catchEager = catchEager$1;
 */
 const fnUntracedEager = fnUntracedEager$1;
 
-export { BaseProto, BigInt$1 as BigInt, Class, Class$1, Class$2, ClockRef, ConsoleRef, CurrentLogAnnotations, CurrentLogSpans, CurrentLoggers, CurrentStackFrame, DisablePropagation, Done, Done$1, Effect_exports, EncodingError, Error$1 as Error, Error$2 as Error$1, FiberImpl, IllegalArgumentError, LogLevelOrder, LogToStderr, MinimumLogLevel, MinimumTraceLevel, MixedScheduler, NoSuchElementError, NodeInspectSymbol, Number$1 as Number, ParentSpan, PipeInspectableProto, PreventSchedulerYield, Prototype, Prototype$1, Reference, Scheduler, Scope, Service, StackTrace, String$1 as String, TaggedError, Tracer, TracerEnabled, TracerTimingEnabled, TracerTimingEnabled$1, Tuple, UnknownError, _await, acquireRelease, acquireUseRelease, add, addDelay, addFinalizer, addFinalizer$1, addFinalizerExit, all, all$2 as all$1, all$3 as all$2, andThen, andThen$1, annotateCurrentSpan, annotateLogs, appendAll, args, array, as, asEquivalence, asSome, asSome$1, asVoid, asVoidAll, assignProperty, backEdges, build, buildWithMemoMap, buildWithScope, byReferenceUnsafe, cached, callback, callbackNoSignal, catchCause, catchCause$1, catchDefect, catchDone, catchEager, catchFilter, catchIf, catchReason, catchTag, catchTags, catch_, causeFail, causePretty, close, combine$1 as combine, combine$2 as combine$1, constFalse, constTrue, constVoid, constant, contains, context, contextWith, contextWith$1, counter, currentFiberTypeId, currentTimeMillis, currentTimeNanos, days, decode, dedupe, delay, die, die$1, die$2, done, done$1, doneExitFromCause, doneUnsafe, dual, effect, effectContext, effectDiscard, effectIsExit, effectify, empty, empty$1, empty$2, empty$3, encode, endSpanUnsafe, ensure, ensuring, equals$1 as equals, evaluate, exists, exit, exitDie, exitFail, exitFailCause, exitHasInterrupts, exitInterrupt, exitSucceed, exitVoid, exitZipRight, exponential, fail, fail$1, fail$2, fail$3, fail$5 as fail$4, failCause, failCause$1, failCause$2, failCauseSync, failSync, fiberAwait, fiberAwaitAll, fiberInterrupt, fiberInterruptAll, fiberJoin, fiberJoinAll, fiberRunIn, filter, filter$3 as filter$1, filterDisablePropagation, filterDone, filterOrFail, findErrorOption, findFail, findFirst, findFirst$2 as findFirst$1, findFirstIndex, findLast, firstSomeOf, flatMap, flatMap$1, flatMap$2, flatMap$3, flatMap$4, flatMapEager, flatMapNullishOr, flatten, flatten$3 as flatten$1, flow, fn, fnUntraced, fnUntraced$1, forEach, forever, forever$1, fork, forkChild, forkDetach, forkIn, forkScoped, forkUnsafe, format, format$1, formatJson, formatPath, formatPropertyKey, fresh, fromInput, fromInputUnsafe, fromIterable$1 as fromIterable, fromNullOr, fromNullishOr$2 as fromNullishOr, fromOption$2 as fromOption, fromReasons, fromResult, fromStep, fromUndefinedOr, gen, get, get$1, getCurrentFiber, getOption, getOrElse, getOrElse$1, getOrNull, getOrThrow, getOrThrow$1, getOrThrowWith, getOrThrowWith$1, getOrUndefined, getOrUndefined$1, getOrUndefined$2, getStackTraceLimit, getUnsafe, hasDies, hasFails, hasInterrupts, hasInterrupts$1, hasInterruptsOnly, hasProperty, hash, headUnsafe, histogram, hours, identity, ignore, ignoreCause, infinity, interrupt, interrupt$1, interrupt$2, interruptWith, interruptible, isArrayNonEmpty, isBigInt, isBoolean, isCanonicalArrayIndex, isCause, isDieReason, isDone, isDone$1, isDoneCause, isDoneUnsafe, isDuration, isEffect, isEffect$1, isError, isExit, isExit$1, isFailReason, isFailure$1 as isFailure, isFailure$3 as isFailure$1, isFinite, isFunction, isGreaterThan, isGreaterThanOrEqualTo, isGreaterThanOrEqualTo$1, isInterruptReason, isLayer, isLessThan, isLessThanOrEqualTo$1 as isLessThanOrEqualTo, isNegative, isNever, isNone, isNotNull, isNotNullish, isNotUndefined, isNull, isNullish, isNumber, isObject, isObjectKeyword, isObjectOrArray, isOption, isPropertyKey, isReadonlyArrayNonEmpty, isSchedule, isSome, isString, isSuccess$1 as isSuccess, isSuccess$3 as isSuccess$1, isTagged, isTimeoutError, isUndefined, isUnknown, isZero, iterateConcurrent, iterateEager, lastNonEmpty, liftThrowable, logDebug, logError, logWarning, logWithLevel, loggerMake, make, make$1, make$2, make$3, make$5 as make$4, make$6 as make$5, make$7 as make$6, makeCompareMap, makeDieReason, makeEquivalence, makeEquivalence$1, makeFailReason, makeLatch, makeLatchUnsafe, makeMemoMapUnsafe, makePrimitive, makeSpan, makeSpanUnsafe, makeUnsafe, makeUnsafe$1, map, map$1, map$2, map$3, map$4, map$5, mapBothEager, mapEager, mapError, mapError$1, mapError$3 as mapError$2, mapErrorEager, mapInput, match, match$3 as match$1, match$4 as match$2, match$5 as match$3, matchCauseEffect, matchEffect, matchEffect$1, max, max$1, memoize, memoizeIdempotent, merge, merge$1, merge$2, mergeAll, millis, minutes, modifyDelay, monotonicTimeNanos, nanos, negativeInfinity, never, none, normalize, normalizeNonEmpty, number, of, omit, onError, onExit, onExitPrimitive, onExitPrimitive$1, onExitUnsafe, onInterrupt, optimize, option, or, orDie, orElse, orElseSucceed, ownEnumerableKeys, parts, passthrough, pipe, pipeArguments, pretty, prettyErrors, promise, provide, provide$2 as provide$1, provide$3 as provide$2, provideContext, provideMerge, provideService, provideServiceEffect, race, raceFirst, random, reasonAnnotations, redact, reduce$2 as reduce, remove, repeat, resolveConcurrency, result, retry, runCallbackWith, runFork, runForkWith, runPromise, runSync, runSyncExit, runSyncExitWith, runSyncWith, scope, scope$1, scopeAddFinalizer, scoped, scopedWith, seconds, service, serviceOption, set, setStackTraceLimit, size, sleep, snapshotUnsafe, some, sort, spaced, squash, strictEqual, string, structure, structuredMessage, succeed, succeed$1, succeed$2, succeed$3, succeed$4, succeed$5, succeedContext, succeedNone, succeedNone$1, suspend, suspend$1, symbol, symbol$1, symbolRedactable, sync, sync$1, sync$2, taggedEnum, tap, tapCause, tapError, timeout, timeoutOption, timeoutOrElse, toArray, toJson, toMillis, toNanos, toSeconds, toStep, toStringUnknown, tracerLogger, tryPromise, try_, try_$2 as try_$1, uninterruptible, uninterruptibleMask, uninterruptibleMask$1, unwrap, upTo, update, updateContext, updateContext$1, updateService, useSpan, void_, void_$1, void_$2, weeks, when, whileLoop, while_, withAttributes, withFiber, withFiber$1, withParentSpan, withSpan, withTracerEnabled, yieldNow, zero, zipWith };
+export { Array_, BaseProto, BigInt$1 as BigInt, Class, Class$1, Class$2, ClockRef, ConsoleRef, CurrentLogAnnotations, CurrentLogSpans, CurrentLoggers, CurrentStackFrame, DisablePropagation, Done, Done$1, Effect_exports, EncodingError, Error$1 as Error, Error$2 as Error$1, FiberImpl, IllegalArgumentError, LogLevelOrder, LogToStderr, MinimumLogLevel, MinimumTraceLevel, MixedScheduler, NoSuchElementError, NodeInspectSymbol, Number$1 as Number, Option_exports, ParentSpan, PipeInspectableProto, PreventSchedulerYield, Prototype, Prototype$1, Reference, Scheduler, Scope, Service, StackTrace, String$1 as String, TaggedError, Tracer, TracerEnabled, TracerTimingEnabled, TracerTimingEnabled$1, Tuple, UnknownError, _await, acquireRelease, acquireUseRelease, add, addDelay, addFinalizer, addFinalizer$1, addFinalizerExit, all, all$2 as all$1, all$3 as all$2, andThen, andThen$1, annotateCurrentSpan, annotateLogs, appendAll, args, array, as, asEquivalence, asSome, asSome$1, asVoid, asVoidAll, assignProperty, build, buildWithMemoMap, buildWithScope, byReferenceUnsafe, cached, callback, callbackNoSignal, catchCause, catchCause$1, catchDefect, catchDone, catchEager, catchFilter, catchIf, catchReason, catchTag, catchTags, catch_, causeFail, causePretty, close, combine$1 as combine, combine$2 as combine$1, constFalse, constTrue, constVoid, constant, contains, context, contextWith, counter, currentFiberTypeId, currentTimeMillis, currentTimeNanos, days, decode, delay, die, die$1, die$2, divideUnsafe, done, done$1, doneExitFromCause, doneUnsafe, dual, effect, effectContext, effectDiscard, effectIsExit, effectify, empty, empty$1, empty$2, empty$3, encode, endSpanUnsafe, ensure, ensuring, equals$1 as equals, evaluate, exists, exit, exitFail, exitFailCause, exitInterrupt, exitSucceed, exitVoid, exitZipRight, exponential, fail, fail$1, fail$2, fail$3, fail$5 as fail$4, failCause, failCause$1, failCause$2, failCauseSync, failSync, fiberAwait, fiberAwaitAll, fiberInterrupt, fiberInterruptAll, fiberJoin, fiberJoinAll, fiberRunIn, filter, filter$3 as filter$1, filterDisablePropagation, filterDone, filterOrFail, findErrorOption, findFail, findFirst, findFirst$2 as findFirst$1, findFirstIndex, findLast, findRecoverableError, firstSomeOf, flatMap, flatMap$1, flatMap$2, flatMap$3, flatMap$4, flatMapEager, flatMapNullishOr, flatten, flatten$3 as flatten$1, flow, fn, fnUntraced, fnUntraced$1, forEach, forever, forever$1, fork, forkChild, forkDetach, forkIn, forkScoped, forkUnsafe, format, format$1, formatJson, formatPath, formatPropertyKey, fresh, fromInput, fromInputUnsafe, fromIterable, fromNullOr, fromNullishOr$2 as fromNullishOr, fromOption$2 as fromOption, fromReasons, fromResult, fromStep, fromUndefinedOr, gen, get, get$1, getCurrentFiber, getOption, getOrElse, getOrElse$1, getOrNull, getOrThrow, getOrThrow$1, getOrThrowWith, getOrThrowWith$1, getOrUndefined, getOrUndefined$1, getOrUndefined$2, getStackTraceLimit, getUnsafe, has, hasDies, hasFails, hasInterrupts, hasInterrupts$1, hasInterruptsOnly, hasProperty, hash, headUnsafe, histogram, hours, identity, ignore, ignoreCause, infinity, interrupt, interrupt$1, interrupt$2, interruptWith, interruptible, isArray, isArrayNonEmpty, isBigInt, isBoolean, isCanonicalArrayIndex, isCause, isDieReason, isDone, isDone$1, isDoneCause, isDoneUnsafe, isDuration, isEffect, isEffect$1, isError, isExit, isExit$1, isFailReason, isFailure$1 as isFailure, isFailure$3 as isFailure$1, isFinite, isFunction, isGreaterThan, isGreaterThanOrEqualTo, isGreaterThanOrEqualTo$1, isInterruptReason, isLayer, isLessThan, isLessThanOrEqualTo$1 as isLessThanOrEqualTo, isNegative, isNever, isNone, isNotNull, isNotNullish, isNotUndefined, isNull, isNullish, isNumber, isObject, isObjectKeyword, isOption, isPropertyKey, isReadonlyArrayNonEmpty, isSchedule, isSome, isString, isSuccess$1 as isSuccess, isSuccess$3 as isSuccess$1, isTagged, isTimeoutError, isUndefined, isUnknown, iterateConcurrent, iterateEager, lastNonEmpty, liftThrowable, logDebug, logError, logWarning, logWithLevel, loggerMake, make, make$1, make$2, make$4 as make$3, make$5 as make$4, make$6 as make$5, makeDieReason, makeEquivalence, makeEquivalence$1, makeFailReason, makeLatch, makeLatchUnsafe, makeMemoMapUnsafe, makePrimitive, makeSpan, makeSpanUnsafe, makeUnsafe, makeUnsafe$1, map, map$1, map$2, map$3, map$4, map$5, mapBothEager, mapEager, mapError, mapError$1, mapError$3 as mapError$2, mapErrorEager, mapInput, match, match$3 as match$1, match$4 as match$2, match$5 as match$3, matchCauseEffect, matchEffect, matchEffect$1, max, max$1, memoize, memoizeIdempotent, merge, merge$1, merge$2, mergeAll, millis, minutes, modifyDelay, monotonicTimeNanos, nanos, negativeInfinity, never, none, normalize, normalizeNonEmpty, number, of, omit, onError, onExit, onExitPrimitive, onExitPrimitive$1, onExitUnsafe, onInterrupt, optimize, option, or, orDie, orElse, orElseSucceed, ownEnumerableKeys, parts, passthrough, pipe, pipeArguments, pretty, prettyErrors, promise, provide, provide$2 as provide$1, provide$3 as provide$2, provideContext, provideMerge, provideService, provideServiceEffect, race, raceFirst, random, random$1, reasonAnnotations, redact, reduce$2 as reduce, repeat, resolveConcurrency, result, retry, runCallbackWith, runFork, runForkWith, runPromise, runSync, runSyncExit, runSyncExitWith, runSyncWith, scope, scope$1, scopeAddFinalizer, scoped, scopedWith, seconds, service, serviceOption, set, setStackTraceLimit, sleep, snapshotUnsafe, some, sort, spaced, squash, strictEqual, string, structure, structuredMessage, succeed, succeed$1, succeed$2, succeed$3, succeed$4, succeed$5, succeedContext, succeedNone, succeedNone$1, suspend, suspend$1, symbol, symbol$1, symbolRedactable, sync, sync$1, sync$2, taggedEnum, tap, tapCause, tapError, timeout, timeoutOption, timeoutOrElse, toArray, toJson, toMillis, toNanos, toSeconds, toStep, toStringUnknown, tracerLogger, tryPromise, try_, try_$2 as try_$1, uninterruptible, uninterruptibleMask, uninterruptibleMask$1, unwrap, upTo, update, updateContext, updateService, useSpan, void_, void_$1, void_$2, weeks, when, whileLoop, while_, withAttributes, withFiber, withFiber$1, withParentSpan, withSpan, withTracerEnabled, yieldNow, zero, zipWith };

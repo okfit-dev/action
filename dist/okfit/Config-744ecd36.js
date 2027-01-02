@@ -1,5 +1,6 @@
-import { BigInt as BigInt$2, ClockRef, ConsoleRef, Done as Done$1, Done$1 as Done, PipeInspectableProto, Prototype, Reference, Scope, TracerTimingEnabled$1 as TracerTimingEnabled, addFinalizer$1 as addFinalizer, addFinalizerExit, all as all$1, all$1 as all$2, andThen as andThen$1, andThen$1 as andThen, args, as, asSome$1 as asSome, asVoid, asVoidAll, assignProperty, callbackNoSignal, catchCause, catchDone, catchEager, catch_, causeFail, close, constTrue, constVoid, constant, context, contextWith, die as die$3, die$2, done$1 as done, doneExitFromCause, doneUnsafe, dual, effect, empty$3 as empty$2, endSpanUnsafe, ensuring as ensuring$2, evaluate, exit, exitFail, exitFailCause, exitInterrupt as exitInterrupt$1, exitSucceed, exitVoid, exitZipRight, fail as fail$2, fail$2 as fail$3, fail$4, failCause as failCause$2, failCause$2 as failCause$3, fiberAwait, fiberAwaitAll, fiberInterrupt, fiberInterruptAll, fiberJoin, fiberJoinAll, fiberRunIn, filterDone, findErrorOption, flatMap as flatMap$2, flatMap$2 as flatMap$1, flatMapEager, flatten as flatten$1, fnUntraced, forEach, forever, forkChild, forkIn, forkUnsafe, format$1 as format, fromReasons, fromResult, gen, get$1, getCurrentFiber, hasProperty, headUnsafe, identity, ignoreCause, interrupt as interrupt$1, interrupt$1 as interrupt$2, interruptWith, isArrayNonEmpty, isCanonicalArrayIndex, isCause, isDieReason, isDone$1 as isDone, isDoneCause, isEffect, isExit$1 as isExit, isFailReason, isFailure, isFailure$1, isGreaterThan as isGreaterThan$2, isNone, isObject, isReadonlyArrayNonEmpty, isSome, isString, isSuccess$1 as isSuccess, isTagged, makeDieReason, makeFailReason, makeLatch, makeLatchUnsafe, makePrimitive, makeSpanUnsafe, makeUnsafe as makeUnsafe$2, makeUnsafe$1 as makeUnsafe$3, map as map$3, map$3 as map$4, map$4 as map$5, mapEager, matchCauseEffect, matchEffect$1 as matchEffect, memoize, never, none, normalize, normalizeNonEmpty, of, onError, onExit as onExit$1, onExitPrimitive as onExitPrimitive$1, onExitPrimitive$1 as onExitPrimitive, onExitUnsafe, onInterrupt, ownEnumerableKeys, pipeArguments, promise, provide$2 as provide, provideContext, raceFirst, reasonAnnotations, runFork, runForkWith, runPromise, scope$1 as scope, scopeAddFinalizer, scopedWith, some, squash, succeed as succeed$2, succeed$1 as succeed$4, succeed$3, succeed$4 as succeed$1, succeed$5, succeedNone$1 as succeedNone, suspend as suspend$3, suspend$1 as suspend$2, sync as sync$1, sync$2 as sync, tap, tapError as tapError$2, toJson, tryPromise, uninterruptible, uninterruptibleMask as uninterruptibleMask$1, uninterruptibleMask$1 as uninterruptibleMask, void_ as void_$1, void_$1 as void_$2, void_$2 as void_, when, whileLoop, withFiber as withFiber$1, withFiber$1 as withFiber, yieldNow } from "./Effect-4c02638a.js";
-import { ArraySchema, BooleanLiterals, Int as Int$1, Literals as Literals$1, Pointer, Record as Record$1, Redacted as Redacted$1, SchemaError, String as String$2, Transformation, URL as URL$1, Union, applyToSelfOrLastLinkEncoding, compose, decodeTo as decodeTo$1, decodeTo$1 as decodeTo, decodeUnknownEffect$1 as decodeUnknownEffect, getIndexSignatureKeys, make as make$10, passthrough, split, splitKeyValue, toCodecStringTree, toEncoded, transform$1 as transform, transformEffect$1 as transformEffect, unknown } from "./Schema-bf825bef.js";
+import { BigInt as BigInt$2, ClockRef, Done as Done$1, Done$1 as Done, PipeInspectableProto, Prototype, Reference, Scope, TracerTimingEnabled$1 as TracerTimingEnabled, addFinalizer$1 as addFinalizer, addFinalizerExit, all as all$1, all$1 as all$2, andThen as andThen$1, andThen$1 as andThen, args, as, asSome$1 as asSome, asVoid, asVoidAll, assignProperty, callbackNoSignal, catchCause as catchCause$1, catchDone, catchEager, catch_ as catch_$1, causeFail, close, constTrue, constVoid, constant, context, contextWith, die as die$3, die$2, done$1 as done, doneExitFromCause, doneUnsafe, dual, effect, empty$2, empty$3, endSpanUnsafe, ensuring as ensuring$2, evaluate, exit, exitFail, exitFailCause, exitInterrupt as exitInterrupt$1, exitSucceed, exitVoid, exitZipRight, fail as fail$2, fail$2 as fail$3, fail$4, failCause as failCause$2, failCause$2 as failCause$3, fiberAwait, fiberAwaitAll, fiberInterrupt, fiberInterruptAll, fiberJoin, fiberJoinAll, fiberRunIn, filterDone, findErrorOption, findRecoverableError, flatMap as flatMap$2, flatMap$2 as flatMap$1, flatMapEager, flatten as flatten$1, fnUntraced, forEach, forever, forkChild, forkIn, forkUnsafe, format$1 as format, fromReasons, fromResult, gen, get$1, getCurrentFiber, hasProperty, headUnsafe, identity, ignoreCause, interrupt as interrupt$1, interrupt$1 as interrupt$2, interruptWith, isArray, isArrayNonEmpty, isCanonicalArrayIndex, isCause, isDieReason, isDone$1 as isDone, isDoneCause, isEffect, isExit$1 as isExit, isFailReason, isFailure as isFailure$1, isFailure$1 as isFailure, isGreaterThan as isGreaterThan$2, isNone, isObject, isReadonlyArrayNonEmpty, isSome, isString, isSuccess$1 as isSuccess, isTagged, makeDieReason, makeFailReason, makePrimitive, makeSpanUnsafe, makeUnsafe as makeUnsafe$1, makeUnsafe$1 as makeUnsafe$2, map as map$3, map$3 as map$4, map$4 as map$5, mapEager, mapError as mapError$2, matchCauseEffect, matchEffect$1 as matchEffect, memoize, never, none, normalize, normalizeNonEmpty, of, onError, onExit as onExit$1, onExitPrimitive as onExitPrimitive$1, onExitPrimitive$1 as onExitPrimitive, onExitUnsafe, onInterrupt, ownEnumerableKeys, pipeArguments, promise, provide$2 as provide, provideContext, raceFirst, reasonAnnotations, runFork, runForkWith, runPromise, scope$1 as scope, scopeAddFinalizer, scopedWith, some, squash, succeed as succeed$2, succeed$1 as succeed$4, succeed$3, succeed$4 as succeed$1, succeed$5, succeedNone$1 as succeedNone, suspend as suspend$3, suspend$1 as suspend$2, sync as sync$1, sync$2 as sync, tap, tapError as tapError$2, toJson, tryPromise, uninterruptible, uninterruptibleMask as uninterruptibleMask$1, uninterruptibleMask$1 as uninterruptibleMask, void_ as void_$1, void_$1 as void_$2, void_$2 as void_, when, whileLoop, withFiber as withFiber$1, withFiber$1 as withFiber, yieldNow } from "./Effect-6ccf44c2.js";
+import { ArraySchema, BooleanLiterals, Int as Int$1, Literals as Literals$1, Pointer, Record as Record$1, Redacted as Redacted$1, SchemaError, String as String$2, Transformation, URL as URL$1, Union, applyToSelfOrLastLinkEncoding, compose, decodeTo as decodeTo$1, decodeTo$1 as decodeTo, decodeUnknownEffect$1 as decodeUnknownEffect, getIndexSignatureKeys, make as make$9, passthrough, split, splitKeyValue, toCodecStringTree, toEncoded, transform$1 as transform, transformEffect$1 as transformEffect, unknown } from "./Schema-b8c1f87f.js";
+import { make as make$10, makeUnsafe as makeUnsafe$3 } from "./Latch-3700d484.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Fiber.js
 const await_ = fiberAwait;
@@ -312,7 +313,7 @@ const Empty = /*#__PURE__*/ Symbol.for("effect/MutableList/Empty");
 * @category constructors
 * @since 2.0.0
 */
-const make$9 = () => ({
+const make$8 = () => ({
 	head: void 0,
 	tail: void 0,
 	length: 0
@@ -724,12 +725,12 @@ const QueueProto = {
 * @category constructors
 * @since 4.0.0
 */
-const make$8 = (options) => withFiber((fiber) => {
+const make$7 = (options) => withFiber((fiber) => {
 	const self = Object.create(QueueProto);
 	self.dispatcher = fiber.currentDispatcher;
 	self.capacity = options?.capacity ?? Number.POSITIVE_INFINITY;
 	self.strategy = options?.strategy ?? "suspend";
-	self.messages = make$9();
+	self.messages = make$8();
 	self.scheduleRunning = false;
 	self.state = {
 		_tag: "Open",
@@ -770,7 +771,7 @@ const make$8 = (options) => withFiber((fiber) => {
 * @category constructors
 * @since 2.0.0
 */
-const bounded = (capacity) => make$8({ capacity });
+const bounded = (capacity) => make$7({ capacity });
 /**
 * Creates a bounded queue with sliding strategy. When the queue reaches capacity,
 * new elements are added and the oldest elements are dropped.
@@ -807,7 +808,7 @@ const bounded = (capacity) => make$8({ capacity });
 * @category constructors
 * @since 2.0.0
 */
-const sliding = (capacity) => make$8({
+const sliding = (capacity) => make$7({
 	capacity,
 	strategy: "sliding"
 });
@@ -847,7 +848,7 @@ const sliding = (capacity) => make$8({
 * @category constructors
 * @since 2.0.0
 */
-const unbounded$1 = () => make$8();
+const unbounded$1 = () => make$7();
 /**
 * Offers one message to the queue. Returns `false` without waiting if the queue
 * is closing or done.
@@ -1644,7 +1645,7 @@ const finalize = (self, exit, deferNotify = false) => {
 * @category constructors
 * @since 4.0.0
 */
-const makeUnsafe$1 = (permits) => new SemaphoreImpl(permits);
+const makeUnsafe = (permits) => new SemaphoreImpl(permits);
 const firstAvailableWaiter = (self) => {
 	if (self.free < self.waiterPermitsLowerBound) return void 0;
 	for (const waiter of self.waiters) if (waiter.permits <= self.free) return waiter;
@@ -1802,7 +1803,7 @@ var SemaphoreImpl = class {
 * @category constructors
 * @since 4.0.0
 */
-const make$7 = (permits) => sync(() => new SemaphoreImpl(permits));
+const make$6 = (permits) => sync(() => new SemaphoreImpl(permits));
 /**
 * Runs an effect with a single permit and releases the permit when the effect
 * completes.
@@ -2132,13 +2133,13 @@ const binaryUnits = [
 const allUnits = [...decimalUnits, .../*#__PURE__*/ binaryUnits.slice(1)];
 const unitsByName = /*#__PURE__*/ new Map(/*#__PURE__*/ allUnits.flatMap((unit) => unit.names.map((name) => [name, unit])));
 const unitsBySymbol = /*#__PURE__*/ new Map(/*#__PURE__*/ allUnits.map((unit) => [unit.symbol, unit]));
-const make$6 = (value) => value;
+const make$5 = (value) => value;
 const invalid = (message) => {
 	throw new Error(`Invalid ByteSize: ${message}`);
 };
 const fromNumber = (input) => {
 	if (!Number.isSafeInteger(input) || input < 0) return invalid(`expected a non-negative safe integer, received ${input}`);
-	return make$6(BigInt(input));
+	return make$5(BigInt(input));
 };
 const maxSafeInteger = /*#__PURE__*/ BigInt(Number.MAX_SAFE_INTEGER);
 const scaleDecimal = (quantity, factor) => {
@@ -2154,14 +2155,14 @@ const scaleDecimal = (quantity, factor) => {
 const fromQuantity = (quantity, unit) => {
 	if (typeof quantity === "bigint") {
 		if (quantity < bigint0) return invalid(`expected a non-negative quantity, received ${quantity}`);
-		return make$6(quantity * unit.factor);
+		return make$5(quantity * unit.factor);
 	}
 	if (binaryUnits.includes(unit)) {
 		const value = quantity * Number(unit.factor);
-		if (Number.isSafeInteger(value) && value >= 0) return make$6(BigInt(value));
+		if (Number.isSafeInteger(value) && value >= 0) return make$5(BigInt(value));
 	} else {
 		const value = scaleDecimal(String(quantity), unit.factor);
-		if (value !== void 0 && value <= maxSafeInteger) return make$6(value);
+		if (value !== void 0 && value <= maxSafeInteger) return make$5(value);
 	}
 	return invalid(`expected an exact non-negative safe-integer byte result, received ${quantity} ${unit.symbol}`);
 };
@@ -2187,7 +2188,7 @@ const fromStringUnsafe = (input) => {
 	if (unit === void 0) return invalid(`unsupported unit ${JSON.stringify(match[2])}`);
 	const value = scaleDecimal(match[1], unit.factor);
 	if (value === void 0) return invalid(`${JSON.stringify(input)} does not represent an integral number of bytes`);
-	return make$6(value);
+	return make$5(value);
 };
 /**
 * Decodes a trusted input into a byte size and throws for invalid input.
@@ -2200,7 +2201,7 @@ const fromInputUnsafe = (input) => {
 	switch (typeof input) {
 		case "bigint":
 			if (input < bigint0) return invalid(`expected a non-negative bigint, received ${input}`);
-			return make$6(input);
+			return make$5(input);
 		case "number": return fromNumber(input);
 		case "string": return fromStringUnsafe(input);
 	}
@@ -2231,79 +2232,6 @@ const mebibytes = /*#__PURE__*/ unitConstructor("MiB");
 * @since 4.0.0
 */
 const isGreaterThan = isGreaterThan$1;
-
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Latch.js
-/**
-* Creates a `Latch` synchronously, outside of `Effect`.
-*
-* **When to use**
-*
-* Use when you need to allocate a `Latch` synchronously outside an Effect
-* workflow.
-*
-* **Details**
-*
-* The latch starts closed by default; pass `true` to create it open.
-*
-* **Example** (Creating a latch unsafely)
-*
-* ```ts import.meta.vitest
-* import { Effect, Fiber, Latch } from "effect"
-*
-* const latch = Latch.makeUnsafe(false)
-* const waiter = latch.await.pipe(Effect.as("opened"))
-*
-* const program = Effect.gen(function*() {
-*   const fiber = yield* Effect.forkChild(waiter)
-*   yield* latch.open
-*   return yield* Fiber.join(fiber)
-* })
-*
-* await Effect.runPromise(program) // => "opened"
-* ```
-*
-* @see {@link make} for creating a latch inside Effect code
-*
-* @stability stable
-* @category constructors
-* @since 4.0.0
-*/
-const makeUnsafe = makeLatchUnsafe;
-/**
-* Creates a `Latch` inside `Effect`.
-*
-* **When to use**
-*
-* Use to create a latch for coordinating fibers inside Effect code.
-*
-* **Details**
-*
-* The latch starts closed by default; pass `true` to create it open.
-*
-* **Example** (Creating a latch)
-*
-* ```ts import.meta.vitest
-* import { Effect, Fiber, Latch } from "effect"
-*
-* const program = Effect.gen(function*() {
-*   const latch = yield* Latch.make(false)
-*   const waiter = latch.await.pipe(Effect.as("opened"))
-*
-*   const fiber = yield* Effect.forkChild(waiter)
-*   yield* latch.open
-*   return yield* Fiber.join(fiber)
-* })
-*
-* await Effect.runPromise(program) // => "opened"
-* ```
-*
-* @see {@link makeUnsafe} for synchronous allocation outside Effect code
-*
-* @stability stable
-* @category constructors
-* @since 4.0.0
-*/
-const make$5 = makeLatch;
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/MutableRef.js
 const TypeId$5 = "~effect/MutableRef";
@@ -2520,7 +2448,7 @@ const SubscriptionTypeId = "~effect/PubSub/Subscription";
 * @category constructors
 * @since 4.0.0
 */
-const make$3 = (options) => sync$1(() => makePubSubUnsafe(options.atomicPubSub(), /* @__PURE__ */ new Map(), makeUnsafe$2(), makeUnsafe(false), make$4(false), options.strategy(), make$4(none())));
+const make$3 = (options) => sync$1(() => makePubSubUnsafe(options.atomicPubSub(), /* @__PURE__ */ new Map(), makeUnsafe$1(), makeUnsafe$3(false), make$4(false), options.strategy(), make$4(none())));
 /**
 * Creates an unbounded `PubSub`.
 *
@@ -2792,7 +2720,7 @@ const pollForItem = (self) => callbackNoSignal((resume) => {
 		}
 		return resume(succeed$2(self.ended.current.value));
 	}
-	const deferred = makeUnsafe$3();
+	const deferred = makeUnsafe$2();
 	let set = self.subscribers.get(self.subscription);
 	if (!set) {
 		set = /* @__PURE__ */ new Set();
@@ -2900,7 +2828,7 @@ const removeSubscribers = (subscribers, subscription, pollers) => {
 	set.delete(pollers);
 	if (set.size === 0) subscribers.delete(subscription);
 };
-const makeSubscriptionUnsafe = (pubsub, subscribers, strategy, ended) => new SubscriptionImpl(pubsub, subscribers, pubsub.subscribe(), make$9(), makeUnsafe(false), make$4(false), strategy, pubsub.replayWindow(), ended);
+const makeSubscriptionUnsafe = (pubsub, subscribers, strategy, ended) => new SubscriptionImpl(pubsub, subscribers, pubsub.subscribe(), make$8(), makeUnsafe$3(false), make$4(false), strategy, pubsub.replayWindow(), ended);
 var UnboundedPubSub = class {
 	publisherHead = {
 		value: AbsentValue,
@@ -3381,7 +3309,7 @@ const ChannelProto = {
 */
 const fromTransform = (transform) => {
 	const self = Object.create(ChannelProto);
-	self.transform = (upstream, scope) => catchCause(transform(upstream, scope), (cause) => succeed$2(failCause$2(cause)));
+	self.transform = (upstream, scope) => catchCause$1(transform(upstream, scope), (cause) => succeed$2(failCause$2(cause)));
 	return self;
 };
 /**
@@ -3491,10 +3419,10 @@ const toTransform = (channel) => channel.transform;
 * @since 4.0.0
 */
 const DefaultChunkSize = 4096;
-const asyncQueue = (scope, f, options) => make$8({
+const asyncQueue = (scope, f, options) => make$7({
 	capacity: options?.bufferSize,
 	strategy: options?.strategy
-}).pipe(tap((queue) => addFinalizer(scope, shutdown(queue))), tap((queue) => provide(f(queue), scope).pipe(catchCause((cause) => failCause$1(queue, cause)), forkIn(scope, { startImmediately: true }))));
+}).pipe(tap((queue) => addFinalizer(scope, shutdown(queue))), tap((queue) => provide(f(queue), scope).pipe(catchCause$1((cause) => failCause$1(queue, cause)), forkIn(scope, { startImmediately: true }))));
 /**
 * Creates a `Channel` that interacts with a callback function using a queue, emitting arrays.
 *
@@ -3794,7 +3722,7 @@ const fromEffect$1 = (effect) => fromPull$1(sync$1(() => {
 * @category constructors
 * @since 4.0.0
 */
-const fromEffectDrain = (effect) => fromPull$1(flatMap$2(effect, () => done()));
+const fromEffectDrain$1 = (effect) => fromPull$1(flatMap$2(effect, () => done()));
 /**
 * Creates a channel from a queue that emits arrays of elements.
 *
@@ -4239,7 +4167,7 @@ const mapEffectConcurrent = (self, f, options) => fromTransformBracket(fnUntrace
 	const runFork = runForkWith(yield* context());
 	const trackFiber = runIn(forkedScope);
 	if (options.unordered) {
-		const semaphore = makeUnsafe$1(concurrencyN);
+		const semaphore = makeUnsafe(concurrencyN);
 		const release = constant(semaphore.release(1));
 		const handle = matchCauseEffect({
 			onFailure: (cause) => flatMap$2(failCause$1(queue, cause), release),
@@ -4249,11 +4177,11 @@ const mapEffectConcurrent = (self, f, options) => fromTransformBracket(fnUntrace
 			const index = i++;
 			trackFiber(runFork(handle(suspend$3(() => f(value, index)))));
 			return void_$1;
-		}), forever({ disableYield: true }), catchCause((cause) => semaphore.withPermits(concurrencyN - 1)(failCause$1(queue, cause))), forkIn(forkedScope));
+		}), forever({ disableYield: true }), catchCause$1((cause) => semaphore.withPermits(concurrencyN - 1)(failCause$1(queue, cause))), forkIn(forkedScope));
 	} else {
 		const effects = yield* bounded(concurrencyN - 2);
 		yield* addFinalizer(forkedScope, shutdown(effects));
-		yield* take(effects).pipe(flatten$1, flatMap$2((value) => offer(queue, value)), forever({ disableYield: true }), catchCause((cause) => failCause$1(queue, cause)), forkIn(forkedScope));
+		yield* take(effects).pipe(flatten$1, flatMap$2((value) => offer(queue, value)), forever({ disableYield: true }), catchCause$1((cause) => failCause$1(queue, cause)), forkIn(forkedScope));
 		let errorCause;
 		const onExit = (exit) => {
 			if (exit._tag === "Success") return;
@@ -4267,7 +4195,7 @@ const mapEffectConcurrent = (self, f, options) => fromTransformBracket(fnUntrace
 			trackFiber(fiber);
 			fiber.addObserver(onExit);
 			return offer(effects, join(fiber));
-		}), forever({ disableYield: true }), catchCause((cause) => offer(effects, failCause$3(cause)).pipe(andThen$1(failCause$1(effects, cause)))), forkIn(forkedScope));
+		}), forever({ disableYield: true }), catchCause$1((cause) => offer(effects, failCause$3(cause)).pipe(andThen$1(failCause$1(effects, cause)))), forkIn(forkedScope));
 	}
 	return take(queue);
 }));
@@ -4453,6 +4381,160 @@ const filterArray = /*#__PURE__*/ dual(2, (self, predicate) => transformPull$1(s
 	return isReadonlyArrayNonEmpty(passes) ? succeed$2(passes) : flatMap$2(pull, loop);
 }))));
 /**
+* Maps over a channel statefully with an accumulator, where each element can produce multiple output values.
+*
+* **Example** (Mapping with accumulated state)
+*
+* ```ts import.meta.vitest
+* import { Channel, Effect } from "effect"
+*
+* // Create a channel with numbers
+* const numbersChannel = Channel.fromIterable([1, 2, 3, 4])
+*
+* // Use mapAccum to create running sums and emit both current and sum
+* const runningSum = Channel.mapAccum(
+*   numbersChannel,
+*   () => 0, // initial accumulator state
+*   (sum, current) => {
+*     const newSum = sum + current
+*     // Return [newState, outputValues]
+*     return [newSum, [current, newSum]] as const
+*   }
+* )
+* // Using with Effect for async processing
+* const asyncMapAccum = Channel.mapAccum(
+*   numbersChannel,
+*   () => "",
+*   (acc, value) =>
+*     Effect.gen(function*() {
+*       const newAcc = acc + value.toString()
+*       return [newAcc, [`${value}-processed`, newAcc]] as const
+*     })
+* )
+* Effect.runSync(Channel.runCollect(runningSum)) // => [1, 1, 2, 3, 3, 6, 4, 10]
+* Effect.runSync(Channel.runCollect(asyncMapAccum)) // => ["1-processed", "1", "2-processed", "12", "3-processed", "123", "4-processed", "1234"]
+* ```
+*
+* @stability stable
+* @category sequencing
+* @since 4.0.0
+*/
+const mapAccum$1 = /*#__PURE__*/ dual((args) => isChannel(args[0]), (self, initial, f, options) => fromTransform((upstream, scope) => map$3(toTransform(self)(upstream, scope), (pull) => {
+	let state = initial();
+	let current;
+	let index = 0;
+	let cause;
+	const pullNext = matchCauseEffect(pull, {
+		onFailure(cause_) {
+			cause = cause_;
+			const b = options?.onHalt && options.onHalt(state);
+			return b && b.length > 0 ? succeed$2([state, b]) : failCause$2(cause_);
+		},
+		onSuccess(a) {
+			const b = f(state, a);
+			return isArray(b) ? succeed$2(b) : b;
+		}
+	});
+	return suspend$3(function loop() {
+		if (current === void 0) {
+			if (cause) return failCause$2(cause);
+			return flatMap$2(pullNext, ([newState, values]) => {
+				state = newState;
+				if (values.length === 0) return loop();
+				else if (values.length === 1) return succeed$2(values[0]);
+				current = values;
+				return loop();
+			});
+		}
+		const next = current[index++];
+		if (index >= current.length) {
+			current = void 0;
+			index = 0;
+		}
+		return succeed$2(next);
+	});
+})));
+/**
+* Catches any cause of failure from the channel and allows recovery by
+* creating a new channel based on the caught cause.
+*
+* **Example** (Recovering from failure causes)
+*
+* ```ts import.meta.vitest
+* import { Cause, Channel, Data, Effect } from "effect"
+*
+* class ProcessError extends Data.TaggedError("ProcessError")<{
+*   readonly reason: string
+* }> {}
+*
+* class RecoveryError extends Data.TaggedError("RecoveryError")<{
+*   readonly message: string
+* }> {}
+*
+* // Create a failing channel
+* const failingChannel = Channel.fail(
+*   new ProcessError({ reason: "network error" })
+* )
+*
+* // Catch the cause and provide recovery
+* const recoveredChannel = Channel.catchCause(failingChannel, (cause) => {
+*   if (Cause.hasFails(cause)) {
+*     return Channel.succeed("Recovered from failure")
+*   }
+*   return Channel.succeed("Recovered from interruption")
+* })
+*
+* Effect.runSync(Channel.runCollect(recoveredChannel)) // => ["Recovered from failure"]
+* ```
+*
+* @stability stable
+* @category error handling
+* @since 2.0.0
+*/
+const catchCause = /*#__PURE__*/ dual(2, (self, f) => fromTransform((upstream, scope) => {
+	let forkedScope = forkUnsafe(scope);
+	return map$3(toTransform(self)(upstream, forkedScope), (pull) => {
+		let currentPull = pull.pipe(catchCause$1((cause) => {
+			if (isDoneCause(cause)) return failCause$2(cause);
+			const toClose = forkedScope;
+			forkedScope = forkUnsafe(scope);
+			return close(toClose, failCause$3(cause)).pipe(andThen$1(toTransform(f(cause))(upstream, forkedScope)), flatMap$2((childPull) => {
+				currentPull = childPull;
+				return childPull;
+			}));
+		}));
+		return suspend$3(() => currentPull);
+	});
+}));
+/**
+* Recovers from channel failures whose full `Cause` is selected by a `Filter`.
+*
+* **When to use**
+*
+* Use when you need to recover a channel only from causes selected by a
+* `Filter`, while giving the recovery both the selected value and the original
+* `Cause`.
+*
+* **Details**
+*
+* When the filter succeeds, the recovery function receives the selected value
+* and the original cause. When the filter fails, the returned channel fails
+* with the residual cause produced by the filter.
+*
+* @see {@link catchCauseIf} for selecting causes with a predicate
+* @see {@link catchFilter} for selecting typed errors with a `Filter`
+* @see {@link catchCause} for recovering from every cause
+*
+* @stability stable
+* @category error handling
+* @since 4.0.0
+*/
+const catchCauseFilter = /*#__PURE__*/ dual(3, (self, filter, f) => catchCause(self, (cause) => {
+	const result = filter(cause);
+	return isFailure(result) ? failCause(result.failure) : f(result.success, cause);
+}));
+const catch_ = /*#__PURE__*/ dual(2, (self, f) => catchCauseFilter(self, findRecoverableError, (e) => f(e)));
+/**
 * Runs an effect when the channel fails with a typed error, then preserves the
 * original channel failure.
 *
@@ -4466,6 +4548,51 @@ const filterArray = /*#__PURE__*/ dual(2, (self, predicate) => transformPull$1(s
 * @since 4.0.0
 */
 const tapError$1 = /*#__PURE__*/ dual(2, (self, f) => transformPull$1(self, (pull) => succeed$2(tapError$2(pull, (err) => isDone(err) ? void_$1 : asVoid(f(err))))));
+/**
+* Recovers from typed channel errors that match a predicate or refinement.
+*
+* **When to use**
+*
+* Use to recover from typed channel errors when a predicate or refinement
+* selects the failures that should switch to a recovery channel.
+*
+* **Details**
+*
+* Matching errors are handled by the recovery function. Non-matching errors
+* are handled by `orElse` when provided. Without `orElse`, non-matching errors
+* are re-failed.
+*
+* **Gotchas**
+*
+* If the cause contains a defect, the handler is skipped and every typed error
+* is converted to a defect, preserving reason order and interrupts. An
+* interruption alongside a typed error does not prevent recovery.
+*
+* @see {@link catch_ catch} for recovering from every typed channel error
+* @see {@link catchFilter} for selecting typed errors with a `Filter`
+* @see {@link catchTag} for selecting tagged typed errors
+* @see {@link catchCauseFilter} for selecting full causes with a `Filter`
+*
+* @stability stable
+* @category error handling
+* @since 4.0.0
+*/
+const catchIf$1 = /*#__PURE__*/ dual((args) => isChannel(args[0]), (self, predicate, f, orElse) => catch_(self, (err) => {
+	return predicate(err) ? f(err) : orElse ? orElse(err) : fail$1(err);
+}));
+/**
+* Transforms the typed errors of a channel using the specified function.
+*
+* **Details**
+*
+* Maps every typed error in the cause, preserving defects, interrupts and
+* reason order. Unlike typed recovery, mapping does not convert errors to defects.
+*
+* @stability stable
+* @category error handling
+* @since 2.0.0
+*/
+const mapError$1 = /*#__PURE__*/ dual(2, (self, f) => transformPull$1(self, (pull) => succeed$2(mapError$2(pull, (err) => isDone(err) ? err : f(err)))));
 /**
 * Merges multiple channels with specified concurrency and buffering options.
 *
@@ -4505,8 +4632,8 @@ const tapError$1 = /*#__PURE__*/ dual(2, (self, f) => transformPull$1(self, (pul
 */
 const mergeAll = /*#__PURE__*/ dual(2, (channels, { bufferSize = 16, concurrency, switch: switch_ = false }) => fromTransformBracket(fnUntraced(function* (upstream, scope, forkedScope) {
 	const concurrencyN = concurrency === "unbounded" ? Number.MAX_SAFE_INTEGER : Math.max(1, concurrency);
-	const semaphore = switch_ ? void 0 : makeUnsafe$1(concurrencyN);
-	const doneLatch = yield* make$5(true);
+	const semaphore = switch_ ? void 0 : makeUnsafe(concurrencyN);
+	const doneLatch = yield* make$10(true);
 	const fibers = /* @__PURE__ */ new Map();
 	const queue = yield* bounded(bufferSize);
 	yield* addFinalizer(forkedScope, shutdown(queue));
@@ -4536,7 +4663,7 @@ const mergeAll = /*#__PURE__*/ dual(2, (channels, { bufferSize = 16, concurrency
 				const closeExit = yield* exit(close(childScope, exit$1));
 				if (!fibers.has(fiber)) return;
 				const failure = asVoidAll([exit$1, closeExit]);
-				if (isFailure(failure)) yield* failCause$1(queue, failure.cause);
+				if (isFailure$1(failure)) yield* failCause$1(queue, failure.cause);
 				fibers.delete(fiber);
 				if (semaphore) yield* semaphore.release(1);
 				if (fibers.size === 0) yield* doneLatch.open;
@@ -4544,7 +4671,7 @@ const mergeAll = /*#__PURE__*/ dual(2, (channels, { bufferSize = 16, concurrency
 			doneLatch.closeUnsafe();
 			fibers.set(fiber, childScope);
 		}
-	}).pipe(catchCause((cause) => {
+	}).pipe(catchCause$1((cause) => {
 		const halt = filterDone(cause);
 		if (isSuccess(halt)) return doneLatch.whenOpen(failCause$1(queue, cause));
 		return failCause$1(queue, cause);
@@ -4616,7 +4743,7 @@ const merge$1 = /*#__PURE__*/ dual((args) => isChannel(args[0]) && isChannel(arg
 * @category combining
 * @since 4.0.0
 */
-const mergeEffect$1 = /*#__PURE__*/ dual(2, (self, effect) => merge$1(self, fromEffectDrain(effect), { haltStrategy: "left" }));
+const mergeEffect$1 = /*#__PURE__*/ dual(2, (self, effect) => merge$1(self, fromEffectDrain$1(effect), { haltStrategy: "left" }));
 /**
 * Splits upstream string chunks into lines, recognizing `\n`, `\r\n`, and
 * standalone `\r` as line terminators. The behavior matches
@@ -4772,7 +4899,7 @@ const isUpstreamFailure = (reason) => reason._tag === "Die" && isDone(reason.def
 /** @internal */
 const hasUpstreamFailure = (cause) => cause.reasons.some(isUpstreamFailure);
 /** @internal */
-const upstreamFailureToDefect = (pull) => catchCause(pull, (cause) => isDoneCause(cause) ? failCause$2(cause) : die$3(Done$1(cause)));
+const upstreamFailureToDefect = (pull) => catchCause$1(pull, (cause) => isDoneCause(cause) ? failCause$2(cause) : die$3(Done$1(cause)));
 /** @internal */
 const unwrapUpstreamFailure = (cause) => hasUpstreamFailure(cause) ? fromReasons(cause.reasons.flatMap((reason) => isUpstreamFailure(reason) ? reason.defect.value.reasons : [reason])) : cause;
 const failUnwrapped = (cause) => failCause$2(unwrapUpstreamFailure(cause));
@@ -4785,7 +4912,7 @@ const failUnwrapped = (cause) => failCause$2(unwrapUpstreamFailure(cause));
 *
 * @internal
 */
-const restoreUpstreamFailure = (effect) => uninterruptibleMask$1((restore) => catchCause(restore(effect), failUnwrapped));
+const restoreUpstreamFailure = (effect) => uninterruptibleMask$1((restore) => catchCause$1(restore(effect), failUnwrapped));
 /**
 * Constructs a `Channel` from a scoped effect that will result in a
 * `Channel` if successful.
@@ -4932,7 +5059,7 @@ const onEnd$1 = /*#__PURE__*/ dual(2, (self, onEnd) => transformPull$1(self, (pu
 */
 const ensuring$1 = /*#__PURE__*/ dual(2, (self, finalizer) => onExit(self, (_) => finalizer));
 const runWith = (self, f, onHalt) => suspend$3(() => {
-	const scope = makeUnsafe$2();
+	const scope = makeUnsafe$1();
 	const makePull = toTransform(self)(done(), scope);
 	return catchDone(flatMap$2(makePull, f), onHalt ? onHalt : succeed$2).pipe(onExit$1((exit) => close(scope, exit)));
 });
@@ -4993,7 +5120,7 @@ const runDrain$1 = (self) => runWith(self, (pull) => forever(pull, { disableYiel
 * @category running
 * @since 4.0.0
 */
-const runForEach = /*#__PURE__*/ dual(2, (self, f) => runWith(self, (pull) => forever(flatMap$2(pull, f), { disableYield: true })));
+const runForEach$1 = /*#__PURE__*/ dual(2, (self, f) => runWith(self, (pull) => forever(flatMap$2(pull, f), { disableYield: true })));
 /**
 * Concatenates a channel's `Uint8Array` chunks into a single `Uint8Array`.
 *
@@ -5108,11 +5235,11 @@ const runFold = /*#__PURE__*/ dual(3, (self, initial, f) => suspend$3(() => {
 * @since 2.0.0
 */
 const toPull$1 = /*#__PURE__*/ fnUntraced(function* (self) {
-	const semaphore = makeUnsafe$1(1);
+	const semaphore = makeUnsafe(1);
 	const context$1 = yield* context();
 	const scope = get$1(context$1, Scope);
 	return (yield* toTransform(self)(done(), scope)).pipe(provideContext(context$1), semaphore.withPermits(1));
-}, /*#__PURE__*/ catchCause((cause) => succeed$2(failCause$2(cause))));
+}, /*#__PURE__*/ catchCause$1((cause) => succeed$2(failCause$2(cause))));
 /**
 * Converts a channel to a Pull within an existing scope.
 *
@@ -5270,6 +5397,28 @@ const fromChannel = fromChannel$1;
 */
 const fromEffect = (effect) => fromChannel(fromEffect$1(map$3(effect, of)));
 /**
+* Creates a stream that runs the effect and emits no elements.
+*
+* **Example** (Draining an effect into a stream)
+*
+* ```ts import.meta.vitest
+* import { Effect, Stream } from "effect"
+*
+* let drained = false
+* await Effect.runPromise(
+*   Stream.fromEffectDrain(Effect.sync(() => {
+*     drained = true
+*   })).pipe(Stream.runDrain)
+* )
+* drained // => true
+* ```
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+const fromEffectDrain = (effect) => fromPull(succeed$2(flatMap$2(effect, () => done())));
+/**
 * Creates a stream from a pull effect, such as one produced by `Stream.toPull`.
 *
 * **Details**
@@ -5319,6 +5468,40 @@ const fromPull = (pull) => fromChannel(fromPull$1(pull));
 * @since 4.0.0
 */
 const transformPull = (self, f) => fromChannel(fromTransform((_, scope) => flatMap$2(toPullScoped(self.channel, scope), (pull) => f(pull, scope))));
+/**
+* Transforms a stream by effectfully transforming its pull effect.
+*
+* **Details**
+*
+* A forked scope is also provided to the transformation function, which is
+* closed once the resulting stream has finished processing.
+*
+* **Example** (Transforming a stream by effectfully transforming its pull effect)
+*
+* ```ts import.meta.vitest
+* import { Effect, Scope, Stream } from "effect"
+*
+* const finalized: Array<boolean> = []
+* const stream = Stream.make(1, 2, 3)
+*
+* const transformed = Stream.transformPullBracket(
+*   stream,
+*   (pull, _scope, forkedScope) =>
+*     Effect.gen(function*() {
+*       yield* Scope.addFinalizer(forkedScope, Effect.sync(() => finalized.push(true)))
+*       return pull
+*     })
+* )
+*
+* await Effect.runPromise(Stream.runCollect(transformed)) // => [1, 2, 3]
+* finalized // => [true]
+* ```
+*
+* @stability stable
+* @category constructors
+* @since 4.0.0
+*/
+const transformPullBracket = (self, f) => fromChannel(fromTransformBracket((_, scope, forkedScope) => flatMap$2(toPullScoped(self.channel, scope), (pull) => f(pull, scope, forkedScope))));
 /**
 * Creates a channel from a stream.
 *
@@ -5792,6 +5975,77 @@ const map$1 = /*#__PURE__*/ dual(2, (self, f) => suspend(() => {
 */
 const mapEffect = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, f, options) => self.channel.pipe(flattenArray, mapEffect$1(f, options), map$2(of), fromChannel));
 /**
+* Runs a sink for all stream elements while still emitting them downstream.
+*
+* **Example** (Tapping values with a sink)
+*
+* ```ts import.meta.vitest
+* import { Effect, Ref, Sink, Stream } from "effect"
+*
+* const program = Effect.gen(function*() {
+*   const seen = yield* Ref.make<Array<number>>([])
+*   const sink = Sink.forEach((value: number) =>
+*     Ref.update(seen, (items) => [...items, value])
+*   )
+*   const result = yield* Stream.make(1, 2, 3).pipe(
+*     Stream.tapSink(sink),
+*     Stream.runCollect
+*   )
+*   const tapped = yield* Ref.get(seen)
+*   tapped // => [ 1, 2, 3 ]
+*   result // => [ 1, 2, 3 ]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const tapSink = /*#__PURE__*/ dual(2, (self, sink) => transformPullBracket(self, fnUntraced(function* (pull, _, scope) {
+	const upstreamLatch = makeUnsafe$3();
+	const sinkLatch = makeUnsafe$3();
+	let chunk = void 0;
+	let causeSink = void 0;
+	let sinkDone = false;
+	let streamDone = false;
+	const sinkUpstream = upstreamLatch.whenOpen(suspend$3(() => {
+		if (chunk) {
+			const arr = chunk;
+			chunk = void 0;
+			if (!streamDone) upstreamLatch.closeUnsafe();
+			return as(sinkLatch.open, arr);
+		}
+		return done();
+	}));
+	yield* suspend$3(() => sink.transform(sinkUpstream, scope)).pipe((eff) => onExitPrimitive$1(eff, (exit) => {
+		sinkDone = true;
+		if (isFailure$1(exit)) causeSink = exit.cause;
+		return sinkLatch.open;
+	}, true), forkIn(scope));
+	const pullAndOffer = pull.pipe(flatMap$2((chunk_) => {
+		if (causeSink) return failCause$2(causeSink);
+		if (sinkDone) return succeed$2(chunk_);
+		chunk = chunk_;
+		sinkLatch.closeUnsafe();
+		upstreamLatch.openUnsafe();
+		return as(sinkLatch.await, chunk_);
+	}), catchDone(() => {
+		if (causeSink) return failCause$2(causeSink);
+		if (sinkDone) return done();
+		streamDone = true;
+		sinkLatch.closeUnsafe();
+		upstreamLatch.openUnsafe();
+		return flatMap$2(sinkLatch.await, () => causeSink ? failCause$2(causeSink) : done());
+	}));
+	return suspend$3(() => {
+		if (causeSink) return failCause$2(causeSink);
+		else if (sinkDone) return pull;
+		return pullAndOffer;
+	});
+})));
+/**
 * Runs the provided stream in the background while this stream runs, interrupting it
 * when this stream completes and failing if the background stream fails or defects.
 *
@@ -5990,6 +6244,121 @@ const filter = /*#__PURE__*/ dual(2, (self, predicate) => fromChannel(filterArra
 */
 const tapError = /*#__PURE__*/ dual(2, (self, f) => self.channel.pipe(tapError$1(f), fromChannel));
 /**
+* Recovers from errors that match a predicate by switching to a recovery stream.
+*
+* **Details**
+*
+* When a failure matches the filter, the stream switches to the recovery
+* stream. Non-matching failures propagate downstream, so the error type is
+* preserved unless the filter narrows it.
+*
+* **Gotchas**
+*
+* If the cause contains a defect, the handler is skipped and every typed error
+* is converted to a defect, preserving reason order and interrupts. An
+* interruption alongside a typed error does not prevent recovery.
+*
+* **Example** (Catching matching failures)
+*
+* ```ts import.meta.vitest
+* import { Effect, Stream } from "effect"
+*
+* const stream = Stream.make(1, 2).pipe(
+*   Stream.concat(Stream.fail(42)),
+*   Stream.catchIf(
+*     (error): error is 42 => error === 42,
+*     () => Stream.make(999)
+*   )
+* )
+*
+* const program = Effect.gen(function*() {
+*   const values = yield* Stream.runCollect(stream)
+*   values // => [ 1, 2, 999 ]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category error handling
+* @since 4.0.0
+*/
+const catchIf = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, predicate, f, orElse) => fromChannel(catchIf$1(toChannel(self), predicate, (e) => f(e).channel, orElse && ((e) => orElse(e).channel))));
+/**
+* Recovers from failures whose `_tag` matches the provided value by switching to
+* the stream returned by `f`.
+*
+* **When to use**
+*
+* Use when you need to handle a specific error case from a stream whose error
+* type is a tagged union with a readonly `_tag` field.
+*
+* **Gotchas**
+*
+* If the cause contains a defect, the handler is skipped and every typed error
+* is converted to a defect, preserving reason order and interrupts. An
+* interruption alongside a typed error does not prevent recovery.
+*
+* **Example** (Catching tagged failures)
+*
+* ```ts import.meta.vitest
+* import { Data, Effect, Stream } from "effect"
+*
+* class HttpError extends Data.TaggedError("HttpError")<{ message: string }> {}
+*
+* const stream = Stream.fail(new HttpError({ message: "timeout" }))
+*
+* const recovered = Stream.catchTag(stream, "HttpError", (error) =>
+*   Stream.make(`Recovered: ${error.message}`)
+* )
+*
+* const program = Effect.gen(function*() {
+*   const values = yield* Stream.runCollect(recovered)
+*   values // => [ 'Recovered: timeout' ]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category error handling
+* @since 2.0.0
+*/
+const catchTag = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, k, f, orElse) => {
+	const pred = Array.isArray(k) ? (e) => hasProperty(e, "_tag") && k.includes(e._tag) : isTagged(k);
+	return catchIf(self, pred, f, orElse);
+});
+/**
+* Transforms the errors emitted by this stream using `f`.
+*
+* **Details**
+*
+* Maps every typed error in the cause, preserving defects, interrupts and
+* reason order. Unlike typed recovery, mapping does not convert errors to defects.
+*
+* **Example** (Mapping stream errors)
+*
+* ```ts import.meta.vitest
+* import { Effect, Stream } from "effect"
+*
+* const program = Effect.gen(function*() {
+*   const result = yield* Stream.fail("bad").pipe(
+*     Stream.mapError((error) => `mapped: ${error}`),
+*     Stream.catch((error) => Stream.make(`recovered from ${error}`)),
+*     Stream.runCollect
+*   )
+*   result // => [ 'recovered from mapped: bad' ]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category error handling
+* @since 2.0.0
+*/
+const mapError = /*#__PURE__*/ dual(2, (self, f) => fromChannel(mapError$1(self.channel, f)));
+/**
 * Emits byte chunks until the configured limit would be exceeded, then drops
 * the crossing chunk and switches to a fallback stream.
 *
@@ -6069,6 +6438,46 @@ const takeWhile = /*#__PURE__*/ dual(2, (self, predicate) => transformPull(self,
 	return pump;
 })));
 /**
+* Maps elements statefully, emitting zero or more outputs per input.
+*
+* **Example** (Statefully mapping stream values)
+*
+* ```ts import.meta.vitest
+* import { Console, Effect, Stream } from "effect"
+*
+* const program = Effect.gen(function*() {
+*   const totals = yield* Stream.make(0, 1, 2, 3, 4, 5, 6).pipe(
+*     Stream.mapAccum(() => 0, (total, n) => {
+*       const next = total + n
+*       return [next, [next]] as const
+*     }),
+*     Stream.runCollect
+*   )
+*
+*   totals // => [0, 1, 3, 6, 10, 15, 21]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category mapping
+* @since 2.0.0
+*/
+const mapAccum = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, initial, f, options) => fromChannel(mapAccum$1(self.channel, initial, (state, arr) => {
+	const acc = empty$2();
+	for (let index = 0; index < arr.length; index++) {
+		const [newState, values] = f(state, arr[index]);
+		state = newState;
+		for (let i = 0; i < values.length; i++) acc.push(values[i]);
+	}
+	return [state, isArrayNonEmpty(acc) ? of(acc) : emptyArr];
+}, options?.onHalt ? { onHalt(state) {
+	const arr = options.onHalt(state);
+	return isReadonlyArrayNonEmpty(arr) ? of(arr) : emptyArr;
+} } : void 0)));
+const emptyArr = /*#__PURE__*/ empty$2();
+/**
 * Applies a sink transducer to the stream and emits each sink result.
 *
 * **Example** (Transducing with a sink)
@@ -6101,7 +6510,7 @@ const transduce = /*#__PURE__*/ dual(2, (self, sink) => transformPull(self, (ups
 			return succeed$2(chunk);
 		}
 		return upstream;
-	}).pipe(catch_((error) => {
+	}).pipe(catch_$1((error) => {
 		done$4 = fail$3(error);
 		return done();
 	}));
@@ -6111,6 +6520,42 @@ const transduce = /*#__PURE__*/ dual(2, (self, sink) => transformPull(self, (ups
 	});
 	return suspend$3(() => done$4 ? done$4 : pull);
 })));
+/**
+* Pipes this stream through a channel that consumes and emits chunked elements.
+*
+* **Details**
+*
+* The channel receives `NonEmptyReadonlyArray` chunks and can transform both the
+* output elements and error type.
+*
+* **Example** (Piping through a channel)
+*
+* ```ts import.meta.vitest
+* import { Array, Channel, Effect, Stream } from "effect"
+*
+* type NumberChunk = readonly [number, ...Array<number>]
+*
+* const doubleChunks = Channel.identity<NumberChunk, never, unknown>().pipe(
+*   Channel.map((chunk) => Array.map(chunk, (n) => n * 2))
+* )
+*
+* const program = Effect.gen(function*() {
+*   const result = yield* Stream.fromArray([1, 2, 3]).pipe(
+*     Stream.rechunk(2),
+*     Stream.pipeThroughChannel(doubleChunks),
+*     Stream.runCollect
+*   )
+*   result // => [ 2, 4, 6 ]
+* })
+*
+* await Effect.runPromise(program)
+* ```
+*
+* @stability stable
+* @category sequencing
+* @since 2.0.0
+*/
+const pipeThroughChannel = /*#__PURE__*/ dual(2, (self, channel) => fromChannel(pipeTo(self.channel, channel)));
 /**
 * Decodes Uint8Array chunks into strings using TextDecoder with an optional encoding.
 *
@@ -6310,6 +6755,37 @@ const runCollect = (self) => runFold(self.channel, () => [], (acc, chunk) => {
 	return acc;
 });
 /**
+* Runs the provided effectful callback for each element of the stream.
+*
+* **Example** (Running an effect for each value)
+*
+* ```ts import.meta.vitest
+* import { Effect, Stream } from "effect"
+*
+* const stream = Stream.make(1, 2, 3)
+* const values: Array<string> = []
+*
+* const program = Effect.gen(function*() {
+*   yield* Stream.runForEach(stream, (n) => Effect.sync(() => values.push(`Processing: ${n}`)))
+* })
+*
+* await Effect.runPromise(program)
+* values // => ["Processing: 1", "Processing: 2", "Processing: 3"]
+* ```
+*
+* @stability stable
+* @category destructors
+* @since 2.0.0
+*/
+const runForEach = /*#__PURE__*/ dual(2, (self, f) => runForEach$1(self.channel, (arr) => {
+	let i = 0;
+	return whileLoop({
+		while: () => i < arr.length,
+		body: () => f(arr[i++]),
+		step: constVoid
+	});
+}));
+/**
 * Consumes the stream in chunks, passing each non-empty array to the callback.
 *
 * **Example** (Consuming stream chunks)
@@ -6334,7 +6810,7 @@ const runCollect = (self) => runFold(self.channel, () => [], (acc, chunk) => {
 * @category destructors
 * @since 4.0.0
 */
-const runForEachArray = /*#__PURE__*/ dual(2, (self, f) => runForEach(self.channel, f));
+const runForEachArray = /*#__PURE__*/ dual(2, (self, f) => runForEach$1(self.channel, f));
 /**
 * Runs the stream for its effects, discarding emitted elements.
 *
@@ -6505,12 +6981,12 @@ const toReadableStreamWith = /*#__PURE__*/ dual((args) => isStream(args[0]), (se
 	let currentResolve = void 0;
 	let fiber = void 0;
 	let cancelled = false;
-	const latch = makeUnsafe(false);
+	const latch = makeUnsafe$3(false);
 	const signal = options?.signal;
 	const onAbort = () => fiber.interruptUnsafe();
 	return new ReadableStream({
 		start(controller) {
-			fiber = runFork(provideContext(runForEach(transformPull$1(self.channel, (pull) => succeed$2(latch.whenOpen(pull))), (chunk) => sync$1(() => {
+			fiber = runFork(provideContext(runForEach$1(transformPull$1(self.channel, (pull) => succeed$2(latch.whenOpen(pull))), (chunk) => sync$1(() => {
 				latch.closeUnsafe();
 				for (let i = 0; i < chunk.length; i++) controller.enqueue(chunk[i]);
 				currentResolve();
@@ -6561,7 +7037,7 @@ const toReadableStreamWith = /*#__PURE__*/ dual((args) => isStream(args[0]), (se
 * @category destructors
 * @since 2.0.0
 */
-const toReadableStream = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, options) => toReadableStreamWith(self, empty$2(), options));
+const toReadableStream = /*#__PURE__*/ dual((args) => isStream(args[0]), (self, options) => toReadableStreamWith(self, empty$3(), options));
 /**
 * Creates an Effect that builds a ReadableStream from the stream.
 *
@@ -7248,7 +7724,7 @@ const orElse = /*#__PURE__*/ dual(2, (self, that) => {
 			const error = findErrorOption(cause);
 			return isSome(error) && cause.reasons.every(isFailReason) ? evaluateAt(that(error.value), provider, pathPrefix) : failCause$2(cause);
 		},
-		onSuccess: (resolution) => isFailure$1(resolution) ? evaluateAt(that(resolution.failure), provider, pathPrefix) : succeed$2(resolution)
+		onSuccess: (resolution) => isFailure(resolution) ? evaluateAt(that(resolution.failure), provider, pathPrefix) : succeed$2(resolution)
 	}));
 });
 /**
@@ -7337,7 +7813,7 @@ function all(arg) {
 * @since 2.0.0
 */
 const withDefault = /*#__PURE__*/ dual(2, (self, defaultValue) => {
-	return make((provider, pathPrefix) => mapEager(evaluateAt(self, provider, pathPrefix), (resolution) => isFailure$1(resolution) ? succeed$5(defaultValue) : resolution));
+	return make((provider, pathPrefix) => mapEager(evaluateAt(self, provider, pathPrefix), (resolution) => isFailure(resolution) ? succeed$5(defaultValue) : resolution));
 });
 /**
 * Makes a config optional: returns `Some(value)` on success and `None` when the
@@ -7376,7 +7852,7 @@ const withDefault = /*#__PURE__*/ dual(2, (self, defaultValue) => {
 const option = (self) => self.pipe(map(some), withDefault(none()));
 const isSourceError = (u) => isTagged(u, "SourceError");
 const cursorToString = () => "<configuration>";
-const mapReasons = (f) => (self) => catchCause(self, (cause) => failCause$2(fromReasons(cause.reasons.map(f))));
+const mapReasons = (f) => (self) => catchCause$1(self, (cause) => failCause$2(fromReasons(cause.reasons.map(f))));
 const loadCursor = (provider, path) => provider.load(path).pipe(mapReasons((reason) => isFailReason(reason) ? makeDieReason(reason.error).annotate(reasonAnnotations(reason)) : reason), mapEager((node) => ({
 	provider,
 	path,
@@ -7537,7 +8013,7 @@ const toConfigCursorAST = /*#__PURE__*/ memoize((root) => {
 function schema(codec, path) {
 	const codecStringTree = toCodecStringTree(codec);
 	const encodedAst = toEncoded(codecStringTree.ast);
-	const decodeCursor = decodeUnknownEffect(make$10(toConfigCursorAST(codecStringTree.ast)));
+	const decodeCursor = decodeUnknownEffect(make$9(toConfigCursorAST(codecStringTree.ast)));
 	const localPath = typeof path === "string" ? [path] : path ?? [];
 	return make((provider, pathPrefix) => {
 		const fullPath = [...pathPrefix, ...localPath];
@@ -7773,143 +8249,4 @@ function URL(name) {
 	return schema(URL$1, name);
 }
 
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Console.js
-/**
-* Context reference for the current console service in the Effect system, allowing access to the active console implementation from within the Effect context.
-*
-* **When to use**
-*
-* Use when you need an effect to run against a provided console implementation,
-* such as tests or alternate runtimes, rather than the default console.
-*
-* **Details**
-*
-* When no override is provided, the reference resolves to `globalThis.console`.
-*
-* **Example** (Accessing the current console)
-*
-* ```ts import.meta.vitest
-* import { Console, Effect } from "effect"
-*
-* const messages: Array<unknown> = []
-* const testConsole: Console.Console = Object.assign(Object.create(console), {
-*   log: (...args: ReadonlyArray<unknown>) => messages.push(...args)
-* })
-* const program = Console.consoleWith((console) =>
-*   Effect.sync(() => {
-*     console.log("Hello from current console!")
-*   })
-* )
-*
-* Effect.runSync(Effect.provideService(program, Console.Console, testConsole))
-* messages // => ["Hello from current console!"]
-* ```
-*
-* @see {@link consoleWith} for using the current console service inside an effect
-*
-* @stability stable
-* @category services
-* @since 2.0.0
-*/
-const Console = ConsoleRef;
-/**
-* Creates an Effect that provides access to the current console service and lets you perform operations with it within an Effect context.
-*
-* **Example** (Accessing the current console service)
-*
-* ```ts import.meta.vitest
-* import { Console, Effect } from "effect"
-*
-* const messages: Array<unknown> = []
-* const testConsole: Console.Console = Object.assign(Object.create(console), {
-*   log: (...args: ReadonlyArray<unknown>) => messages.push(...args),
-*   error: (...args: ReadonlyArray<unknown>) => messages.push(...args)
-* })
-* const program = Console.consoleWith((console) =>
-*   Effect.sync(() => {
-*     console.log("Hello, world!")
-*     console.error("This is an error message")
-*   })
-* )
-*
-* Effect.runSync(Effect.provideService(program, Console.Console, testConsole))
-* messages // => ["Hello, world!", "This is an error message"]
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const consoleWith = (f) => withFiber((fiber) => f(fiber.getRef(Console)));
-/**
-* Writes an error-level message to the console, typically displayed with error
-* styling by the active console implementation.
-*
-* **Example** (Writing error messages)
-*
-* ```ts import.meta.vitest
-* import { Console, Effect } from "effect"
-*
-* const messages: Array<ReadonlyArray<unknown>> = []
-* const testConsole: Console.Console = Object.assign(Object.create(console), {
-*   error: (...args: ReadonlyArray<unknown>) => messages.push(args)
-* })
-* const program = Effect.gen(function*() {
-*   yield* Console.error("Something went wrong!")
-*   yield* Console.error("Error details:", {
-*     code: 500,
-*     message: "Internal Server Error"
-*   })
-* })
-*
-* Effect.runSync(Effect.provideService(program, Console.Console, testConsole))
-* const expected = [
-*   ["Something went wrong!"],
-*   ["Error details:", { code: 500, message: "Internal Server Error" }]
-* ]
-* messages // => expected
-* ```
-*
-* @stability stable
-* @category accessors
-* @since 2.0.0
-*/
-const error = (...args) => consoleWith((console) => sync(() => {
-	console.error(...args);
-}));
-/**
-* Logs a general-purpose message to the console.
-*
-* **Example** (Writing log messages)
-*
-* ```ts import.meta.vitest
-* import { Console, Effect } from "effect"
-*
-* const messages: Array<ReadonlyArray<unknown>> = []
-* const testConsole: Console.Console = Object.assign(Object.create(console), {
-*   log: (...args: ReadonlyArray<unknown>) => messages.push(args)
-* })
-* const program = Effect.gen(function*() {
-*   yield* Console.log("Hello, world!")
-*   yield* Console.log("User data:", { name: "John", age: 30 })
-*   yield* Console.log("Processing", 42, "items")
-* })
-*
-* Effect.runSync(Effect.provideService(program, Console.Console, testConsole))
-* const expected = [
-*   ["Hello, world!"],
-*   ["User data:", { name: "John", age: 30 }],
-*   ["Processing", 42, "items"]
-* ]
-* messages // => expected
-* ```
-*
-* @stability stable
-* @category accessors
-* @since 2.0.0
-*/
-const log = (...args) => consoleWith((console) => sync(() => {
-	console.log(...args);
-}));
-
-export { Array$1 as Array, Boolean, ConfigError, ConfigProvider, Console, Int, Literals, Record, Redacted, String$1 as String, URL, all, append, awaitAll, await_, bytes, callback, clear, decodeText, die, drainFork, empty, end, endUnsafe, ensuring, error, fail, failCauseUnsafe, filter, fromChannel, fromEffect, fromEnvRecord, fromInputUnsafe, fromIterable, fromPubSub, fromPull, fromQueue, fromReadableStream, fromTransform, fromUnknown, get, getCurrent, interrupt, interruptAll, interruptWhen, isGreaterThan, isPubSub, isStream, join, joinAll, layer, limitBytes, log, make$2 as make, make$4 as make$1, make$5 as make$2, make$7 as make$3, make$8 as make$4, make$9 as make$5, makeUnsafe, makeUnsafe$1, map, map$1, mapDone, mapEffect, mebibytes, merge, mkArrayBuffer, mkString, mkUint8Array, offer, offerUnsafe, onEnd, option, orElse, paginate, poll, publish, publishUnsafe, remainingUnsafe, run, runCollect, runDrain, runForEachArray, runIn, schema, set, sliding, splitLines, subscribe, suspend, take, takeAll, takeAll$1, takeN, takeUpTo, tapError, toNumber, toPull, toPullScoped, toReadableStream, toReadableStreamEffect, toTransform, transduce, unbounded, unbounded$1, unwrap, unwrap$1, withDefault, withPermit };
+export { Array$1 as Array, Boolean, ConfigError, ConfigProvider, Int, Literals, Record, Redacted, String$1 as String, URL, all, append, awaitAll, await_, bytes, callback, catchTag, clear, concat, decodeText, die, drainFork, empty, end, endUnsafe, ensuring, fail, failCauseUnsafe, filter, fromChannel, fromEffect, fromEffectDrain, fromEnvRecord, fromInputUnsafe, fromIterable, fromPubSub, fromPull, fromQueue, fromReadableStream, fromTransform, fromUnknown, get, getCurrent, interrupt, interruptAll, interruptWhen, isGreaterThan, isPubSub, isStream, join, joinAll, layer, limitBytes, make$2 as make, make$4 as make$1, make$6 as make$2, make$7 as make$3, make$8 as make$4, makeUnsafe, map, map$1, mapAccum, mapDone, mapEffect, mapError, mebibytes, merge, mergeEffect, mkArrayBuffer, mkString, mkUint8Array, offer, offerUnsafe, onEnd, option, orElse, paginate, pipeThroughChannel, poll, publish, publishUnsafe, remainingUnsafe, run, runCollect, runDrain, runForEach, runForEachArray, runIn, schema, set, sliding, splitLines, subscribe, suspend, take, takeAll, takeAll$1, takeN, takeUpTo, tapError, tapSink, toNumber, toPull, toPullScoped, toReadableStream, toReadableStreamEffect, toTransform, transduce, unbounded, unbounded$1, unwrap, unwrap$1, withDefault, withPermit };

@@ -1,6 +1,6 @@
 {
 	"name": "@okfit/cli",
-	"version": "0.28.0",
+	"version": "0.34.0",
 	"private": false,
 	"description": "The okfit command line: validate, lint, index, and inspect Open Knowledge Format (OKF) bundles.",
 	"keywords": [

@@ -1,6 +1,6 @@
-import { BaseProto, Class$1 as Class, CurrentLogAnnotations, CurrentLogSpans, CurrentLoggers as CurrentLoggers$1, DisablePropagation, Error as Error$1, IllegalArgumentError, NodeInspectSymbol, PipeInspectableProto, Reference, Service, TaggedError, Tracer, TracerEnabled, TracerTimingEnabled, Tuple, add, addFinalizer$1 as addFinalizer, andThen, array, asEquivalence, assignProperty, cached, callback, causePretty, constFalse, constTrue, contextWith, currentFiberTypeId, dual, effect, empty$3 as empty$5, ensure, ensuring, fail as fail$1, fail$2 as fail$3, fail$3 as fail$2, fail$4 as fail, failCause as failCause$1, failCause$2 as failCause, filterDisablePropagation, flatMap as flatMap$1, flatMap$1 as flatMap, fnUntraced$1 as fnUntraced, forever$1 as forever, format$1 as format, formatJson as formatJson$1, fromIterable as fromIterable$1, fromNullishOr, fromReasons, fromResult, fromStep, fromUndefinedOr, gen, get$1 as get, getOrUndefined$1, getOrUndefined$2 as getOrUndefined, getStackTraceLimit, hasInterrupts$1 as hasInterrupts, hasProperty, identity, interrupt, isEffect$1 as isEffect, isFailReason, isFailure$1 as isFailure, isInterruptReason, isNone, isSchedule, isSuccess, isSuccess$1, isTimeoutError, loggerMake, make$3 as make$8, make$6 as make$7, makeDieReason, makeEquivalence as makeEquivalence$2, makeFailReason, map as map$1, mapError, match$2 as match, matchCauseEffect, max, merge$1 as merge$2, merge$2 as merge$1, millis, nanos, none, onError, onInterrupt, or, pipeArguments, prettyErrors as prettyErrors$1, promise, provideService, provideServiceEffect, redact as redact$2, repeat, result, runSync, scope, seconds, service, setStackTraceLimit, some, strictEqual, structure, structuredMessage, succeed as succeed$1, succeed$5 as succeed, succeedContext, suspend, symbol, symbol$1, symbolRedactable, sync, tapError as tapError$1, toStep, tracerLogger as tracerLogger$1, tryPromise, try_ as try_$1, try_$1 as try_, uninterruptibleMask, unwrap as unwrap$1, updateContext, updateService, useSpan, void_$1 as void_, withFiber as withFiber$1, withFiber$1 as withFiber, withParentSpan } from "./Effect-4c02638a.js";
-import { Clock, isNonEmpty$1 as isNonEmpty, isRedacted, make$1 as make$9, makeUnsafe, toEpochMillis, value } from "./Schema-bf825bef.js";
-import { ensuring as ensuring$1, fail as fail$4, fromReadableStream, interruptWhen, mkArrayBuffer, suspend as suspend$1, toReadableStream, toReadableStreamEffect } from "./Console-af40d07d.js";
+import { BaseProto, Class$1 as Class, DisablePropagation, Error as Error$1, IllegalArgumentError, NodeInspectSymbol, PipeInspectableProto, Reference, Service, TaggedError, TracerEnabled, TracerTimingEnabled, Tuple, addFinalizer$1 as addFinalizer, andThen, array, asEquivalence, cached, constFalse, constTrue, contextWith, currentFiberTypeId, dual, effect, empty$3 as empty$5, fail as fail$1, fail$2 as fail$3, fail$3 as fail$2, fail$4 as fail, failCause, filterDisablePropagation, flatMap, forever$1 as forever, format$1 as format, fromIterable as fromIterable$1, fromNullishOr, fromResult, fromStep, get$1 as get, getOrUndefined$2 as getOrUndefined, getStackTraceLimit, hasInterrupts$1 as hasInterrupts, hasProperty, identity, isFailReason, isFailure$1 as isFailure, isNone, isSchedule, isSuccess$1 as isSuccess, isTimeoutError, make$5 as make$6, makeEquivalence as makeEquivalence$2, map, match$2 as match, matchCauseEffect, max, merge$1 as merge$2, merge$2 as merge$1, millis, nanos, none, onInterrupt, or, pipeArguments, promise, provideServiceEffect, redact as redact$2, repeat, result, runSync, scope, seconds, setStackTraceLimit, some, strictEqual, structure, succeed as succeed$1, succeed$5 as succeed, suspend, symbol, symbol$1, symbolRedactable, sync, tapError as tapError$1, toStep, tryPromise, try_ as try_$1, try_$1 as try_, uninterruptibleMask, updateContext, updateService, useSpan, withFiber, withParentSpan } from "./Effect-6ccf44c2.js";
+import { Clock, isNonEmpty$1 as isNonEmpty, isRedacted, make$1 as make$7, makeUnsafe, toEpochMillis, value } from "./Schema-b8c1f87f.js";
+import { ensuring, fail as fail$4, fromReadableStream, suspend as suspend$1, toReadableStream } from "./Config-744ecd36.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Tuple.js
 /**
@@ -152,7 +152,7 @@ const Proto$5 = {
 		return pipeArguments(this, arguments);
 	}
 };
-const make$6 = (cookies) => {
+const make$5 = (cookies) => {
 	const self = Object.create(Proto$5);
 	self.cookies = cookies;
 	return self;
@@ -280,7 +280,7 @@ function parseSetCookie(header) {
 * @category constructors
 * @since 4.0.0
 */
-const empty$4 = /*#__PURE__*/ make$6([]);
+const empty$4 = /*#__PURE__*/ make$5([]);
 const cookieNameRegExp = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 const cookieWhitespaceRegExp = /^[\t ]+|[\t ]+$/g;
 const maxAgeRegExp = /^-?[0-9]+$/;
@@ -313,7 +313,7 @@ const setAllCookie = /*#__PURE__*/ dual(2, (self, cookies) => {
 		if (index !== -1) result.splice(index, 1);
 		result.push(cookie);
 	}
-	return make$6(result);
+	return make$5(result);
 });
 const tryDecodeURIComponent = (str) => {
 	try {
@@ -393,7 +393,7 @@ const Proto$4 = /*#__PURE__*/ Object.defineProperties(/*#__PURE__*/ Object.creat
 	toString: { value: BaseProto.toString },
 	[NodeInspectSymbol]: { value: BaseProto[NodeInspectSymbol] }
 });
-const make$5 = (input) => Object.assign(Object.create(Proto$4), input);
+const make$4 = (input) => Object.assign(Object.create(Proto$4), input);
 /**
 * Provides an `Equivalence` instance that compares `Headers` by header names
 * and string values.
@@ -465,7 +465,7 @@ const fromRecordUnsafe = (input) => Object.setPrototypeOf(input, Proto$4);
 * @since 4.0.0
 */
 const set = /*#__PURE__*/ dual(3, (self, key, value) => {
-	const out = make$5(self);
+	const out = make$4(self);
 	out[key.toLowerCase()] = value;
 	return out;
 });
@@ -480,7 +480,7 @@ const set = /*#__PURE__*/ dual(3, (self, key, value) => {
 * @category combinators
 * @since 4.0.0
 */
-const setAll$1 = /*#__PURE__*/ dual(2, (self, headers) => make$5({
+const setAll$1 = /*#__PURE__*/ dual(2, (self, headers) => make$4({
 	...self,
 	...fromInput$1(headers)
 }));
@@ -496,7 +496,7 @@ const setAll$1 = /*#__PURE__*/ dual(2, (self, headers) => make$5({
 * @since 4.0.0
 */
 const merge = /*#__PURE__*/ dual(2, (self, headers) => {
-	const out = make$5(self);
+	const out = make$4(self);
 	Object.assign(out, headers);
 	return out;
 });
@@ -512,7 +512,7 @@ const merge = /*#__PURE__*/ dual(2, (self, headers) => {
 * @since 4.0.0
 */
 const remove = /*#__PURE__*/ dual(2, (self, key) => {
-	const out = make$5(self);
+	const out = make$4(self);
 	delete out[key.toLowerCase()];
 	return out;
 });
@@ -528,7 +528,7 @@ const remove = /*#__PURE__*/ dual(2, (self, key) => {
 * @since 4.0.0
 */
 const removeMany = /*#__PURE__*/ dual(2, (self, keys) => {
-	const out = make$5(self);
+	const out = make$4(self);
 	for (const key of keys) delete out[key.toLowerCase()];
 	return out;
 });
@@ -548,8 +548,8 @@ const redact$1 = /*#__PURE__*/ dual(2, (self, key) => {
 	const modify = (key) => {
 		if (typeof key === "string") {
 			const k = key.toLowerCase();
-			if (k in self) out[k] = make$9(self[k]);
-		} else for (const name in self) if (name.search(key) !== -1) out[name] = make$9(self[name]);
+			if (k in self) out[k] = make$7(self[k]);
+		} else for (const name in self) if (name.search(key) !== -1) out[name] = make$7(self[name]);
 	};
 	if (Array.isArray(key)) for (let i = 0; i < key.length; i++) modify(key[i]);
 	else modify(key);
@@ -920,7 +920,7 @@ const Proto$3 = {
 * @category constructors
 * @since 4.0.0
 */
-const make$4 = (params) => {
+const make$3 = (params) => {
 	const self = Object.create(Proto$3);
 	self.params = params;
 	return self;
@@ -946,7 +946,7 @@ const fromInput = (input) => {
 		const [keys, value] = parsed[i];
 		out.push([`${keys[0]}[${keys.slice(1).join("][")}]`, value]);
 	} else out.push(parsed[i]);
-	return make$4(out);
+	return make$3(out);
 };
 const fromInputNested = (input) => {
 	const entries = typeof input[Symbol.iterator] === "function" ? fromIterable$1(input) : Object.entries(input);
@@ -972,7 +972,7 @@ const coerce = (value) => isRedacted(value) ? value : String(value);
 * @category instances
 * @since 4.0.0
 */
-const Equivalence = /*#__PURE__*/ make$7((a, b) => arrayEquivalence(a.params, b.params));
+const Equivalence = /*#__PURE__*/ make$6((a, b) => arrayEquivalence(a.params, b.params));
 const arrayEquivalence = /*#__PURE__*/ makeEquivalence$2(/*#__PURE__*/ makeEquivalence$1([/*#__PURE__*/ strictEqual(), /*#__PURE__*/ asEquivalence()]));
 /**
 * An empty `UrlParams` value.
@@ -981,7 +981,7 @@ const arrayEquivalence = /*#__PURE__*/ makeEquivalence$2(/*#__PURE__*/ makeEquiv
 * @category constructors
 * @since 4.0.0
 */
-const empty$2 = /*#__PURE__*/ make$4([]);
+const empty$2 = /*#__PURE__*/ make$3([]);
 /**
 * Sets multiple query parameters from input.
 *
@@ -1002,7 +1002,7 @@ const setAll = /*#__PURE__*/ dual(2, (self, input) => {
 		if (keys.has(self.params[i][0])) continue;
 		params.push(self.params[i]);
 	}
-	return make$4(params);
+	return make$3(params);
 });
 /**
 * Returns the parameter pairs with selected values wrapped in `Redacted`.
@@ -1018,7 +1018,7 @@ const setAll = /*#__PURE__*/ dual(2, (self, input) => {
 */
 const redact = /*#__PURE__*/ dual(2, (self, key) => {
 	const patterns = Array.isArray(key) ? key : [key];
-	return self.params.map(([name, value]) => [name, typeof value === "string" && isRedactedName(name, patterns) ? make$9(value) : value]);
+	return self.params.map(([name, value]) => [name, typeof value === "string" && isRedactedName(name, patterns) ? make$7(value) : value]);
 });
 /**
 * Checks whether a parameter name matches one of the redaction patterns.
@@ -1123,583 +1123,6 @@ const CurrentRedactedNames = /*#__PURE__*/ Reference("effect/http/UrlParams/Curr
 	"sig",
 	"X-Goog-Signature"
 ] });
-
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Logger.js
-/**
-* Defines loggers and log-event data for Effect programs.
-*
-* A `Logger<Message, Output>` receives each log event as `Options` and turns it
-* into output such as a formatted string, structured object, console write,
-* file write, JSON line, or trace span event. This module also includes active
-* logger references, console routing helpers, built-in formatters, batching,
-* file logging, and layers for installing loggers.
-*
-* When a log effect (`Effect.log`, `Effect.logWithLevel`, or a level-specific
-* variant) invokes a logger, it does so synchronously in the logging fiber
-* before the log effect completes. A logger that defers work says so in its own
-* documentation, as `batched` and `toFile` do.
-*
-* @stability stable
-* @since 2.0.0
-*/
-/**
-* Context reference containing the active loggers for the current fiber.
-*
-* **Details**
-*
-* By default this set includes the default logger and the tracer logger.
-* Providing `Logger.layer` replaces or merges with this set depending on its
-* options.
-*
-* **Example** (Accessing current loggers)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-*
-* const messages: Array<unknown> = []
-* const customLogger = Logger.make((options) => {
-*   messages.push(options.message)
-* })
-* const program = Effect.gen(function*() {
-*   const currentLoggers = yield* Effect.service(Logger.CurrentLoggers)
-*   yield* Effect.log("Hello from custom logger").pipe(
-*     Effect.provide(Logger.layer([customLogger]))
-*   )
-*   return currentLoggers.has(Logger.defaultLogger)
-* })
-*
-* Effect.runSync(program) // => true
-* messages // => [["Hello from custom logger"]]
-* ```
-*
-* @stability stable
-* @category services
-* @since 4.0.0
-*/
-const CurrentLoggers = CurrentLoggers$1;
-/**
-* Transforms the output of a `Logger` using the provided function.
-*
-* **When to use**
-*
-* Use when an existing logger's output should be transformed without recreating the
-* logging logic.
-*
-* **Details**
-*
-* The returned logger calls `self` and then `f` inside the same `log` call.
-*
-* **Example** (Transforming logger output)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-*
-* const outputs: Array<unknown> = []
-* const structuredLogger = Logger.make((options) => ({
-*   message: options.message
-* }))
-*
-* // Transform to uppercase messages
-* const uppercaseLogger = Logger.map(
-*   structuredLogger,
-*   (output) => ({ ...output, message: String(output.message).toUpperCase() })
-* )
-*
-* const collector = Logger.make((options) => outputs.push(uppercaseLogger.log(options)))
-* const program = Effect.log("hello").pipe(Effect.provide(Logger.layer([collector])))
-* Effect.runSync(program)
-* outputs // => [{ message: "HELLO" }]
-* ```
-*
-* @stability stable
-* @category mapping
-* @since 2.0.0
-*/
-const map = /*#__PURE__*/ dual(2, (self, f) => loggerMake((options) => f(self.log(options))));
-/**
-* Formats the identifier of a `Fiber` by prefixing it with a hash tag.
-*/
-const formatFiberId = (fiberId) => `#${fiberId}`;
-/**
-* Creates a new `Logger` from a log function.
-*
-* **Details**
-*
-* The log function receives an options object containing the message, log level,
-* cause, fiber information, and timestamp, and should return the desired output.
-* `log` is called synchronously in the fiber that logs, before the log effect
-* completes.
-*
-* **Gotchas**
-*
-* If `log` throws, the log effect dies with the thrown value as a defect.
-*
-* **Example** (Creating loggers from functions)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-*
-* const outputs: Array<string> = []
-* const textLogger = Logger.make((options) =>
-*   `${options.logLevel}: ${options.message}`
-* )
-* const collector = Logger.make((options) => outputs.push(textLogger.log(options)))
-*
-* const program = Effect.log("Hello World").pipe(
-*   Effect.provide(Logger.layer([collector]))
-* )
-* Effect.runSync(program)
-* outputs // => ["Info: Hello World"]
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const make$3 = loggerMake;
-/**
-* A `Logger` which outputs logs using a structured format.
-*
-* **Details**
-*
-* For example, a structured entry can contain `message: [ "hello" ]`,
-* `level: "INFO"`, `timestamp: "2025-01-03T14:25:39.666Z"`,
-* `annotations: { key: "value" }`, `spans: { label: 0 }`, and
-* `fiberId: "#1"`.
-*
-* **Example** (Formatting logs as structured objects)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-* import { TestConsole } from "effect/testing"
-*
-* const stableStructured = Logger.map(Logger.formatStructured, (output) => ({
-*   message: output.message,
-*   level: output.level
-* }))
-* const program = Effect.gen(function*() {
-*   yield* Effect.log("User action").pipe(
-*     Effect.provide(Logger.layer([Logger.withConsoleLog(stableStructured)]))
-*   )
-*   return yield* TestConsole.logLines
-* }).pipe(Effect.provide(TestConsole.layer))
-*
-* await Effect.runPromise(program) // => [{ message: "User action", level: "INFO" }]
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 4.0.0
-*/
-const formatStructured = /*#__PURE__*/ loggerMake(({ cause, date, fiber, logLevel, message }) => {
-	const annotationsObj = {};
-	const spansObj = {};
-	const annotations = fiber.getRef(CurrentLogAnnotations);
-	for (const [key, value] of Object.entries(annotations)) assignProperty(annotationsObj, key, structuredMessage(value));
-	const now = date.getTime();
-	const spans = fiber.getRef(CurrentLogSpans);
-	for (const [label, timestamp] of spans) assignProperty(spansObj, label, now - timestamp);
-	const messageArr = ensure(message);
-	return {
-		message: messageArr.length === 1 ? structuredMessage(messageArr[0]) : messageArr.map(structuredMessage),
-		level: logLevel.toUpperCase(),
-		timestamp: date.toISOString(),
-		cause: cause.reasons.length > 0 ? causePretty(cause) : void 0,
-		annotations: annotationsObj,
-		spans: spansObj,
-		fiberId: formatFiberId(fiber.id)
-	};
-});
-/**
-* A `Logger` which outputs logs using a structured format serialized as JSON
-* on a single line.
-*
-* **Details**
-*
-* For example, a JSON entry can render as `{"message":["hello"],"level":"INFO",
-* "timestamp":"2025-01-03T14:28:57.508Z","annotations":{"key":"value"},
-* "spans":{"label":0},"fiberId":"#1"}`.
-*
-* **Example** (Formatting logs as JSON)
-*
-* ```ts import.meta.vitest
-* import { Effect, Formatter, Logger } from "effect"
-* import { TestConsole } from "effect/testing"
-*
-* const stableJson = Logger.map(Logger.formatJson, (json) => {
-*   const output = JSON.parse(json)
-*   return Formatter.formatJson({ message: output.message, level: output.level })
-* })
-* const program = Effect.gen(function*() {
-*   yield* Effect.log("Server started").pipe(
-*     Effect.provide(Logger.layer([Logger.withConsoleLog(stableJson)]))
-*   )
-*   return yield* TestConsole.logLines
-* }).pipe(Effect.provide(TestConsole.layer))
-*
-* await Effect.runPromise(program) // => ["{\"message\":\"Server started\",\"level\":\"INFO\"}"]
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 4.0.0
-*/
-const formatJson = /*#__PURE__*/ map(formatStructured, formatJson$1);
-/**
-* A `Logger` which includes log messages as tracer span events.
-*
-* **Details**
-*
-* This logger integrates logging with distributed tracing by recording
-* all log messages as events on the current local span, making them visible
-* in tracing tools like OpenTelemetry, Jaeger, or Zipkin. A log made with no
-* current span, or while the nearest parent span is an `ExternalSpan`, is not
-* recorded by this logger.
-*
-* This logger is included in the default set of loggers for all Effect programs,
-* so log messages automatically appear as span events unless you override the
-* default loggers.
-*
-* **Example** (Recording logs as trace span events)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-*
-* const program = Effect.log("span event").pipe(
-*   Effect.withSpan("operation"),
-*   Effect.provide(Logger.layer([Logger.tracerLogger]))
-* )
-* Effect.runSync(program)
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const tracerLogger = tracerLogger$1;
-/**
-* Creates a `Layer` which will overwrite the current set of loggers with the
-* specified array of `loggers`.
-*
-* **Details**
-*
-* If the specified array of `loggers` should be _merged_ with the current set
-* of loggers (instead of overwriting them), set `mergeWithExisting` to `true`.
-*
-* **Example** (Providing logger layers)
-*
-* ```ts import.meta.vitest
-* import { Effect, Logger } from "effect"
-*
-* const messages: Array<unknown> = []
-* const customLogger = Logger.make((options) => {
-*   messages.push(options.message)
-* })
-* const CustomLoggerLayer = Logger.layer([customLogger])
-*
-* const program = Effect.log("Application started").pipe(
-*   Effect.provide(CustomLoggerLayer)
-* )
-* Effect.runSync(program)
-* messages // => [["Application started"]]
-* ```
-*
-* @stability stable
-* @category layers
-* @since 4.0.0
-*/
-const layer$1 = (loggers, options) => effect(CurrentLoggers, withFiber(fnUntraced(function* (fiber) {
-	const currentLoggers = new Set(options?.mergeWithExisting === true ? fiber.getRef(CurrentLoggers$1) : []);
-	for (const logger of loggers) currentLoggers.add(isEffect(logger) ? yield* logger : logger);
-	return currentLoggers;
-})));
-
-// ../../node_modules/.pnpm/@effected+kit@0.26.1_effect@4.2.2/node_modules/@effected/kit/TelemetryRedaction.js
-const nameOnly = (failure) => ({ message: failure.name });
-/** Keeps an error's own text, so only the live error is lost: what every carrier applies when nothing else does. */
-const textOnly = (failure) => ({
-	message: failure.message,
-	stack: failure.stack
-});
-/**
-* Set on a tracer that already redacts, so a carrier leaves it alone: an application's redactor must be handed the
-* program's own error, never a stand-in for it. A registered symbol, since `@effected/github-actions` reads it with no
-* edge to this package, and an install can hold two copies of this one.
-*/
-const REDACTS = Symbol.for("@effected/kit/TelemetryRedaction/redacts");
-/** The redactor of the `TelemetryRedaction.layer` in force, `undefined` outside one. */
-const CurrentRedactor = Reference("@effected/kit/TelemetryRedaction/CurrentRedactor", { defaultValue: () => void 0 });
-/**
-* What the loggers `TelemetryRedaction.layer` wrapped log in place of a line's own message: `undefined` for the line's
-* own, `Option.some(message)` for `message`, `Option.none()` for nothing at all.
-*/
-const ExportedMessage = Reference("@effected/kit/TelemetryRedaction/ExportedMessage", { defaultValue: () => void 0 });
-/** `Cause.prettyErrors` as an exporter calls it, or nothing when reading one of the errors throws. */
-const prettyErrors = (cause) => {
-	try {
-		return prettyErrors$1(cause, { includeCauseInStack: true });
-	} catch {
-		return [];
-	}
-};
-/** The tag of an error's `reason`, which core's exporters send as `effect.error.reason`. */
-const reasonTag = (error) => {
-	try {
-		const tag = error?.reason?._tag;
-		return typeof tag === "string" ? tag : void 0;
-	} catch {
-		return;
-	}
-};
-/**
-* The cause an exporter reads in place of `cause`: every `Fail` and `Die` reason replaced by a plain object holding
-* only the redacted name, message and stack and the tag of the error's `reason`, and every interrupt kept. A cause with
-* no `Fail` or `Die` reason is returned as it is.
-*/
-const redactCause = (cause, redact) => {
-	if (!cause.reasons.some((reason) => !isInterruptReason(reason))) return cause;
-	const errors = prettyErrors(cause);
-	let next = 0;
-	return fromReasons(cause.reasons.map((reason) => {
-		if (isInterruptReason(reason)) return reason;
-		const pretty = errors[next++];
-		const original = isFailReason(reason) ? reason.error : reason.defect;
-		const name = pretty?.name ?? "Error";
-		const failure = {
-			name,
-			message: pretty?.message ?? "",
-			stack: pretty?.stack ?? `${name}: `,
-			original
-		};
-		let replacement;
-		try {
-			replacement = redact(failure);
-		} catch {
-			replacement = nameOnly(failure);
-		}
-		const out = replacement.name ?? name;
-		const header = `${out}: ${replacement.message}`;
-		const tag = reasonTag(pretty);
-		const value = {
-			name: out,
-			message: replacement.message,
-			...replacement.stack === void 0 ? {} : { stack: replacement.stack.startsWith(header) || replacement.stack.startsWith(header.replace(/[\r\n]+/g, " ")) ? replacement.stack : `${header}\n${replacement.stack}` },
-			...tag === void 0 ? {} : { reason: { _tag: tag } }
-		};
-		return isFailReason(reason) ? makeFailReason(value) : makeDieReason(value);
-	}));
-};
-/** A success without its value. A failure with no `Fail` or `Die` reason (an interrupt only) is returned as it is. */
-const redactExit = (exit, redact) => {
-	if (isSuccess(exit)) return void_;
-	const cause = redactCause(exit.cause, redact);
-	return cause === exit.cause ? exit : failCause(cause);
-};
-/** The span-event attribute core's `tracerLogger` prints a logged cause into. */
-const EVENT_CAUSE = "effect.cause";
-/**
-* Set while a logger this module wrapped writes, so the tracer knows an event's printed cause was redacted before it
-* was printed. A logger's write, and the `span.event` call it makes, run synchronously.
-*/
-let redactedWrites = 0;
-/**
-* A printed cause as the redactor sees a failure: its first line's leading name, else `Error`, with the whole text as
-* message and stack. Only a logger this module did not wrap reaches this, such as an ambient `tracerLogger` beneath a
-* layer that adds no logger.
-*/
-const redactPrinted = (printed, redact) => {
-	const name = /^([A-Za-z_$][\w$]*)(?::|$)/u.exec(printed)?.[1] ?? "Error";
-	const failure = {
-		name,
-		message: printed,
-		stack: printed,
-		original: printed
-	};
-	let replacement;
-	try {
-		replacement = redact(failure);
-	} catch {
-		replacement = nameOnly(failure);
-	}
-	const header = `${replacement.name ?? name}: ${replacement.message}`;
-	return replacement.stack === void 0 || replacement.stack.startsWith(header) ? replacement.stack ?? header : `${header}\n${replacement.stack}`;
-};
-/** A tracer over `inner` whose spans are `inner`'s own objects, each passed through `change` as it starts. */
-const mapSpans = (inner, change) => make$8({
-	span(options) {
-		const span = inner.span(options);
-		change(span);
-		return span;
-	},
-	...inner.context === void 0 ? {} : { context: (primitive, fiber) => inner.context(primitive, fiber) }
-});
-/**
-* Rewrites the exit `span` ends with, and nothing else. Only `end` is replaced, on the inner span itself. The span the
-* program holds stays the inner tracer's own object: it is the parent its children record, the tracer exports it
-* through `this`, and its lazy ids, attributes, events and sampling are the inner tracer's. A wrapper object would be a
-* second identity for every one of those. `end` runs after the effect's exit is decided, so the rewrite changes only
-* what the tracer reads from the exit.
-*/
-const mapEnd = (span, change) => {
-	const end = span.end;
-	span.end = (endTime, exit) => end.call(span, endTime, change(exit));
-};
-const redactTracer = (inner, redact) => {
-	const tracer = mapSpans(inner, (span) => {
-		const event = span.event;
-		span.event = (name, startTime, attributes) => event.call(span, name, startTime, redactedWrites > 0 || attributes === void 0 || typeof attributes[EVENT_CAUSE] !== "string" ? attributes : {
-			...attributes,
-			[EVENT_CAUSE]: redactPrinted(attributes[EVENT_CAUSE], redact)
-		});
-		mapEnd(span, (exit) => redactExit(exit, redact));
-	});
-	return Object.assign(tracer, { [REDACTS]: true });
-};
-/** The spans of `inner` with no live value in the exit they end with: what every carrier installs. */
-const withoutValuesTracer = (inner) => REDACTS in inner ? inner : mapSpans(inner, (span) => mapEnd(span, (exit) => redactExit(exit, textOnly)));
-const redactLogger = (inner, redact) => make$3((options) => {
-	const exported = options.fiber.getRef(ExportedMessage);
-	if (exported !== void 0 && isNone(exported)) return;
-	redactedWrites += 1;
-	try {
-		return inner.log({
-			...options,
-			...exported === void 0 ? {} : { message: exported.value },
-			cause: redactCause(options.cause, redact)
-		});
-	} finally {
-		redactedWrites -= 1;
-	}
-});
-/**
-* Redacts what an application's telemetry layer is given: the message and stack trace of a failed span and of a
-* logged cause, and the value a successful span produced.
-*
-* @remarks
-* Core's OTLP tracer exports a failed span's first error message as its `status.message`, and one `exception` event
-* per error with `exception.type`, `exception.message` and `exception.stacktrace`. Core's OTLP logger exports the same
-* three attributes for a log line that carries a cause. An error message often names an absolute path, such as a
-* config file or a repository root, and a stack trace names the install location.
-*
-* {@link TelemetryRedaction.layer} takes the telemetry layer an application hands its carrier and returns one that
-* provides the same services, with the tracer and the loggers it installs rewriting each error through a
-* {@link TelemetryRedactor} before they read it. The result goes wherever the layer went: `CliRuntime.main`'s
-* `telemetry` option in `@effected/cli-kit`, `McpTelemetry.make` in `@effected/mcp-kit`, or
-* {@link ProcessTelemetry.make}.
-*
-* - A successful span ends as a success with no value: a tracer that reads results never sees what the operation
-*   produced.
-* - The tag of a failed error's `reason` is kept, which core's exporters send as `effect.error.reason`.
-* - A carrier hands any other tracer the error's text in place of the error, and no value, through
-*   {@link TelemetryRedaction.withoutValues}. It leaves a tracer wrapped here alone, so your redactor always reads the
-*   program's own error.
-* - A span that was only interrupted passes through untouched.
-* - Nothing else changes. The program's own exit, span names, parents, attributes, events, links, timing and
-*   sampling are the inner tracer's.
-* - The loggers rewritten are the ones the layer adds, and core's `Logger.tracerLogger` in the layer's own set. A
-*   layer that adds no logger provides none, so the loggers where it is used stay in force. The carrier's own logger
-*   keeps the full cause.
-* - Core's `tracerLogger` writes a line logged inside a span onto that span as an event, with the cause printed into
-*   its `effect.cause` attribute. The tracer rewrites that one attribute through the redactor when no wrapped logger
-*   wrote it, reading the printed cause's first word as the error's name. A logger of your own that writes the cause
-*   under another attribute is not recognised: redact it yourself.
-* - A log line's own message is not rewritten, nor an attribute or an event the program records itself. A carrier
-*   that logs a report built from a failure says what the layer's loggers get instead, through
-*   {@link TelemetryRedaction.current} and {@link TelemetryRedaction.exportAs}: `CliRuntime.main` in
-*   `@effected/cli-kit` hands them its failure report rebuilt from the redacted cause, as one line, while the CLI's own
-*   output keeps the full report.
-*
-* @example
-* ```ts
-* import { CliRuntime } from "@effected/cli-kit"
-* import { TelemetryRedaction } from "@effected/kit"
-* import type { Effect, Layer } from "effect"
-*
-* declare const program: Effect.Effect<void>
-* declare const platform: Layer.Layer<never>
-* // The application's exporter: core's `Otlp.layerFromConfig` over an `HttpClient`, say.
-* declare const exporter: Layer.Layer<never>
-*
-* CliRuntime.main(program, { platform, telemetry: TelemetryRedaction.layer(exporter) })
-* ```
-*
-* @public
-*/
-var TelemetryRedaction = class {
-	constructor() {}
-	/**
-	* Exports an error's name alone: the message is the name, such as `GitCommandError`, and the stack is the one
-	* line `GitCommandError: GitCommandError`. The default of {@link TelemetryRedaction.layer}.
-	*/
-	static nameOnly = nameOnly;
-	/**
-	* The redactor of the {@link TelemetryRedaction.layer} in force, and `Option.none()` outside one: for a carrier
-	* that renders a failure into a log line's message, so it can render the redacted cause for the exporting
-	* loggers.
-	*/
-	static current = map$1(service(CurrentRedactor), (redact) => fromUndefinedOr(redact));
-	/**
-	* `cause` as the layer's tracer and loggers export it: every `Fail` and `Die` reason replaced by the error `redact`
-	* answers, with no stack frame or `cause` chain beyond what it returns, and every interrupt kept. A cause with no
-	* `Fail` or `Die` reason is returned as it is.
-	*/
-	static cause = (cause, redact) => redactCause(cause, redact);
-	/**
-	* Within `self`, every log line the layer's loggers receive carries `message` in place of its own, or reaches them
-	* not at all for `Option.none()`. The loggers already installed where the layer was built see each line as it was
-	* logged. Outside a {@link TelemetryRedaction.layer} it changes nothing.
-	*/
-	static exportAs = (message) => (self) => provideService(self, ExportedMessage, message);
-	/**
-	* A tracer that hands every span's end to `inner` with its failure rewritten by `redact`, and a success without the
-	* value it produced. For an application that holds a tracer rather than a layer; {@link TelemetryRedaction.layer} is
-	* built on it.
-	*/
-	static tracer = (inner, redact = nameOnly) => redactTracer(inner, redact);
-	/**
-	* The telemetry layer `telemetry` with its tracer handed no live value in the exit a span ends with. A success holds
-	* nothing, and a failure holds each error's name, message, stack trace and `reason` tag in place of the error itself.
-	* A layer that provides no tracer is returned unchanged in effect.
-	*
-	* @remarks
-	* A span ends with its effect's exit, so a tracer that records exits would keep a file's text, a response body, or
-	* the live request of core's HTTP client span, whose `authorization` header is the credential, on a success and a
-	* failure alike. It covers every span the tracer is given: the kit's, core's and the application's own. Status,
-	* timing, attributes, events and links are unchanged, an exit that is only an interruption passes through as it is,
-	* and core's OTLP exporter sends what it sent before.
-	*
-	* The carriers apply it to the layer they are handed (`CliRuntime.main` in `@effected/cli-kit`, `McpTelemetry.make`
-	* in `@effected/mcp-kit` and {@link ProcessTelemetry.make}), so an application on one has nothing to do. Apply it
-	* where you install a tracer without a carrier. A tracer {@link TelemetryRedaction.layer} or
-	* {@link TelemetryRedaction.tracer} already wrapped is left alone.
-	*
-	* An error's message and stack trace still name what they name, a path among them. {@link TelemetryRedaction.layer}
-	* redacts those too.
-	*/
-	static withoutValues = (telemetry) => flatMap(telemetry, (context) => succeedContext(context.mapUnsafe.has(Tracer.key) ? add(context, Tracer, withoutValuesTracer(get(context, Tracer))) : context));
-	/**
-	* The telemetry layer `telemetry` with its tracer, and every logger it adds, rewriting each error of a failure
-	* through `options.failure`, {@link TelemetryRedaction.nameOnly} by default, and each success without its value, as
-	* {@link TelemetryRedaction.withoutValues} does. A layer that provides no tracer and adds no logger is returned
-	* unchanged in effect.
-	*/
-	static layer = (telemetry, options) => {
-		const redact = options?.failure ?? nameOnly;
-		return unwrap$1(gen(function* () {
-			const before = yield* CurrentLoggers;
-			return flatMap(telemetry, (context) => {
-				let next = add(context, CurrentRedactor, redact);
-				if (context.mapUnsafe.has(Tracer.key)) next = add(next, Tracer, redactTracer(get(context, Tracer), redact));
-				if (context.mapUnsafe.has(CurrentLoggers.key)) {
-					const loggers = /* @__PURE__ */ new Set();
-					for (const logger of get(context, CurrentLoggers)) loggers.add(logger !== tracerLogger && before.has(logger) ? logger : redactLogger(logger, redact));
-					next = add(next, CurrentLoggers, loggers);
-				}
-				return succeedContext(next);
-			});
-		}));
-	};
-};
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/http/HttpBody.js
 const TypeId$5 = "~effect/http/HttpBody";
@@ -2281,7 +1704,7 @@ const singleChunkStream = (data) => new ReadableStream({ start(controller) {
 const compressBody$1 = (body, algorithm, options) => {
 	if (body._tag !== "Uint8Array" && body._tag !== "Stream") return succeed$1(body);
 	if (body.contentLength !== void 0 && body.contentLength < (options?.minSize ?? 1024)) return succeed$1(body);
-	if (body._tag === "Uint8Array") return map$1(promise(() => new globalThis.Response(compressionTransformWeb(algorithm)(singleChunkStream(body.body))).arrayBuffer()), (buffer) => uint8Array(new Uint8Array(buffer), body.contentType));
+	if (body._tag === "Uint8Array") return map(promise(() => new globalThis.Response(compressionTransformWeb(algorithm)(singleChunkStream(body.body))).arrayBuffer()), (buffer) => uint8Array(new Uint8Array(buffer), body.contentType));
 	return succeed$1(stream(fromReadableStream({
 		evaluate: () => compressionTransformWeb(algorithm)(toReadableStream(body.stream)),
 		onError: identity
@@ -2627,7 +2050,7 @@ const setBody = /*#__PURE__*/ dual(2, (self, body) => {
 */
 const compressBody = /*#__PURE__*/ dual((args) => isHttpClientRequest(args[0]), (self, algorithm, options) => {
 	if (self.headers["content-encoding"] !== void 0) return succeed$1(self);
-	return map$1(compressBody$1(self.body, algorithm, options), (body) => body === self.body ? self : makeWith$1(self.method, self.url, self.urlParams, self.hash, set(updateContentLength(self.headers, body), "content-encoding", algorithm), body));
+	return map(compressBody$1(self.body, algorithm, options), (body) => body === self.body ? self : makeWith$1(self.method, self.url, self.urlParams, self.hash, set(updateContentLength(self.headers, body), "content-encoding", algorithm), body));
 });
 /**
 * Builds a `URL` from the request URL, query parameters, and hash, returning `Option.none()` if the URL is invalid.
@@ -2638,7 +2061,7 @@ const compressBody = /*#__PURE__*/ dual((args) => isHttpClientRequest(args[0]), 
 */
 function toUrl(self) {
 	const r = make$2(self.url, self.urlParams, getOrUndefined(self.hash));
-	if (isSuccess$1(r)) return some(r.success);
+	if (isSuccess(r)) return some(r.success);
 	return none();
 }
 
@@ -2651,6 +2074,14 @@ function toUrl(self) {
 * @since 4.0.0
 */
 const TypeId$2 = "~effect/http/HttpIncomingMessage";
+/**
+* Context reference for the optional maximum size allowed when reading an incoming message body.
+*
+* @stability unstable
+* @category references
+* @since 4.0.0
+*/
+const MaxBodySize = /*#__PURE__*/ Reference("effect/http/HttpIncomingMessage/MaxBodySize", { defaultValue: () => void 0 });
 /**
 * Builds an inspectable object for an incoming message and redacts headers.
 * The body is left unread.
@@ -2780,7 +2211,7 @@ var WebHttpClientResponse = class extends Class {
 		}) }));
 	}
 	get json() {
-		return flatMap$1(this.text, (text) => try_$1({
+		return flatMap(this.text, (text) => try_$1({
 			try: () => text === "" ? null : JSON.parse(text),
 			catch: (cause) => new HttpClientError({ reason: new DecodeError({
 				request: this.request,
@@ -2791,10 +2222,10 @@ var WebHttpClientResponse = class extends Class {
 	}
 	textBody;
 	get text() {
-		return this.textBody ??= map$1(this.arrayBuffer, (_) => new TextDecoder().decode(_));
+		return this.textBody ??= map(this.arrayBuffer, (_) => new TextDecoder().decode(_));
 	}
 	get urlParamsBody() {
-		return flatMap$1(this.arrayBuffer, (bytes) => try_$1({
+		return flatMap(this.arrayBuffer, (bytes) => try_$1({
 			try: () => fromInput(fromBody(bytes)),
 			catch: (cause) => new HttpClientError({ reason: new DecodeError({
 				request: this.request,
@@ -2942,7 +2373,7 @@ const HttpClient = /*#__PURE__*/ Service("effect/HttpClient");
 * @category mapping
 * @since 4.0.0
 */
-const transform = /*#__PURE__*/ dual(2, (self, f) => makeWith(flatMap$1((request) => f(self.postprocess(succeed$1(request)), request)), self.preprocess));
+const transform = /*#__PURE__*/ dual(2, (self, f) => makeWith(flatMap((request) => f(self.postprocess(succeed$1(request)), request)), self.preprocess));
 /**
 * Transforms a client by applying an effectful transformation to each response effect.
 *
@@ -2958,7 +2389,7 @@ const transformResponse = /*#__PURE__*/ dual(2, (self, f) => makeWith((request) 
 * @category filtering
 * @since 4.0.0
 */
-const filterStatusOk = /*#__PURE__*/ transformResponse(/*#__PURE__*/ flatMap$1(filterStatusOk$1));
+const filterStatusOk = /*#__PURE__*/ transformResponse(/*#__PURE__*/ flatMap(filterStatusOk$1));
 /**
 * Constructs an `HttpClient.With` from a preprocessing function and a postprocessing function.
 *
@@ -3005,7 +2436,7 @@ const Proto = {
 * @category constructors
 * @since 4.0.0
 */
-const make = (f) => makeWith((effect) => flatMap$1(effect, (request) => withFiber$1((fiber) => {
+const make = (f) => makeWith((effect) => flatMap(effect, (request) => withFiber((fiber) => {
 	const scope = fiber.getRef(RequestScope);
 	const controller = new AbortController();
 	const urlParamsRedactedNames = fiber.getRef(CurrentRedactedNames);
@@ -3017,10 +2448,10 @@ const make = (f) => makeWith((effect) => flatMap$1(effect, (request) => withFibe
 			cause: urlResult.failure
 		}) }));
 		addFailureRedactedNames(cause, urlParamsRedactedNames, redactedPath);
-		return failCause$1(cause);
+		return failCause(cause);
 	}
 	const url = urlResult.success;
-	const send = (request) => scope === void 0 ? f(request, url, controller.signal, fiber) : flatMap$1(addFinalizer(scope, sync(() => abort(controller))), () => f(request, url, controller.signal, fiber));
+	const send = (request) => scope === void 0 ? f(request, url, controller.signal, fiber) : flatMap(addFinalizer(scope, sync(() => abort(controller))), () => f(request, url, controller.signal, fiber));
 	const exchange = (request, onResponse) => uninterruptibleMask((restore) => matchCauseEffect(restore(send(request)), {
 		onSuccess: (response) => {
 			response = trackResponse(response, controller, scope !== void 0, urlParamsRedactedNames, redactedPath);
@@ -3030,7 +2461,7 @@ const make = (f) => makeWith((effect) => flatMap$1(effect, (request) => withFibe
 		onFailure: (cause) => {
 			if (hasInterrupts(cause)) abort(controller);
 			addFailureRedactedNames(cause, urlParamsRedactedNames, redactedPath);
-			return failCause$1(cause);
+			return failCause(cause);
 		}
 	}));
 	if (isTracerDisabled(fiber, request)) return exchange(request);
@@ -3106,13 +2537,13 @@ const retryTransient = /*#__PURE__*/ dual(2, (self, options) => {
 		}),
 		times: isOnlySchedule ? void 0 : options.times
 	};
-	return transformResponse(self, (effect) => flatMap$1(repeat(result(effect), repeatOptions), fromResult));
+	return transformResponse(self, (effect) => flatMap(repeat(result(effect), repeatOptions), fromResult));
 });
 const isTracerDisabled = (fiber, request) => !fiber.getRef(TracerEnabled) || fiber.getRef(DisablePropagation) || fiber.getRef(TracerDisabledWhen)(request);
 const retryAfterDelay = (nowMillis, value) => {
 	if (value === void 0) return;
 	const retryAfter = parseRetryAfter$1(value);
-	return isSuccess$1(retryAfter) ? retryAfterDelay$1(retryAfter.success, nowMillis) : void 0;
+	return isSuccess(retryAfter) ? retryAfterDelay$1(retryAfter.success, nowMillis) : void 0;
 };
 const parseRetryAfter = (nowMillis, value) => {
 	const delay = retryAfterDelay(nowMillis, value);
@@ -3214,7 +2645,7 @@ const crossOriginHeaders = [
 const followRedirects = /*#__PURE__*/ dual((args) => isHttpClient(args[0]), (self, maxRedirects) => makeWith((request) => {
 	const loop = (request, redirects) => suspend(() => {
 		let currentRequest;
-		return flatMap$1(self.postprocess(map$1(request, (request) => {
+		return flatMap(self.postprocess(map(request, (request) => {
 			currentRequest = request;
 			return request;
 		})), (response) => {
@@ -3303,7 +2734,7 @@ const SpanNameGenerator = /*#__PURE__*/ Reference("effect/http/HttpClient/SpanNa
 * @category layers
 * @since 4.0.0
 */
-const layerMergedContext = (effect$1) => effect(HttpClient)(contextWith((context) => map$1(effect$1, (client) => transformResponse(client, updateContext((input) => merge$1(context, input))))));
+const layerMergedContext = (effect$1) => effect(HttpClient)(contextWith((context) => map(effect$1, (client) => transformResponse(client, updateContext((input) => merge$1(context, input))))));
 const abort = (controller) => {
 	if (controller === void 0) return;
 	if (typeof DOMException === "undefined") return controller.abort();
@@ -3415,7 +2846,7 @@ var InterruptibleResponse = class {
 	get stream() {
 		return suspend$1(() => {
 			responseRegistry.unregister(this.original);
-			return ensuring$1(this.original.stream, sync(() => {
+			return ensuring(this.original.stream, sync(() => {
 				abort(this.controller);
 			}));
 		});
@@ -3467,11 +2898,11 @@ const retryAfterHeaderOf = (input) => {
 	return (isHttpClientError(input) ? input.response : hasProperty(input, "~effect/http/HttpClientResponse") ? input : void 0)?.headers["retry-after"];
 };
 const retryAfterOf = (input, nowMillis) => parseRetryAfter(nowMillis, retryAfterHeaderOf(input));
-const withRetryAfter = (schedule) => fromStep(map$1(toStep(schedule), (step) => (now, result) => {
+const withRetryAfter = (schedule) => fromStep(map(toStep(schedule), (step) => (now, result) => {
 	const input = merge$2(result);
 	const retryAfter = retryAfterOf(input, now);
 	if (retryAfter === void 0) return step(now, input);
-	return map$1(step(now, input), ([output, delay]) => [output, max(delay, retryAfter)]);
+	return map(step(now, input), ([output, delay]) => [output, max(delay, retryAfter)]);
 }));
 /**
 * Returns `true` for a response whose status `retryTransient` retries by
@@ -3489,203 +2920,4 @@ const withRetryAfter = (schedule) => fromStep(map$1(toStep(schedule), (step) => 
 */
 const isTransientResponse = (response) => response.status === 408 || response.status === 429 || response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504;
 
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/http/FetchHttpClient.js
-/**
-* Fetch-based implementation of the Effect HTTP client service.
-*
-* This module provides an `HttpClient` layer that executes requests through a
-* Web Fetch API implementation. It is the transport to use in browsers, edge
-* runtimes, and Node.js environments where `globalThis.fetch` is available, or
-* anywhere a compatible fetch function can be supplied.
-*
-* Requests with an `Upgrade` header fail with `TransportError` before anything
-* is sent because fetch cannot hand over the connection.
-*
-* @stability unstable
-* @since 4.0.0
-*/
-/**
-* Context reference for the `fetch` implementation used by the fetch-based HTTP client.
-*
-* **Details**
-*
-* Defaults to `globalThis.fetch`. When not explicitly provided in context,
-* `FetchHttpClient` uses the current `globalThis.fetch` on each request.
-*
-* @stability unstable
-* @category services
-* @since 4.0.0
-*/
-const Fetch = /*#__PURE__*/ Reference("effect/http/FetchHttpClient/Fetch", { defaultValue: () => globalThis.fetch });
-/**
-* Context reference controlling stream bodies when the runtime does not support streaming requests.
-*
-* **Details**
-*
-* Defaults to `"error"`, which fails with an `EncodeError` without sending the
-* request. Set to `"buffer"` to collect the entire stream in memory and send it
-* as a single body instead. Runtimes with streaming support always send the stream.
-*
-* **Gotchas**
-*
-* Buffering keeps the entire upload in memory and can exhaust memory for large
-* or unbounded uploads. Support is detected once, on the first stream body sent,
-* using the global `Request` implementation even when a custom `Fetch` is provided.
-*
-* @stability unstable
-* @category services
-* @since 4.0.0
-*/
-const StreamBodyFallback = /*#__PURE__*/ Reference("effect/http/FetchHttpClient/StreamBodyFallback", { defaultValue: () => "error" });
-/**
-* Service that contains default fetch options for the fetch-based HTTP client.
-*
-* **When to use**
-*
-* Use to provide default credentials, cache, redirect, integrity, or other
-* fetch options for outgoing HTTP requests.
-*
-* **Details**
-*
-* Request-specific method, headers, body, and abort signal are supplied by the client when a request is executed.
-*
-* @see {@link HttpClient.followRedirects} for following redirects in the client, which needs `{ redirect: "manual" }` here
-*
-* @stability unstable
-* @category services
-* @since 4.0.0
-*/
-var RequestInit = class extends (/*#__PURE__*/ Service()("effect/http/FetchHttpClient/RequestInit")) {};
-let supportsStreamBody;
-const detectStreamBodySupport = () => {
-	try {
-		let duplexAccessed = false;
-		const body = new ReadableStream();
-		const request = new Request("https://example.com", {
-			method: "POST",
-			body,
-			get duplex() {
-				duplexAccessed = true;
-				return "half";
-			}
-		});
-		return (duplexAccessed || request.body === body) && !request.headers.has("Content-Type");
-	} catch {
-		return false;
-	}
-};
-const fetch = /*#__PURE__*/ make((request, url, signal, fiber) => {
-	if (request.headers.upgrade !== void 0) return fail$1(new HttpClientError({ reason: new TransportError({
-		request,
-		description: "fetch cannot send an HTTP upgrade request"
-	}) }));
-	const fetch = getOrUndefined$1(fiber.context, Fetch);
-	const options = getOrUndefined$1(fiber.context, RequestInit) ?? {};
-	let headers = options.headers ? merge(fromInput$1(options.headers), request.headers) : request.headers;
-	if (headers["content-length"]) headers = remove(headers, "content-length");
-	let uploadController;
-	const stopUpload = sync(() => uploadController?.abort());
-	const send = (body) => map$1(tryPromise({
-		try: () => {
-			const init = {
-				...options,
-				method: request.method,
-				headers,
-				body,
-				duplex: typeof ReadableStream !== "undefined" && body instanceof ReadableStream ? "half" : void 0,
-				signal: uploadController ? AbortSignal.any([signal, uploadController.signal]) : signal
-			};
-			return fetch ? fetch(url, init) : globalThis.fetch(url, init);
-		},
-		catch: (cause) => new HttpClientError({ reason: new TransportError({
-			request,
-			cause
-		}) })
-	}), (response) => {
-		const original = fromWeb(request, response);
-		if (!uploadController) return original;
-		if (response.body === null) uploadController.abort();
-		return Object.create(original, {
-			...Object.fromEntries([
-				"arrayBuffer",
-				"text",
-				"json",
-				"formData",
-				"urlParamsBody"
-			].map((key) => [key, { get: () => ensuring(original[key], stopUpload) }])),
-			stream: { get: () => ensuring$1(original.stream, stopUpload) }
-		});
-	}).pipe(onError(() => stopUpload));
-	switch (request.body._tag) {
-		case "Raw":
-		case "Uint8Array": return send(request.body.body);
-		case "FormData": return send(request.body.formData);
-		case "Stream":
-			supportsStreamBody ??= detectStreamBodySupport();
-			if (supportsStreamBody) {
-				uploadController = new AbortController();
-				const uploadSignal = AbortSignal.any([signal, uploadController.signal]);
-				const stopped = callback((resume) => {
-					const onAbort = () => resume(interrupt);
-					if (uploadSignal.aborted) {
-						onAbort();
-						return;
-					}
-					uploadSignal.addEventListener("abort", onAbort, { once: true });
-					return sync(() => uploadSignal.removeEventListener("abort", onAbort));
-				});
-				return flatMap$1(toReadableStreamEffect(interruptWhen(request.body.stream, stopped)), send);
-			}
-			if (fiber.getRef(StreamBodyFallback) === "error") return fail$1(new HttpClientError({ reason: new EncodeError({
-				request,
-				description: "Streaming request bodies are not supported in this runtime"
-			}) }));
-			return mkArrayBuffer(request.body.stream).pipe(mapError((cause) => new HttpClientError({ reason: new EncodeError({
-				request,
-				cause
-			}) })), flatMap$1(send));
-	}
-	return send(void 0);
-});
-/**
-* Layer that provides an `HttpClient` implementation backed by the configured
-* `Fetch` function.
-*
-* **When to use**
-*
-* Use when an Effect program should execute `HttpClient` requests through the
-* platform `fetch` implementation, especially in browser, edge, or Node.js
-* runtimes with `globalThis.fetch`.
-*
-* **Details**
-*
-* The layer uses the current `Fetch` reference and optional `RequestInit`
-* service for each request. Request-specific method, headers, body, and abort
-* signal are supplied by the client and override matching `RequestInit` fields.
-*
-* **Gotchas**
-*
-* Fetch behavior comes from the runtime's implementation, so CORS, cookies,
-* redirects, abort handling, and streaming support can vary by platform.
-* `fetch` follows redirects itself by default, so `HttpClient.followRedirects`
-* has no effect unless `RequestInit` sets `redirect: "manual"`. Trace
-* propagation is on by default, and a browser preflight fails unless the
-* target allows `b3` and `traceparent`. Stream request bodies are sent as Web
-* streams with `duplex: "half"` when the runtime supports it; see
-* `StreamBodyFallback` for the unsupported case. Any `content-length` header is
-* removed before calling `fetch`. Chrome passes the support check but rejects
-* streaming uploads over HTTP/1.1, which surfaces as a `TransportError`, and
-* browsers only deliver the response after the entire request body has been sent.
-*
-* @see {@link Fetch} for supplying the fetch implementation used by this layer
-* @see {@link RequestInit} for default `RequestInit` options applied before request-specific fields
-* @see {@link StreamBodyFallback} for opting into buffering on unsupported runtimes
-* @see {@link HttpClient.TracerPropagationEnabled} for leaving `b3` and `traceparent` off a browser request
-*
-* @stability unstable
-* @category layers
-* @since 4.0.0
-*/
-const layer = /*#__PURE__*/ layerMergedContext(/*#__PURE__*/ succeed$1(fetch));
-
-export { CurrentLoggers, DecodeError, EmptyBodyError, EncodeError, HttpClient, HttpClientError, InvalidUrlError, RequestInit, StatusCodeError, TelemetryRedaction, TracerPropagationEnabled, TransportError, TypeId$1 as TypeId, compressBody, empty, empty$1, filterStatusOk, followRedirects, formatJson, fromInput$1 as fromInput, fromWeb, isHttpClientError, isHttpClientRequest, isHttpMethod, isRedactedName, isRedactedName$1, layer, layer$1, make$1 as make, make$3 as make$1, make$4 as make$2, makeWith$1 as makeWith, parseLink, parseRetryAfter$1 as parseRetryAfter, post, redactUrl, removeHeader, retryAfterDelay$1 as retryAfterDelay, retryTransient, set, setBody, setHeaders, tapError, text, transform, transformResponse, uint8Array, withScope };
+export { DecodeError, EmptyBodyError, EncodeError, HttpClient, HttpClientError, InvalidUrlError, MaxBodySize, StatusCodeError, TracerPropagationEnabled, TransportError, TypeId$1 as TypeId, TypeId$2 as TypeId$1, compressBody, empty, empty$1, empty$4 as empty$2, filterStatusOk, followRedirects, fromInput, fromInput$1, fromSetCookie, fromWeb, inspect, isHttpClientError, isHttpClientRequest, isHttpMethod, isRedactedName, isRedactedName$1, layerMergedContext, make, make$1, make$3 as make$2, makeWith$1 as makeWith, merge, parseLink, parseRetryAfter$1 as parseRetryAfter, post, redactUrl, remove, removeHeader, removeMany, retryAfterDelay$1 as retryAfterDelay, retryTransient, set, setBody, setHeaders, tapError, text, transform, transformResponse, uint8Array, withScope };
