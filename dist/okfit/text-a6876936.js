@@ -1,4 +1,5 @@
-import { Fmt, UntrustedText } from "./Viewport-f02694fd.js";
+import { Fmt } from "./Viewport-bdada082.js";
+import { UntrustedText } from "./UntrustedText-cad55180.js";
 
 // src/render/text.ts
 /**
@@ -18,14 +19,7 @@ const oneLine = (text) => UntrustedText.line(Fmt.sanitize(text.replace(/[\r\n\u2
 	limit: Number.POSITIVE_INFINITY,
 	whitespace: "preserve"
 });
-/**
-* A root a person reads and must tell from another: {@link oneLine} of the path with every character the kit's `verbatim`
-* rule would remove (a control or bidi character, a line break) written as a visible marker, `<U+001B>`, first. Two roots that
-* differ only by such a character therefore read differently, and nothing in the line can act on a terminal. The exact bytes
-* are in the JSON output (`--format json`).
-*
-* @internal
-*/
-const identifiedRoot = (root) => oneLine(UntrustedText.marked(root, (hazard) => hazard.verbatim));
+/** `1 rule`, `2 rules`. @internal */
+const countOf = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
-export { identifiedRoot, oneLine };
+export { countOf, oneLine };

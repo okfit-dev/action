@@ -1,4 +1,4 @@
-import { Class as Class$2, Class$2 as Class$1, ClockRef, EncodingError, Error$1 as Error$2, IllegalArgumentError, NodeInspectSymbol, Number as Number$4, PipeInspectableProto, Prototype$1 as Prototype, TaggedError as TaggedError$1, args, assignProperty, backEdges, catchCause, combine$1 as combine, currentTimeMillis as currentTimeMillis$1, currentTimeNanos as currentTimeNanos$1, dedupe, die, die$2 as die$1, dual, effectIsExit, equals, exit, fail as fail$2, fail$2 as fail$3, fail$4 as fail$1, failCause$2 as failCause, failCauseSync, flatMap, flatMapEager, format$1 as format, formatJson, formatPath, formatPropertyKey, fromInputUnsafe, fromNullOr, fromResult, getOrNull, getStackTraceLimit, hasProperty, hash, identity, infinity, isArrayNonEmpty, isBigInt, isBoolean, isDuration, isError, isFailReason, isFunction, isGreaterThan as isGreaterThan$3, isGreaterThanOrEqualTo$1 as isGreaterThanOrEqualTo$3, isLessThan as isLessThan$2, isLessThanOrEqualTo as isLessThanOrEqualTo$2, isNever as isNever$1, isNone, isNotNullish, isNumber, isObject, isObjectKeyword, isOption, isPropertyKey, isReadonlyArrayNonEmpty, isSome, isString, isSuccess, isUnknown, iterateConcurrent, iterateEager, liftThrowable, make$5 as make$7, make$6, makeCompareMap, map$1 as map$5, map$2, map$3, map$5 as map$4, mapBothEager, mapEager, mapError, mapError$1, mapError$2, mapErrorEager, match$3 as match, max$1 as max$2, memoize, memoizeIdempotent, millis, monotonicTimeNanos as monotonicTimeNanos$1, nanos, negativeInfinity, none, number as number$1, optimize, ownEnumerableKeys, pipe, pipeArguments, resolveConcurrency, runSyncExit, setStackTraceLimit, some, string as string$1, succeed as succeed$3, succeed$3 as succeed$2, succeed$5 as succeed$1, succeedNone, suspend as suspend$1, symbol as symbol$1, symbol$1 as symbol, toJson, toMillis, try_, void_ as void_$1, void_$1 as void_ } from "./Effect-4c02638a.js";
+import { Class as Class$2, Class$2 as Class$1, ClockRef, EncodingError, Error$1 as Error$2, IllegalArgumentError, NodeInspectSymbol, Number as Number$4, PipeInspectableProto, Prototype$1 as Prototype, TaggedError as TaggedError$1, args, assignProperty, catchCause, combine$1 as combine, currentTimeMillis as currentTimeMillis$1, currentTimeNanos as currentTimeNanos$1, die, die$2 as die$1, dual, effectIsExit, equals, exit, fail as fail$2, fail$2 as fail$3, fail$4 as fail$1, failCause$2 as failCause, failCauseSync, flatMap, flatMapEager, format$1 as format, formatJson, formatPath, formatPropertyKey, fromInputUnsafe, fromNullOr, fromResult, getOrNull, getStackTraceLimit, hasProperty, hash, identity, infinity, isArrayNonEmpty, isBigInt, isBoolean, isDuration, isError, isFailReason, isFunction, isGreaterThan as isGreaterThan$3, isGreaterThanOrEqualTo$1 as isGreaterThanOrEqualTo$3, isLessThan as isLessThan$2, isLessThanOrEqualTo as isLessThanOrEqualTo$2, isNever as isNever$1, isNone, isNotNullish, isNumber, isObject, isObjectKeyword, isOption, isPropertyKey, isReadonlyArrayNonEmpty, isSome, isString, isSuccess, isUnknown, iterateConcurrent, iterateEager, liftThrowable, make$4 as make$7, make$5 as make$6, map$1 as map$4, map$2 as map, map$3 as map$2, map$4 as map$1, map$5 as map$3, mapBothEager, mapEager, mapError, mapError$1, mapError$2, mapErrorEager, match$3 as match, max$1 as max$2, memoize, memoizeIdempotent, millis, monotonicTimeNanos as monotonicTimeNanos$1, nanos, negativeInfinity, none, number as number$1, ownEnumerableKeys, pipeArguments, resolveConcurrency, runSyncExit, setStackTraceLimit, some, string as string$1, succeed as succeed$3, succeed$3 as succeed$2, succeed$5 as succeed$1, succeedNone, suspend as suspend$1, symbol as symbol$1, symbol$1 as symbol, toMillis, try_, void_ as void_$1, void_$1 as void_ } from "./Effect-6ccf44c2.js";
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/Clock.js
 /**
@@ -341,7 +341,7 @@ const hasZone = (input) => {
 /** @internal */
 const make$5 = /*#__PURE__*/ liftThrowable(makeUnsafe$1);
 /** @internal */
-const now$1 = /*#__PURE__*/ map$2(currentTimeMillis, makeUtc);
+const now$1 = /*#__PURE__*/ map(currentTimeMillis, makeUtc);
 /** @internal */
 const toUtc$1 = (self) => makeUtc(self.epochMilliseconds);
 /** @internal */
@@ -720,10 +720,10 @@ const encodeLong = (bytes, alphabetCodes, pad) => {
 		result[j + 2] = alphabetCodes[(bytes[i - 1] & 15) << 2];
 		if (pad) result[j + 3] = paddingCode;
 	}
-	return decoder.decode(result);
+	return decoder$1.decode(result);
 };
 const paddingCode = 61;
-const decoder = /*#__PURE__*/ new TextDecoder();
+const decoder$1 = /*#__PURE__*/ new TextDecoder();
 /** @internal */
 const stripCrlf = (str) => str.indexOf("\n") === -1 && str.indexOf("\r") === -1 ? str : str.replace(/[\n\r]/g, "");
 
@@ -841,6 +841,33 @@ const decode = (str) => {
 		}));
 	}
 };
+/**
+* Decodes a Base64 (RFC 4648) string into UTF-8 text safely.
+*
+* **When to use**
+*
+* Use to decode a standard padded Base64 string into UTF-8 text without
+* throwing on invalid input.
+*
+* **Details**
+*
+* Returns `Result.succeed` with the decoded text when decoding succeeds, or
+* `Result.fail` with an `EncodingError` when the input is not valid Base64.
+*
+* **Example** (Decoding Base64 strings)
+*
+* ```ts import.meta.vitest
+* import { Result } from "effect"
+* import { Base64 } from "effect/encoding"
+*
+* Base64.decodeString("aGVsbG8=") // => Result.succeed("hello")
+* ```
+*
+* @stability stable
+* @category decoding
+* @since 4.0.0
+*/
+const decodeString = (str) => map$1(decode(str), (_) => decoder.decode(_));
 const encodeBytes = (bytes) => {
 	const length = bytes.length;
 	const toBase64 = Uint8Array.prototype.toBase64;
@@ -852,6 +879,7 @@ const encodeBytes = (bytes) => {
 	return encodeJs(bytes, alphabet, alphabetCodes, true);
 };
 const encoder = /*#__PURE__*/ new TextEncoder();
+const decoder = /*#__PURE__*/ new TextDecoder("utf-8", { ignoreBOM: true });
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 const alphabetCodes = /*#__PURE__*/ encoder.encode(alphabet);
 const invalidCharacter = /[^A-Za-z0-9+/=]/;
@@ -1308,807 +1336,6 @@ const formatIso = formatIso$1;
 * @since 3.6.0
 */
 const formatIsoDate = formatIsoDate$1;
-
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/hashMap.js
-/**
-* @since 2.0.0
-*/
-/** @internal */
-const HashMapTypeId = "~effect/HashMap";
-/** @internal */
-const SHIFT = 5;
-/** @internal */
-const BUCKET_SIZE = 32;
-/** @internal */
-/** @internal */
-const MIN_ARRAY_NODE = BUCKET_SIZE / 4;
-/** @internal */
-const MAX_INDEX_NODE = BUCKET_SIZE / 2;
-/** @internal */
-const BITMAP_INDEX_MASK = 31;
-/** @internal */
-const popcount = (n) => {
-	n = n - (n >>> 1 & 0x55555555);
-	n = (n & 858993459) + (n >>> 2 & 858993459);
-	return (n + (n >>> 4) & 0xf0f0f0f) * 16843009 >>> 24;
-};
-/** @internal */
-const mask = (hash, shift) => hash >>> shift & BITMAP_INDEX_MASK;
-const insertAt = (array, index, value) => {
-	const out = new Array(array.length + 1);
-	let i = 0;
-	for (; i < index; i++) out[i] = array[i];
-	out[index] = value;
-	for (; i < array.length; i++) out[i + 1] = array[i];
-	return out;
-};
-const removeAt = (array, index) => {
-	const out = new Array(array.length - 1);
-	let i = 0;
-	for (; i < index; i++) out[i] = array[i];
-	for (i++; i < array.length; i++) out[i - 1] = array[i];
-	return out;
-};
-/** @internal */
-const bitpos = (hash, shift) => 1 << mask(hash, shift);
-/** @internal */
-const index = (bitmap, bit) => popcount(bitmap & bit - 1);
-/** @internal */
-function mergeLeaves(edit, shift, hash1, node1, hash2, node2) {
-	if (shift > 32) throw new Error("HashMap: max depth exceeded");
-	const bit1 = bitpos(hash1, shift);
-	const bit2 = bitpos(hash2, shift);
-	if (bit1 === bit2) {
-		const child = mergeLeaves(edit, shift + SHIFT, hash1, node1, hash2, node2);
-		return new IndexedNode(edit, bit1, [child]);
-	}
-	const bitmap = bit1 | bit2;
-	const children = bit1 >>> 0 < bit2 >>> 0 ? [node1, node2] : [node2, node1];
-	return new IndexedNode(edit, bitmap, children);
-}
-const hashMapSeed = /*#__PURE__*/ string$1("HashMap");
-const entryHash = (key, value) => combine(hash(key), hash(value));
-const childrenHash = (children) => {
-	let h = 0;
-	for (let i = 0; i < children.length; i++) {
-		const child = children[i];
-		if (child) h ^= child.subtreeHash();
-	}
-	return h;
-};
-/** @internal */
-var Node = class {
-	canEdit(edit) {
-		return this.edit === edit;
-	}
-	subtreeHash() {
-		let h = this._hash;
-		if (h === void 0) {
-			const seen = backEdges;
-			h = this.computeHash();
-			if (seen === backEdges) this._hash = h;
-		}
-		return h;
-	}
-};
-/** @internal */
-var EmptyNode = class extends Node {
-	_tag = "EmptyNode";
-	edit = 0;
-	get size() {
-		return 0;
-	}
-	get(_shift, _hash, _key) {
-		return none();
-	}
-	has(_shift, _hash, _key) {
-		return false;
-	}
-	set(edit, _shift, hash, key, value, added) {
-		added.value = true;
-		return new LeafNode(edit, hash, key, value);
-	}
-	remove(_edit, _shift, _hash, _key, _removed) {
-		return this;
-	}
-	canEdit(_edit) {
-		return false;
-	}
-	computeHash() {
-		return 0;
-	}
-};
-/** @internal */
-var LeafNode = class LeafNode extends Node {
-	_tag = "LeafNode";
-	edit;
-	hash;
-	key;
-	value;
-	constructor(edit, hash, key, value) {
-		super();
-		this.edit = edit;
-		this.hash = hash;
-		this.key = key;
-		this.value = value;
-	}
-	get size() {
-		return 1;
-	}
-	get(_shift, hash, key) {
-		if (this.hash === hash && equals(this.key, key)) return some(this.value);
-		return none();
-	}
-	has(_shift, hash, key) {
-		return this.hash === hash && equals(this.key, key);
-	}
-	set(edit, shift, hash, key, value, added) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		if (this.hash === hash && equals(this.key, key)) {
-			if (Object.is(this.value, value)) return this;
-			if (this.canEdit(edit)) {
-				this.value = value;
-				return this;
-			}
-			return new LeafNode(edit, hash, key, value);
-		}
-		added.value = true;
-		if (this.hash === hash) return new CollisionNode(edit, hash, [[this.key, this.value], [key, value]]);
-		const newBit = bitpos(hash, shift);
-		const existingBit = bitpos(this.hash, shift);
-		if (newBit === existingBit) return new IndexedNode(edit, newBit, [this.set(edit, shift + SHIFT, hash, key, value, added)]);
-		const bitmap = newBit | existingBit;
-		const nodes = newBit >>> 0 < existingBit >>> 0 ? [new LeafNode(edit, hash, key, value), this] : [this, new LeafNode(edit, hash, key, value)];
-		return new IndexedNode(edit, bitmap, nodes);
-	}
-	remove(_edit, _shift, hash, key, removed) {
-		if (this.hash === hash && equals(this.key, key)) {
-			removed.value = true;
-			return;
-		}
-		return this;
-	}
-	computeHash() {
-		return entryHash(this.key, this.value);
-	}
-};
-/** @internal */
-var CollisionNode = class CollisionNode extends Node {
-	_tag = "CollisionNode";
-	edit;
-	hash;
-	entries;
-	constructor(edit, hash, entries) {
-		super();
-		this.edit = edit;
-		this.hash = hash;
-		this.entries = entries;
-	}
-	get size() {
-		return this.entries.length;
-	}
-	get(_shift, hash, key) {
-		if (this.hash !== hash) return none();
-		for (const [k, v] of this.entries) if (equals(k, key)) return some(v);
-		return none();
-	}
-	has(_shift, hash, key) {
-		if (this.hash !== hash) return false;
-		for (const [k] of this.entries) if (equals(k, key)) return true;
-		return false;
-	}
-	set(edit, shift, hash, key, value, added) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		if (this.hash !== hash) {
-			added.value = true;
-			return mergeLeaves(edit, shift, this.hash, this, hash, new LeafNode(edit, hash, key, value));
-		}
-		for (let i = 0; i < this.entries.length; i++) if (equals(this.entries[i][0], key)) {
-			if (Object.is(this.entries[i][1], value)) return this;
-			if (this.canEdit(edit)) {
-				this.entries[i] = [key, value];
-				return this;
-			}
-			const newEntries = this.entries.slice();
-			newEntries[i] = [key, value];
-			return new CollisionNode(edit, this.hash, newEntries);
-		}
-		added.value = true;
-		if (this.canEdit(edit)) {
-			this.entries.push([key, value]);
-			return this;
-		}
-		return new CollisionNode(edit, this.hash, [...this.entries, [key, value]]);
-	}
-	remove(edit, _shift, hash, key, removed) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		if (this.hash !== hash) return this;
-		const idx = this.entries.findIndex(([k]) => equals(k, key));
-		if (idx === -1) return this;
-		removed.value = true;
-		if (this.entries.length === 1) return;
-		if (this.entries.length === 2) {
-			const remaining = this.entries[idx === 0 ? 1 : 0];
-			return new LeafNode(edit, this.hash, remaining[0], remaining[1]);
-		}
-		if (this.canEdit(edit)) {
-			this.entries.splice(idx, 1);
-			return this;
-		}
-		return new CollisionNode(edit, this.hash, removeAt(this.entries, idx));
-	}
-	computeHash() {
-		let h = 0;
-		const entries = this.entries;
-		for (let i = 0; i < entries.length; i++) h ^= entryHash(entries[i][0], entries[i][1]);
-		return h;
-	}
-};
-/** @internal */
-var IndexedNode = class IndexedNode extends Node {
-	_tag = "IndexedNode";
-	edit;
-	_size;
-	bitmap;
-	children;
-	constructor(edit, bitmap, children) {
-		super();
-		this.edit = edit;
-		this.bitmap = bitmap;
-		this.children = children;
-	}
-	get size() {
-		if (this._size === void 0) this._size = this.children.reduce((acc, child) => acc + child.size, 0);
-		return this._size;
-	}
-	get(shift, hash, key) {
-		const bit = bitpos(hash, shift);
-		if ((this.bitmap & bit) === 0) return none();
-		const idx = index(this.bitmap, bit);
-		return this.children[idx].get(shift + SHIFT, hash, key);
-	}
-	has(shift, hash, key) {
-		const bit = bitpos(hash, shift);
-		if ((this.bitmap & bit) === 0) return false;
-		const idx = index(this.bitmap, bit);
-		return this.children[idx].has(shift + SHIFT, hash, key);
-	}
-	set(edit, shift, hash, key, value, added) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		const bit = bitpos(hash, shift);
-		const idx = index(this.bitmap, bit);
-		if ((this.bitmap & bit) !== 0) {
-			const child = this.children[idx];
-			const newChild = child.set(edit, shift + SHIFT, hash, key, value, added);
-			if (child === newChild) return this;
-			if (this.canEdit(edit)) {
-				this.children[idx] = newChild;
-				return this;
-			}
-			const newChildren = this.children.slice();
-			newChildren[idx] = newChild;
-			return new IndexedNode(edit, this.bitmap, newChildren);
-		} else {
-			added.value = true;
-			const newChild = new LeafNode(edit, hash, key, value);
-			const newBitmap = this.bitmap | bit;
-			if (this.canEdit(edit)) {
-				this.children.splice(idx, 0, newChild);
-				this.bitmap = newBitmap;
-				this._size = void 0;
-				if (this.children.length > MAX_INDEX_NODE) return this.expand(edit, newBitmap, this.children);
-				return this;
-			}
-			const newChildren = insertAt(this.children, idx, newChild);
-			if (newChildren.length > MAX_INDEX_NODE) return this.expand(edit, newBitmap, newChildren);
-			return new IndexedNode(edit, newBitmap, newChildren);
-		}
-	}
-	remove(edit, shift, hash, key, removed) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		const bit = bitpos(hash, shift);
-		if ((this.bitmap & bit) === 0) return this;
-		const idx = index(this.bitmap, bit);
-		const child = this.children[idx];
-		const newChild = child.remove(edit, shift + SHIFT, hash, key, removed);
-		if (!removed.value) return this;
-		if (newChild === void 0) {
-			const newBitmap = this.bitmap ^ bit;
-			if (newBitmap === 0) return;
-			if (this.children.length === 2) {
-				const remaining = this.children[idx === 0 ? 1 : 0];
-				if (remaining._tag === "LeafNode") return remaining;
-			}
-			if (this.canEdit(edit)) {
-				this.children.splice(idx, 1);
-				this.bitmap = newBitmap;
-				this._size = void 0;
-				return this;
-			}
-			return new IndexedNode(edit, newBitmap, removeAt(this.children, idx));
-		}
-		if (child === newChild) return this;
-		if (this.canEdit(edit)) {
-			this.children[idx] = newChild;
-			return this;
-		}
-		const newChildren = this.children.slice();
-		newChildren[idx] = newChild;
-		return new IndexedNode(edit, this.bitmap, newChildren);
-	}
-	expand(edit, bitmap, children) {
-		const nodes = new globalThis.Array(BUCKET_SIZE);
-		let j = 0;
-		for (let i = 0; i < BUCKET_SIZE; i++) if ((bitmap & 1 << i) !== 0) nodes[i] = children[j++];
-		return new ArrayNode(edit, children.length, nodes);
-	}
-	computeHash() {
-		return childrenHash(this.children);
-	}
-};
-/** @internal */
-var ArrayNode = class ArrayNode extends Node {
-	_tag = "ArrayNode";
-	edit;
-	_size;
-	count;
-	children;
-	constructor(edit, count, children) {
-		super();
-		this.edit = edit;
-		this.count = count;
-		this.children = children;
-	}
-	get size() {
-		if (this._size === void 0) this._size = this.children.reduce((acc, child) => acc + (child?.size ?? 0), 0);
-		return this._size;
-	}
-	get(shift, hash, key) {
-		const idx = mask(hash, shift);
-		const child = this.children[idx];
-		return child ? child.get(shift + SHIFT, hash, key) : none();
-	}
-	has(shift, hash, key) {
-		const idx = mask(hash, shift);
-		const child = this.children[idx];
-		return child ? child.has(shift + SHIFT, hash, key) : false;
-	}
-	set(edit, shift, hash, key, value, added) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		const idx = mask(hash, shift);
-		const child = this.children[idx];
-		if (child) {
-			const newChild = child.set(edit, shift + SHIFT, hash, key, value, added);
-			if (child === newChild) return this;
-			if (this.canEdit(edit)) {
-				this.children[idx] = newChild;
-				return this;
-			}
-			const newChildren = this.children.slice();
-			newChildren[idx] = newChild;
-			return new ArrayNode(edit, this.count, newChildren);
-		} else {
-			added.value = true;
-			const newChild = new LeafNode(edit, hash, key, value);
-			if (this.canEdit(edit)) {
-				this.children[idx] = newChild;
-				this.count++;
-				this._size = void 0;
-				return this;
-			}
-			const newChildren = this.children.slice();
-			newChildren[idx] = newChild;
-			return new ArrayNode(edit, this.count + 1, newChildren);
-		}
-	}
-	remove(edit, shift, hash, key, removed) {
-		if (this.canEdit(edit)) this._hash = void 0;
-		const idx = mask(hash, shift);
-		const child = this.children[idx];
-		if (!child) return this;
-		const newChild = child.remove(edit, shift + SHIFT, hash, key, removed);
-		if (!removed.value) return this;
-		const newCount = this.count - (newChild ? 0 : 1);
-		if (newCount < MIN_ARRAY_NODE) return this.pack(edit, idx, newChild);
-		if (child === newChild) return this;
-		if (this.canEdit(edit)) {
-			this.children[idx] = newChild;
-			if (!newChild) this.count = newCount;
-			this._size = void 0;
-			return this;
-		}
-		const newChildren = this.children.slice();
-		newChildren[idx] = newChild;
-		return new ArrayNode(edit, newCount, newChildren);
-	}
-	pack(edit, excludeIdx, newChild) {
-		const children = [];
-		let bitmap = 0;
-		let bit = 1;
-		for (let i = 0; i < this.children.length; i++) {
-			const child = i === excludeIdx ? newChild : this.children[i];
-			if (child) {
-				children.push(child);
-				bitmap |= bit;
-			}
-			bit <<= 1;
-		}
-		return new IndexedNode(edit, bitmap, children);
-	}
-	computeHash() {
-		return childrenHash(this.children);
-	}
-};
-var HashMapIterator = class {
-	stack;
-	project;
-	entries = [];
-	index = 0;
-	constructor(root, project) {
-		this.stack = [root];
-		this.project = project;
-	}
-	next() {
-		while (true) {
-			if (this.index < this.entries.length) {
-				const entry = this.entries[this.index++];
-				return {
-					done: false,
-					value: this.project(entry[0], entry[1])
-				};
-			}
-			if (this.stack.length === 0) return {
-				done: true,
-				value: void 0
-			};
-			const node = this.stack.pop();
-			switch (node._tag) {
-				case "LeafNode": {
-					const leaf = node;
-					return {
-						done: false,
-						value: this.project(leaf.key, leaf.value)
-					};
-				}
-				case "CollisionNode":
-					this.entries = node.entries;
-					this.index = 0;
-					break;
-				case "IndexedNode":
-				case "ArrayNode": {
-					const children = node.children;
-					for (let i = children.length - 1; i >= 0; i--) {
-						const child = children[i];
-						if (child) this.stack.push(child);
-					}
-				}
-			}
-		}
-	}
-	[Symbol.iterator]() {
-		return this;
-	}
-};
-const toEntry = (key, value) => [key, value];
-/** @internal */
-var HashMapImpl = class {
-	[HashMapTypeId] = HashMapTypeId;
-	_editable;
-	_edit;
-	_root;
-	_size;
-	constructor(editable, edit, root, size) {
-		this._editable = editable;
-		this._edit = edit;
-		this._root = root;
-		this._size = size;
-	}
-	get size() {
-		return this._size;
-	}
-	[Symbol.iterator]() {
-		return new HashMapIterator(this._root, toEntry);
-	}
-	[symbol$1](that) {
-		if (isHashMap$1(that)) {
-			const thatImpl = that;
-			if (this.size !== thatImpl.size) return false;
-			for (const [key, value] of this) {
-				const otherValue = pipe(that, get(key));
-				if (isNone(otherValue) || !equals(value, otherValue.value)) return false;
-			}
-			return true;
-		}
-		return false;
-	}
-	[symbol]() {
-		return optimize(hashMapSeed ^ this._root.subtreeHash());
-	}
-	[NodeInspectSymbol]() {
-		return toJson(this);
-	}
-	toString() {
-		return `HashMap(${format(Array.from(this))})`;
-	}
-	toJSON() {
-		return {
-			_id: "HashMap",
-			values: Array.from(this).map(([k, v]) => [toJson(k), toJson(v)])
-		};
-	}
-	pipe() {
-		return pipeArguments(this, arguments);
-	}
-};
-/** @internal */
-const emptyNode = /*#__PURE__*/ new EmptyNode();
-/** @internal */
-const isHashMap$1 = (u) => hasProperty(u, HashMapTypeId);
-/** @internal */
-const empty = () => new HashMapImpl(false, 0, emptyNode, 0);
-/** @internal */
-const fromIterable$1 = (entries) => {
-	let root = emptyNode;
-	let size = 0;
-	const added = { value: false };
-	for (const [key, value] of entries) {
-		const hash$1 = hash(key) | 0;
-		added.value = false;
-		root = root.set(NaN, 0, hash$1, key, value, added);
-		if (added.value) size++;
-	}
-	return new HashMapImpl(false, 0, root, size);
-};
-/** @internal */
-const get = /*#__PURE__*/ dual(2, (self, key) => {
-	return self._root.get(0, hash(key) | 0, key);
-});
-/** @internal */
-const has$1 = /*#__PURE__*/ dual(2, (self, key) => {
-	return self._root.has(0, hash(key) | 0, key);
-});
-const setHash = (self, key, hash, value) => {
-	const impl = self;
-	const added = { value: false };
-	const edit = impl._editable ? impl._edit : NaN;
-	const newRoot = impl._root.set(edit, 0, hash | 0, key, value, added);
-	if (impl._editable) {
-		impl._root = newRoot;
-		if (added.value) impl._size++;
-		return self;
-	}
-	if (impl._root === newRoot) return self;
-	return new HashMapImpl(false, impl._edit, newRoot, impl._size + (added.value ? 1 : 0));
-};
-/** @internal */
-const set$1 = /*#__PURE__*/ dual(3, (self, key, value) => {
-	return setHash(self, key, hash(key), value);
-});
-/** @internal */
-const entries$1 = (self) => self[Symbol.iterator]();
-const removeHash = (self, key, hash) => {
-	const impl = self;
-	const removed = { value: false };
-	const edit = impl._editable ? impl._edit : NaN;
-	const newRoot = impl._root.remove(edit, 0, hash | 0, key, removed);
-	if (!removed.value) return self;
-	if (impl._editable) {
-		impl._root = newRoot ?? emptyNode;
-		impl._size--;
-		return self;
-	}
-	if (newRoot === void 0) return empty();
-	return new HashMapImpl(false, impl._edit, newRoot, impl._size - 1);
-};
-/** @internal */
-const remove$1 = /*#__PURE__*/ dual(2, (self, key) => {
-	return removeHash(self, key, hash(key));
-});
-/** @internal */
-const map$1 = /*#__PURE__*/ dual(2, (self, f) => {
-	let result = empty();
-	for (const [key, value] of self) result = set$1(result, key, f(value, key));
-	return result;
-});
-
-// ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/HashMap.js
-/**
-* Stores key/value entries in an immutable hash map.
-*
-* A `HashMap<Key, Value>` hashes keys and resolves matches with Effect's
-* structural equality rules. Lookup, insertion, removal, and transformation
-* operations return new maps, while temporary mutation helpers support efficient
-* batch updates. This module also includes constructors, iteration, conversion,
-* mapping, filtering, and reducing helpers.
-*
-* @stability stable
-* @since 2.0.0
-*/
-/**
-* Checks whether a value is a HashMap.
-*
-* **Example** (Checking HashMap values)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const map = HashMap.make(["a", 1], ["b", 2])
-* const notMap = { a: 1 }
-*
-* HashMap.isHashMap(map) // => true
-* HashMap.isHashMap(notMap) // => false
-* HashMap.isHashMap(null) // => false
-* ```
-*
-* @stability stable
-* @category guards
-* @since 2.0.0
-*/
-const isHashMap = isHashMap$1;
-/**
-* Creates a new `HashMap` from an iterable collection of key/value pairs.
-*
-* **Example** (Creating a HashMap from an iterable)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const entries = [["a", 1], ["b", 2], ["c", 3]] as const
-* HashMap.fromIterable(entries) // => HashMap.make(["a", 1], ["b", 2], ["c", 3])
-* ```
-*
-* @stability stable
-* @category constructors
-* @since 2.0.0
-*/
-const fromIterable = fromIterable$1;
-/**
-* Checks whether the specified key has an entry in the `HashMap`.
-*
-* **Example** (Checking for keys)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const map = HashMap.make(["a", 1], ["b", 2])
-*
-* HashMap.has(map, "a") // => true
-* HashMap.has(map, "c") // => false
-*
-* // Using pipe syntax
-* HashMap.has("b")(map) // => true
-* ```
-*
-* @stability stable
-* @category predicates
-* @since 2.0.0
-*/
-const has = has$1;
-/**
-* Sets the specified key to the specified value using the internal hashing
-* function.
-*
-* **Example** (Setting a value)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const map1 = HashMap.make(["a", 1])
-* HashMap.set(map1, "b", 2) // => HashMap.make(["a", 1], ["b", 2])
-*
-* // Original map is unchanged
-* map1 // => HashMap.make(["a", 1])
-* ```
-*
-* @stability stable
-* @category transforming
-* @since 2.0.0
-*/
-const set = set$1;
-/**
-* Returns an `IterableIterator` of the entries within the `HashMap`.
-*
-* **Example** (Iterating entries)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* // Create a configuration map
-* const config = HashMap.make(
-*   ["database.host", "localhost"],
-*   ["database.port", "5432"],
-*   ["cache.enabled", "true"]
-* )
-*
-* // Sort the derived array for deterministic output
-* const settings = Array.from(HashMap.entries(config))
-*   .sort(([left], [right]) => left.localeCompare(right))
-*   .map(([key, value]) => `Setting ${key} = ${value}`)
-*
-* settings // => ["Setting cache.enabled = true", "Setting database.host = localhost", "Setting database.port = 5432"]
-*
-* // Convert to array when you need all entries at once
-* Array.from(HashMap.entries(config)).length // => 3
-* ```
-*
-* @stability stable
-* @category getters
-* @since 2.0.0
-*/
-const entries = entries$1;
-/**
-* Returns an `Array<[K, V]>` of the entries within the `HashMap`.
-*
-* **Example** (Converting entries to an array)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const gameScores = HashMap.make(
-*   ["alice", 1250],
-*   ["bob", 980],
-*   ["charlie", 1100]
-* )
-*
-* // Convert to entries for processing
-* const scoreEntries = HashMap.toEntries(gameScores)
-*
-* // Sort by score (descending)
-* const leaderboard = scoreEntries
-*   .sort(([, a], [, b]) => b - a)
-*   .map(([player, score], rank) => `${rank + 1}. ${player}: ${score}`)
-*
-* leaderboard // => ["1. alice: 1250", "2. charlie: 1100", "3. bob: 980"]
-*
-* // Convert back to HashMap if needed
-* HashMap.fromIterable(scoreEntries) // => HashMap.make(["alice", 1250], ["charlie", 1100], ["bob", 980])
-* ```
-*
-* @stability stable
-* @category getters
-* @since 2.0.0
-*/
-const toEntries = (self) => Array.from(entries(self));
-/**
-* Removes the entry for the specified key in the `HashMap` using the internal
-* hashing function.
-*
-* **Example** (Removing a key)
-*
-* ```ts import.meta.vitest
-* import { HashMap } from "effect"
-*
-* const map1 = HashMap.make(["a", 1], ["b", 2], ["c", 3])
-* const map2 = HashMap.remove(map1, "b")
-*
-* map2 // => HashMap.make(["a", 1], ["c", 3])
-* ```
-*
-* @stability stable
-* @category transforming
-* @since 2.0.0
-*/
-const remove = remove$1;
-/**
-* Maps over the entries of the `HashMap` using the specified function.
-*
-* **Example** (Mapping values)
-*
-* ```ts import.meta.vitest
-* import { HashMap, Option } from "effect"
-*
-* const map1 = HashMap.make(["a", 1], ["b", 2], ["c", 3])
-* const map2 = HashMap.map(map1, (value, key) => `${key}:${value * 2}`)
-*
-* HashMap.get(map2, "a") // => Option.some("a:2")
-* HashMap.get(map2, "b") // => Option.some("b:4")
-* ```
-*
-* @stability stable
-* @category mapping
-* @since 2.0.0
-*/
-const map = map$1;
 
 // ../../node_modules/.pnpm/effect@4.2.2/node_modules/effect/dist/internal/redacted.js
 /** @internal */
@@ -2793,7 +2020,7 @@ function makeSingle(out, input, options) {
 function normalizeFilterOutput(ast, out, input, options) {
 	if (Array.isArray(out)) {
 		if (!isReadonlyArrayNonEmpty(out)) return;
-		return out.length === 1 ? makeFilterIssue(out[0], input, options) : new Composite(ast, map$3(out, (entry) => makeFilterIssue(entry, input, options)), input, options);
+		return out.length === 1 ? makeFilterIssue(out[0], input, options) : new Composite(ast, map$2(out, (entry) => makeFilterIssue(entry, input, options)), input, options);
 	}
 	return makeSingle(out, input, options);
 }
@@ -3133,7 +2360,7 @@ function segment(steps, input) {
 const runGetter = (self, input, options) => {
 	switch (self._tag) {
 		case "Passthrough": return succeed$3(input);
-		case "Transform": return succeed$3(map$4(input, self.transform));
+		case "Transform": return succeed$3(map$3(input, self.transform));
 		case "TransformOptional": return succeed$3(self.transform(input));
 		case "TransformEffect": return isNone(input) ? succeedNone : mapEager(self.transform(input.value, options), some);
 		case "TransformOptionalEffect": return self.transform(input, options);
@@ -3178,12 +2405,12 @@ const compose = /*#__PURE__*/ dual(2, (self, other) => {
 	switch (self._tag) {
 		case "Transform": switch (other._tag) {
 			case "Transform": return transform$1((input) => other.transform(self.transform(input)));
-			case "TransformOptional": return transformOptional((input) => other.transform(map$4(input, self.transform)));
+			case "TransformOptional": return transformOptional((input) => other.transform(map$3(input, self.transform)));
 			case "TransformEffect": return transformEffect$1((input, options) => other.transform(self.transform(input), options));
 			case "TransformOptionalEffect": return composeOptionalEffect(self, other);
 		}
 		case "TransformOptional": switch (other._tag) {
-			case "Transform": return transformOptional((input) => map$4(self.transform(input), other.transform));
+			case "Transform": return transformOptional((input) => map$3(self.transform(input), other.transform));
 			case "TransformOptional": return transformOptional((input) => other.transform(self.transform(input)));
 			case "TransformEffect":
 			case "TransformOptionalEffect": return composeOptionalEffect(self, other);
@@ -5238,7 +4465,7 @@ function resumeTraversal(state, pending, finish, restart) {
 const wrapPropertyKeyIssue = (s, key, exit) => {
 	if (exit.cause.reasons.length === 0) return exit;
 	const issue = getSchemaIssue(exit.cause);
-	if (issue === void 0) return failCause(map$5(exit.cause, (issue) => new Composite(s.ast, [new Pointer([key], issue)], s.input, s.options)));
+	if (issue === void 0) return failCause(map$4(exit.cause, (issue) => new Composite(s.ast, [new Pointer([key], issue)], s.input, s.options)));
 	return s.mode === false ? exit : addIssue(s, key, issue);
 };
 const addIssue = (s, key, cause) => {
@@ -6318,7 +5545,7 @@ function setContextFlag(key) {
 	return set;
 }
 /** @internal */
-function annotateKey(ast, annotations) {
+function annotateKey$1(ast, annotations) {
 	return updateContext(ast, void 0, void 0, void 0, ast.context ? {
 		...ast.context.annotations,
 		...annotations
@@ -7527,7 +6754,7 @@ const SchemaProto = {
 		return this.rebuild(annotate(this.ast, annotations));
 	},
 	annotateKey(annotations) {
-		return this.rebuild(annotateKey(this.ast, annotations));
+		return this.rebuild(annotateKey$1(this.ast, annotations));
 	},
 	check(...checks) {
 		return this.rebuild(appendChecks(this.ast, checks));
@@ -7955,6 +7182,43 @@ function declare(is, annotations) {
 */
 function annotateEncoded(annotations) {
 	return (self) => flip(flip(self).annotate(annotations));
+}
+/**
+* Adds key-level annotations to a schema field. This is the pipeable
+* (curried) counterpart of the `.annotateKey` method.
+*
+* **Details**
+*
+* Key annotations apply to a field's position inside a `Struct` or `Tuple`
+* rather than to the field's value type. They can carry a
+* `messageMissingKey` to customise the error shown when the field is absent,
+* as well as standard documentation fields such as `title`, `description`,
+* and `examples`.
+*
+* **Example** (Customizing the missing-key message for a required field)
+*
+* ```ts import.meta.vitest
+* import { Schema } from "effect"
+*
+* const schema = Schema.Struct({
+*   username: Schema.String.pipe(
+*     Schema.annotateKey({
+*       description: "The username used to log in",
+*       messageMissingKey: "Username is required"
+*     })
+*   )
+* })
+* schema.fields.username.ast.context?.annotations?.messageMissingKey // => "Username is required"
+* ```
+*
+* @stability stable
+* @category annotations
+* @since 4.0.0
+*/
+function annotateKey(annotations) {
+	return (self) => {
+		return self.rebuild(annotateKey$1(self.ast, annotations));
+	};
 }
 /**
 * Error thrown or returned when schema decoding or encoding fails.
@@ -8943,13 +8207,6 @@ const noElements = [];
 * @since 4.0.0
 */
 const ArraySchema = /*#__PURE__*/ lambda((schema) => makeArray(new Arrays(false, noElements, [schema.ast]), schema));
-/** @internal */
-function withArrayLengthConstraints(self, minimum, maximum) {
-	if (minimum !== void 0 && maximum !== void 0) return self.check(isBetweenLength(minimum, maximum));
-	if (minimum !== void 0) return self.check(isMinLength(minimum));
-	if (maximum !== void 0) return self.check(isMaxLength(maximum));
-	return self;
-}
 /**
 * Defines a non-empty `ReadonlyArray` schema — at least one element required.
 * Type is `readonly [T, ...T[]]`.
@@ -9211,7 +8468,7 @@ function withConstructorDefault(defaultValue) {
 }
 function toIssueEffect(self) {
 	if (effectIsExit(self) && self._tag === "Success") return self;
-	return catchCause(self, (cause) => failCauseSync(() => map$5(cause, (error) => error.issue)));
+	return catchCause(self, (cause) => failCauseSync(() => map$4(cause, (error) => error.issue)));
 }
 /**
 * Makes a struct key optional on the `Encoded` side and provides a default
@@ -9828,65 +9085,6 @@ function isMaxLength(maxLength, annotations) {
 		...annotations
 	});
 }
-/**
-* Validates that a value's length is within the specified range. Works with
-* strings and arrays.
-*
-* **Details**
-*
-* JSON Schema:
-*
-* Both bounds must be finite; they are rounded down and clamped to zero. Arrays
-* use the same bounds for `minItems` and `maxItems`. JavaScript counts UTF-16
-* code units while JSON Schema counts Unicode code points, so strings use
-* `Math.ceil(minimum / 2)` for `minLength` and `maximum` for `maxLength`. These
-* are the tightest bounds that cannot reject a string accepted by this check.
-*
-* Arbitrary:
-*
-* During arbitrary generation, this applies `minLength` and
-* `maxLength` constraints to ensure generated strings or arrays have a length
-* within the specified range.
-*
-* @stability stable
-* @category validation
-* @since 4.0.0
-*/
-function isBetweenLength(minimum, maximum, annotations) {
-	minimum = normalizeCardinality(minimum);
-	maximum = normalizeCardinality(maximum);
-	return makeFilterByPredicate((input) => input.length >= minimum && input.length <= maximum, {
-		expected: minimum === maximum ? `a value with a length of ${minimum}` : `a value with a length between ${minimum} and ${maximum}`,
-		representation: {
-			id: "effect/schema/isBetweenLength",
-			payload: {
-				minimum,
-				maximum
-			}
-		},
-		toJsonSchema: ({ type }) => type === "string" ? maximum === 0 || Math.ceil(minimum / 2) > maximum ? {
-			minLength: Math.ceil(minimum / 2),
-			maxLength: maximum
-		} : [{
-			minLength: Math.ceil(minimum / 2),
-			maxLength: maximum
-		}, true] : type === "array" ? {
-			minItems: minimum,
-			maxItems: maximum
-		} : type === void 0 ? [{
-			minLength: Math.ceil(minimum / 2),
-			maxLength: maximum,
-			minItems: minimum,
-			maxItems: maximum
-		}, true] : [{}, true],
-		[STRUCTURAL_ANNOTATION_KEY]: true,
-		arbitraryConstraint: {
-			minLength: minimum,
-			maxLength: maximum
-		},
-		...annotations
-	});
-}
 function normalizeCardinality(value) {
 	if (!globalThis.Number.isFinite(value)) throw new globalThis.RangeError(`Expected a finite number, got ${value}`);
 	return Math.max(0, Math.floor(value));
@@ -9933,33 +9131,6 @@ function isPropertyNames(keySchema, annotations) {
 		},
 		toJsonSchema: ({ schemas, type }) => type === "object" ? { propertyNames: schemas[0] } : [{ propertyNames: schemas[0] }, true],
 		[STRUCTURAL_ANNOTATION_KEY]: true,
-		...annotations
-	});
-}
-/**
-* Validates that all first elements in an array of key-value tuples are unique according to Effect equality.
-*
-* **Details**
-*
-* Arbitrary:
-* During arbitrary generation, this projects each entry to its key for constructive uniqueness.
-*
-* JSON Schema:
-* JSON Schema has no equivalent constraint, so this check is omitted from generated documents.
-*
-* @see {@link isUnique} for validating uniqueness of complete array elements
-* @stability stable
-* @category validation
-* @since 4.0.0
-*/
-function isUniqueKey(annotations) {
-	return makeFilterByPredicate((input) => dedupe(input.map(([key]) => key)).length === input.length, {
-		expected: "an array with unique keys",
-		representation: {
-			id: "effect/schema/isUniqueKey",
-			payload: null
-		},
-		arbitraryConstraint: { uniqueBy: (entry) => entry[0] },
 		...annotations
 	});
 }
@@ -10370,43 +9541,6 @@ const Duration = /*#__PURE__*/ declare(isDuration, {
 * @since 3.10.0
 */
 const DurationFromMillis = /*#__PURE__*/ Number$1.pipe(/*#__PURE__*/ decodeTo(Duration, durationFromMillis));
-function hashMapLink(entries) {
-	return link()(entries, transform({
-		decode: fromIterable,
-		encode: toEntries
-	}));
-}
-/**
-* Schema for hash maps whose keys and values conform to the provided schemas.
-*
-* @stability stable
-* @category schemas
-* @since 3.10.0
-*/
-function HashMap(key, value) {
-	return makeDeclaration([key, value], ([key, value]) => {
-		const entries = ArraySchema(Tuple([key, value]));
-		return (input, ast, options) => {
-			if (isHashMap(input)) return mapBothEager(decodeUnknownEffect$1(entries)(toEntries(input), options), {
-				onSuccess: fromIterable,
-				onFailure: (issue) => makeCompositeAtKey(ast, "entries", issue, input, options)
-			});
-			return fail$2(new InvalidType(ast, input, options));
-		};
-	}, {
-		representation: {
-			id: "effect/schema/HashMap",
-			payload: null
-		},
-		expected: "HashMap",
-		toCodec: ([key, value]) => hashMapLink(ArraySchema(Tuple([key, value]))),
-		toCodecArbitrary: ({ constraint, typeParameters: [key, value] }) => hashMapLink(withArrayLengthConstraints(ArraySchema(Tuple([key, value])).check(isUniqueKey()), constraint?.minSize, constraint?.maxSize)),
-		toEquivalence: ([key, value]) => makeCompareMap(key, value)
-	}, {
-		key,
-		value
-	});
-}
 /**
 * Schema for `Option<A>` values.
 *
@@ -10594,7 +9728,7 @@ function makeClass(Inherited, identifier, struct$1, annotations, proto) {
 			return this.rebuild(annotate(this.ast, annotations));
 		}
 		static annotateKey(annotations) {
-			return this.rebuild(annotateKey(this.ast, annotations));
+			return this.rebuild(annotateKey$1(this.ast, annotations));
 		}
 		static check(...checks) {
 			return this.rebuild(appendChecks(this.ast, checks));
@@ -10917,4 +10051,4 @@ const toCodecStringTree = toCodecStringTree$1;
 */
 const Json = /*#__PURE__*/ makeSchema(Json$1);
 
-export { ArraySchema, BigInt$1 as BigInt, Boolean, BooleanLiterals, Class, Clock, DateTimeUtc, DateTimeUtcFromString, Defect, Duration, DurationFromMillis, Equivalence, Error$1 as Error, FalseLiterals, Finite, FiniteFromString, HashMap, Int, InvalidValue, Literal, Literals, Natural, Never, NonEmptyArray, NonEmptyString, NullOr, Number$1 as Number, Option, OptionFromNullOr, Pointer, ReadonlyMap, Record, Redacted, SchemaError, String$1 as String, StringFromUriComponent, Struct, StructWithRest, TaggedClass, TaggedError, TaggedStruct, TemplateLiteral, Transformation, TrueLiterals, Tuple, URL$1 as URL, Uint8Array$1 as Uint8Array, UndefinedOr, Union, Unknown, addDuration, annotateEncoded, applyToSelfOrLastLinkEncoding, brand, check, compose, currentTimeMillis, currentTimeNanos, declare, decodeEffect, decodeSync, decodeTo, decodeTo$1, decodeUnknownEffect, decodeUnknownEffect$1, decodeUnknownExit, decodeUnknownOption, decodeUnknownResult, defaultLeafHook, distance, encode, encodeEffect, encodeSync, encodeUnknownEffect, encodeUnknownSync, entries, formatIso, formatIsoDate, fromIterable, fromJsonString, getIndexSignatureKeys, has, instanceOf, is, isBetween, isGreaterThan, isGreaterThan$1, isGreaterThanOrEqualTo, isGreaterThanOrEqualTo$1, isInt, isIssue, isLessThan, isLessThanOrEqualTo, isMaxLength, isMinLength, isNonEmpty, isNonEmpty$1, isObjects, isPattern, isPropertyNames, isRedacted, isSchemaError, make, make$3 as make$1, make$4 as make$2, makeFilter, makeFormatterStandardSchemaV1, makeUnsafe, map, max, monotonicTimeNanos, now, omit, optional, optionalKey, passthrough$2 as passthrough, remove, resolveDescription, set, split, splitKeyValue, startOf, suspend, tag, toCodecJson, toCodecStringTree, toEncoded$1 as toEncoded, toEntries, toEpochMillis, toType, toUtc, toWellFormed, transform, transform$1, transformEffect, transformEffect$1, unknown, value, withConstructorDefault, withDecodingDefaultKey, withDecodingDefaultTypeKey };
+export { ArraySchema, BigInt$1 as BigInt, Boolean, BooleanLiterals, Class, Clock, DateTimeUtc, DateTimeUtcFromString, Defect, Duration, DurationFromMillis, Equivalence, Error$1 as Error, FalseLiterals, Finite, FiniteFromString, Int, InvalidValue, Literal, Literals, Natural, Never, NonEmptyArray, NonEmptyString, NullOr, Number$1 as Number, Option, OptionFromNullOr, Pointer, ReadonlyMap, Record, Redacted, SchemaError, String$1 as String, StringFromUriComponent, Struct, StructWithRest, TaggedClass, TaggedError, TaggedStruct, TemplateLiteral, Transformation, TrueLiterals, Tuple, URL$1 as URL, Uint8Array$1 as Uint8Array, UndefinedOr, Union, Unknown, addDuration, annotateEncoded, annotateKey, applyToSelfOrLastLinkEncoding, brand, check, compose, currentTimeMillis, currentTimeNanos, declare, decodeEffect, decodeString, decodeSync, decodeTo, decodeTo$1, decodeUnknownEffect, decodeUnknownEffect$1, decodeUnknownOption, decodeUnknownResult, defaultLeafHook, distance, encode, encodeEffect, encodeSync, encodeUnknownEffect, formatIso, formatIsoDate, fromJsonString, getIndexSignatureKeys, instanceOf, is, isBetween, isGreaterThan, isGreaterThan$1, isGreaterThanOrEqualTo, isGreaterThanOrEqualTo$1, isInt, isIssue, isLessThan, isLessThanOrEqualTo, isMaxLength, isMinLength, isNonEmpty, isNonEmpty$1, isObjects, isPattern, isPropertyNames, isRedacted, isSchemaError, make, make$3 as make$1, make$4 as make$2, makeFilter, makeFormatterStandardSchemaV1, makeUnsafe, max, monotonicTimeNanos, now, omit, optional, optionalKey, passthrough$2 as passthrough, resolveDescription, split, splitKeyValue, startOf, suspend, tag, toCodecJson, toCodecStringTree, toEncoded$1 as toEncoded, toEpochMillis, toType, toUtc, toWellFormed, transform, transform$1, transformEffect, transformEffect$1, unknown, value, withConstructorDefault, withDecodingDefaultKey, withDecodingDefaultTypeKey };

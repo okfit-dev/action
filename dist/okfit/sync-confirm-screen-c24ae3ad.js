@@ -1,4 +1,4 @@
-import { Fmt } from "./Viewport-f02694fd.js";
+import { Fmt } from "./Viewport-bdada082.js";
 import { Confirm } from "./Confirm-c784ac66.js";
 import { Box, Static, Text } from "./build-5cc29246.js";
 import { require_jsx_runtime } from "./jsx-runtime-e65e806d.js";
@@ -20,7 +20,7 @@ const PlanConfirmScreen = (props) => /* @__PURE__ */ import_jsx_runtime.jsxs(Box
 		children: (line, index) => /* @__PURE__ */ import_jsx_runtime.jsx(Text, { children: Fmt.sanitize(line) }, index)
 	}), /* @__PURE__ */ import_jsx_runtime.jsx(Confirm.View, {
 		message: props.message,
-		initial: props.initial ?? true,
+		initial: true,
 		onSubmit: props.onSubmit
 	})]
 });
