@@ -1,0 +1,8 @@
+# CodeQL's default setup reads this file, because the repository's property `github-codeql-config-file` names it.
+name: okfit action
+
+# The okfit CLI as its package publishes it, copied here by `pnpm build`. Its source is scanned in okfit-dev/okfit,
+# where a finding can be fixed. Its files get new names with each release, so a finding dismissed here comes back with
+# the next update. The action's own code, dist/main.js included, is still scanned.
+paths-ignore:
+  - dist/okfit
